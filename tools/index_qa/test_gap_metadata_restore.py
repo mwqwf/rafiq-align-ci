@@ -69,3 +69,26 @@ class Restore(unittest.TestCase):
    raw=packed(mid);msha=hashlib.sha256(raw).hexdigest();mkey=f'timings-staging/hafs/x.{msha[:8]}.jz';b['mid']=raw;plan['nodes'].append({'key':mkey,'sha256':msha,'file':'mid'});p['transform'].update(fromKey=mkey,fromSha256=msha);c['transform'].update(fromKey=mkey,fromSha256=msha)
    with self.subTest(kind=kind),self.assertRaises(ValueError):g.verify(p,c,sha,plan,b.__getitem__)
 if __name__=='__main__':unittest.main()
+
+
+class MarkLive(unittest.TestCase):
+ """سجلٌّ حيٌّ في truncatedGaps بلا علامة declare_gap في op (‏noah_warsh س5 بعد ctc_gapsplit): العلامةُ وحدها تُضاف."""
+ def _case(self):
+  src,p,c,sha,plan,b=fixtures()
+  rec=copy.deepcopy(src['transform']['truncatedGaps']['79'])
+  p['transform']['truncatedGaps']={'79':rec};p['transform']['reasonCode']=src['transform'].get('reasonCode')
+  psha=hashlib.sha256(packed(p)).hexdigest()
+  c=copy.deepcopy(p);c['transform']['op']+='|declare_gap:79';c['transform']['declarations']=prior_declarations(c)
+  plan2={'version':1,'parentSha256':psha,'nodes':[],'restore':[],'markLive':[79]}
+  return p,c,psha,plan2,b
+ def test_mark_only_accepted(self):
+  p,c,psha,plan,b=self._case();v=g.verify(p,c,psha,plan,b.__getitem__);self.assertEqual(v['markedLive'],[79])
+ def test_mark_without_live_record_refused(self):
+  p,c,psha,plan,b=self._case();plan['markLive']=[80]
+  with self.assertRaises(ValueError):g.verify(p,c,psha,plan,b.__getitem__)
+ def test_mark_already_present_refused(self):
+  p,c,psha,plan,b=self._case();p['transform']['op']+='|declare_gap:79';psha=hashlib.sha256(packed(p)).hexdigest();plan['parentSha256']=psha
+  with self.assertRaises(ValueError):g.verify(p,c,psha,plan,b.__getitem__)
+ def test_mark_cannot_change_record(self):
+  p,c,psha,plan,b=self._case();c['transform']['truncatedGaps']['79']['absent']=[15]
+  with self.assertRaises(ValueError):g.verify(p,c,psha,plan,b.__getitem__)
