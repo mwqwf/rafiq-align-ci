@@ -122,9 +122,12 @@ def truncate_tail(idx: dict, surah: int, keep: int, *, absorb: bool, reason: str
     rec = {"published": keep, "absentFrom": keep + 1, "absentTo": n, "reason": "source_truncated",
            "tool": "truncate_tail", "absorbedIntoLast": bool(absorb),
            "lastEndMs": [int(last["endMs"]), int(new_last["endMs"])]}
+    prior = idx.get("transform") or {}
+    tails = {k: v for k, v in dict(prior.get("truncatedTail") or {}).items() if k != str(surah)}
+    tails[str(surah)] = rec
     out["transform"] = {
-        "truncatedTail": {str(surah): rec},
-        "op": f"declare_gap:{surah}",
+        "truncatedTail": tails,
+        "op": "declare_gap:" + ",".join(sorted(tails, key=int)),
         "fromSha256": from_sha,
         "fromKey": from_key,
         "droppedEntries": len(gone),
@@ -135,6 +138,8 @@ def truncate_tail(idx: dict, surah: int, keep: int, *, absorb: bool, reason: str
         "at": int(time.time() * 1000),
         "note": "ذيلٌ غيرُ متلوٍّ في الملفّ حُذف وأُعلن؛ بدءُ كلّ آيةٍ منشورةٍ لم يتغيّر.",
     }
+    if prior.get("truncatedGaps"):
+        out["transform"]["truncatedGaps"] = dict(prior["truncatedGaps"])
     if len(kept) + miss["count"] != total:
         raise SystemExit(f"⛔ اختلال العقد: {len(kept)} + {miss['count']} ≠ {total}")
     changed = [e["ayahId"] for e, o in zip(kept, [x for x in ents if x["ayahId"] not in gone])

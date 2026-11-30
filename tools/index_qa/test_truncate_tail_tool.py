@@ -89,3 +89,23 @@ class TruncateTail(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CarryPriorDeclarations(unittest.TestCase):
+    """تطبيقُ الأداة مرّتين على سورتين: إعلانُ الأولى يبقى فتجتاز السورتان معاً."""
+
+    def test_second_truncation_keeps_first_declaration(self):
+        one = _run(_index())
+        two = _run(one, surah=103, keep=2, reason="الملفّ ينتهي بعد 103:2",
+                   reason_user="تسجيلُ هذه السورة ينقطع قبل آخر آية.")
+        for s in (63, 103):
+            ok, why = promote.declared_truncated_tail(two, s)
+            self.assertTrue(ok, f"س{s}: {why}")
+        self.assertEqual(two["missing"]["ids"], ["63:10", "63:11", "103:3"])
+
+    def test_prior_gap_declarations_are_carried(self):
+        src = _index()
+        src["transform"] = {"truncatedGaps": {"2": {"ayahs": ["2:5"]}}, "op": "x"}
+        out = _run(src)
+        self.assertEqual(out["transform"]["truncatedGaps"], {"2": {"ayahs": ["2:5"]}})
+        self.assertIn("63", out["transform"]["truncatedTail"])
