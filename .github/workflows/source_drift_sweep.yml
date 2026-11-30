@@ -74,7 +74,7 @@ jobs:
         run: |
           set -o pipefail
           python tools/index_qa/test_source_drift_report.py
-          python tools/index_qa/source_drift_report.py --known ops/source_drift_known.json.gz --out report.md shards/source-drift-*.json | tee rep.log
+          python tools/index_qa/source_drift_report.py --known ops/source_drift_known.json.gz --out report.md $(find shards -name "source-drift-[0-9]*.json" | sort) | tee rep.log
           echo "new=$(sed -n 's/^NEW=//p' rep.log)" >> "$GITHUB_OUTPUT"
           cat report.md >> "$GITHUB_STEP_SUMMARY"
       - name: بندٌ (issue) إن وُجد جديد — لا حجبَ آليّاً

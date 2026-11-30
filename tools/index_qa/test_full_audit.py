@@ -305,5 +305,50 @@ class IdentityTest(unittest.TestCase):
         self.assertTrue(r3["ok"])
 
 
+class DeclaredInternalGapTest(unittest.TestCase):
+    """أمرُ المالك 2026-10-31: الفجوةُ الوسطيّة تُقبل بإعلانٍ يجتاز حارسَ الترقية وحدَه، وما سواها خطأ."""
+
+    def _declared(self, evidence=True):
+        tr = {"op": "drop_ayahs|declare_gap:2", "reasonCode": "SOURCE_TRUNCATED",
+              "reasonUser": "تسجيلُ هذه السورة ينقصه بعضُ آياتها.",
+              "truncatedGaps": {"2": {"absent": [5], "reason": "source_truncated",
+                                      "evidence": ({"2:5": {"method": "ctc_window", "detail": "قياس"}}
+                                                   if evidence else {})}}}
+        return make_index(skip={(2, 5)}, transform=tr,
+                          missing={"count": 1, "byReason": {"source_truncated": 1}, "ids": ["2:5"]})
+
+    def test_undeclared_internal_gap_is_error(self):
+        g = fa.check_gaps(make_index(skip={(2, 5)}, missing={"count": 1, "byReason": {"source_truncated": 1},
+                                                              "ids": ["2:5"]}))
+        self.assertFalse(g["ok"], g)
+        self.assertEqual([x["surah"] for x in g["internalGaps"]], [2])
+        self.assertTrue(g["internalGaps"][0]["why"])
+
+    def test_declared_internal_gap_with_evidence_passes(self):
+        g = fa.check_gaps(self._declared())
+        self.assertTrue(g["ok"], g)
+        self.assertEqual(g["internalGaps"], [])
+        self.assertEqual([x["surah"] for x in g["declaredInternalGaps"]], [2])
+
+    def test_declared_internal_gap_without_evidence_is_error(self):
+        g = fa.check_gaps(self._declared(evidence=False))
+        self.assertFalse(g["ok"], g)
+
+
+class ApprovalKeyTest(unittest.TestCase):
+    def test_structure_uses_approval_key_of_same_sha(self):
+        seen = []
+        real = fa._run.structural
+
+        def spy(idx, key, **kw):
+            seen.append(key)
+            return real(idx, key, **kw)
+        with patch.object(fa._run, "structural", spy):
+            fa.check_structure(make_index(), "timings/hafs/x.jz",
+                               approval_key="timings-staging/hafs/x.0123abcd.jz")
+            fa.check_structure(make_index(), "timings/hafs/x.jz")
+        self.assertEqual(seen, ["timings-staging/hafs/x.0123abcd.jz", "timings/hafs/x.jz"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -104,7 +104,9 @@ def _registered_file_number(idx: dict, key: str, surah: int) -> bool:
 
 
 # ───────────────────────── البند 2: البنية ─────────────────────────
-def check_structure(idx: dict, key: str, text=None) -> dict:
+def check_structure(idx: dict, key: str, text=None, approval_key=None) -> dict:
+    """‏approval_key: مفتاحُ صفّ موافقة المالك للبصمة نفسها (`timings-staging/<riw>/<id>.<sha8>.jz`)؛
+    يُمرَّر إلى `run.structural` كما مُرّر يومَ الترقية، فيُحاسَب الحجبُ المؤقّتُ المأذونُ بشروطه نفسها لا أرخى."""
     E = idx.get("entries") or []
     out = {"entries": len(E), "errors": [], "examples": {}}
     ids = [e.get("ayahId") for e in E]
@@ -195,7 +197,7 @@ def check_structure(idx: dict, key: str, text=None) -> dict:
         out["examples"]["overlap"] = overlap[:MAX_EXAMPLES]
     # فحصُ run.structural نفسُه (البصماتُ 114 وتكرارُها والإسقاطُ المعلَن والعتبات)
     try:
-        fatal, warn, info = _run.structural(idx, key, allow_unmarked=True, txt_ref=text)
+        fatal, warn, info = _run.structural(idx, approval_key or key, allow_unmarked=True, txt_ref=text)
     except Exception as ex:                                           # noqa: BLE001
         fatal, warn, info = [f"تعذّر run.structural: {ex}"], [], {}
     out["structuralFatal"] = list(fatal)
@@ -273,16 +275,28 @@ def check_gaps(idx: dict) -> dict:
         undeclared_edge.append(r)
     undeclared_whole = [s for s in whole if s not in dec["dropSurahs"]
                         and not (declared_ids and {f"{s}:{a}" for a in range(1, COUNTS[s - 1] + 1)} <= declared_ids)]
+    # ⭐ أمرُ المالك 2026-10-31: الفجوةُ الوسطيّة مقبولةٌ **فقط** بإعلانٍ يجتاز حارسَ الترقية نفسَه
+    #    `promote.declared_truncated_gaps` (‏transform.truncatedGaps + دليلٌ لكلّ آية + declare_gap + reasonUser).
+    #    وما سواها خطأٌ كما كان (قاعدة 2026-10-02) مع سببِ الرفض.
+    declared_internal, bad_internal = [], []
+    for r in internal:
+        try:
+            ok, why = _p.declared_truncated_gaps(idx, r["surah"])
+        except Exception as ex:                                       # noqa: BLE001
+            ok, why = False, f"تعذّر التحقّق: {ex}"
+        (declared_internal if ok else bad_internal).append(dict(r, why=why))
+    internal = bad_internal
     errors = []
     if internal:
-        errors.append(f"فجوةٌ وسطيّة (آيةٌ غائبةٌ بين حاضرتين) في {len(internal)} سورة")
+        errors.append(f"فجوةٌ وسطيّة (آيةٌ غائبةٌ بين حاضرتين) بلا إعلانٍ مقبول في {len(internal)} سورة")
     if undeclared_edge:
         errors.append(f"نقصُ طرفٍ غيرُ معلَن في {len(undeclared_edge)} سورة")
     if undeclared_whole:
         errors.append(f"سورٌ غائبةٌ كليّاً بلا إعلان: {undeclared_whole}")
     if missing_total and dec["declaredCount"] and dec["declaredCount"] != missing_total and not declared_ids:
         errors.append(f"الإعلانُ {dec['declaredCount']} والغيابُ المحسوب {missing_total}")
-    return {"missingTotal": missing_total, "internalGaps": internal, "headMissing": head,
+    return {"missingTotal": missing_total, "internalGaps": internal, "declaredInternalGaps": declared_internal,
+            "headMissing": head,
             "tailMissing": tail, "wholeMissing": whole, "declared": dec,
             "undeclaredEdge": undeclared_edge, "errors": errors, "ok": not errors}
 
@@ -544,7 +558,8 @@ def to_markdown(report: dict) -> str:
             L.append(f"- **{r['key']}** `{r['sha256'][:8]}`: " + " · ".join(errs))
             g = r.get("gaps") or {}
             for ig in g.get("internalGaps") or []:
-                L.append(f"    - سورة {ig['surah']}: غائبة {ig['missing'][:20]}{' …' if ig['count'] > 20 else ''}")
+                L.append(f"    - سورة {ig['surah']}: غائبة {ig['missing'][:20]}{' …' if ig['count'] > 20 else ''}"
+                         + (f" — {str(ig['why'])[:120]}" if ig.get("why") else ""))
             for ue in g.get("undeclaredEdge") or []:
                 L.append(f"    - سورة {ue['surah']}: طرفٌ غيرُ معلَن {ue['range']}")
     if not any_err:
@@ -666,7 +681,8 @@ def main() -> int:
             row["identity"] = ({"sha256": sha, "staging": True, "errors": [], "ok": True} if staging else
                                check_identity(k, sha, len(idx.get("entries") or []), manifest,
                                               frozen_bucket, frozen_repo, pub.get(k), check_public=bool(pub)))
-            row["structure"] = check_structure(idx, k, texts.get(riw))
+            row["structure"] = check_structure(idx, k, texts.get(riw),
+                                               approval_key=None if staging else f"timings-staging/{riw}/{stem}.{sha[:8]}.jz")
             row["gaps"] = check_gaps(idx)
             row["durations"] = check_durations(idx, texts.get(riw))
         if a.phase in ("all", "audio"):
