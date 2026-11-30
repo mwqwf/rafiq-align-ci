@@ -1,0 +1,54 @@
+name: rafiq-source-sha-sweep
+
+run-name: "source-sha ${{ inputs.only || 'كلّ المنشور' }}"
+
+# 🔎 مسحُ بصمة صوت المصدر مقابل audioSha256 في الفهرس المنشور (تدقيق 2026-11-30: jaleel س3 استُبدل ملفُّه بعد الفهرسة).
+#    قراءةٌ محضة (contents: read)، لا سرَّ ولا دلوَ ولا كتابة؛ مستودعٌ عامّ ⇒ مجّانيّ. يدويٌّ فقط (لا جدولة) — ~307GB تنزيلاً.
+on:
+  workflow_dispatch:
+    inputs:
+      only: {description: "قوائم riw/id بفواصل (‏فارغ = كلُّ المنشور بالتجزئة)", default: ""}
+      shards: {description: "عددُ الشرائح المتوازية", default: "20"}
+      reason: {description: "سببُ الإطلاق", default: ""}
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        env: {SHARDS: "${{ inputs.shards }}"}
+        run: |
+          N="$SHARDS"; case "$N" in ''|*[!0-9]*) N=20;; esac
+          python3 -c "import json,sys; n=int(sys.argv[1]); print('matrix='+json.dumps({'i':list(range(n)),'n':[n]}))" "$N" > "$GITHUB_OUTPUT"
+  sweep:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: بصمةُ المصدر (قراءةٌ محضة)
+        env:
+          ONLY: ${{ inputs.only }}
+        run: |
+          python tools/index_qa/source_sha_sweep.py --self-test
+          python tools/index_qa/source_sha_sweep.py --out sha-${{ matrix.i }}.json --shard "${{ matrix.i }}/${{ matrix.n }}" ${ONLY:+--only "$ONLY"} 2>&1 | tee sha-${{ matrix.i }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-sha-${{ matrix.i }}
+          path: |
+            sha-${{ matrix.i }}.json
+            sha-${{ matrix.i }}.log
+          retention-days: 90
+          if-no-files-found: ignore
