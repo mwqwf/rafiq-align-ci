@@ -758,12 +758,15 @@ def main():
         provenance["publishedParentTransform"] = copy.deepcopy(pidx.get("transform"))
         out["transform"]["provenance"] = provenance
     prune_recovered_gaps(out)
-    inherit_truncated_gaps(pidx, out, realigned)
+    # ⭐ (تدقيق 2026-11-30 · noah_warsh س5) سورٌ عُلّمت بـmarkLive تحملها المدخلةُ مُعلَّمةً بعد verify،
+    #    فلا تُورَّث من الأصل (‏سجلُّها فيه بلا علامة فيردّه حارسُ الأصل)؛ وتُحاكم في المخرج النهائي أدناه.
+    _marked = [int(x) for x in ((restoration or {}).get("markedLive") or [])]
+    inherit_truncated_gaps(pidx, out, list(realigned) + _marked if _marked else realigned)
     prune_recovered_gaps(out)
     if restoration:
         # التوريث قد يضيف مقطع op مكرراً؛ نعيد صياغة المقاطع من سجل الإعلان نفسه.
         out["transform"]["op"] = a.op + "|" + merged_op(prior_declarations(idx))
-        for row in restoration["sources"]:
+        for row in restoration["sources"] + [{"surah": m} for m in _marked]:
             valid, why = promote.declared_truncated_gaps(out, row["surah"])
             if not valid:
                 raise SystemExit("⛔ المخرج النهائي فقد إعلاناً مستعاداً: " + why)

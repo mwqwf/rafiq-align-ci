@@ -49,3 +49,21 @@ class Stage(unittest.TestCase):
    p,c,sha,args,client=self.setup_case(tmp);(Path(tmp)/'a.jz').write_bytes(b'wrong')
    with self.assertRaisesRegex(SystemExit,'بايتات الأب'):self.run_case(p,c,sha,args,client)
 if __name__=='__main__':unittest.main()
+
+
+class StageMarkLive(Stage):
+ """markLive: سجلٌّ حيٌّ بلا علامة declare_gap يُعلَّم عبر stage_transform ولا يردّه حارسُ توريث الأصل."""
+ def test_mark_live_through_stage(self):
+  from test_gap_metadata_restore import MarkLive
+  p,c,psha,plan,_=MarkLive()._case()
+  with tempfile.TemporaryDirectory() as tmp:
+   P=Path(tmp);(P/'plan.json').write_text(json.dumps(plan));(P/'input.jz').write_bytes(packed(c))
+   parent_raw=packed(p);self.assertEqual(hashlib.sha256(parent_raw).hexdigest(),psha)
+   class RO:
+    def get_object(self,**kw):
+     if kw['Key']!='timings/hafs/x.jz':raise AssertionError(kw)
+     return {'Body':io.BytesIO(parent_raw)}
+    def put_object(self,**kw):raise AssertionError('WRITE FORBIDDEN')
+   args=['stage_transform','--file',str(P/'input.jz'),'--parent','timings/hafs/x.jz','--parent-sha',psha,'--op','restore_gap_declarations','--reason','علامة','--metadata-only','دليل الحجب','--manual-qa-only','--restore-gap-evidence',str(P/'plan.json')]
+   out,log=self.run_case(p,c,psha,args,RO())
+  self.assertEqual(out['entries'],p['entries']);self.assertTrue(promote.declared_truncated_gaps(out,79)[0]);self.assertIn('declare_gap:79',out['transform']['op'])
