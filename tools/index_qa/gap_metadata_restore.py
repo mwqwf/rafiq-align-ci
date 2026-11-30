@@ -8,7 +8,7 @@ import json
 import re
 from pathlib import Path
 import promote
-from declarations import prior_declarations
+from declarations import prior_declarations, DECL_FIELDS
 SHA = re.compile(r'[0-9a-f]{64}')
 
 def require(ok, why):
@@ -18,10 +18,12 @@ def require(ok, why):
 def verify(parent, candidate, parent_sha, plan, read_blob):
     """يربط الأدلة ببصمات fromSha256 الموروثة في الحي،لا ببصمات يدعيها الملف وحده."""
     require(SHA.fullmatch(str(parent_sha)) is not None, 'بصمة الحي كاملة إلزامية')
-    require(isinstance(plan, dict) and set(plan) == {'version', 'parentSha256', 'nodes', 'restore'}, 'صيغة الخطة غير صالحة')
+    require(isinstance(plan, dict) and set(plan) - {'markLive'} == {'version', 'parentSha256', 'nodes', 'restore'}, 'صيغة الخطة غير صالحة')
     require(type(plan['version']) is int and plan['version'] == 1 and plan['parentSha256'] == parent_sha, 'الخطة لا تصف الحي الحالي')
-    require(isinstance(plan['nodes'], list) and 0 < len(plan['nodes']) <= 64, 'سلسلة الآباء فارغة أو طويلة')
-    require(isinstance(plan['restore'], list) and bool(plan['restore']), 'لا سور للاستعادة')
+    require(isinstance(plan['nodes'], list) and (0 < len(plan['nodes']) <= 64 or (plan['nodes'] == [] and plan.get('restore') == [] and bool(plan.get('markLive')))), 'سلسلة الآباء فارغة أو طويلة')
+    mark = plan.get('markLive', [])
+    require(isinstance(mark, list) and all(type(x) is int and 1 <= x <= 114 for x in mark) and len(set(mark)) == len(mark), 'markLive غير صالح')
+    require(isinstance(plan['restore'], list) and (bool(plan['restore']) or bool(mark)), 'لا سور للاستعادة')
     require({k:v for k,v in candidate.items() if k != 'transform'} ==
             {k:v for k,v in parent.items() if k != 'transform'}, 'تغير حقل خارج transform')
     identity = (parent.get('riwaya'), parent.get('reciterId'))
@@ -59,6 +61,16 @@ def verify(parent, candidate, parent_sha, plan, read_blob):
     require(isinstance(tr, dict), 'تحويل الحي غير صالح')
     tr['declarations'] = copy.deepcopy(prior_declarations(parent))
     proofs = []
+    # ⭐ (تدقيق 2026-11-30 · noah_warsh س5) سجلٌّ حيٌّ في truncatedGaps كتبته أداةُ الدمج بلا علامة declare_gap في op:
+    #    تُضاف العلامةُ وحدها؛ السجلُّ نفسُه لا يُمسّ، ويُحكم عليه بـdeclared_truncated_gaps في آخر verify كغيره.
+    for s in mark:
+        require(isinstance((tr.get('truncatedGaps') or {}).get(str(s)), dict), f'لا سجلّ حيّ للسورة {s} في truncatedGaps')
+        require(s not in {r.get('surah') for r in plan['restore'] if isinstance(r, dict)}, 'سورةٌ في الاستعادة والعلامة معاً')
+        marked = {int(x) for m in re.findall(r'declare_gap:([\d,\s]+)', str(tr.get('op') or '')) for x in re.split(r'[,\s]+', m) if x}
+        require(s not in marked, f'علامة declare_gap:{s} قائمةٌ أصلاً')
+        tr['op'] += '|declare_gap:' + str(s)
+        require(str(s) not in tr['declarations'], f'إعلانٌ قائمٌ للسورة {s}')
+        tr['declarations'][str(s)] = {'op': 'declare_gap', **{f: tr[f] for f in DECL_FIELDS if tr.get(f)}}
     for s, source_sha in sorted(targets.items()):
         source = nodes[source_sha][0]
         ok, why = promote.declared_truncated_gaps(source, s)
@@ -95,7 +107,7 @@ def verify(parent, candidate, parent_sha, plan, read_blob):
         ok, why = promote.declared_truncated_gaps(candidate, s)
         require(ok, why)
     return {'version':1, 'parentSha256':parent_sha, 'sources':proofs,
-            'chainSha256':[sha for sha,_ in chain], 'entriesUnchanged':True, 'audioUnchanged':True}
+            'chainSha256':[sha for sha,_ in chain], 'markedLive':sorted(mark), 'entriesUnchanged':True, 'audioUnchanged':True}
 
 def from_file(parent, candidate, parent_sha, path):
     p = Path(path)
