@@ -8,15 +8,15 @@
 |---|---|
 | `"ops/` | 2 |
 | `.agents/` | 17 |
-| `.github/` | 106 |
+| `.github/` | 107 |
 | `core/` | 17 |
 | `docs/` | 209 |
 | `jobs/` | 7 |
-| `ops/` | 89817 |
+| `ops/` | 89871 |
 | `results/` | 146 |
-| `tools/` | 5450 |
+| `tools/` | 5452 |
 
-## سير العمل (103)
+## سير العمل (104)
 | الملف | الاسم | المحفّزات | الجدول (cron UTC) | المشغّل |
 |---|---|---|---|---|
 | `agent-job.yml` | agent-job | push, workflow_dispatch, issues | — | ubuntu |
@@ -102,6 +102,7 @@
 | `source_drift_sweep.yml` | rafiq-source-drift-sweep | schedule, workflow_dispatch | 17 5 * * 1 | ubuntu |
 | `source_metadata_probe.yml` | قياس بيانات المصدر الصوتي | workflow_dispatch | — | ubuntu |
 | `source_quran_probe.yml` | rafiq-source-quran-probe | workflow_dispatch | — | ubuntu |
+| `source_sha_sweep.yml` | rafiq-source-sha-sweep | workflow_dispatch | — | ubuntu |
 | `splice_census.yml` | rafiq-splice-census | workflow_dispatch | — | ubuntu |
 | `spoken_census.yml` | rafiq-independent-spoken-census | workflow_dispatch | — | ubuntu |
 | `tafsir_ai_split.yml` | tafsir_ai_split | push, workflow_dispatch | — | ubuntu |
