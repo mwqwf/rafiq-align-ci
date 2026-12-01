@@ -67,3 +67,48 @@ class StageMarkLive(Stage):
    args=['stage_transform','--file',str(P/'input.jz'),'--parent','timings/hafs/x.jz','--parent-sha',psha,'--op','restore_gap_declarations','--reason','علامة','--metadata-only','دليل الحجب','--manual-qa-only','--restore-gap-evidence',str(P/'plan.json')]
    out,log=self.run_case(p,c,psha,args,RO())
   self.assertEqual(out['entries'],p['entries']);self.assertTrue(promote.declared_truncated_gaps(out,79)[0]);self.assertIn('declare_gap:79',out['transform']['op'])
+
+
+class StageRestoreKeepsDropSurah(Stage):
+ """تدقيق 2026-11-30 · harraz_warsh b253e545: استعادةُ الإعلان فوق حيٍّ op=drop_surah:… كانت تعيد بناء op مسبوقاً بـ
+ restore_gap_declarations بلا dropSurah، فيردّ index_gate السورَ المحجوبة المعلنة «غائبةً كلّياً». الإسقاطُ الموروث يُحمل
+ بـdropSurah ليحكم عليه promote.inherited_drops بشروطه كلّها (‏لا يُرخى شيء)."""
+ def _case(self):
+  import copy
+  from test_gap_metadata_restore import fixtures
+  from declarations import prior_declarations
+  src,p,_c,_sha,plan,blobs=fixtures()
+  p['entries']=[e for e in p['entries'] if not e['ayahId'].startswith('114:')]
+  gone=[f'114:{a}' for a in range(1,7)]
+  p['missing']['ids']=sorted(set(p['missing'].get('ids',[]))|set(gone));p['missing']['count']=len(p['missing']['ids'])
+  p['transform'].update(op='drop_surah:114',reasonCode='OTHER',reasonUser='حجب معلن',
+                        declarations={'114':{'op':'drop_surah','reasonCode':'OTHER','reasonUser':'حجب معلن','reason':'دليل'}})
+  psha=hashlib.sha256(packed(p)).hexdigest();plan['parentSha256']=psha
+  c=copy.deepcopy(p)
+  c['transform'].update(declarations={**prior_declarations(p),**{'79':prior_declarations(src)['79']}},
+                        truncatedGaps=copy.deepcopy(src['transform']['truncatedGaps']),op='drop_surah:114|declare_gap:79')
+  return p,c,psha,plan,blobs
+ def test_restore_carries_inherited_drop_surah(self):
+  p,c,psha,plan,blobs=self._case()
+  import gap_metadata_restore as g
+  g.verify(p,c,psha,plan,blobs.__getitem__)
+  with tempfile.TemporaryDirectory() as tmp:
+   P=Path(tmp)
+   for name,blob in blobs.items():(P/name).write_bytes(blob)
+   (P/'plan.json').write_text(json.dumps(plan));(P/'input.jz').write_bytes(packed(c))
+   parent_raw=packed(p)
+   class RO:
+    def get_object(self,**kw):
+     if kw['Key']!='timings/hafs/x.jz':raise AssertionError(kw)
+     return {'Body':io.BytesIO(parent_raw)}
+    def put_object(self,**kw):raise AssertionError('WRITE FORBIDDEN')
+   args=['stage_transform','--file',str(P/'input.jz'),'--parent','timings/hafs/x.jz','--parent-sha',psha,'--op','restore_gap_declarations','--reason','إصلاح دليل الغياب','--metadata-only','دليل الحجب','--manual-qa-only','--restore-gap-evidence',str(P/'plan.json')]
+   import os;cwd=os.getcwd();os.chdir(tmp)
+   try:out,_log=self.run_case(p,c,psha,args,RO())
+   finally:os.chdir(cwd)
+  self.assertEqual(out['entries'],p['entries'])
+  self.assertEqual(out['transform'].get('dropSurah'),[114])
+  claimed,why=promote.inherited_drops(out,p,psha,owner_approved=frozenset({'114'}))
+  self.assertIsNone(why);self.assertEqual(claimed,{'114'})
+  # بلا صفّ موافقةٍ للمرشّح يبقى الحجبُ الموروثُ مردوداً كما كان
+  self.assertIsNotNone(promote.inherited_drops(out,p,psha,owner_approved=frozenset())[1])
