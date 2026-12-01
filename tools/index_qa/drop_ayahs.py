@@ -418,6 +418,9 @@ def drop_ayahs(idx: dict, ayahs: dict, evidence: dict, *, reason: str, reason_us
         for s in touched:
             decls[str(s)] = {"op": "declare_gap", "reasonCode": reason_code, "reasonUser": reason_user, "reason": reason}
         out["transform"]["declarations"] = decls
+    # ⭐ (تدقيق 2026-11-30 · shamrani eff0f78d) ادّعاءاتُ السماع لسورٍ لم تُمسّ تُورَّث ولا تُمحى؛ والحكمُ للبوّابة.
+    import heard_gate                                                     # noqa: PLC0415
+    heard_gate.carry_heard_claims(idx, out, touched)
     if len(kept) + miss["count"] != total:
         raise SystemExit(f"⛔ اختلال العقد: {len(kept)} + {miss['count']} ≠ {total}")
     for e in kept:
