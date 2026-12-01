@@ -1556,6 +1556,19 @@ def _src_mtime(key):
 CENSUS_CACHE = None
 
 
+
+def part_openers(openers, part_surah, census_surahs):
+    """المطالعُ التي يقيسها جزءُ الإحصاء المتوازي للسورة `part_surah`: مطلعُ سورةٍ في الإحصاء يقيسه جزؤها،
+    وما سواه يقيسه أصغرُ أجزاء الإحصاء — فكلُّ مطلعٍ يُقاس في جزءٍ واحدٍ بالضبط."""
+    exp = sorted({int(x) for x in census_surahs})
+    try:
+        me = int(str(part_surah).strip())
+    except ValueError:
+        return list(openers)
+    if me not in exp:
+        return list(openers)
+    return [o for o in openers if (int(o) if int(o) in exp else exp[0]) == me]
+
 def audit(key, args):
     idx, sha = fetch_index(key, getattr(args, "expect_sha", None))
     rid, riwaya = idx.get("reciterId", "?"), idx.get("riwaya", "?")
@@ -1661,6 +1674,13 @@ def audit(key, args):
     # فالقارئ سريعُ البسملة لا أكثر — ولا يصحّ رفضٌ على عتبةٍ وحدها.
     E1 = {e["ayahId"]: e for e in idx["entries"]}
     openers = [s for s, _ in info.get("earlyList", [])][:12]
+    # ⭐ (‏تدقيق 2026-12-01) في الإحصاء المتوازي (‏`splice-census-part`) كان كلُّ جزءٍ يقيس المطالعَ الاثني عشر كلَّها،
+    #    فتختلف قراءاتُ النموذج بين المشغّلات ويردّ الاتحادُ «Inconsistent duplicated opener measurements»
+    #    (‏a_binaoun 46604047337). ⇒ لكلّ مطلعٍ جزءٌ واحدٌ يقيسه (‏`part_openers`)، فيُقاس كلٌّ مرّةً كما في التسلسليّ
+    #    ويبقى حارسُ الاتحاد كما هو.
+    if os.environ.get("QA_KIND") == "splice-census-part":
+        import promote as _P                                          # noqa: PLC0415
+        openers = part_openers(openers, os.environ.get("QA_CENSUS_SURAHS", ""), _P.census_surahs(idx))
     for s in openers:
         e1 = E1.get(f"{s}:1")
         if e1:
