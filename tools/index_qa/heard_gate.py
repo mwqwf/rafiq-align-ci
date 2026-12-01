@@ -1344,6 +1344,43 @@ OWNTEXT_VERSION = "heard-owntext-1"
 OWNTEXT_KEY = "ownTextAnchors"
 
 
+def carry_heard_claims(parent, out, touched):
+    """ينقل إلى `out` ادّعاءاتِ `disputedAnchors` و`ownTextAnchors` الموروثةَ من `parent` لسورٍ **لم يمسّها** التحويلُ الجديد
+    ومداخلُها في المخرَج **مطابقةٌ حرفاً** لمداخلها في الأصل (‏تدقيق 2026-11-30 · shamrani: تحويلٌ لاحقٌ على سورةٍ أخرى كان يمحو ادّعاءً
+    مقبولاً لـ2:156 فيردّ السماعُ آيةً صحيحةً بشاهدَين). لا يُرخي شيئاً: البوّابةُ تعيد الحكمَ على كلّ ادّعاءٍ من مصدر شاهدَيه
+    وبشروطه وسقفه كما هي؛ وادّعاءُ سورةٍ مُسّت أو تغيّر مدخلٌ فيها لا يُنقل، وما كتبه التحويلُ الجديد لسورةٍ يغلب الموروث."""
+    ptr = parent.get("transform") if isinstance(parent.get("transform"), dict) else {}
+    otr = out.get("transform")
+    if not isinstance(otr, dict):
+        return []
+    touched = {int(x) for x in (touched or ())}
+
+    def _by_surah(idx):
+        res = {}
+        for e in idx.get("entries") or []:
+            res.setdefault(str(e["ayahId"]).split(":")[0], []).append(e)
+        return res
+
+    pe, oe = _by_surah(parent), _by_surah(out)
+    carried = []
+    for key in ("disputedAnchors", OWNTEXT_KEY):
+        src = ptr.get(key)
+        if not isinstance(src, dict):
+            continue
+        cur = otr.get(key) if isinstance(otr.get(key), dict) else {}
+        keep = {}
+        for s, claims in src.items():
+            if not str(s).isdigit() or int(s) in touched or str(s) in cur:
+                continue
+            if not pe.get(str(s)) or pe.get(str(s)) != oe.get(str(s)):
+                continue
+            keep[str(s)] = claims
+            carried.append((key, int(s)))
+        if keep:
+            otr[key] = {**keep, **cur}
+    return carried
+
+
 def own_text_map_check(a, row, cmap, pub_end):
     """(None، تفصيل) إن ثبت **من الخريطة** أنّ مرساةَ الآية `a` المزاحةَ داخلَ مداها هي لا في آيةٍ أخرى، وإلا (السبب، None)."""
     anc = cmap.get("anchors") or {}

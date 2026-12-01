@@ -1182,6 +1182,8 @@ def main():
     if a.own_text:
         out["transform"][heard_gate.OWNTEXT_KEY] = own_text_claims(out, a.surah, hmap, xclaims, a.own_text_runs,
                                                                    wits=xwits, already=n_dclaims)
+    # ⭐ (تدقيق 2026-11-30) ادّعاءاتُ السماع لسورٍ أخرى لم تُمسّ تُورَّث (‏heard_gate.carry_heard_claims)؛ والحكمُ للبوّابة.
+    heard_gate.carry_heard_claims(idx, out, {a.surah})
     preserve_gap_declarations(idx, out)
     blob = gzip.compress(json.dumps(out, ensure_ascii=False, separators=(",", ":")).encode("utf-8"), 9)
     new_sha = hashlib.sha256(blob).hexdigest()
