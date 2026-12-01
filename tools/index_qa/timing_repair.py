@@ -160,6 +160,24 @@ def _src_rec(w):
     return HG.disputed_src_rec(w)
 
 
+
+def _row_without_partial_gaps(idx, tr, row, declared):
+    """الصفُّ بعد طرح سورٍ زائدةٍ عن declaredDrops **كلٌّ منها** حجبٌ وسطيٌّ معلَن في `truncatedGaps` وحاضرةُ المداخل.
+    ⛔ إن كانت في الزوائد سورةٌ واحدةٌ لا تحقّق ذلك يُعاد الصفُّ كما هو (‏فيُردّ بالمساواة التامّة كالسابق)."""
+    if not isinstance(row, frozenset):
+        return row
+    extra = row - frozenset(declared)
+    if not extra:
+        return row
+    gaps = tr.get("truncatedGaps") if isinstance(tr.get("truncatedGaps"), dict) else {}
+    have = set()
+    for e in idx.get("entries") or []:
+        sn = str(e.get("ayahId") or "").split(":", 1)[0]
+        if sn.isdigit():
+            have.add(int(sn))
+    ok = all(isinstance(gaps.get(str(s)), dict) and gaps[str(s)].get("absent") and s in have for s in extra)
+    return row - extra if ok else row
+
 def excused(idx, key, declared, approvals=None, loader=None, ref_words=None):
     """{count, surahs, rejected} — الغيابُ المعفى من عتبة 2% بالشروط (أ)–(ج).
 
@@ -174,6 +192,10 @@ def excused(idx, key, declared, approvals=None, loader=None, ref_words=None):
     if approvals is None:
         approvals = promote.load_drop_approvals()
     row = approvals.get(key)
+    # ⭐ (تدقيق 2026-11-30، قرار المالك t21u): اتحادُ صفوف المفتاح قد يسمّي فوق declaredDrops سوراً **حجبُها وسطيٌّ معلَن**
+    #    (‏truncatedGaps، والسورةُ حاضرةُ المداخل) — لأنّ `promote.coded_drop_gate` يطلبها في الصفّ نفسِه. تلك لا تدخل
+    #    في هذا الإعفاء (‏`cand` من declaredDrops وحدها) فلا يتغيّر العدُّ المعفى؛ وما سواها زائداً يُردّ كما كان.
+    row = _row_without_partial_gaps(idx, tr, row, declared)
     if row != frozenset(declared):
         out["rejected"] = {s: "لا صفَّ موافقةٍ يطابق declaredDrops تماماً لهذا المفتاح" for s in cand}
         return out
