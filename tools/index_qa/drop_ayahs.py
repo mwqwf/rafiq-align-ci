@@ -40,6 +40,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import gzip
 import hashlib
 import json
@@ -203,7 +204,7 @@ def without_stale_drop(idx, restored):
 def drop_ayahs(idx: dict, ayahs: dict, evidence: dict, *, reason: str, reason_user: str,
                reason_code: str, from_sha: str, from_key: str, retimed: dict | None = None,
                already_absent: bool = False, witnessed: dict | None = None,
-               end_loader=None, end_ref_words=None) -> dict:
+               end_loader=None, end_ref_words=None, extend_declared: bool = False) -> dict:
     """يُعيد فهرساً جديداً حُجبت منه الآياتُ المسمّاة ومعلَنةً، أو يرفع SystemExit بالسبب.
 
     ‏`retimed` (اختياري · أمر 2026-10-31): حدودُ الجارات المقيسةُ بـCTC على نافذةٍ بنصوص الحاضرات وحدها
@@ -222,6 +223,8 @@ def drop_ayahs(idx: dict, ayahs: dict, evidence: dict, *, reason: str, reason_us
     reason_key = promote.GAP_REASON_CODES[reason_code]
     if witnessed and not already_absent:                               # ⛔ (ctc-absent-witnessed-1) لا يُكتب غيابٌ مشهودٌ إلا لسورةٍ بُنيت من المسموع
         raise SystemExit("⛔ witnessedAbsent لا يكون إلا مع --already-absent (‏سورةٌ بُنيت من المسموع)")
+    if extend_declared and (already_absent or witnessed or retimed):
+        raise SystemExit("⛔ --extend-declared لا يُجمع مع --already-absent ولا --aligned")
     if not (reason_user or "").strip():
         raise SystemExit("⛔ --reason-user إلزاميّ: التطبيقُ لا يعرض سببَ النقص بدونه")
     for w in _BANNED:
@@ -270,8 +273,42 @@ def drop_ayahs(idx: dict, ayahs: dict, evidence: dict, *, reason: str, reason_us
     ents = list(idx.get("entries") or [])
     recs, gone = {}, set()
     orig_all = {e["ayahId"]: e for e in ents}
+    extended = {}
     for s, absent in sorted(ayahs.items()):
         n = counts[s - 1]
+        old_rec = (tr0.get("truncatedGaps") or {}).get(str(s))
+        if extend_declared:
+            # ⭐ (تدقيق 2026-12-01 · a_binaoun 3:158) توسيعُ إعلانٍ وسطيٍّ قائمٍ **بالسبب نفسه**: غايةُ الحارس الصريح
+            #    «ابدأ من فهرسها قبل الإعلان» ألّا يمحو إعلانٌ جديدٌ سجلَّ القائم بصمت؛ فهنا يُحفظ السجلُّ القديمُ حرفاً
+            #    (‏آياتُه ودليلُ كلّ آيةٍ وسببُه) ويُضاف إليه الجديدُ بدليله، بشروطٍ مجتمعةٍ وإلا فالردّ:
+            #    ① للسورة سجلٌّ قائمٌ يجتاز `declared_truncated_gaps` في الأصل نفسِه (‏لا يُبنى على سجلٍّ لا يصدق) ·
+            #    ② السببُ نفسُه رمزاً ونصّاً للمستخدم (‏العليا وسجلُّ declarations للسورة إن وُجد) · ③ لا آيةَ جديدةٌ من القديمة ·
+            #    ④ مداخلُ السورة في الأصل = آياتُها ناقص القديمة بالضبط · ⑤ الاتحادُ لا يمسّ الأولى ولا الأخيرة ولا يتجاوز الربع ·
+            #    ⑥ دليلُ كلّ آيةٍ جديدةٍ بالشروط نفسِها (‏وheard لـTIMING_UNDER_REPAIR). وبلا الوسيط السلوكُ القديمُ حرفاً.
+            if not isinstance(old_rec, dict) or not old_rec.get("absent"):
+                raise SystemExit(f"⛔ س{s}: --extend-declared بلا إعلانٍ وسطيٍّ قائمٍ يُوسَّع")
+            ok0, why0 = promote.declared_truncated_gaps(idx, s)
+            if not ok0:
+                raise SystemExit(f"⛔ س{s}: الإعلانُ القائمُ لا يجتاز حارسَه في الأصل ({why0}) — لا يُوسَّع")
+            if old_rec.get("reason") != reason_key:
+                raise SystemExit(f"⛔ س{s}: سببُ الإعلان القائم {old_rec.get('reason')} لا {reason_key} — لا يُخلط رمزان")
+            _d = (tr0.get("declarations") or {}).get(str(s)) if isinstance(tr0.get("declarations"), dict) else None
+            _code = (_d or {}).get("reasonCode", tr0.get("reasonCode"))
+            _user = (_d or {}).get("reasonUser", tr0.get("reasonUser"))
+            if _code != reason_code or _user != reason_user:
+                raise SystemExit(f"⛔ س{s}: الرمزُ أو نصُّ المستخدم يخالف الإعلانَ القائم — التوسيعُ بالسبب نفسه حرفاً وحده")
+            old_abs = [int(x) for x in old_rec["absent"]]
+            if set(absent) & set(old_abs):
+                raise SystemExit(f"⛔ س{s}: {sorted(set(absent) & set(old_abs))} معلنةٌ أصلاً — لا يُعاد إعلانُها")
+            mine0 = sorted(_key(e["ayahId"])[1] for e in ents if _key(e["ayahId"])[0] == s)
+            if mine0 != [a for a in range(1, n + 1) if a not in set(old_abs)]:
+                raise SystemExit(f"⛔ س{s}: مداخلُها في الأصل ليست آياتِها ناقص المعلَن بالضبط — الأصلُ غيرُ متّسق")
+            union = sorted(set(old_abs) | set(absent))
+            if min(union) < 2 or max(union) > n - 1:
+                raise SystemExit(f"⛔ س{s}: لا يُحجب أولُ السورة ولا آخرُها (‏2..{n - 1}) — ذاك بابُ truncate_tail")
+            if len(union) * 4 > n:
+                raise SystemExit(f"⛔ س{s}: المحجوب {len(union)} (‏مع القائم) يتجاوز ربع آيات السورة ({n}) — الإسقاطُ الكامل")
+            extended[s] = (old_rec, union)
         if min(absent) < 2 or max(absent) > n - 1:
             raise SystemExit(f"⛔ س{s}: لا يُحجب أولُ السورة ولا آخرُها (‏2..{n - 1}) — ذاك بابُ truncate_tail")
         if len(absent) * 4 > n:
@@ -282,9 +319,10 @@ def drop_ayahs(idx: dict, ayahs: dict, evidence: dict, *, reason: str, reason_us
             if mine != want_mine:
                 raise SystemExit(f"⛔ س{s}: مداخلُها ({len(mine)}) ليست كلَّ آياتها ناقص المسمّاة ({len(want_mine)}) — "
                                  "لا يُعلَن غيابٌ لآيةٍ حاضرة ولا تبقى آيةٌ غائبةٌ بلا إعلان")
-        elif mine != list(range(1, n + 1)):
+        elif s not in extended and mine != list(range(1, n + 1)):
             raise SystemExit(f"⛔ س{s} في الأصل ليست تامّة ({len(mine)}/{n}) — ليست حالةَ هذه الأداة")
-        if (tr0.get("truncatedTail") or {}).get(str(s)) or (tr0.get("truncatedGaps") or {}).get(str(s)):
+        if (tr0.get("truncatedTail") or {}).get(str(s)) or (
+                s not in extended and (tr0.get("truncatedGaps") or {}).get(str(s))):
             raise SystemExit(f"⛔ س{s}: الأصلُ يعلن عليها ذيلاً أو حجباً — ابدأ من فهرسها قبل الإعلان")
         ev = {}
         for a in absent:
@@ -314,7 +352,17 @@ def drop_ayahs(idx: dict, ayahs: dict, evidence: dict, *, reason: str, reason_us
                     ev[f"{s}:{a}"].update({"kind": timing_repair.END_KIND, "probe": dict(rec["probe"]),
                                            "witnesses": {str(r): timing_repair._src_rec(w)
                                                          for r, w in sorted(rec["witnesses"].items())}})
-        recs[str(s)] = {"absent": list(absent), "reason": reason_key, "evidence": ev}
+        if s in extended:
+            old_rec, union = extended[s]
+            rec_new = copy.deepcopy(old_rec)
+            rec_new["absent"] = union
+            rec_new["evidence"] = {**copy.deepcopy(old_rec.get("evidence") or {}), **ev}
+            for k, v in (old_rec.get("evidence") or {}).items():
+                if rec_new["evidence"][k] != v:
+                    raise SystemExit(f"⛔ {k}: دليلُ الإعلان القائم تبدّل — لا يُوسَّع")
+            recs[str(s)] = rec_new
+        else:
+            recs[str(s)] = {"absent": list(absent), "reason": reason_key, "evidence": ev}
         gone |= {f"{s}:{a}" for a in absent}
         if retimed:
             ents = apply_retimed(ents, s, list(absent), retimed)
@@ -418,6 +466,8 @@ def drop_ayahs(idx: dict, ayahs: dict, evidence: dict, *, reason: str, reason_us
         for s in touched:
             decls[str(s)] = {"op": "declare_gap", "reasonCode": reason_code, "reasonUser": reason_user, "reason": reason}
         out["transform"]["declarations"] = decls
+    if extended and not inherit and isinstance(tr0.get("declarations"), dict):
+        out["transform"]["declarations"] = copy.deepcopy(tr0["declarations"])     # السجلُّ القائمُ حرفاً
     # ⭐ (تدقيق 2026-11-30 · shamrani eff0f78d) ادّعاءاتُ السماع لسورٍ لم تُمسّ تُورَّث ولا تُمحى؛ والحكمُ للبوّابة.
     import heard_gate                                                     # noqa: PLC0415
     heard_gate.carry_heard_claims(idx, out, touched)
@@ -445,6 +495,8 @@ def main():
     ap.add_argument("--already-absent", action="store_true",
                     help="المسمّاةُ غائبةٌ أصلاً من الفهرس (‏مرشّحُ ctc_splice mode=heard الذي بُنيت سورتُه من المسموع وحده): "
                          "يُعلَن الغيابُ بدليله دون حذفِ مدخل — والمداخلُ يجب أن تساوي الآياتِ ناقص المسمّاة بالضبط")
+    ap.add_argument("--extend-declared", action="store_true",
+                    help="توسيعُ إعلانٍ وسطيٍّ قائمٍ في السورة بالسبب نفسه رمزاً ونصّاً، والسجلُّ القديمُ يُحفظ حرفاً")
     ap.add_argument("--yes", action="store_true", help="ارفع إلى الاختبار (الافتراض عرض)")
     a = ap.parse_args()
     ayahs = parse_ayahs(a.ayahs)
@@ -470,7 +522,8 @@ def main():
     idx = json.loads(gzip.decompress(body).decode("utf-8"))
     out = drop_ayahs(idx, ayahs, evidence, reason=a.reason, reason_user=a.reason_user,
                      reason_code=a.reason_code, from_sha=live, from_key=a.key,
-                     retimed=retimed or None, already_absent=a.already_absent, witnessed=witnessed or None)
+                     retimed=retimed or None, already_absent=a.already_absent, witnessed=witnessed or None,
+                     extend_declared=a.extend_declared)
     for s in ayahs:
         ok, why = promote.declared_truncated_gaps(out, s)
         if not ok:
