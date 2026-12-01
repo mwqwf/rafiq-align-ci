@@ -132,6 +132,23 @@ class StructTimingRepair(unittest.TestCase):
         f, _w, _i = tag(make_idx(rec=record()), {KEY: frozenset({S, 5})})
         self.assertTrue(gap_fatal(f))
 
+    def test_04b_row_superset_with_declared_partial_gap_accepted_count_unchanged(self):
+        idx = make_idx(rec=record(), extra_tr={"truncatedGaps": {"5": {"absent": [12], "reason": "timing_under_repair"}}})
+        f, _w, info = tag(idx, {KEY: frozenset({S, 5})})
+        self.assertEqual(gap_fatal(f), [], f)
+        self.assertEqual(info["timingRepairExcused"], {"count": C[S - 1], "surahs": [S]})
+
+    def test_04c_row_superset_gap_without_entries_rejected(self):
+        idx = make_idx(drop=(S, 112), recs={S: record()}, by_reason={"timing_under_repair": C[S - 1] + C[111]},
+                       extra_tr={"truncatedGaps": {"112": {"absent": [1], "reason": "timing_under_repair"}}})
+        f, _w, info = tag(idx, {KEY: frozenset({S, 112, 5})})
+        self.assertTrue(gap_fatal(f))
+
+    def test_04d_row_superset_mixed_extras_rejected(self):
+        idx = make_idx(rec=record(), extra_tr={"truncatedGaps": {"5": {"absent": [12], "reason": "timing_under_repair"}}})
+        f, _w, _i = tag(idx, {KEY: frozenset({S, 5, 6})})
+        self.assertTrue(gap_fatal(f))
+
     def test_05_other_code_not_excused(self):
         f, _w, _i = tag(make_idx(code="OTHER", rec=record(), by_reason={"other": C[S - 1]}), GOOD_ROW)
         self.assertTrue(gap_fatal(f))
