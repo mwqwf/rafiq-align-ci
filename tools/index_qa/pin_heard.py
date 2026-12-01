@@ -926,14 +926,79 @@ def load_timing_witness(run_id, surah):
     raise SystemExit(f"⛔ لا شاهدَ زمنيَّ للسورة {surah} في مخرَج التشغيلة {run_id} ({want})")
 
 
-def load_witness(run_id, surah):
+WITNESS_ARCHIVE = HERE.parent.parent / "ops" / "evidence" / "witness"
+_DIGEST_RE = re.compile(r"SHA256 digest of uploaded artifact zip is ([0-9a-f]{64})")
+
+
+def _gh_api(path, raw=False):
+    r = subprocess.run(["gh", "api", path], capture_output=True)
+    if r.returncode:
+        raise SystemExit(f"⛔ gh api {path}: {r.stderr.decode('utf-8', 'replace')[:200]}")
+    return r.stdout if raw else json.loads(r.stdout)
+
+
+def logged_artifact_digest(log_text, name):
+    """بصمةُ zip المخرَج `name` كما طبعها `actions/upload-artifact` في سجلّ التشغيلة نفسِها، أو None.
+
+    ⛔ لا تُقبل إلا بصمةٌ واحدةٌ يليها مباشرةً سطرُ «Artifact <name>.zip successfully finalized» (‏فلا تُنسب
+    بصمةُ مخرَجٍ آخرَ في التشغيلة إلى هذا)."""
+    lines = (log_text or "").splitlines()
+    found = set()
+    for i, ln in enumerate(lines):
+        m = _DIGEST_RE.search(ln)
+        if not m:
+            continue
+        nxt = next((x for x in lines[i + 1:i + 4] if "successfully finalized" in x), "")
+        if f"Artifact {name}.zip successfully finalized" in nxt:
+            found.add(m.group(1))
+    return found.pop() if len(found) == 1 else None
+
+
+def _witness_from_zip(blob, surah):
+    zf = zipfile.ZipFile(io.BytesIO(blob))
+    for nm in zf.namelist():
+        if nm.endswith(f"whisper_s{int(surah):03d}.json"):
+            return json.loads(zf.read(nm))
+    return None
+
+
+def archived_witness(run_id, surah, run_log, archive_dir=None):
+    """⭐ (‏تدقيق 2026-12-01) الشاهدُ من نسخةٍ مودَعةٍ في المستودع حين يُحذف مخرَجُ Actions — **بلا ثقةٍ بالمودِع**:
+    تُقبل النسخةُ `ops/evidence/witness/whisper-witness-s<س>-<تشغيلة>.zip` إن طابقت بصمتُها (‏sha256 للـzip بايتاً)
+    البصمةَ التي طبعها `upload-artifact` في **سجلّ التشغيلة نفسِها** على GitHub. فما يُقرأ هو بايتاتُ المخرَج الأصليّ،
+    والمستودعُ حافظٌ لا مصدر. يُرجع (الشاهد، None) أو (None، سببُ الردّ)."""
+    name = f"whisper-witness-s{int(surah)}-{run_id}"
+    d = Path(archive_dir) if archive_dir else WITNESS_ARCHIVE
+    f = (d / f"{name}.zip") if d else None
+    if not f or not f.is_file():
+        return None, "لا نسخةَ مودَعة"
+    blob = f.read_bytes()
+    want = logged_artifact_digest(run_log, name)
+    if not want:
+        return None, "لا بصمةَ مخرَجٍ واحدةً في سجلّ التشغيلة"
+    got = hashlib.sha256(blob).hexdigest()
+    if got != want:
+        return None, f"بصمةُ النسخة المودَعة {got[:12]} ≠ بصمة السجلّ {want[:12]}"
+    try:
+        w = _witness_from_zip(blob, surah)
+    except (zipfile.BadZipFile, ValueError) as e:
+        return None, f"نسخةٌ تالفة: {e}"
+    return (w, None) if isinstance(w, dict) else (None, "لا ملفَّ شاهدٍ للسورة في النسخة")
+
+
+def run_log_text(run_id, gh=None):
+    """نصُّ سجلّات التشغيلة كلّها (‏zip من GitHub)."""
+    gh = gh or _gh_api
+    blob = gh(f"repos/{REPO}/actions/runs/{run_id}/logs", raw=True)
+    zf = zipfile.ZipFile(io.BytesIO(blob))
+    return "\n".join(zf.read(n).decode("utf-8", "replace") for n in zf.namelist())
+
+
+def load_witness(run_id, surah, gh=None, archive_dir=None):
     """شاهدُ Whisper من مخرَج تشغيلة `whisper_witness.yml` على GitHub (‏كما تُقرأ خريطةُ السماع) لا من ملفٍّ يكتبه المُطلِق.
-    ⛔ وتُفحص التشغيلةُ نفسُها أوّلاً (‏`witness_run_error`) ثمّ يُقرأ مخرَجُها المسمّى باسمها وحده."""
-    def gh(path, raw=False):
-        r = subprocess.run(["gh", "api", path], capture_output=True)
-        if r.returncode:
-            raise SystemExit(f"⛔ gh api {path}: {r.stderr.decode('utf-8', 'replace')[:200]}")
-        return r.stdout if raw else json.loads(r.stdout)
+    ⛔ وتُفحص التشغيلةُ نفسُها أوّلاً (‏`witness_run_error`) ثمّ يُقرأ مخرَجُها المسمّى باسمها وحده.
+    ⭐ فإن حُذف المخرَج: النسخةُ المودَعة بشرط مطابقة بصمتها لسجلّ التشغيلة (‏`archived_witness`)."""
+    gh = gh or _gh_api
     why = witness_run_error(run_id, None if not re.fullmatch(r"\d{6,15}", str(run_id))
                             else gh(f"repos/{REPO}/actions/runs/{run_id}"))
     if why:
@@ -942,11 +1007,18 @@ def load_witness(run_id, surah):
     for art in gh(f"repos/{REPO}/actions/runs/{run_id}/artifacts").get("artifacts", []):
         if art.get("name") != want or art.get("expired"):
             continue
-        zf = zipfile.ZipFile(io.BytesIO(gh(f"repos/{REPO}/actions/artifacts/{art['id']}/zip", raw=True)))
-        for nm in zf.namelist():
-            if nm.endswith(f"whisper_s{int(surah):03d}.json"):
-                return json.loads(zf.read(nm))
-    raise SystemExit(f"⛔ لا شاهدَ Whisper للسورة {surah} في مخرَج التشغيلة {run_id} ({want})")
+        w = _witness_from_zip(gh(f"repos/{REPO}/actions/artifacts/{art['id']}/zip", raw=True), surah)
+        if w is not None:
+            return w
+    try:
+        log = run_log_text(run_id, gh)
+    except (SystemExit, zipfile.BadZipFile) as e:
+        log = ""                                                          # noqa: F841 — بلا سجلٍّ لا تُقبل نسخة
+        _ = e
+    w, why = archived_witness(run_id, surah, log, archive_dir)
+    if w is not None:
+        return w
+    raise SystemExit(f"⛔ لا شاهدَ Whisper للسورة {surah} في مخرَج التشغيلة {run_id} ({want}) — والنسخة المودَعة: {why}")
 
 
 def peer_medians(cl, bucket, riwaya, surah, own_key, cap=40):

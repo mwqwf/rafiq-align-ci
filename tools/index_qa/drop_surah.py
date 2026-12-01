@@ -559,6 +559,37 @@ def reclassify_source_truncated(idx, live_sha, key, surah, gap, runs, *, reason,
     return out
 
 
+
+def _inherited_timing_evidence(idx, prior, surahs, path):
+    """{سورة: سجلّ} لسورٍ معلَنةٍ سلفاً بـTIMING_UNDER_REPAIR يُجدَّد دليلُها — أو {} بلا ملفّ. يردّ عند أيّ شرطٍ لا يتحقّق."""
+    if not path:
+        return {}
+    import timing_repair                                              # noqa: PLC0415
+    try:
+        ev = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        raise SystemExit(f"⛔ [inherited_ev:read] تعذّرت قراءة --timing-evidence-inherited: {e}")
+    if not isinstance(ev, dict) or not ev:
+        raise SystemExit("⛔ [inherited_ev:empty] --timing-evidence-inherited بلا سجلّ")
+    present = {str(e.get("ayahId") or "").split(":", 1)[0] for e in idx.get("entries") or []}
+    new = {str(n) for n in surahs}
+    out = {}
+    for k, rec in ev.items():
+        k = str(k)
+        if not k.isdigit() or k in new:
+            raise SystemExit(f"⛔ [inherited_ev:not_inherited] س{k}: ليست سورةً معلَنةً سلفاً خارج ما يُسقط الآن")
+        p = prior.get(k) or {}
+        if p.get("op") != "drop_surah" or p.get("reasonCode") != "TIMING_UNDER_REPAIR":
+            raise SystemExit(f"⛔ [inherited_ev:code] س{k}: إعلانُها {p.get('op')}/{p.get('reasonCode')} "
+                             "لا drop_surah/TIMING_UNDER_REPAIR")
+        if k in present:
+            raise SystemExit(f"⛔ [inherited_ev:has_entries] س{k} لها مداخلُ في الأصل")
+        why = timing_repair.evidence_error(idx, int(k), rec)
+        if why:
+            raise SystemExit(f"⛔ [inherited_ev:evidence] س{k}: دليلُ TIMING_UNDER_REPAIR مردود: {why}")
+        out[k] = rec
+    return out
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--key", required=True, help="مفتاح الفهرس على الدلو")
@@ -585,6 +616,9 @@ def main():
                              "SOURCE_CORRUPT", "OTHER", "TIMING_UNDER_REPAIR"],
                     help="رمزٌ ثابتٌ يُترجمه التطبيق. ‏TIMING_UNDER_REPAIR (حجبٌ مؤقّتٌ لتوقيتٍ يُسمع على صوت غيره) "
                          "يشترط --timing-evidence بشاهدَي Whisper مُتحقَّقٍ من مضمونهما")
+    ap.add_argument("--timing-evidence-inherited",
+                    help="ملفُّ JSON بصيغة --timing-evidence لسورٍ **معلَنةٍ سلفاً** بـTIMING_UNDER_REPAIR: يُجدَّد سجلُّ دليلها "
+                         "(‏evidence_error على الأصل) بلا مسّ إعلانها — تدقيق 2026-12-01")
     ap.add_argument("--timing-evidence",
                     help="ملفُّ JSON: {\"<سورة>\": {\"probes\": [{ayah, startMs, heardAyah}], \"witnesses\": {<تشغيلة>: سجلّ}}} "
                          "لكلّ سورةٍ تُسقط برمز TIMING_UNDER_REPAIR (‏انظر timing_repair.py)")
@@ -891,6 +925,12 @@ def main():
     _timing_all = {k: v for k, v in ((_ptr.get("timingRepair") or {}).items())
                    if k in prior and prior[k].get("reasonCode") == "TIMING_UNDER_REPAIR"}
     _timing_all.update(_timing)
+    # ⭐ (‏تدقيق 2026-12-01) **تجديدُ دليل حجبٍ مؤقّتٍ موروث** بلا مسّ إعلانه: سجلُّ `timingRepair` لسورةٍ معلَنةٍ سلفاً
+    #    (‏drop_surah برمز TIMING_UNDER_REPAIR، بلا مداخل) يُكتب أو يُستبدل **إن اجتاز `evidence_error` على الأصل نفسِه**
+    #    — الدالّةُ التي يعيد بها الفحصُ البنيويّ حكمَه. السبب: شهودُ سجلٍّ قائمٍ حُذفت مخرجاتُهم، أو سجلٌّ غائب (‏kyat س28).
+    #    ⛔ لا يُعلن جديداً ولا يغيّر إعلاناً ولا رمزاً ولا مدخلاً؛ وما لم يجتز الشروطَ كلَّها يُردّ قبل أن يُرفع شيء.
+    _inh_ev = _inherited_timing_evidence(idx, prior, surahs, getattr(a, "timing_evidence_inherited", None))
+    _timing_all.update(_inh_ev)
     # **أثرُ التحويل في الترويسة نفسها** — لا في رسالةٍ ولا في سجلٍّ منفصل.
     out["transform"] = {
         **({"truncatedTail": _tt} if _tt else {}),
