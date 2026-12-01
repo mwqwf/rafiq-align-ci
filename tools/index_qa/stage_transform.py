@@ -764,6 +764,10 @@ def main():
     inherit_truncated_gaps(pidx, out, list(realigned) + _marked if _marked else realigned)
     prune_recovered_gaps(out)
     if restoration:
+        # ⭐ (تدقيق 2026-11-30 · harraz_warsh b253e545) op يُعاد بناؤه مسبوقاً بـ--op فلا يبدأ بـdrop_surah:،
+        #    فكان إسقاطُ السور الكاملة المعلنُ في الحيّ يضيع فيردّه index_gate «سورٌ غائبةٌ كلّياً». يُحمل هنا بـdropSurah
+        #    (‏inherit_drop_surah نفسُها)، والحكمُ عليه يبقى لـpromote.inherited_drops بشروطه كلّها (‏صفُّ موافقة · البيانُ نفسُه).
+        inherit_drop_surah(pidx, out)
         # التوريث قد يضيف مقطع op مكرراً؛ نعيد صياغة المقاطع من سجل الإعلان نفسه.
         out["transform"]["op"] = a.op + "|" + merged_op(prior_declarations(idx))
         for row in restoration["sources"] + [{"surah": m} for m in _marked]:
