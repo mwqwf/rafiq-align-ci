@@ -58,6 +58,6 @@ for p in req.get("pages", []):
     print("page", p, st, len(tx or ""), title(h)[:60]); time.sleep(1.5)
 for u in req.get("probe", []):
     st, h = get(u)
-    res["probe"][u] = {"status": st, "title": title(h), "head": h[:1500]}
+    res["probe"][u] = {"status": st, "title": title(h), "head": h[:req.get("headlen", 1500)]}
     print("probe", u, st, title(h)[:60]); time.sleep(1.5)
 (OUT / f"{req.get('name', 'result')}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), "utf-8")
