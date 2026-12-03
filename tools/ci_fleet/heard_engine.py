@@ -1,0 +1,529 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""محرّكُ إصلاح انحراف السماع في المنشور — يُجري السلسلةَ اليدويّةَ الناجحة (‏«حارس مصحفك» 2026-11-24) آلياً.
+
+    python tools/ci_fleet/heard_engine.py plan            # يشتقّ الطابورَ من مسحٍ حيٍّ للدلو (لا من جدولٍ مكتوب)
+    python tools/ci_fleet/heard_engine.py tick            # يتقدّم بكلّ عنصرٍ خطوةً واحدة ثمّ يخرج (يُستأنف بعد أيّ انقطاع)
+    python tools/ci_fleet/heard_engine.py status          # يطبع الحالةَ نصّاً
+
+**الوحدةُ فهرسٌ لا سورة** (‏أمر القائد 2026-12-03): كلُّ سور الفهرس المنحرفة تُثبَّت في مرشّحٍ واحد
+(‏`pin_heard.py` متراكباً على مرشّحٍ سابق) وتُرقّى بترقيةٍ واحدة (‏`promote_atomic.py`).
+
+**السلسلة لكلّ فهرس:**
+ 1. تثبيتٌ: لكلّ سورةٍ تُحسب آياتُها المنحرفة (‏status=dev في `heard_gate.surah_rows`) من الفهرس الحيّ وخريطة
+    السماع المقيسة (‏`state-heard/` · بصمةُ صوتها = audioSha256 للسورة)، ويُثبَّت بدءُ كلٍّ منها على مرساتها المقيسة
+    وحدَها بـ`pin_heard.py --map-state` (‏وحُرّاسُه كما هي: جودة ≥0.5 أو أداءٌ ≥0.7 · صعودُ الحدود · حكمُ السماع على
+    السورة بعد التثبيت). سورةٌ ردّها `pin_heard` تبقى كالحيّ ويُكتب سببُها نصّاً.
+ 2. بنيويّ مجّانيّ (`run.py --struct-only`) قبل إنفاق أيّ ملح.
+ 3. البوّابات: مطالع · أربعةُ ملوح (‏rs1..rs4) · بوّابةُ السماع · الإحصاءُ الشامل — بإطلاقٍ واحدٍ لكلّ سير.
+ 4. حين تنتهي: `promote.py --only` (عرضٌ) فإن قال «جاهز» (‏أو «الهدف مجمَّد» وحدَه) فـ`promote_atomic.py`
+    (‏رفعُ التجميد · الترقية بحُرّاسها · إعادةُ التجميد في عمليّةٍ واحدة). «تشخيص الكتالوج يصف فهرساً آخر» ⇒ `diagnosis.yml`.
+ 5. تحقّقٌ: قياسُ سماعٍ **جديدٌ** للسور المرقّاة (‏`heard_pub.yml` force) ثمّ عدُّ المنحرف على الحيّ الجديد — لا يُعلَن إصلاحٌ قبله.
+
+⛔ لا يمسّ حارساً ولا عتبةً (‏5٪ باقيةٌ في `promote.py`) ولا يستعمل `--allow-truncated` ولا `--override`.
+⛔ لا يُطلق والأسطولُ ≥ 20 تشغيلة (‏in_progress+queued+pending)، ولا أكثرَ من `HEARD_ENGINE_ACTIVE` فهارس معاً.
+⛔ يتوقّف (‏`halted`) بعد `HEARD_ENGINE_MAX_FAILS` إخفاقاتٍ متتالية بلا نجاح، فلا يحرق حوسبةً على عطبٍ منهجيّ.
+الحالةُ في `ops/heard_engine/state.json` (‏في المستودع لا في الذاكرة).
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:                                              # noqa: BLE001
+        pass
+
+ROOT = Path(__file__).resolve().parents[2]
+STATE_PATH = ROOT / "ops" / "heard_engine" / "state.json"
+sys.path.insert(0, str(ROOT / "tools" / "index_qa"))
+
+REPO = os.environ.get("GITHUB_REPOSITORY", "mwqwf/rafiq-align-ci")
+MIN_WORST_MS = int(os.environ.get("HEARD_ENGINE_MIN_WORST_MS", "10000"))
+FLEET_MAX = int(os.environ.get("HEARD_ENGINE_FLEET_MAX", "20"))
+MAX_ACTIVE = int(os.environ.get("HEARD_ENGINE_ACTIVE", "3"))
+MAX_FAILS = int(os.environ.get("HEARD_ENGINE_MAX_FAILS", "6"))
+REPLAN_S = 6 * 3600
+GATE_TIMEOUT_S = 5 * 3600
+SALTS = ("rs1", "rs2", "rs3", "rs4")
+DIAG_STALE = "تشخيص الكتالوج يصف فهرساً آخر"
+KEY_RE = re.compile(r"timings/[a-z]+/[A-Za-z0-9_]+\.jz")
+PIN_OUT_RE = re.compile(r"إلى (timings-staging/\S+?\.jz) \((\d+) بايت · بصمة ([0-9a-f]{12})\)")
+
+
+def now_iso():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def epoch(iso):
+    return datetime.strptime(iso, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp()
+
+
+# ───────────────────────────── الحالة ─────────────────────────────
+def new_state():
+    return {"version": 1, "paused": False, "halted": None, "scope": None, "plannedAt": None, "failStreak": 0,
+            "stats": {"fixedSurahs": 0, "failedSurahs": 0, "promotedIndexes": 0}, "items": {}}
+
+
+def load_state(path=STATE_PATH):
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return new_state()
+
+
+def save_state(st, path=STATE_PATH):
+    p = Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_suffix(".tmp")
+    tmp.write_text(json.dumps(st, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    os.replace(tmp, p)
+
+
+def log(item, msg):
+    ev = item.setdefault("events", [])
+    ev.append(f"{now_iso()} {msg}")
+    del ev[:-40]
+    item["updatedAt"] = now_iso()
+    print(f"   [{item['key'].split('/')[-1]}] {msg}")
+
+
+# ───────────────────────────── التخطيط (دوالّ صرفة) ─────────────────────────────
+def plan_surah(starts, cmap, n_ayahs, min_worst_ms=MIN_WORST_MS):
+    """خطّةُ تثبيت سورةٍ: {surah.., pins:{آية: بدء}, lastEnd, worstMs, dev} أو None.
+
+    `starts` {آية: بدءٌ منشور} · `cmap` خريطةٌ مضغوطة (‏heard_gate.compact_map). الآياتُ المنحرفة = status=dev
+    (‏TOL_MS) وهي كلُّها مقيسةٌ بجودةٍ ≥ MIN_Q بتعريفها، فلكلٍّ مرساةٌ يُثبَّت عليها."""
+    import heard_gate as H
+    rows = H.surah_rows(starts, cmap)
+    dev = [r for r in rows if r["status"] == "dev"]
+    if not dev:
+        return None
+    worst = max(abs(r["devMs"]) for r in dev)
+    if worst < min_worst_ms:
+        return None
+    pins = {r["ayah"]: int(r["anchorMs"]) for r in dev}
+    last_end = None
+    if n_ayahs in pins:
+        rec = (cmap.get("anchors") or {}).get(str(n_ayahs))
+        if rec and rec[0]:
+            last_end = int(rec[0][1])
+    return {"dev": len(dev), "worstMs": worst, "pins": {str(a): v for a, v in sorted(pins.items())},
+            "lastEnd": last_end}
+
+
+def plan_index(key, idx, rep, live_sha):
+    """خطّةُ فهرسٍ منشور: سورُه المنحرفة (‏خريطتُها مقيسةٌ على صوتها نفسِه). يُرجع None إن لم يكن منحرفاً."""
+    import heard_gate as H
+    import index_fields as I
+    from drop_surah import SURAH_AYAHS
+    cs = H.by_surah(idx["entries"])
+    present = sorted(cs)
+    try:
+        sha_of = I.sha_by_surah(idx, present)
+    except I.IndexFieldError:
+        return None
+    maps = {int(k): v for k, v in (rep.get("maps") or {}).items()}
+    out = {}
+    for s in present:
+        m = maps.get(s)
+        if not m or m.get("sha256") != sha_of.get(s):
+            continue
+        refs = {v[2] for v in cs[s].values()}
+        if len(refs) != 1 or m.get("fileRef") not in refs:
+            continue
+        pl = plan_surah({a: v[0] for a, v in cs[s].items()}, m, SURAH_AYAHS[s - 1])
+        if pl:
+            out[str(s)] = pl
+    if not out:
+        return None
+    worst = max(v["worstMs"] for v in out.values())
+    return {"key": key, "liveSha8": live_sha[:8], "worstMs": worst,
+            "totalDev": sum(v["dev"] for v in out.values()), "surahs": out}
+
+
+def scan_live(ops):
+    """مسحٌ حيٌّ: كلُّ تقرير state-heard مقابلَ الفهرس المنشور المسمّى فيه. يُرجع قائمةَ خطط الفهارس."""
+    import gzip
+    import hashlib
+    import heard_gate as H
+    cl, b = ops.s3()
+    keys = []
+    for page in cl.get_paginator("list_objects_v2").paginate(Bucket=b, Prefix=H.STATE_PREFIX):
+        keys += [o["Key"] for o in page.get("Contents", []) if o["Key"].endswith(".json")]
+    plans = []
+    for sk in sorted(keys):
+        try:
+            rep = json.loads(cl.get_object(Bucket=b, Key=sk)["Body"].read())
+            key = rep.get("src") or ""
+            if not KEY_RE.fullmatch(key):
+                continue
+            body = cl.get_object(Bucket=b, Key=key)["Body"].read()
+            pl = plan_index(key, json.loads(gzip.decompress(body)), rep, hashlib.sha256(body).hexdigest())
+            if pl:
+                plans.append(pl)
+        except Exception as ex:                                    # noqa: BLE001
+            print(f"⚠️ {sk}: {type(ex).__name__}: {ex}")
+    plans.sort(key=lambda p: (-p["worstMs"], -p["totalDev"]))
+    return plans
+
+
+def merge_plan(st, plans):
+    """يدمج المسحَ في الحالة: الجديدُ يُضاف، والمنتهي (‏لم يعد منحرفاً) يُوسَم، والفاشلُ لا يُعاد ما لم يتبدّل الحيّ."""
+    seen = set()
+    for p in plans:
+        seen.add(p["key"])
+        it = st["items"].get(p["key"])
+        if it is None:
+            st["items"][p["key"]] = {"key": p["key"], "stage": "queued", "worstMs": p["worstMs"],
+                                     "totalDev": p["totalDev"], "surahs": sorted(int(s) for s in p["surahs"]),
+                                     "liveSha8": p["liveSha8"], "attempts": 0, "events": []}
+            continue
+        if it["stage"] in ("done", "failed") and it.get("liveSha8") != p["liveSha8"] and it.get("attempts", 0) < 2:
+            it.update(stage="queued", worstMs=p["worstMs"], totalDev=p["totalDev"],
+                      surahs=sorted(int(s) for s in p["surahs"]), liveSha8=p["liveSha8"])
+            log(it, "أُعيد إلى الطابور: تبدّل الحيّ وما زال فيه انحراف")
+        elif it["stage"] == "queued":
+            it.update(worstMs=p["worstMs"], totalDev=p["totalDev"], surahs=sorted(int(s) for s in p["surahs"]),
+                      liveSha8=p["liveSha8"])
+    for k, it in st["items"].items():
+        if k not in seen and it["stage"] == "queued":
+            it["stage"] = "done"
+            log(it, "لا انحرافَ ≥ الحدّ في الحيّ الآن")
+    st["plannedAt"] = now_iso()
+    return st
+
+
+# ───────────────────────────── العمليّات (قابلةٌ للمحاكاة) ─────────────────────────────
+class Ops:
+    """كلُّ ما يمسّ الخارج: gh · أدوات بايثون · الدلو."""
+
+    def gh(self, *args):
+        p = subprocess.run(["gh", *args], capture_output=True, text=True, encoding="utf-8", errors="replace")
+        return p.returncode, p.stdout, p.stderr
+
+    def tool(self, rel, *args, timeout=3000):
+        p = subprocess.run([sys.executable, str(ROOT / rel), *args], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", cwd=str(ROOT), timeout=timeout)
+        return p.returncode, (p.stdout or "") + (("\n[stderr]\n" + p.stderr) if p.stderr else "")
+
+    def s3(self):
+        from run import s3
+        return s3()
+
+    def live(self, key):
+        import gzip
+        import hashlib
+        cl, b = self.s3()
+        body = cl.get_object(Bucket=b, Key=key)["Body"].read()
+        return json.loads(gzip.decompress(body)), hashlib.sha256(body).hexdigest()
+
+    def state_report(self, key):
+        import heard_gate as H
+        cl, b = self.s3()
+        return json.loads(cl.get_object(Bucket=b, Key=H.state_key(key))["Body"].read())
+
+    # ‏gh api مساعدات
+    def fleet_count(self):
+        n = 0
+        for st in ("in_progress", "queued", "pending"):
+            rc, out, _ = self.gh("api", f"repos/{REPO}/actions/runs?status={st}&per_page=1", "--jq", ".total_count")
+            if rc != 0:
+                return 10 ** 6                                      # لا يُعرف العدّ ⇒ لا إطلاق
+            n += int(out.strip() or 0)
+        return n
+
+    def runs(self, wf):
+        rc, out, _ = self.gh("api", f"repos/{REPO}/actions/workflows/{wf}/runs?per_page=60", "--jq",
+                             '[.workflow_runs[] | {id, status, conclusion, title: .display_title, at: .created_at}]')
+        return json.loads(out) if rc == 0 and out.strip() else []
+
+    def dispatch(self, wf, **inputs):
+        args = ["workflow", "run", wf, "--repo", REPO]
+        for k, v in inputs.items():
+            args += ["-f", f"{k}={v}"]
+        rc, _, err = self.gh(*args)
+        return rc == 0, err.strip()[:200]
+
+
+# ───────────────────────────── مراحل العنصر ─────────────────────────────
+def pin_item(ops, it):
+    """التثبيتُ المتراكب: مرشّحٌ واحدٌ لكلّ سور الفهرس المنحرفة. يُرجع True إن وُلد مرشّح."""
+    key = it["key"]
+    idx, live_sha = ops.live(key)
+    rep = ops.state_report(key)
+    plan = plan_index(key, idx, rep, live_sha)
+    if not plan:
+        it["stage"] = "done"
+        log(it, "لا انحرافَ ≥ الحدّ الآن — لا شيءَ يُثبَّت")
+        return False
+    cur_key, cur_sha8 = key, live_sha[:8]
+    it["liveSha8"] = live_sha[:8]
+    results = {}
+    for s in sorted(int(x) for x in plan["surahs"]):
+        pl = plan["surahs"][str(s)]
+        pins = ",".join(f"{a}:{ms}" for a, ms in pl["pins"].items())
+        reason = (f"انحرافُ السماع في المنشور (محرّك heard_engine): س{s} {pl['dev']} آيةً أقصاها {pl['worstMs'] / 1000:.0f}ث؛ "
+                  "تثبيتُ بدء كلٍّ منها على مرساتها المقيسة في خريطة السماع (state-heard) بشروط pin_heard كما هي، بلا إرخاء حارسٍ ولا عتبة.")
+        args = ["--key", cur_key, "--sha", cur_sha8, "--surah", str(s), "--map-state", key,
+                "--pin", pins, "--reason", reason, "--yes"]
+        if pl.get("lastEnd"):
+            args[8:8] = ["--last-end", str(pl["lastEnd"])]
+        rc, out = ops.tool("tools/index_qa/pin_heard.py", *args)
+        m = PIN_OUT_RE.search(out)
+        if rc == 0 and m and "✅" in out:
+            cur_key, cur_sha8 = m.group(1), m.group(3)[:8]
+            results[s] = "pinned"
+            log(it, f"س{s}: ثُبّتت {pl['dev']} آيةً → {cur_key.split('/')[-1]}")
+        else:
+            why = next((l.strip() for l in reversed(out.splitlines()) if "⛔" in l), out.strip().splitlines()[-1] if out.strip() else "؟")
+            results[s] = "failed: " + why[:300]
+            log(it, f"س{s}: بقيت كالحيّ — {why[:300]}")
+    it["surahResults"] = {str(k): v for k, v in results.items()}
+    ok = sorted(s for s, v in results.items() if v == "pinned")
+    st_failed = len(results) - len(ok)
+    it["pendingFailed"] = st_failed
+    if not ok:
+        it["stage"] = "failed"
+        it["reason"] = "كلُّ السور ردّها pin_heard: " + "; ".join(f"س{k}: {v[8:120]}" for k, v in results.items())
+        return False
+    it.update(stage="struct", cand=cur_key, candSha8=cur_sha8, fixedSurahs=ok, liveSha8=live_sha[:8], candAt=now_iso())
+    return True
+
+
+def struct_item(ops, it):
+    rc, out = ops.tool("tools/index_qa/run.py", "--struct-only", it["cand"])
+    if "بنيوياً سليم" in out:
+        it["stage"] = "gate_launch"
+        log(it, "الفحص البنيويّ سليم")
+        return
+    bad = [l.strip() for l in out.splitlines() if "⛔" in l or "حكم" in l][-3:]
+    it.update(stage="failed", reason="رُدّ بنيوياً: " + " | ".join(bad)[:400])
+    log(it, it["reason"])
+
+
+GATES = (("openers.yml", {"limit": "1"}),
+         ("heard_gate.yml", {}),
+         ("splice_census.yml", {"parallel_surahs": "true"}),
+         *[("audio_qa.yml", {"limit": "1", "seed_salt": s}) for s in SALTS])
+
+
+def gate_launch(ops, it):
+    if ops.fleet_count() >= FLEET_MAX:
+        log(it, f"الأسطول ≥ {FLEET_MAX}: لا إطلاق في هذه الجولة")
+        return
+    sent = []
+    for wf, extra in GATES:
+        ok, err = ops.dispatch(wf, only=it["cand"], **extra)
+        if not ok:
+            log(it, f"تعذّر إطلاق {wf}: {err}")
+            return
+        sent.append(f"{wf}:{extra.get('seed_salt', '')}")
+    it.update(stage="gating", gatesAt=now_iso(), gatesSent=sent)
+    log(it, f"أُطلقت {len(sent)} تشغيلات بوّابات")
+
+
+def gate_status(ops, it):
+    """(مكتمل؟، قائمة إخفاقات): يطابق التشغيلاتِ بعنوانها (‏يحوي مفتاحَ المرشّح) وزمنِ الإطلاق."""
+    t0 = epoch(it["gatesAt"]) - 120
+    need = {"openers.yml": 1, "heard_gate.yml": 1, "splice_census.yml": 1, "audio_qa.yml": len(SALTS)}
+    done, fails = True, []
+    for wf, n in need.items():
+        mine = [r for r in ops.runs(wf) if it["cand"] in (r["title"] or "")
+                and epoch(r["at"]) >= t0]
+        fin = [r for r in mine if r["status"] == "completed"]
+        if len(fin) < n:
+            done = False
+        fails += [f"{wf}#{r['id']}:{r['conclusion']}" for r in fin if r["conclusion"] != "success"]
+    return done, fails
+
+
+def gating(ops, it):
+    done, fails = gate_status(ops, it)
+    over = time.time() - epoch(it["gatesAt"]) > GATE_TIMEOUT_S
+    if done or over:
+        it["stage"] = "promote_check"
+        it["checks"] = 0
+        log(it, "اكتملت البوّابات" + (f" (إخفاقاتُ سيرٍ لا حكم: {fails})" if fails else "") if done else "انتهت مهلةُ البوّابات — يُقرأ الحكمُ من الدلو")
+
+
+def promote_check(ops, it):
+    rc, out = ops.tool("tools/index_qa/promote.py", "--only", it["cand"])
+    ready = "✅ جاهز" in out
+    frozen_only = "الهدف مجمَّد" in out
+    if ready or frozen_only:
+        it["stage"] = "promoting"
+        log(it, "الحكمُ: جاهزٌ للترقية")
+        return
+    tail = "\n".join(l for l in out.splitlines() if "🔇" not in l)[-500:]
+    it["checks"] = it.get("checks", 0) + 1
+    if DIAG_STALE in out and not it.get("diagAt"):
+        who = "/".join([it["key"].split("/")[1], it["key"].split("/")[2][:-3]])
+        ok, err = ops.dispatch("diagnosis.yml", only=who)
+        it["diagAt"] = now_iso()
+        log(it, f"أُطلق diagnosis.yml لـ{who}" if ok else f"تعذّر إطلاق diagnosis.yml: {err}")
+        return
+    final = any(m in out for m in ("عطبٌ جسيم", "خلل بنيوي", "مبتورةٌ في المصدر"))
+    if it["checks"] >= 8 or (final and it["checks"] >= 2):
+        it.update(stage="failed", reason="ردّته الترقيةُ: " + tail.replace("\n", " | ")[-400:])
+        log(it, it["reason"])
+    else:
+        log(it, f"لم يمرّ بعدُ ({it['checks']}/8): {tail.splitlines()[-1][:160] if tail else ''}")
+
+
+def promoting(ops, it):
+    reason = (f"انحرافُ السماع في المنشور: تثبيتُ بدء الآيات المنحرفة في السور {it.get('fixedSurahs')} على مراسيها المقيسة "
+              f"(محرّك heard_engine) بعد اجتياز البنية والمطالع والملوح الأربعة والإحصاء الشامل وبوّابة السماع.")
+    rc, out = ops.tool("tools/ci_fleet/promote_atomic.py", it["cand"], it["liveSha8"], reason, timeout=3400)
+    if rc == 0 and "✅ رُقّي" in out:
+        it.update(stage="verify_launch", promotedAt=now_iso())
+        log(it, "رُقّي")
+        return
+    why = next((l.strip() for l in reversed(out.splitlines()) if "⛔" in l), "؟")
+    if "الأصلُ تبدّل" in out:
+        it.update(stage="queued", attempts=it.get("attempts", 0) + 1)
+        log(it, "تبدّل الحيّ قبل الترقية — يعاد من البداية")
+        return
+    it.update(stage="failed", reason="تعذّرت الترقية: " + why[:300])
+    log(it, it["reason"])
+
+
+def verify_launch(ops, it):
+    if ops.fleet_count() >= FLEET_MAX:
+        return
+    sur = ",".join(str(s) for s in it["fixedSurahs"])
+    ok, err = ops.dispatch("heard_pub.yml", key=it["key"], surahs=sur, force="true", rekey="true", shards="2")
+    if ok:
+        it.update(stage="verifying", verifyAt=now_iso())
+        log(it, f"أُطلق قياسُ سماعٍ جديدٌ للسور {sur}")
+    else:
+        log(it, f"تعذّر إطلاق heard_pub: {err}")
+
+
+def verifying(ops, it):
+    t0 = epoch(it["verifyAt"]) - 120
+    mine = [r for r in ops.runs("heard_pub.yml") if it["key"] in (r["title"] or "") and epoch(r["at"]) >= t0]
+    if not mine or any(r["status"] != "completed" for r in mine):
+        if time.time() - epoch(it["verifyAt"]) > 4 * 3600:
+            it.update(stage="done", verified=False, reason="انتهت مهلةُ القياس الجديد — الترقيةُ تمّت ولم يُتحقَّق")
+            log(it, it["reason"])
+        return
+    import heard_gate as H
+    idx, live_sha = ops.live(it["key"])
+    rep = ops.state_report(it["key"])
+    if rep.get("sha256") != live_sha:
+        log(it, "تقريرُ السماع على بصمةٍ غيرِ الحيّ الجديد — يُنتظر")
+        it["verifyTries"] = it.get("verifyTries", 0) + 1
+        if it["verifyTries"] > 6:
+            it.update(stage="done", verified=False, reason="قياسٌ جديدٌ لم يصل إلى الدلو على بصمة الحيّ")
+        return
+    maps = {int(k): v for k, v in (rep.get("maps") or {}).items()}
+    cs = H.by_surah(idx["entries"])
+    residual = {}
+    for s in it["fixedSurahs"]:
+        m = maps.get(s)
+        if not m:
+            residual[str(s)] = "بلا خريطة"
+            continue
+        rows = H.surah_rows({a: v[0] for a, v in cs[s].items()}, m)
+        dev = [r for r in rows if r["status"] == "dev"]
+        if dev:
+            residual[str(s)] = f"{len(dev)} آيةً منحرفة (أقصاها {max(abs(r['devMs']) for r in dev) / 1000:.1f}ث)"
+    it.update(stage="done", verified=not residual, residual=residual, newSha8=live_sha[:8], runRef=rep.get("run"))
+    log(it, "تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد" if not residual else f"بقايا بعد القياس الجديد: {residual}")
+
+
+STAGES = {"struct": struct_item, "gate_launch": gate_launch, "gating": gating, "promote_check": promote_check,
+          "promoting": promoting, "verify_launch": verify_launch, "verifying": verifying}
+
+
+def finish_stats(st, it):
+    if it["stage"] == "done" and it.get("promotedAt"):
+        st["failStreak"] = 0
+        st["stats"]["promotedIndexes"] += 1
+        st["stats"]["fixedSurahs"] += len(it.get("fixedSurahs") or [])
+        st["stats"]["failedSurahs"] += it.get("pendingFailed", 0)
+    elif it["stage"] == "failed" and not it.get("_counted"):
+        it["_counted"] = True
+        st["failStreak"] += 1
+        st["stats"]["failedSurahs"] += len(it.get("surahs") or [])
+
+
+def tick(ops, st, only=None):
+    if st.get("paused") or st.get("halted"):
+        print("⏸️ المحرّك موقوف:", st.get("halted") or "paused")
+        return st
+    if (not only and (not st.get("plannedAt") or time.time() - epoch(st["plannedAt"]) > REPLAN_S
+                      or not any(i["stage"] == "queued" for i in st["items"].values())
+                      and not any(i["stage"] not in ("done", "failed") for i in st["items"].values()))):
+        merge_plan(st, scan_live(ops))
+    items = st["items"]
+    active = [i for i in items.values() if i["stage"] not in ("queued", "done", "failed")]
+    for it in active:
+        try:
+            STAGES[it["stage"]](ops, it)
+        except Exception as ex:                                     # noqa: BLE001
+            it["errs"] = it.get("errs", 0) + 1
+            log(it, f"استثناءٌ في {it['stage']}: {type(ex).__name__}: {str(ex)[:200]}")
+            if it["errs"] >= 5:
+                it.update(stage="failed", reason=f"أخفقت المرحلة {it['stage']} خمساً: {str(ex)[:200]}")
+        finish_stats(st, it)
+    if st["failStreak"] >= MAX_FAILS:
+        st["halted"] = f"{MAX_FAILS} إخفاقاتٍ متتالية بلا نجاح — راجِع events قبل الاستئناف ({now_iso()})"
+        return st
+    n_active = sum(1 for i in items.values() if i["stage"] not in ("queued", "done", "failed"))
+    scope = st.get("scope")           # قائمةُ مفاتيح مأذونة (‏تجريبٌ محكوم) أو None = الطابورُ كلُّه
+    queue = sorted((i for i in items.values() if i["stage"] == "queued" and (i["key"] == only if only else (not scope or i["key"] in scope))),
+                   key=lambda i: (-i["worstMs"], -i["totalDev"]))
+    if queue and n_active < MAX_ACTIVE and ops.fleet_count() < FLEET_MAX:
+        for it in queue[:MAX_ACTIVE - n_active]:
+            it["attempts"] = it.get("attempts", 0) + 1
+            it["stage"] = "pinning"
+            try:
+                pin_item(ops, it)
+            except Exception as ex:                                 # noqa: BLE001
+                it.update(stage="failed", reason=f"تعذّر التثبيت: {type(ex).__name__}: {str(ex)[:300]}")
+                log(it, it["reason"])
+            finish_stats(st, it)
+    return st
+
+
+def main(argv=None):
+    argv = argv or sys.argv[1:]
+    cmd = argv[0] if argv else "status"
+    st = load_state()
+    ops = Ops()
+    if cmd == "plan":
+        merge_plan(st, scan_live(ops))
+    elif cmd == "tick":
+        only = argv[1] if len(argv) > 1 and argv[1] else None
+        if only and only not in st["items"]:
+            merge_plan(st, scan_live(ops))
+        st = tick(ops, st, only)
+    elif cmd == "unhalt":
+        st["halted"] = None
+        st["failStreak"] = 0
+    elif cmd != "status":
+        print(__doc__)
+        return 2
+    save_state(st)
+    c = {}
+    for i in st["items"].values():
+        c[i["stage"]] = c.get(i["stage"], 0) + 1
+    print("الحالة:", json.dumps(c, ensure_ascii=False), "| الإحصاء:", json.dumps(st["stats"], ensure_ascii=False),
+          "| موقوف:", st.get("halted"))
+    for i in sorted(st["items"].values(), key=lambda i: -i["worstMs"])[:15]:
+        print(f"  {i['stage']:14s} {i['key']} أسوأ {i['worstMs'] / 1000:.0f}ث سور {i['surahs']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -880,6 +880,28 @@ def load_map(run_id, surah):
     raise SystemExit(f"⛔ لا خريطةَ سماعٍ للسورة {surah} في مخرَج التشغيلة {run_id}")
 
 
+def map_from_state_report(rep, surah):
+    """خريطةُ سماعٍ كاملةُ الصيغة من تقرير `state-heard/` المكتوب في الدلو بسير `heard_pub.yml` (‏2026-12-03 · محرّك heard_engine).
+
+    ‏`heard_gate.compact_map` تحفظ كلَّ ما يقرؤه `pin` (‏المرساةَ وجودتَها والأداءاتِ) فيُعاد بناؤها بلا فقد: المرساةُ
+    `[بدء، نهاية]`، والجودة، والأداءاتُ `[بدء، نهاية، تشابه]`. ⛔ لا يُقبل إلا تقريرٌ فيه خريطةٌ للسورة نفسِها بمراسيها،
+    وبصمةُ صوتها وبصمةُ الفهرس تُقارَنان بعد ذلك في `pin` كما هي (‏لا تخفيفَ ولا استثناء): الخريطةُ دالّةٌ في الصوت والنصّ
+    لا في توقيتات الفهرس، فتبقى صالحةً للحيّ الذي تبدّلت بصمتُه ما دام صوتُ السورة هو هو."""
+    if not isinstance(rep, dict) or rep.get("kind") != "heard":
+        raise SystemExit("⛔ تقريرُ state-heard غيرُ صالح (‏kind≠heard)")
+    m = (rep.get("maps") or {}).get(str(surah))
+    if not isinstance(m, dict) or not m.get("anchors") or int(m.get("surah") or 0) != surah:
+        raise SystemExit(f"⛔ لا خريطةَ سماعٍ للسورة {surah} في تقرير state-heard")
+    if not m.get("sha256") or not m.get("fileRef"):
+        raise SystemExit(f"⛔ خريطةُ السورة {surah} بلا بصمةِ صوتٍ أو بلا ملفّ مصدر")
+    hm = {}
+    for a, v in m["anchors"].items():
+        am, q, occ = (list(v) + [None, None, []])[:3] if isinstance(v, list) else (None, None, [])
+        hm[str(a)] = {"anchorMs": am, "anchorQuality": q, "occurrences": [list(o) for o in (occ or [])]}
+    return {"surah": surah, "sha256": m["sha256"], "fileRef": m["fileRef"], "totalMs": m.get("totalMs"),
+            "engine": m.get("engine"), "heardMap": hm}
+
+
 WITNESS_WORKFLOW = ".github/workflows/whisper_witness.yml"
 
 
@@ -1113,7 +1135,10 @@ def main():
     ap.add_argument("--key", required=True)
     ap.add_argument("--sha", required=True)
     ap.add_argument("--surah", type=int, required=True)
-    ap.add_argument("--run", required=True, help="تشغيلةُ ctc_heard_probe (‏build=false) على صوت السورة نفسِه")
+    ap.add_argument("--run", default="", help="تشغيلةُ ctc_heard_probe (‏build=false) على صوت السورة نفسِه")
+    ap.add_argument("--map-state", default="",
+                    help="بدلَ --run: مفتاحُ الفهرس المنشور الذي يحمل تقريرُ state-heard له خريطةَ السورة (‏heard_pub؛ "
+                         "تبقى مقارنةُ بصمة الصوت والملفّ كما هي) — لتراكب تثبيتاتٍ على مرشّحٍ مسرحيّ مع خرائط الحيّ")
     ap.add_argument("--pin", required=True, help="آية:بدءٌ بالم.ث، مفصولةً بفواصل")
     ap.add_argument("--trim", default="", help="آية:نهايةٌ لما قبل أوّل تثبيت — ⛔ يلزمه --trim-witness-runs (‏#99)")
     ap.add_argument("--last-end", type=int, default=None,
@@ -1143,6 +1168,8 @@ def main():
     ap.add_argument("--reason", required=True)
     ap.add_argument("--yes", action="store_true")
     a = ap.parse_args()
+    if bool(a.run) == bool(a.map_state):
+        raise SystemExit("⛔ يلزم واحدٌ من --run أو --map-state (‏لا كلاهما ولا لا شيء)")
     if a.opener_no_baseline and not a.opener_runs:
         raise SystemExit("⛔ --opener-no-baseline لا يعمل إلا مع --opener-runs")
     if a.witness_fuzzy and not a.witness_run:
@@ -1158,7 +1185,14 @@ def main():
     if not live.startswith(a.sha):
         raise SystemExit(f"⛔ البصمة لا تطابق: الحيّة {live[:16]} والمطلوبة {a.sha}")
     idx = json.loads(gzip.decompress(body).decode("utf-8"))
-    hmap = load_map(a.run, a.surah)
+    if a.map_state:
+        if not re.fullmatch(r"timings/[a-z]+/[A-Za-z0-9_]+\.jz", a.map_state):
+            raise SystemExit(f"⛔ --map-state مفتاحُ فهرسٍ منشورٍ وحده: {a.map_state}")
+        rep_state = json.loads(cl.get_object(Bucket=bucket, Key=heard_gate.state_key(a.map_state))["Body"].read())
+        hmap = map_from_state_report(rep_state, a.surah)
+        a.run = f"state-heard:{rep_state.get('run')}"
+    else:
+        hmap = load_map(a.run, a.surah)
     wit = ref = expected = None
     evidence = {}
     if a.witness_run:
