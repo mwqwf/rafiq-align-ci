@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-22T20:21:05Z",
+ "generatedAt": "2026-12-03T22:05:16Z",
  "readErrors": {},
  "fetchedCount": 180,
  "readComplete": true,
@@ -123,19 +123,23 @@
    }
   },
   "hafs/a_alhazmi": {
-   "entries": 6235,
-   "missingSurahs": [],
-   "reasonCode": "TIMING_UNDER_REPAIR",
-   "transformOp": "declare_gap:2",
+   "entries": 6166,
+   "missingSurahs": [
+    29
+   ],
+   "reasonCode": "OTHER",
+   "transformOp": "drop_surah:29|declare_gap:2",
    "declaredReasons": {
     "unknown": 0,
-    "timing_under_repair": 1
+    "timing_under_repair": 1,
+    "other": 69
    },
-   "declaredCount": 1,
+   "declaredCount": 70,
    "undeclaredCount": 0,
    "engine": "ctc-seg-1",
    "gapSurahs": {
-    "2": 1
+    "2": 1,
+    "29": 69
    }
   },
   "hafs/a_alqrafi": {
@@ -144,7 +148,7 @@
     30
    ],
    "reasonCode": "OTHER",
-   "transformOp": "drop_surah:30",
+   "transformOp": "heard_pin:28",
    "declaredReasons": {
     "unknown": 0,
     "source_truncated": 60
@@ -175,18 +179,36 @@
    }
   },
   "hafs/a_binaoun": {
-   "entries": 6232,
+   "entries": 6230,
    "missingSurahs": [],
    "reasonCode": "TIMING_UNDER_REPAIR",
    "transformOp": "declare_gap:3",
    "declaredReasons": {
-    "timing_under_repair": 4
+    "timing_under_repair": 6
    },
-   "declaredCount": 4,
+   "declaredCount": 6,
    "undeclaredCount": 0,
    "engine": "ctc-seg-1",
    "gapSurahs": {
-    "3": 4
+    "3": 6
+   }
+  },
+  "hafs/abdullahk": {
+   "entries": 6036,
+   "missingSurahs": [
+    3
+   ],
+   "reasonCode": "TIMING_UNDER_REPAIR",
+   "transformOp": "drop_surah:3",
+   "declaredReasons": {
+    "unknown": 0,
+    "timing_under_repair": 200
+   },
+   "declaredCount": 200,
+   "undeclaredCount": 0,
+   "engine": "ctc-seg-1",
+   "gapSurahs": {
+    "3": 200
    }
   },
   "hafs/abkar": {
@@ -211,7 +233,7 @@
    "entries": 6235,
    "missingSurahs": [],
    "reasonCode": "TIMING_UNDER_REPAIR",
-   "transformOp": "declare_gap:22",
+   "transformOp": "heard_pin:40|declare_gap:22",
    "declaredReasons": {
     "timing_under_repair": 1
    },
@@ -223,30 +245,33 @@
    }
   },
   "hafs/asim": {
-   "entries": 5732,
+   "entries": 5550,
    "missingSurahs": [
     8,
     15,
     17,
+    37,
     40,
     46,
     55,
     92
    ],
-   "reasonCode": "OTHER",
-   "transformOp": "drop_surah:8,15,17,40,46,55,92",
+   "reasonCode": "TIMING_UNDER_REPAIR",
+   "transformOp": "drop_surah:8,15,17,37,40,46,55,92",
    "declaredReasons": {
     "no-align": 2,
     "surah-absent": 88,
-    "source_truncated": 504
+    "source_truncated": 504,
+    "timing_under_repair": 182
    },
-   "declaredCount": 594,
+   "declaredCount": 776,
    "undeclaredCount": 0,
    "engine": "ctc-seg-1",
    "gapSurahs": {
     "8": 75,
     "15": 99,
     "17": 111,
+    "37": 182,
     "40": 85,
     "46": 35,
     "55": 78,
@@ -254,18 +279,22 @@
    }
   },
   "hafs/darweez": {
-   "entries": 6235,
-   "missingSurahs": [],
-   "reasonCode": "TIMING_UNDER_REPAIR",
-   "transformOp": "declare_gap:11",
+   "entries": 6160,
+   "missingSurahs": [
+    39
+   ],
+   "reasonCode": "OTHER",
+   "transformOp": "drop_surah:39|declare_gap:11",
    "declaredReasons": {
-    "timing_under_repair": 1
+    "timing_under_repair": 1,
+    "other": 75
    },
-   "declaredCount": 1,
+   "declaredCount": 76,
    "undeclaredCount": 0,
    "engine": "ctc-seg-1",
    "gapSurahs": {
-    "11": 1
+    "11": 1,
+    "39": 75
    }
   },
   "hafs/gulan": {
@@ -307,7 +336,7 @@
     89
    ],
    "reasonCode": "OTHER",
-   "transformOp": "ctc_heardmap_splice:31",
+   "transformOp": "ctc_gapsplit:30",
    "declaredReasons": {
     "unknown": 0,
     "source_truncated": 195
@@ -326,7 +355,7 @@
     1
    ],
    "reasonCode": "OTHER",
-   "transformOp": "drop_surah:1",
+   "transformOp": "heard_pin:3",
    "declaredReasons": {
     "timing_truncated": 100,
     "source_truncated": 7
@@ -379,6 +408,24 @@
     "28": 88
    }
   },
+  "hafs/lahoni": {
+   "entries": 6234,
+   "missingSurahs": [],
+   "reasonCode": "SOURCE_TRUNCATED",
+   "transformOp": "declare_gap:3,7",
+   "declaredReasons": {
+    "no-align": 1,
+    "timing_under_repair": 69,
+    "source_truncated": 2
+   },
+   "declaredCount": 72,
+   "undeclaredCount": 0,
+   "engine": "ctc-seg-1",
+   "gapSurahs": {
+    "3": 1,
+    "7": 1
+   }
+  },
   "hafs/m_alfaqih": {
    "entries": 6235,
    "missingSurahs": [],
@@ -395,24 +442,27 @@
    }
   },
   "hafs/m_qari": {
-   "entries": 6110,
+   "entries": 5982,
    "missingSurahs": [
     13,
     14,
+    16,
     76
    ],
-   "reasonCode": "OTHER",
-   "transformOp": "drop_surah:13,14,76",
+   "reasonCode": "TIMING_UNDER_REPAIR",
+   "transformOp": "drop_surah:13,14,16,76",
    "declaredReasons": {
     "unknown": 0,
-    "source_truncated": 126
+    "source_truncated": 126,
+    "timing_under_repair": 128
    },
-   "declaredCount": 126,
+   "declaredCount": 254,
    "undeclaredCount": 0,
    "engine": "ctc-seg-1",
    "gapSurahs": {
     "13": 43,
     "14": 52,
+    "16": 128,
     "76": 31
    }
   },
@@ -451,6 +501,24 @@
     "46": 1
    }
   },
+  "hafs/mrifai": {
+   "entries": 6184,
+   "missingSurahs": [
+    14
+   ],
+   "reasonCode": "OTHER",
+   "transformOp": "drop_surah:14",
+   "declaredReasons": {
+    "no-align": 1,
+    "other": 52
+   },
+   "declaredCount": 53,
+   "undeclaredCount": 0,
+   "engine": "ctc-seg-1",
+   "gapSurahs": {
+    "14": 52
+   }
+  },
   "hafs/nasser_almajed": {
    "entries": 6071,
    "missingSurahs": [
@@ -473,7 +541,7 @@
    "entries": 6235,
    "missingSurahs": [],
    "reasonCode": "TIMING_UNDER_REPAIR",
-   "transformOp": "heard_pin:12",
+   "transformOp": "restore_gap_declarations|declare_gap:12",
    "declaredReasons": {
     "no-align": 2,
     "timing_under_repair": 1
@@ -504,21 +572,24 @@
    }
   },
   "hafs/qurashi": {
-   "entries": 6127,
+   "entries": 6049,
    "missingSurahs": [
-    10
+    10,
+    22
    ],
    "reasonCode": "OTHER",
-   "transformOp": "drop_surah:10",
+   "transformOp": "drop_surah:10,22",
    "declaredReasons": {
     "no-align": 2,
-    "source_truncated": 109
+    "source_truncated": 109,
+    "other": 78
    },
-   "declaredCount": 111,
+   "declaredCount": 189,
    "undeclaredCount": 0,
    "engine": "ctc-seg-1",
    "gapSurahs": {
-    "10": 109
+    "10": 109,
+    "22": 78
    }
   },
   "hafs/rashad": {
@@ -540,7 +611,7 @@
    "entries": 6233,
    "missingSurahs": [],
    "reasonCode": "TIMING_UNDER_REPAIR",
-   "transformOp": "heard_pin:21",
+   "transformOp": "restore_gap_declarations|declare_gap:21,23,35",
    "declaredReasons": {
     "no-align": 2,
     "timing_under_repair": 278
@@ -555,9 +626,11 @@
    }
   },
   "hafs/saad": {
-   "entries": 5460,
+   "entries": 5289,
    "missingSurahs": [
     12,
+    13,
+    16,
     22,
     28,
     29,
@@ -569,16 +642,20 @@
     53
    ],
    "reasonCode": "OTHER",
-   "transformOp": "drop_surah:12,22,28,29,36,38,39,40,45,53",
+   "transformOp": "drop_surah:12,13,16,22,28,29,36,38,39,40,45,53",
    "declaredReasons": {
     "unknown": 0,
-    "source_truncated": 776
+    "source_truncated": 776,
+    "timing_under_repair": 128,
+    "other": 43
    },
-   "declaredCount": 776,
+   "declaredCount": 947,
    "undeclaredCount": 0,
    "engine": "ctc-seg-1",
    "gapSurahs": {
     "12": 111,
+    "13": 43,
+    "16": 128,
     "22": 78,
     "28": 88,
     "29": 69,
@@ -594,7 +671,7 @@
    "entries": 6235,
    "missingSurahs": [],
    "reasonCode": "TIMING_UNDER_REPAIR",
-   "transformOp": "declare_gap:22",
+   "transformOp": "heard_pin:21|declare_gap:22",
    "declaredReasons": {
     "timing_under_repair": 1
    },
@@ -623,6 +700,23 @@
     "7": 206
    }
   },
+  "hafs/shamrani": {
+   "entries": 6230,
+   "missingSurahs": [],
+   "reasonCode": "TIMING_UNDER_REPAIR",
+   "transformOp": "heard_pin:2|declare_gap:6,79",
+   "declaredReasons": {
+    "unknown": 0,
+    "timing_under_repair": 6
+   },
+   "declaredCount": 6,
+   "undeclaredCount": 0,
+   "engine": "mp3quran-timing-v1",
+   "gapSurahs": {
+    "6": 2,
+    "79": 4
+   }
+  },
   "hafs/trabulsi": {
    "entries": 6125,
    "missingSurahs": [
@@ -645,7 +739,7 @@
    "entries": 6221,
    "missingSurahs": [],
    "reasonCode": "TIMING_UNDER_REPAIR",
-   "transformOp": "heard_pin:80",
+   "transformOp": "restore_gap_declarations|declare_gap:56,80",
    "declaredReasons": {
     "no-align": 123,
     "timing_under_repair": 15
@@ -659,56 +753,53 @@
    }
   },
   "qalun/akri_qalun": {
-   "entries": 6019,
+   "entries": 5696,
    "missingSurahs": [
-    37
+    26,
+    37,
+    56
    ],
    "reasonCode": "OTHER",
-   "transformOp": "declare_gap:4|declare_gap:24",
+   "transformOp": "drop_surah:10,26,37,56|declare_gap:4,24",
    "declaredReasons": {
-    "source_truncated": 216,
-    "timing_under_repair": 1
+    "source_truncated": 443,
+    "timing_under_repair": 1,
+    "other": 96
    },
-   "declaredCount": 217,
+   "declaredCount": 540,
    "undeclaredCount": 0,
    "engine": "align-0.2",
    "gapSurahs": {
     "4": 1,
     "24": 34,
-    "37": 182
-   }
-  },
-  "qalun/janaini_qalun": {
-   "entries": 6116,
-   "missingSurahs": [
-    5
-   ],
-   "reasonCode": "OTHER",
-   "transformOp": "drop_surah:5",
-   "declaredReasons": {
-    "unknown": 0,
-    "source_truncated": 120
-   },
-   "declaredCount": 120,
-   "undeclaredCount": 0,
-   "engine": "ctc-seg-1",
-   "gapSurahs": {
-    "5": 120
+    "26": 227,
+    "37": 182,
+    "56": 96
    }
   },
   "qalun/jelmam_qalun": {
-   "entries": 6235,
-   "missingSurahs": [],
-   "reasonCode": "TIMING_UNDER_REPAIR",
-   "transformOp": "declare_gap:2",
+   "entries": 5875,
+   "missingSurahs": [
+    10,
+    27,
+    29,
+    43
+   ],
+   "reasonCode": "OTHER",
+   "transformOp": "drop_surah:10,27,29,43|declare_gap:2",
    "declaredReasons": {
-    "timing_under_repair": 1
+    "timing_under_repair": 292,
+    "other": 69
    },
-   "declaredCount": 1,
+   "declaredCount": 361,
    "undeclaredCount": 0,
    "engine": "ctc-seg-1",
    "gapSurahs": {
-    "2": 1
+    "2": 1,
+    "10": 109,
+    "27": 93,
+    "29": 69,
+    "43": 89
    }
   },
   "qalun/maroush_qalun": {
@@ -848,6 +939,24 @@
     "15": 2
    }
   },
+  "qalun/shaykhna_qalun": {
+   "entries": 6167,
+   "missingSurahs": [
+    29
+   ],
+   "reasonCode": "SOURCE_TRUNCATED",
+   "transformOp": "drop_surah:29",
+   "declaredReasons": {
+    "no-align": 2,
+    "source_truncated": 69
+   },
+   "declaredCount": 71,
+   "undeclaredCount": 0,
+   "engine": "align-0.2",
+   "gapSurahs": {
+    "29": 69
+   }
+  },
   "qalun/suhaim_qalun": {
    "entries": 6235,
    "missingSurahs": [],
@@ -869,7 +978,7 @@
     13
    ],
    "reasonCode": "TIMING_UNDER_REPAIR",
-   "transformOp": "drop_surah:13|declare_gap:23",
+   "transformOp": "heard_pin:37|declare_gap:23",
    "declaredReasons": {
     "no-align": 2,
     "timing_under_repair": 1,
@@ -902,20 +1011,28 @@
    }
   },
   "warsh/harraz_warsh": {
-   "entries": 6232,
-   "missingSurahs": [],
-   "reasonCode": "TIMING_UNDER_REPAIR",
-   "transformOp": "heard_pin:45",
+   "entries": 6038,
+   "missingSurahs": [
+    20,
+    46,
+    59
+   ],
+   "reasonCode": "OTHER",
+   "transformOp": "restore_gap_declarations|drop_surah:20,46,59|declare_gap:40,45",
    "declaredReasons": {
     "unknown": 0,
-    "timing_under_repair": 190
+    "timing_under_repair": 325,
+    "other": 59
    },
-   "declaredCount": 190,
+   "declaredCount": 384,
    "undeclaredCount": 0,
    "engine": "ctc-seg-1",
    "gapSurahs": {
+    "20": 135,
     "40": 1,
-    "45": 3
+    "45": 3,
+    "46": 35,
+    "59": 24
    }
   },
   "warsh/laghdaf_shinqiti": {
@@ -942,7 +1059,7 @@
    "entries": 6230,
    "missingSurahs": [],
    "reasonCode": "TIMING_UNDER_REPAIR",
-   "transformOp": "ctc_gapsplit:5",
+   "transformOp": "restore_gap_declarations|declare_gap:5,54",
    "declaredReasons": {
     "unknown": 0,
     "source_truncated": 2,
@@ -960,7 +1077,7 @@
    "entries": 6235,
    "missingSurahs": [],
    "reasonCode": "TIMING_UNDER_REPAIR",
-   "transformOp": "declare_gap:37",
+   "transformOp": "ctc_heardmap_splice:7|declare_gap:37",
    "declaredReasons": {
     "no-align": 4,
     "timing_under_repair": 1
