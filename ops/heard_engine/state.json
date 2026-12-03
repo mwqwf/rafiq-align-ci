@@ -1255,16 +1255,27 @@
    "events": [
     "2026-12-03T23:03:59Z س42: ثُبّتت 7 آيةً → fakhfakh_qalun.c5b2ab52.jz",
     "2026-12-03T23:04:01Z س69: ثُبّتت 11 آيةً → fakhfakh_qalun.876a6120.jz",
-    "2026-12-03T23:06:30Z الفحص البنيويّ سليم"
+    "2026-12-03T23:06:30Z الفحص البنيويّ سليم",
+    "2026-12-03T23:23:34Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     42,
     69
    ],
+   "gatesAt": "2026-12-03T23:23:34Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/qalun/fakhfakh_qalun.jz",
    "liveSha8": "0ad46f20",
    "pendingFailed": 0,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "42": "pinned",
     "69": "pinned"
@@ -1274,15 +1285,35 @@
     69
    ],
    "totalDev": 18,
-   "updatedAt": "2026-12-03T23:06:30Z",
+   "updatedAt": "2026-12-03T23:23:34Z",
    "worstMs": 101640
   },
   "timings/qalun/husary_qalun.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/qalun/husary_qalun.90261561.jz",
+   "candAt": "2026-12-03T23:23:43Z",
+   "candSha8": "90261561",
+   "events": [
+    "2026-12-03T23:23:39Z س2: ثُبّتت 48 آيةً → husary_qalun.98e8ed2c.jz",
+    "2026-12-03T23:23:40Z س18: ثُبّتت 1 آيةً → husary_qalun.5b1d68d6.jz",
+    "2026-12-03T23:23:41Z س20: بقيت كالحيّ — ⛔ 20:7: حدودٌ غيرُ صاعدة (293480→80453، والسابقة تنتهي 290840)",
+    "2026-12-03T23:23:43Z س39: ثُبّتت 21 آيةً → husary_qalun.90261561.jz"
+   ],
+   "fixedSurahs": [
+    2,
+    18,
+    39
+   ],
    "key": "timings/qalun/husary_qalun.jz",
    "liveSha8": "d05fc017",
-   "stage": "queued",
+   "pendingFailed": 1,
+   "stage": "struct",
+   "surahResults": {
+    "18": "pinned",
+    "2": "pinned",
+    "20": "failed: ⛔ 20:7: حدودٌ غيرُ صاعدة (293480→80453، والسابقة تنتهي 290840)",
+    "39": "pinned"
+   },
    "surahs": [
     2,
     18,
@@ -1290,6 +1321,7 @@
     39
    ],
    "totalDev": 82,
+   "updatedAt": "2026-12-03T23:23:43Z",
    "worstMs": 226434
   },
   "timings/qalun/huthaify_qalun.jz": {
