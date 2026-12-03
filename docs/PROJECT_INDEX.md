@@ -7,16 +7,16 @@
 | المجلد | الملفات |
 |---|---|
 | `"ops/` | 2 |
-| `.agents/` | 17 |
-| `.github/` | 107 |
+| `.agents/` | 18 |
+| `.github/` | 108 |
 | `core/` | 17 |
 | `docs/` | 209 |
 | `jobs/` | 7 |
-| `ops/` | 89871 |
+| `ops/` | 90088 |
 | `results/` | 146 |
-| `tools/` | 5452 |
+| `tools/` | 5461 |
 
-## سير العمل (104)
+## سير العمل (105)
 | الملف | الاسم | المحفّزات | الجدول (cron UTC) | المشغّل |
 |---|---|---|---|---|
 | `agent-job.yml` | agent-job | push, workflow_dispatch, issues | — | ubuntu |
@@ -64,6 +64,7 @@
 | `heard_anchor_provenance_probe.yml` | rafiq-heard-anchor-provenance-probe | workflow_dispatch | — | ubuntu |
 | `heard_batch.yml` | rafiq-heard-batch | workflow_dispatch | — | ubuntu |
 | `heard_dual_shadow.yml` | rafiq-heard-dual-shadow | push, workflow_dispatch | — | ubuntu |
+| `heard_engine.yml` | rafiq-heard-engine | schedule, workflow_dispatch | 17,47 * * * * | ubuntu |
 | `heard_gate.yml` | rafiq-heard-gate | workflow_dispatch | — | ubuntu |
 | `heard_pub.yml` | rafiq-heard-pub | workflow_dispatch | — | ubuntu |
 | `independent_window_pilot.yml` | rafiq-independent-window-pilot | workflow_dispatch | — | ubuntu |
