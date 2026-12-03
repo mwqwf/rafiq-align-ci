@@ -24,14 +24,14 @@ metadata:
 5. لا بند بانتظار المالك: ما لا يملكه إلا حسابه يُدوَّن في `docs/OWNER_ONLY.md` ويُلتفّ عليه؛ لا رسالة للمالك تطلب إذناً. إذن الجلسة المشرفة = إذنه (مع تسمية كل أثر لا رجعة فيه).
 
 ## مكان الحقيقة (`mwqwf/QuranRafiq/docs/`)
-`PROJECT_STATE.md` (يُقرأ أولاً) · `NEXT_ACTION.md` (الأهمّ الآن + DoD + «يحتاج المالك») · `ROADMAP.md` · `CHANGELOG.md` · `DECISIONS.md` (ADR) · `FEATURE_REGISTRY.md` · `DATA_LICENSE_REGISTRY.md` (**لا أصل في الإنتاج قبل صفّ هنا**) · `RISKS.md` · `BENCHMARKS.md` (لا قرار AI بالانطباع) · `ARCHITECTURE.md`. الأمر اليوميّ في `NEXT_ACTION.md` و`PLAN_TODAY_<التاريخ>.md`. آخر قرار موثّق يغلب أي محادثة أو ذاكرة.
+**`NOW.md` (القراءة الإلزامية الوحيدة، ≤ 4 ك.ب: المرحلة، البند ومعياره DoD، الثوابت، يحتاج المالك)** · أرشيف بـ`rg` فقط لا قراءة كاملة: `PROJECT_STATE.md` (87 ك.ب) · `NEXT_ACTION.md` (100 ك.ب) · `ROADMAP.md` · `CHANGELOG.md` · `DECISIONS.md` (ADR) · `FEATURE_REGISTRY.md` · `DATA_LICENSE_REGISTRY.md` (**لا أصل في الإنتاج قبل صفّ هنا**) · `RISKS.md` · `BENCHMARKS.md` (لا قرار AI بالانطباع) · `ARCHITECTURE.md`. الأمر اليوميّ في `NOW.md` (و`PLAN_TODAY_<التاريخ>.md` إن وُجد). آخر قرار موثّق يغلب أي محادثة أو ذاكرة.
 - البنية والخوادم والأسرار (أسماء): اقرأ أحدث `docs/ops/OPS_*.md` قبل أي عمل بنية؛ التسليم النافذ أحدث `HANDOFF_*`؛ `SOLDIER_PROMPTS_*` عند تكليف جنديّ.
 - الواجهة: `docs/design/BINDING_SUMMARY.md` ملزم قبل أي عمل واجهة (الدراسة `APP_DESIGN_VISION.md`).
 - كود يُعاد استعماله: مصحف/مشغّل/محرّك حزم منبر في `mwqwf/minbar-adkshk`.
 
 ## بروتوكول الجلسة
-1. LOAD: `PROJECT_STATE` ثم `NEXT_ACTION` (والمتخصّص فقط). 2. ORIENT: المرحلة والبوابة من `ROADMAP`. 3. VERIFY: لا تعارض مع `DECISIONS`/`FEATURE_REGISTRY` (إن تعارض فاعرض القرار وسببه أولاً). 4. WORK: أي بيانات جديدة تمرّ بـ`DATA_LICENSE_REGISTRY`. 5. TEST: سلامة النصّ القرآنيّ إلزامية عند مسّ بياناته. 6. DOCUMENT: `PROJECT_STATE` + `NEXT_ACTION` + `CHANGELOG` قبل نهاية الجلسة. 7. HANDOFF بلا سؤال واحد ثم commit.
-- **«واصل»** = عمل بلا توقف حتى إتمام الخطة؛ لا توقف إلا بأمر صريح أو عائق مستحيل بعد استنفاد الطرق (قواعد «ليس عذراً» في `mwqwf-workflow`). التقرير ليس نقطة توقف. الهاتف: المحاكي فقط.
+1. LOAD: `NOW.md` (والمتخصّص للبند فقط). 2. ORIENT: قسم المرحلة من `ROADMAP` بـ`rg`. 3. VERIFY: `rg` في `DECISIONS`/`FEATURE_REGISTRY` عن موضوع البند (إن تعارض فاعرض القرار وسببه أولاً). 4. WORK: أي بيانات جديدة تمرّ بـ`DATA_LICENSE_REGISTRY`. 5. TEST: سلامة النصّ القرآنيّ إلزامية عند مسّ بياناته. 6. DOCUMENT: `NOW.md` (يُستبدل القديم) + سطر مؤرّخ في `PROJECT_STATE` + `CHANGELOG` عند الشحن، قبل نهاية الجلسة. 7. HANDOFF بلا سؤال واحد ثم commit.
+- **«واصل»** = أتمّ البند الحالي من `NOW.md` بدليله ثم البند التالي، بنداً بنداً حتى إتمام الخطة. فشلٌ واحد ⇒ ثلاث محاولات مسمّاة ثم سجّل العائق بدليله وامضِ إلى بند واحد تالٍ — لا تيارات متوازية ولا مراقبات ساعية بالنموذج (المراقبة سكربت cron يُنبّه، مثل `/home/box/bin/kaggle-watch.sh`). التقرير ليس نقطة توقف. الهاتف: المحاكي فقط.
 
 ## قبول ميزة جديدة
 «ماذا لو أضفنا X؟» ليست قراراً: الهوية؟ القيمة؟ التبعيات؟ Solo؟ التكلفة والحجم؟ أثرها على المبادئ؟ بديل أبسط؟ ⇒ **ACCEPT NOW / PREPARE ONLY / DEFER / REJECT** في `FEATURE_REGISTRY` و`DECISIONS` قبل أي كود. الحالات IDEA→…→RELEASED؛ لا «مدعوم» إلا RELEASED.
@@ -41,7 +41,7 @@ metadata:
 - Actions: QuranRafiq خاصّ ⇒ `[self-hosted, mushafak-box]` أو ضرورة مسمّاة؛ `mushafak-ci` العامّ مقفل بحارس نطاق (لا وثائق/مهارات فيه).
 
 ## محاذاة التلاوات (`rafiq-align-ci` العامّ)
-الغاية: كل آية عند كل قارئ منشور بتوقيت صحيح، بلا حاسوب المالك. التكليف الكامل `rafiq-align-ci/docs/agents/RULES.md`، والحالة `ops/out/state.json`.
+الغاية: كل آية عند كل قارئ منشور بتوقيت صحيح، بلا حاسوب المالك. التكليف الكامل `rafiq-align-ci/docs/agents/REPO_RULES.md`، والحالة `ops/out/state.json`.
 - ⛔ **لا تحريف بأي وجه:** فهرس يُقرئ آية بصوت سورة أخرى لا يُنشر ولو رفع العدّ؛ النقص المعلَن خير من صوت خاطئ.
 - ⛔ عتبة العطب الجسيم **5% لا تُخفَّض** ولا يُعطَّل حارس؛ الحدّيّ يُحسم بعيّنة أكبر (ملوح إضافية).
 - ⛔ لا نجاح قبل قراءة الأثر من **الدلو** (`timings/`، `state/`)؛ `conclusion=failure` في Actions ليس حكماً.
