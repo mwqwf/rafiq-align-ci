@@ -163,9 +163,18 @@ def main():
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(res, ensure_ascii=False), encoding="utf-8")
     print(f"■ shard {a.shard}: {len(rows)} (قارئ،سورة) · موسومة {len(flagged)} · أخطاء {len(errs)}")
+    def _line(r):
+        return (f"  {r['riwaya']}/{r['reciter']} س{r['surah']}: {','.join(r['flags'])} · فرق {r['magnitudeSec']}ث · "
+                f"ملفّ {r.get('fileSec')}ث · آخر endMs {r['lastEndSec']}ث · LM {r.get('lastModified')}")
     for r in flagged[:60]:
-        print(f"  {r['riwaya']}/{r['reciter']} س{r['surah']}: {','.join(r['flags'])} · فرق {r['magnitudeSec']}ث · "
-              f"ملفّ {r.get('fileSec')}ث · آخر endMs {r['lastEndSec']}ث · LM {r.get('lastModified')}", flush=True)
+        print(_line(r), flush=True)
+    # ⭐ 2026-12-03: كلُّ «توقيتٍ بعد نهاية الملفّ» يُطبع ولو جاوز الستّين — فهو أخطرُ العلامات (‏صوتٌ يدّعيه
+    #    الفهرسُ وليس في الملفّ) وجوابُ القناة نصٌّ لا أثرُ تشغيلة. لا يغيّر المخرَجَ JSON ولا حكماً.
+    rest = [r for r in flagged[60:] if "endBeyondFile" in r["flags"]]
+    if rest:
+        print(f"■ بقيّةُ endBeyondFile ({len(rest)}):")
+        for r in rest:
+            print(_line(r), flush=True)
 
 
 if __name__ == "__main__":
