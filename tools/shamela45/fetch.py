@@ -40,6 +40,9 @@ def page_text(h):
     m = re.search(r'<div class="nass[^"]*"[^>]*>(.*?)</div>\s*(?:<div class="(?:betaka|hamesh)|<footer|<div class="nav)', h, re.S) or re.search(r'<div class="nass[^"]*"[^>]*>(.*)', h, re.S)
     if not m: return None
     t = re.sub(r"<br\s*/?>", "\n", m.group(1)); t = re.sub(r"</p>", "\n", t); t = html.unescape(re.sub(r"<[^>]+>", "", t))
+    # تذييلُ الصفحة (أزرار التنقّل والبحث) ليس من المتن: يُقطع عند أوّل علامةٍ منه
+    for cut in ("تحميل الصفحة التالية", "تحميل الصفحة السابقة"):
+        t = t.split(cut)[0]
     return "\n".join(x.strip() for x in t.splitlines() if x.strip())
 
 def title(h):
