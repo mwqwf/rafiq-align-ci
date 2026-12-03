@@ -154,6 +154,13 @@ class Stages(unittest.TestCase):
         E.promoting(ops2, it2)
         self.assertEqual(it2["stage"], "failed")
 
+    def test_promotion_deferred_while_another_promoter_runs(self):
+        ops, it = Fake(), item("promoting")
+        ops.run_list = {"restore.yml": [{"id": 9, "status": "in_progress", "conclusion": None, "title": "r", "at": ago(10)}]}
+        E.promoting(ops, it)
+        self.assertEqual(it["stage"], "promoting")
+        self.assertEqual(ops.calls, [])
+
     def test_promoting_changed_live_requeues(self):
         ops, it = Fake(), item("promoting")
         ops.tool_out["tools/ci_fleet/promote_atomic.py"] = (3, "⛔ الأصلُ تبدّل — لا رفعَ ولا ترقية")
@@ -182,6 +189,15 @@ class Tick(unittest.TestCase):
         E.pin_item = lambda o, it: started.append(it["key"])
         E.tick(ops, st)
         self.assertEqual(started, ["timings/hafs/r0.jz"])
+
+    def test_riwaya_filter_keeps_other_riwayat_out(self):
+        st, ops, started = self.mk(2), Fake(), []
+        st["riwayat"] = ["hafs"]
+        st["items"]["timings/qalun/q.jz"] = item("queued", key="timings/qalun/q.jz", worstMs=10 ** 9)
+        E.pin_item = lambda o, it: started.append(it["key"])
+        E.tick(ops, st)
+        self.assertNotIn("timings/qalun/q.jz", started)
+        self.assertEqual(len(started), 2)
 
     def test_fleet_guard_starts_nothing(self):
         st, ops, started = self.mk(2), Fake(fleet=25), []
