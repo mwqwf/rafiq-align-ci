@@ -1,0 +1,82 @@
+name: rafiq-heard-engine
+
+run-name: "heard-engine ${{ inputs.action || 'tick' }} ${{ inputs.only }}"
+
+# 🛠️ **محرّكُ إصلاح انحراف السماع في المنشور** (‏`tools/ci_fleet/heard_engine.py` · 2026-12-03).
+#    كلُّ نبضةٍ تتقدّم بكلّ فهرسٍ في الطابور خطوةً واحدة (‏تثبيتٌ ⇒ بنية ⇒ بوّابات ⇒ ترقيةٌ ذرّيّة ⇒ قياسٌ جديد) ثمّ تخرج؛
+#    والحالةُ في `ops/heard_engine/state.json` فيُستأنف بعد أيّ انقطاع. لا يُطلق والأسطولُ ≥ 20 تشغيلة.
+# ⚖️ لا يمسّ حارساً ولا عتبةً: القرارُ لـ`promote.py` و`pin_heard.py` بحُرّاسهما كما هي.
+# 💰 مستودعٌ عامّ + ubuntu-latest القياسيّ؛ ذاكرةُ أحكام الصوت كما في agent_cmd (‏توفيرُ دقائق لا إنفاقٌ جديد).
+on:
+  workflow_dispatch:
+    inputs:
+      action: {description: "tick | plan | status | unhalt", default: "tick"}
+      only: {description: "مفتاحُ فهرسٍ منشورٍ واحدٍ يُقتصر عليه (فارغ = نطاقُ الحالة)", default: ""}
+  schedule:
+    - cron: "17,47 * * * *"
+
+permissions:
+  actions: write
+  contents: write
+
+concurrency:
+  group: rafiq-heard-engine
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    if: ${{ github.repository == 'mwqwf/rafiq-align-ci' && github.event.repository.private == false }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: python -m pip install --quiet boto3==1.43.123
+      - name: ذاكرةُ أحكامِ الصوت
+        uses: actions/cache/restore@v4
+        with:
+          path: tools/index_qa/work/verdict_cache
+          key: verdict-cache-${{ github.run_id }}
+          restore-keys: |
+            verdict-cache-
+      - name: الاعتماد
+        env:
+          R2_CREDENTIALS_JSON: ${{ secrets.R2_CREDENTIALS_JSON }}
+        run: |
+          mkdir -p secure
+          printf '%s' "$R2_CREDENTIALS_JSON" > secure/r2_credentials.json
+      - name: اختباراتُ المحرّك أوّلاً
+        run: python -m unittest tools/ci_fleet/test_heard_engine.py tools/index_qa/test_pin_heard_state_map.py
+      - name: نبضةُ المحرّك
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACTION: ${{ inputs.action || 'tick' }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          set -o pipefail
+          python tools/ci_fleet/heard_engine.py "$ACTION" "$ONLY" 2>&1 | python tools/ci_fleet/agent_cmd.py --redact-stdin | tee engine.log
+      - name: ادفع الحالة
+        if: always()
+        run: |
+          git config user.name  "rafiq-heard-engine"
+          git config user.email "actions@github.com"
+          if [ -f .git/MERGE_HEAD ]; then git merge --abort || true; fi
+          mkdir -p ops/out/heard_engine
+          [ -f engine.log ] && cp engine.log "ops/out/heard_engine/$(date -u +%Y%m%d_%H%M)_${{ github.run_id }}.txt" || true
+          git add ops/heard_engine ops/out/heard_engine 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "ops: حالةُ محرّك إصلاح السماع" -- ops/heard_engine ops/out/heard_engine
+            ok=0
+            for i in 1 2 3 4 5 6 7 8; do
+              git fetch origin main --quiet || true
+              if ! git merge -X ours --no-edit origin/main; then
+                git merge --abort || true
+              elif git push origin HEAD:main; then
+                ok=1; break
+              fi
+              sleep $(( i * 3 + RANDOM % 5 ))
+            done
+            [ "$ok" = 1 ] || { echo "⚠️ فشل دفعُ الحالة"; exit 1; }
+          fi

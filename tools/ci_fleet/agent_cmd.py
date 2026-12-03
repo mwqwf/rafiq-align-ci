@@ -109,7 +109,9 @@ ALLOWED_WF = {"silence_probe.yml", "heard_anchor_provenance_probe.yml", "free-no
               "tasmi-llr-judge.yml",
               # 🔎 **أُضيف 2026-11-07:** شاهدُ Whisper float32 لنوافذ آياتٍ — شاهدٌ إضافيٌّ لـ`pin_heard --witness-run`.
               #    قارئٌ محضٌ (‏`contents: read`) بلا سرٍّ ولا دلو؛ مخرَجُه JSON واحدٌ يُقرأ كخريطة السماع.
-              "whisper_witness.yml"}
+              "whisper_witness.yml",
+              # 🛠️ 2026-12-03: محرّكُ إصلاح انحراف السماع (‏نبضةٌ واحدةٌ بحُرّاس pin_heard/promote كما هي؛ يكتب ops/heard_engine وحدَه).
+              "heard_engine.yml"}
 # ⛔ والأدواتُ المسموحةُ كلُّها **قارئةٌ أو محكومةٌ بحُرّاسها** — لا صدفةَ فيها.
 # ⛔ و`certify_catalog.py` منها (‏أُضيف 2026-09-13 ‏19:0xZ بقياس): الكتالوجُ
 #    `catalog/reciters.json` هو ما **يقرؤه التطبيق**، وحقلاه `ayahCoverage`
