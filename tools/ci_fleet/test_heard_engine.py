@@ -199,6 +199,15 @@ class Tick(unittest.TestCase):
         self.assertNotIn("timings/qalun/q.jz", started)
         self.assertEqual(len(started), 2)
 
+    def test_explicit_only_bypasses_riwaya_filter(self):
+        # تقسيمُ القائد: الخيطُ الآخرُ يُشغّل مفاتيحَ غير حفص بـ`tick <مفتاح>` صريحاً، والنبضةُ المجدولةُ تبقى حفصاً.
+        st, ops, started = self.mk(2), Fake(), []
+        st["riwayat"] = ["hafs"]
+        st["items"]["timings/qalun/q.jz"] = item("queued", key="timings/qalun/q.jz", worstMs=10 ** 9)
+        E.pin_item = lambda o, it: started.append(it["key"])
+        E.tick(ops, st, "timings/qalun/q.jz")
+        self.assertEqual(started, ["timings/qalun/q.jz"])
+
     def test_fleet_guard_starts_nothing(self):
         st, ops, started = self.mk(2), Fake(fleet=25), []
         E.pin_item = lambda o, it: started.append(it["key"])

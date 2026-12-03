@@ -503,7 +503,7 @@ def tick(ops, st, only=None):
         return st
     n_active = sum(1 for i in items.values() if i["stage"] not in ("queued", "done", "failed"))
     scope = st.get("scope")           # قائمةُ مفاتيح مأذونة (‏تجريبٌ محكوم) أو None = الطابورُ كلُّه
-    queue = sorted((i for i in items.values() if i["stage"] == "queued" and (i["key"] == only if only else (not scope or i["key"] in scope)) and riwaya_ok(st, i["key"])),
+    queue = sorted((i for i in items.values() if i["stage"] == "queued" and (i["key"] == only if only else ((not scope or i["key"] in scope) and riwaya_ok(st, i["key"])))),
                    key=lambda i: (-i["worstMs"], -i["totalDev"]))
     if queue and n_active < MAX_ACTIVE and ops.fleet_count() < FLEET_MAX:
         for it in queue[:MAX_ACTIVE - n_active]:
