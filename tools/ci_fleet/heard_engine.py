@@ -69,15 +69,17 @@ def epoch(iso):
 
 # ───────────────────────────── الحالة ─────────────────────────────
 def new_state():
-    return {"version": 1, "paused": False, "halted": None, "scope": None, "plannedAt": None, "failStreak": 0,
+    return {"version": 1, "paused": False, "halted": None, "scope": None, "riwayat": ["hafs"], "plannedAt": None, "failStreak": 0,
             "stats": {"fixedSurahs": 0, "failedSurahs": 0, "promotedIndexes": 0}, "items": {}}
 
 
 def load_state(path=STATE_PATH):
     try:
-        return json.loads(Path(path).read_text(encoding="utf-8"))
+        st = json.loads(Path(path).read_text(encoding="utf-8"))
     except FileNotFoundError:
         return new_state()
+    st.setdefault("riwayat", ["hafs"])
+    return st
 
 
 def save_state(st, path=STATE_PATH):
@@ -176,10 +178,18 @@ def scan_live(ops):
     return plans
 
 
+def riwaya_ok(st, key):
+    """نطاقُ الروايات (‏`riwayat` في الحالة؛ تقسيمُ القائد 2026-12-04: هذا الخيطُ حفصٌ وحدَه). None = الكلّ."""
+    allow = st.get("riwayat")
+    return not allow or key.split("/")[1] in allow
+
+
 def merge_plan(st, plans):
     """يدمج المسحَ في الحالة: الجديدُ يُضاف، والمنتهي (‏لم يعد منحرفاً) يُوسَم، والفاشلُ لا يُعاد ما لم يتبدّل الحيّ."""
     seen = set()
     for p in plans:
+        if not riwaya_ok(st, p["key"]):
+            continue
         seen.add(p["key"])
         it = st["items"].get(p["key"])
         if it is None:
@@ -379,7 +389,19 @@ def promote_check(ops, it):
         log(it, f"لم يمرّ بعدُ ({it['checks']}/8): {tail.splitlines()[-1][:160] if tail else ''}")
 
 
+PROMOTERS = ("agent_cmd.yml", "restore.yml", "keepalive.yml")
+
+
+def promotion_busy(ops):
+    """هل في الأسطول سيرٌ قد يُرقّي الآن؟ (‏قناةُ الأوامر · حلقةُ الاسترجاع · النبّاض) — لا ترقيةَ متزامنة (‏أمر القائد 2026-12-04)."""
+    return [wf for wf in PROMOTERS if any(r["status"] == "in_progress" for r in ops.runs(wf))]
+
+
 def promoting(ops, it):
+    busy = promotion_busy(ops)
+    if busy:
+        log(it, f"تُؤجَّل الترقية: في الأسطول سيرٌ جارٍ قد يُرقّي {busy}")
+        return
     reason = (f"انحرافُ السماع في المنشور: تثبيتُ بدء الآيات المنحرفة في السور {it.get('fixedSurahs')} على مراسيها المقيسة "
               f"(محرّك heard_engine) بعد اجتياز البنية والمطالع والملوح الأربعة والإحصاء الشامل وبوّابة السماع.")
     rc, out = ops.tool("tools/ci_fleet/promote_atomic.py", it["cand"], it["liveSha8"], reason, timeout=3400)
@@ -481,7 +503,7 @@ def tick(ops, st, only=None):
         return st
     n_active = sum(1 for i in items.values() if i["stage"] not in ("queued", "done", "failed"))
     scope = st.get("scope")           # قائمةُ مفاتيح مأذونة (‏تجريبٌ محكوم) أو None = الطابورُ كلُّه
-    queue = sorted((i for i in items.values() if i["stage"] == "queued" and (i["key"] == only if only else (not scope or i["key"] in scope))),
+    queue = sorted((i for i in items.values() if i["stage"] == "queued" and (i["key"] == only if only else (not scope or i["key"] in scope)) and riwaya_ok(st, i["key"])),
                    key=lambda i: (-i["worstMs"], -i["totalDev"]))
     if queue and n_active < MAX_ACTIVE and ops.fleet_count() < FLEET_MAX:
         for it in queue[:MAX_ACTIVE - n_active]:
@@ -508,6 +530,12 @@ def main(argv=None):
         if only and only not in st["items"]:
             merge_plan(st, scan_live(ops))
         st = tick(ops, st, only)
+    elif cmd == "scope":          # scope none | scope key1,key2  (‏وَ riwayat:hafs,qalun)
+        arg = argv[1] if len(argv) > 1 else "none"
+        if arg.startswith("riwayat:"):
+            st["riwayat"] = [x for x in arg[8:].split(",") if x] or None
+        else:
+            st["scope"] = None if arg == "none" else [x for x in arg.split(",") if x]
     elif cmd == "unhalt":
         st["halted"] = None
         st["failStreak"] = 0
