@@ -1,0 +1,26 @@
+# معين 6.101 — تجميدُ صفحاتٍ من الشاملة لمصادر السيرة والأنبياء والعقيدة (مستودعٌ عامّ، عدّادٌ قياسيّ مجّاني، دقائقُ معدودة).
+# يُطلَق بدفع تعديلٍ على ops/shamela45/request.json في فرعٍ claude/** ويودع الناتج في ops/shamela45/out.
+name: shamela45
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["ops/shamela45/request.json"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python3 tools/shamela45/fetch.py
+      - name: إيداع الناتج
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add ops/shamela45/out
+          git diff --cached --quiet && { echo "لا جديد"; exit 0; }
+          git commit -m "ops: ناتج shamela45 [skip ci]"
+          for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
