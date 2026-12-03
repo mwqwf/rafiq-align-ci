@@ -1252,11 +1252,14 @@
    "cand": "timings-staging/qalun/fakhfakh_qalun.876a6120.jz",
    "candAt": "2026-12-03T23:04:01Z",
    "candSha8": "876a6120",
+   "checks": 0,
    "events": [
     "2026-12-03T23:03:59Z س42: ثُبّتت 7 آيةً → fakhfakh_qalun.c5b2ab52.jz",
     "2026-12-03T23:04:01Z س69: ثُبّتت 11 آيةً → fakhfakh_qalun.876a6120.jz",
     "2026-12-03T23:06:30Z الفحص البنيويّ سليم",
-    "2026-12-03T23:23:34Z أُطلقت 7 تشغيلات بوّابات"
+    "2026-12-03T23:23:34Z أُطلقت 7 تشغيلات بوّابات",
+    "2026-12-03T23:35:20Z اكتملت البوّابات",
+    "2026-12-03T23:37:13Z الحكمُ: جاهزٌ للترقية"
    ],
    "fixedSurahs": [
     42,
@@ -1275,7 +1278,7 @@
    "key": "timings/qalun/fakhfakh_qalun.jz",
    "liveSha8": "0ad46f20",
    "pendingFailed": 0,
-   "stage": "gating",
+   "stage": "promoting",
    "surahResults": {
     "42": "pinned",
     "69": "pinned"
@@ -1285,7 +1288,7 @@
     69
    ],
    "totalDev": 18,
-   "updatedAt": "2026-12-03T23:23:34Z",
+   "updatedAt": "2026-12-03T23:37:13Z",
    "worstMs": 101640
   },
   "timings/qalun/husary_qalun.jz": {
@@ -1298,17 +1301,28 @@
     "2026-12-03T23:23:40Z س18: ثُبّتت 1 آيةً → husary_qalun.5b1d68d6.jz",
     "2026-12-03T23:23:41Z س20: بقيت كالحيّ — ⛔ 20:7: حدودٌ غيرُ صاعدة (293480→80453، والسابقة تنتهي 290840)",
     "2026-12-03T23:23:43Z س39: ثُبّتت 21 آيةً → husary_qalun.90261561.jz",
-    "2026-12-03T23:24:29Z الفحص البنيويّ سليم"
+    "2026-12-03T23:24:29Z الفحص البنيويّ سليم",
+    "2026-12-03T23:35:33Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     2,
     18,
     39
    ],
+   "gatesAt": "2026-12-03T23:35:33Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/qalun/husary_qalun.jz",
    "liveSha8": "d05fc017",
    "pendingFailed": 1,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "18": "pinned",
     "2": "pinned",
@@ -1322,7 +1336,7 @@
     39
    ],
    "totalDev": 82,
-   "updatedAt": "2026-12-03T23:24:29Z",
+   "updatedAt": "2026-12-03T23:35:33Z",
    "worstMs": 226434
   },
   "timings/qalun/huthaify_qalun.jz": {
@@ -1338,11 +1352,48 @@
    "worstMs": 10287
   },
   "timings/qalun/janaini_qalun.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/qalun/janaini_qalun.90fa011a.jz",
+   "candAt": "2026-12-03T23:35:52Z",
+   "candSha8": "90fa011a",
+   "events": [
+    "2026-12-03T23:35:36Z س4: ثُبّتت 2 آيةً → janaini_qalun.b9632876.jz",
+    "2026-12-03T23:35:38Z س25: ثُبّتت 3 آيةً → janaini_qalun.33573cab.jz",
+    "2026-12-03T23:35:40Z س31: ثُبّتت 3 آيةً → janaini_qalun.a5fade88.jz",
+    "2026-12-03T23:35:42Z س38: ثُبّتت 6 آيةً → janaini_qalun.509e9de3.jz",
+    "2026-12-03T23:35:44Z س49: ثُبّتت 5 آيةً → janaini_qalun.fff412a1.jz",
+    "2026-12-03T23:35:46Z س51: ثُبّتت 14 آيةً → janaini_qalun.02d778a2.jz",
+    "2026-12-03T23:35:48Z س53: ثُبّتت 7 آيةً → janaini_qalun.81ca7011.jz",
+    "2026-12-03T23:35:50Z س70: ثُبّتت 6 آيةً → janaini_qalun.f519e657.jz",
+    "2026-12-03T23:35:52Z س83: ثُبّتت 5 آيةً → janaini_qalun.90fa011a.jz",
+    "2026-12-03T23:37:20Z الفحص البنيويّ سليم"
+   ],
+   "fixedSurahs": [
+    4,
+    25,
+    31,
+    38,
+    49,
+    51,
+    53,
+    70,
+    83
+   ],
    "key": "timings/qalun/janaini_qalun.jz",
    "liveSha8": "366aa579",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "gate_launch",
+   "surahResults": {
+    "25": "pinned",
+    "31": "pinned",
+    "38": "pinned",
+    "4": "pinned",
+    "49": "pinned",
+    "51": "pinned",
+    "53": "pinned",
+    "70": "pinned",
+    "83": "pinned"
+   },
    "surahs": [
     4,
     25,
@@ -1355,6 +1406,7 @@
     83
    ],
    "totalDev": 51,
+   "updatedAt": "2026-12-03T23:37:20Z",
    "worstMs": 59631
   },
   "timings/qalun/jelmam_qalun.jz": {
