@@ -3,7 +3,7 @@
 | المشروع | المستودعات (الرؤية) | الحالة تُقرأ من |
 |---|---|---|
 | منبر ادكصهك (تطبيق + لوحة Kotlin حصراً) | `mwqwf/minbar-adkshk` (عام، `com.ali.menbaradkshk`) · `mwqwf/minbar-adkshk-admin` (عام، `com.ali.ishaqiyin_admin`) · `mwqwf/minbar-cloud` (خاص، Cloudflare D1+R2) | `docs/PROJECT_STATE.md` · `minbar-adkshk/docs/CLOUD-SESSION.md` |
-| مصحفك | `mwqwf/QuranRafiq` (خاص، `com.mushafak.app` + `cloud/worker` + `store/site`) · `mwqwf/rafiq-align-ci` (عام) · `mwqwf/mushafak-ci` (عام — ⛔ شجرته مقفلة بحارس نطاق: لا وثائق وكلاء ولا مهارات فيه) | `QuranRafiq/docs/PROJECT_STATE.md` · `docs/NEXT_ACTION.md` · أحدث `docs/ops/HANDOFF_*` |
+| مصحفك | `mwqwf/QuranRafiq` (خاص، `com.mushafak.app` + `cloud/worker` + `store/site`) · `mwqwf/rafiq-align-ci` (عام) · `mwqwf/mushafak-ci` (عام — ⛔ شجرته مقفلة بحارس نطاق: لا وثائق وكلاء ولا مهارات فيه) | `QuranRafiq/docs/NOW.md` (وحده؛ PROJECT_STATE/NEXT_ACTION أرشيف بـ`rg`) · أحدث `docs/ops/HANDOFF_*` |
 | مختبر الفقه | `mwqwf/FiqhLab` (خاص، `com.ali.fiqhlab`) · `mwqwf/fiqhlab-packs` (عام) | `START_HERE.md` ⇒ `docs/STATE.md` · `docs/PROJECT_STATE.md` |
 | مصنع المتفائل (يوتيوب @Al-Mutafail) | `mwqwf/mutafail-factory` (عام، فرع `master`) · `mwqwf/yarmouk-media` (خاص) | `docs/PROJECT_STATE.md` · `ops/state/plan_state.json` |
 
