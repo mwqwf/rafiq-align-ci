@@ -42,7 +42,7 @@ def title(h):
     return html.unescape(m.group(1)).strip() if m else ""
 
 req = json.loads(Path("ops/shamela41/request.json").read_text("utf-8"))
-res = {"toc": {}, "pages": {}, "probe": {}}
+res = {"toc": {}, "pages": {}, "probe": {}, "scan": {}}
 for t in req.get("toc", []):
     st, h = get(f"https://shamela.ws/book/{t['book']}")
     lk = Links(); lk.feed(h if st == 200 else "")
@@ -56,6 +56,15 @@ for p in req.get("pages", []):
     res["pages"][f"{p['book']}/{p['page']}"] = {"status": st, "title": title(h), "text": tx, "sha256": hashlib.sha256((tx or "").encode()).hexdigest(),
         "url": f"https://shamela.ws/book/{p['book']}/{p['page']}", "fetched": time.strftime("%Y-%m-%d", time.gmtime())}
     print("page", p, st, len(tx or ""), title(h)[:60]); time.sleep(1.5)
+for sc in req.get("scan", []):
+    rows = []
+    for pg in range(sc["start"], sc["end"] + 1, sc.get("step", 1)):
+        st, h = get(f"https://shamela.ws/book/{sc['book']}/{pg}")
+        tx = page_text(h) if st == 200 else ""
+        rows.append([pg, st, title(h), [k for k in sc.get("kw", []) if k in (tx or "")]])
+        time.sleep(0.6)
+    res["scan"][f"{sc['book']}:{sc['start']}-{sc['end']}"] = rows
+    print("scan", sc["book"], len(rows))
 for u in req.get("probe", []):
     st, h = get(u)
     res["probe"][u] = {"status": st, "title": title(h), "head": h[:req.get("headlen", 1500)]}
