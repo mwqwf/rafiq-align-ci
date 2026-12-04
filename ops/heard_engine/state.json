@@ -1,5 +1,5 @@
 {
- "failStreak": 3,
+ "failStreak": 0,
  "halted": null,
  "items": {
   "timings/douri/husary_douri.jz": {
@@ -1704,16 +1704,27 @@
     "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
     "2026-12-04T15:13:28Z س48: ثُبّتت 4 آيةً → sneineh_qalun.bf5f380e.jz",
     "2026-12-04T15:13:30Z س76: ثُبّتت 7 آيةً → sneineh_qalun.fa08d249.jz",
-    "2026-12-04T15:29:08Z الفحص البنيويّ سليم"
+    "2026-12-04T15:29:08Z الفحص البنيويّ سليم",
+    "2026-12-04T15:45:19Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     48,
     76
    ],
+   "gatesAt": "2026-12-04T15:45:19Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/qalun/sneineh_qalun.jz",
    "liveSha8": "ed8f920d",
    "pendingFailed": 0,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "48": "pinned",
     "76": "pinned"
@@ -1723,7 +1734,7 @@
     76
    ],
    "totalDev": 11,
-   "updatedAt": "2026-12-04T15:29:08Z",
+   "updatedAt": "2026-12-04T15:45:19Z",
    "worstMs": 18468
   },
   "timings/qalun/suhaim_qalun.jz": {
@@ -2061,19 +2072,33 @@
    "worstMs": 11824
   },
   "timings/warsh/koshi_warsh.jz": {
-   "attempts": 0,
+   "attempts": 1,
+   "cand": "timings-staging/warsh/koshi_warsh.93d8227b.jz",
+   "candAt": "2026-12-04T15:45:34Z",
+   "candSha8": "93d8227b",
    "events": [
-    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن"
+    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
+    "2026-12-04T15:45:32Z س3: ثُبّتت 7 آيةً → koshi_warsh.cca27e90.jz",
+    "2026-12-04T15:45:34Z س53: ثُبّتت 3 آيةً → koshi_warsh.93d8227b.jz"
+   ],
+   "fixedSurahs": [
+    3,
+    53
    ],
    "key": "timings/warsh/koshi_warsh.jz",
    "liveSha8": "a824eb93",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "3": "pinned",
+    "53": "pinned"
+   },
    "surahs": [
     3,
     53
    ],
    "totalDev": 10,
-   "updatedAt": "2026-12-04T05:17:40Z",
+   "updatedAt": "2026-12-04T15:45:34Z",
    "worstMs": 17753
   },
   "timings/warsh/laghdaf_shinqiti.jz": {
@@ -2225,7 +2250,8 @@
     "2026-12-04T14:22:06Z اكتملت البوّابات",
     "2026-12-04T14:39:26Z الحكمُ: جاهزٌ للترقية",
     "2026-12-04T14:57:13Z رُقّي",
-    "2026-12-04T15:13:25Z أُطلق قياسُ سماعٍ جديدٌ للسور 8,11,17,28"
+    "2026-12-04T15:13:25Z أُطلق قياسُ سماعٍ جديدٌ للسور 8,11,17,28",
+    "2026-12-04T15:45:29Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد"
    ],
    "fixedSurahs": [
     8,
@@ -2245,9 +2271,12 @@
    ],
    "key": "timings/warsh/rabbani_warsh.jz",
    "liveSha8": "94b6b3d0",
+   "newSha8": "90e47079",
    "pendingFailed": 0,
    "promotedAt": "2026-12-04T14:57:13Z",
-   "stage": "verifying",
+   "residual": {},
+   "runRef": "47362411821",
+   "stage": "done",
    "surahResults": {
     "11": "pinned",
     "17": "pinned",
@@ -2261,7 +2290,8 @@
     28
    ],
    "totalDev": 7,
-   "updatedAt": "2026-12-04T15:13:25Z",
+   "updatedAt": "2026-12-04T15:45:29Z",
+   "verified": true,
    "verifyAt": "2026-12-04T15:13:25Z",
    "worstMs": 22156
   },
@@ -2321,8 +2351,8 @@
  ],
  "stats": {
   "failedSurahs": 31,
-  "fixedSurahs": 24,
-  "promotedIndexes": 7
+  "fixedSurahs": 28,
+  "promotedIndexes": 8
  },
  "version": 1
 }
