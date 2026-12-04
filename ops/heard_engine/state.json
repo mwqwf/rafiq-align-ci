@@ -1933,19 +1933,33 @@
    "worstMs": 24446
   },
   "timings/warsh/basit_warsh.jz": {
-   "attempts": 0,
+   "attempts": 1,
+   "cand": "timings-staging/warsh/basit_warsh.4b65feb8.jz",
+   "candAt": "2026-12-04T18:23:05Z",
+   "candSha8": "4b65feb8",
    "events": [
-    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن"
+    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
+    "2026-12-04T18:23:03Z س3: ثُبّتت 6 آيةً → basit_warsh.2eae60fa.jz",
+    "2026-12-04T18:23:05Z س9: ثُبّتت 9 آيةً → basit_warsh.4b65feb8.jz"
+   ],
+   "fixedSurahs": [
+    3,
+    9
    ],
    "key": "timings/warsh/basit_warsh.jz",
    "liveSha8": "e169bff4",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "3": "pinned",
+    "9": "pinned"
+   },
    "surahs": [
     3,
     9
    ],
    "totalDev": 15,
-   "updatedAt": "2026-12-04T05:17:40Z",
+   "updatedAt": "2026-12-04T18:23:05Z",
    "worstMs": 16347
   },
   "timings/warsh/benkirane_warsh.jz": {
@@ -2148,7 +2162,8 @@
     "2026-12-04T16:52:21Z اكتملت البوّابات",
     "2026-12-04T17:08:45Z الحكمُ: جاهزٌ للترقية",
     "2026-12-04T17:26:35Z رُقّي",
-    "2026-12-04T17:51:20Z أُطلق قياسُ سماعٍ جديدٌ للسور 3,53"
+    "2026-12-04T17:51:20Z أُطلق قياسُ سماعٍ جديدٌ للسور 3,53",
+    "2026-12-04T18:23:00Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد"
    ],
    "fixedSurahs": [
     3,
@@ -2166,9 +2181,12 @@
    ],
    "key": "timings/warsh/koshi_warsh.jz",
    "liveSha8": "a824eb93",
+   "newSha8": "93d8227b",
    "pendingFailed": 0,
    "promotedAt": "2026-12-04T17:26:35Z",
-   "stage": "verifying",
+   "residual": {},
+   "runRef": "47391466344",
+   "stage": "done",
    "surahResults": {
     "3": "pinned",
     "53": "pinned"
@@ -2178,7 +2196,8 @@
     53
    ],
    "totalDev": 10,
-   "updatedAt": "2026-12-04T17:51:20Z",
+   "updatedAt": "2026-12-04T18:23:00Z",
+   "verified": true,
    "verifyAt": "2026-12-04T17:51:20Z",
    "worstMs": 17753
   },
@@ -2432,8 +2451,8 @@
  ],
  "stats": {
   "failedSurahs": 31,
-  "fixedSurahs": 30,
-  "promotedIndexes": 9
+  "fixedSurahs": 32,
+  "promotedIndexes": 10
  },
  "version": 1
 }
