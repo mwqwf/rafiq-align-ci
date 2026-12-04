@@ -3,7 +3,8 @@
 """معين 6.61 — جلبُ صفحاتٍ محدّدةٍ من الشاملة وتجميدُها حرفياً (JSON + sha256). لا توليد ولا تعديل.
 الطلب: ops/shamela41/request.json  {"name":"..","toc":[{"book":2186,"grep":["الجنب"]}],"pages":[{"book":1969,"page":132}],"probe":["url"]}
 المخرج: ops/shamela41/out/<name>.json — الصفحات بنصّها كما في الموقع بعد إزالة الوسوم فقط."""
-import hashlib, html, json, re, time, urllib.request
+import hashlib, html, json, re, time, urllib.error, urllib.request
+T0 = time.time(); BUDGET = 780  # ثانية؛ بعدها يُحفظ ما جُمع ويُكمل الطلب التالي
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -17,6 +18,9 @@ def get(url):
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "ar"})
             with urllib.request.urlopen(req, timeout=60) as r:
                 return r.status, r.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            if 400 <= e.code < 500: return e.code, ""
+            err = repr(e); time.sleep(3 * (i + 1))
         except Exception as e:
             err = repr(e); time.sleep(3 * (i + 1))
     return 0, err
@@ -55,6 +59,7 @@ def run(req, outname):
         if "from" in p: plist += [{"book": p["book"], "page": n} for n in range(p["from"], p["to"] + 1)]
         else: plist.append(p)
     for p in plist:
+        if time.time() - T0 > BUDGET: res.setdefault("truncated", []).append(f"page{p['book']}:{p['page']}"); break
         st, h = get(f"https://shamela.ws/book/{p['book']}/{p['page']}")
         tx = page_text(h) if st == 200 else None
         res["pages"][f"{p['book']}/{p['page']}"] = {"status": st, "title": title(h), "text": tx, "sha256": hashlib.sha256((tx or "").encode()).hexdigest(),
@@ -63,6 +68,7 @@ def run(req, outname):
     for c in req.get("cat", []):
         found = {}
         for pg in range(1, c.get("pages", 1) + 1):
+            if time.time() - T0 > BUDGET: res.setdefault("truncated", []).append(f"cat{c['id']}:{pg}"); break
             st, h = get(f"https://shamela.ws/category/{c['id']}" + (f"?page={pg}" if pg > 1 else ""))
             lk = Links(); lk.feed(h if st == 200 else "")
             for a, b in lk.rows:
@@ -74,6 +80,7 @@ def run(req, outname):
     for sc in req.get("scan", []):
         rows = []
         for pg in range(sc["start"], sc["end"] + 1, sc.get("step", 1)):
+            if time.time() - T0 > BUDGET: res.setdefault("truncated", []).append(f"scan{sc['book']}:{pg}"); break
             st, h = get(f"https://shamela.ws/book/{sc['book']}/{pg}")
             tx = page_text(h) if st == 200 else ""
             rows.append([pg, st, title(h), [k for k in sc.get("kw", []) if k in (tx or "")]])
