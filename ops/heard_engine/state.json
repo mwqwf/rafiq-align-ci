@@ -1,5 +1,5 @@
 {
- "failStreak": 1,
+ "failStreak": 2,
  "halted": null,
  "items": {
   "timings/douri/husary_douri.jz": {
@@ -1567,20 +1567,37 @@
    "worstMs": 39216
   },
   "timings/qalun/shaykhna_qalun.jz": {
-   "attempts": 0,
+   "attempts": 1,
+   "cand": "timings-staging/qalun/shaykhna_qalun.78b99b03.jz",
+   "candAt": "2026-12-04T13:00:37Z",
+   "candSha8": "78b99b03",
    "events": [
-    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن"
+    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
+    "2026-12-04T13:00:33Z س7: ثُبّتت 3 آيةً → shaykhna_qalun.a957f756.jz",
+    "2026-12-04T13:00:35Z س24: ثُبّتت 2 آيةً → shaykhna_qalun.4b2c35a0.jz",
+    "2026-12-04T13:00:37Z س57: ثُبّتت 1 آيةً → shaykhna_qalun.78b99b03.jz"
+   ],
+   "fixedSurahs": [
+    7,
+    24,
+    57
    ],
    "key": "timings/qalun/shaykhna_qalun.jz",
    "liveSha8": "6bfd74fe",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "24": "pinned",
+    "57": "pinned",
+    "7": "pinned"
+   },
    "surahs": [
     7,
     24,
     57
    ],
    "totalDev": 6,
-   "updatedAt": "2026-12-04T05:17:40Z",
+   "updatedAt": "2026-12-04T13:00:37Z",
    "worstMs": 23321
   },
   "timings/qalun/sneineh_qalun.jz": {
@@ -1660,7 +1677,8 @@
    "candSha8": "4772e992",
    "events": [
     "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
-    "2026-12-04T12:44:38Z س72: ثُبّتت 4 آيةً → deban_shuba.4772e992.jz"
+    "2026-12-04T12:44:38Z س72: ثُبّتت 4 آيةً → deban_shuba.4772e992.jz",
+    "2026-12-04T13:00:26Z الفحص البنيويّ سليم"
    ],
    "fixedSurahs": [
     72
@@ -1668,7 +1686,7 @@
    "key": "timings/shuba/deban_shuba.jz",
    "liveSha8": "7e9a9e51",
    "pendingFailed": 0,
-   "stage": "struct",
+   "stage": "gate_launch",
    "surahResults": {
     "72": "pinned"
    },
@@ -1676,7 +1694,7 @@
     72
    ],
    "totalDev": 4,
-   "updatedAt": "2026-12-04T12:44:38Z",
+   "updatedAt": "2026-12-04T13:00:26Z",
    "worstMs": 24446
   },
   "timings/warsh/basit_warsh.jz": {
@@ -1696,6 +1714,7 @@
    "worstMs": 16347
   },
   "timings/warsh/benkirane_warsh.jz": {
+   "_counted": true,
    "attempts": 1,
    "cand": "timings-staging/warsh/benkirane_warsh.7c8c2278.jz",
    "candAt": "2026-12-04T12:44:44Z",
@@ -1704,7 +1723,8 @@
     "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
     "2026-12-04T12:44:41Z س63: ثُبّتت 1 آيةً → benkirane_warsh.3a16113d.jz",
     "2026-12-04T12:44:42Z س77: بقيت كالحيّ — ⛔ 77:48: حدودٌ غيرُ صاعدة (250957→234817، والسابقة تنتهي 250957)",
-    "2026-12-04T12:44:44Z س84: ثُبّتت 8 آيةً → benkirane_warsh.7c8c2278.jz"
+    "2026-12-04T12:44:44Z س84: ثُبّتت 8 آيةً → benkirane_warsh.7c8c2278.jz",
+    "2026-12-04T13:00:27Z رُدّ بنيوياً: ⇒ الحكم: موقوف — قرارُ منتَجٍ مطلوب: سورٌ محذوفةٌ **بإعلانٍ وسبب**: [13] (السبب: انحرافُ السماع في المنشور (محرّك heard_engine): س84 8 آيةً أقصاها 20ث؛ تثبيت | ⚠️ حدود الحكم (تُقرأ معه لا بعده): ليست أذناً بشرية بل تفريغ whisper q8 مقابَلاً بالنص؛ | والمجال عنقوديٌّ واسعٌ بطبعه — وحجمُ العيّنة يُطبع مع الحكم لا هنا."
    ],
    "fixedSurahs": [
     63,
@@ -1713,7 +1733,8 @@
    "key": "timings/warsh/benkirane_warsh.jz",
    "liveSha8": "3844c1b5",
    "pendingFailed": 1,
-   "stage": "struct",
+   "reason": "رُدّ بنيوياً: ⇒ الحكم: موقوف — قرارُ منتَجٍ مطلوب: سورٌ محذوفةٌ **بإعلانٍ وسبب**: [13] (السبب: انحرافُ السماع في المنشور (محرّك heard_engine): س84 8 آيةً أقصاها 20ث؛ تثبيت | ⚠️ حدود الحكم (تُقرأ معه لا بعده): ليست أذناً بشرية بل تفريغ whisper q8 مقابَلاً بالنص؛ | والمجال عنقوديٌّ واسعٌ بطبعه — وحجمُ العيّنة يُطبع مع الحكم لا هنا.",
+   "stage": "failed",
    "surahResults": {
     "63": "pinned",
     "77": "failed: ⛔ 77:48: حدودٌ غيرُ صاعدة (250957→234817، والسابقة تنتهي 250957)",
@@ -1725,7 +1746,7 @@
     84
    ],
    "totalDev": 26,
-   "updatedAt": "2026-12-04T12:44:44Z",
+   "updatedAt": "2026-12-04T13:00:27Z",
    "worstMs": 23886
   },
   "timings/warsh/gharbi_warsh.jz": {
@@ -2093,7 +2114,7 @@
   "timings/warsh/wahrani_warsh.jz"
  ],
  "stats": {
-  "failedSurahs": 10,
+  "failedSurahs": 13,
   "fixedSurahs": 18,
   "promotedIndexes": 5
  },
