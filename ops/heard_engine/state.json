@@ -1,8 +1,9 @@
 {
- "failStreak": 0,
+ "failStreak": 2,
  "halted": null,
  "items": {
   "timings/douri/husary_douri.jz": {
+   "_counted": true,
    "attempts": 1,
    "cand": "timings-staging/douri/husary_douri.dbfb3d37.jz",
    "candAt": "2026-12-04T13:32:46Z",
@@ -14,7 +15,8 @@
     "2026-12-04T13:48:21Z الفحص البنيويّ سليم",
     "2026-12-04T14:05:07Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-04T14:21:57Z اكتملت البوّابات",
-    "2026-12-04T14:38:33Z الحكمُ: جاهزٌ للترقية"
+    "2026-12-04T14:38:33Z الحكمُ: جاهزٌ للترقية",
+    "2026-12-04T14:56:08Z تعذّرت الترقية: ⛔ لم يُرقَّ (rc=0) · أُعيد تجميدُ a452f01b: نعم"
    ],
    "fixedSurahs": [
     64
@@ -32,7 +34,8 @@
    "key": "timings/douri/husary_douri.jz",
    "liveSha8": "a452f01b",
    "pendingFailed": 0,
-   "stage": "promoting",
+   "reason": "تعذّرت الترقية: ⛔ لم يُرقَّ (rc=0) · أُعيد تجميدُ a452f01b: نعم",
+   "stage": "failed",
    "surahResults": {
     "64": "pinned"
    },
@@ -40,7 +43,7 @@
     64
    ],
    "totalDev": 9,
-   "updatedAt": "2026-12-04T14:38:33Z",
+   "updatedAt": "2026-12-04T14:56:08Z",
    "worstMs": 19769
   },
   "timings/douri/nourin_douri.jz": {
@@ -1516,6 +1519,7 @@
    "worstMs": 59631
   },
   "timings/qalun/jelmam_qalun.jz": {
+   "_counted": true,
    "attempts": 1,
    "cand": "timings-staging/qalun/jelmam_qalun.04238b94.jz",
    "candAt": "2026-12-04T14:39:31Z",
@@ -1523,7 +1527,8 @@
    "events": [
     "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
     "2026-12-04T14:39:29Z س3: ثُبّتت 1 آيةً → jelmam_qalun.bdd89079.jz",
-    "2026-12-04T14:39:31Z س45: ثُبّتت 2 آيةً → jelmam_qalun.04238b94.jz"
+    "2026-12-04T14:39:31Z س45: ثُبّتت 2 آيةً → jelmam_qalun.04238b94.jz",
+    "2026-12-04T14:56:10Z رُدّ بنيوياً: ⇒ الحكم: مرفوض (خلل بنيوي) | ⚠️ حدود الحكم (تُقرأ معه لا بعده): ليست أذناً بشرية بل تفريغ whisper q8 مقابَلاً بالنص؛ | والمجال عنقوديٌّ واسعٌ بطبعه — وحجمُ العيّنة يُطبع مع الحكم لا هنا."
    ],
    "fixedSurahs": [
     3,
@@ -1532,7 +1537,8 @@
    "key": "timings/qalun/jelmam_qalun.jz",
    "liveSha8": "e042ef8f",
    "pendingFailed": 0,
-   "stage": "struct",
+   "reason": "رُدّ بنيوياً: ⇒ الحكم: مرفوض (خلل بنيوي) | ⚠️ حدود الحكم (تُقرأ معه لا بعده): ليست أذناً بشرية بل تفريغ whisper q8 مقابَلاً بالنص؛ | والمجال عنقوديٌّ واسعٌ بطبعه — وحجمُ العيّنة يُطبع مع الحكم لا هنا.",
+   "stage": "failed",
    "surahResults": {
     "3": "pinned",
     "45": "pinned"
@@ -1542,17 +1548,43 @@
     45
    ],
    "totalDev": 3,
-   "updatedAt": "2026-12-04T14:39:31Z",
+   "updatedAt": "2026-12-04T14:56:10Z",
    "worstMs": 19723
   },
   "timings/qalun/maroush_qalun.jz": {
-   "attempts": 0,
+   "attempts": 1,
+   "cand": "timings-staging/qalun/maroush_qalun.21f3132b.jz",
+   "candAt": "2026-12-04T14:57:33Z",
+   "candSha8": "21f3132b",
    "events": [
-    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن"
+    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
+    "2026-12-04T14:57:24Z س24: ثُبّتت 2 آيةً → maroush_qalun.3141ae33.jz",
+    "2026-12-04T14:57:26Z س32: ثُبّتت 1 آيةً → maroush_qalun.1631112c.jz",
+    "2026-12-04T14:57:27Z س45: ثُبّتت 1 آيةً → maroush_qalun.12850b9a.jz",
+    "2026-12-04T14:57:29Z س54: ثُبّتت 2 آيةً → maroush_qalun.ace2a76a.jz",
+    "2026-12-04T14:57:31Z س69: ثُبّتت 6 آيةً → maroush_qalun.1fb20801.jz",
+    "2026-12-04T14:57:33Z س111: ثُبّتت 1 آيةً → maroush_qalun.21f3132b.jz"
+   ],
+   "fixedSurahs": [
+    24,
+    32,
+    45,
+    54,
+    69,
+    111
    ],
    "key": "timings/qalun/maroush_qalun.jz",
    "liveSha8": "3c0913dd",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "111": "pinned",
+    "24": "pinned",
+    "32": "pinned",
+    "45": "pinned",
+    "54": "pinned",
+    "69": "pinned"
+   },
    "surahs": [
     24,
     32,
@@ -1562,7 +1594,7 @@
     111
    ],
    "totalDev": 13,
-   "updatedAt": "2026-12-04T05:17:40Z",
+   "updatedAt": "2026-12-04T14:57:33Z",
    "worstMs": 18616
   },
   "timings/qalun/rakbawi_qalun.jz": {
@@ -1714,20 +1746,37 @@
    "worstMs": 17218
   },
   "timings/qalun/trablsi.jz": {
-   "attempts": 0,
+   "attempts": 1,
+   "cand": "timings-staging/qalun/trablsi.f69c022d.jz",
+   "candAt": "2026-12-04T14:57:21Z",
+   "candSha8": "f69c022d",
    "events": [
-    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن"
+    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
+    "2026-12-04T14:57:17Z س2: ثُبّتت 5 آيةً → trablsi.3120ac65.jz",
+    "2026-12-04T14:57:19Z س20: ثُبّتت 16 آيةً → trablsi.a9eec3a2.jz",
+    "2026-12-04T14:57:21Z س33: ثُبّتت 26 آيةً → trablsi.f69c022d.jz"
+   ],
+   "fixedSurahs": [
+    2,
+    20,
+    33
    ],
    "key": "timings/qalun/trablsi.jz",
    "liveSha8": "e46c0fb0",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "2": "pinned",
+    "20": "pinned",
+    "33": "pinned"
+   },
    "surahs": [
     2,
     20,
     33
    ],
    "totalDev": 47,
-   "updatedAt": "2026-12-04T05:17:40Z",
+   "updatedAt": "2026-12-04T14:57:21Z",
    "worstMs": 19666
   },
   "timings/shuba/deban_shuba.jz": {
@@ -2144,7 +2193,8 @@
     "2026-12-04T13:32:42Z الفحص البنيويّ سليم",
     "2026-12-04T13:49:18Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-04T14:22:06Z اكتملت البوّابات",
-    "2026-12-04T14:39:26Z الحكمُ: جاهزٌ للترقية"
+    "2026-12-04T14:39:26Z الحكمُ: جاهزٌ للترقية",
+    "2026-12-04T14:57:13Z رُقّي"
    ],
    "fixedSurahs": [
     8,
@@ -2165,7 +2215,8 @@
    "key": "timings/warsh/rabbani_warsh.jz",
    "liveSha8": "94b6b3d0",
    "pendingFailed": 0,
-   "stage": "promoting",
+   "promotedAt": "2026-12-04T14:57:13Z",
+   "stage": "verify_launch",
    "surahResults": {
     "11": "pinned",
     "17": "pinned",
@@ -2179,7 +2230,7 @@
     28
    ],
    "totalDev": 7,
-   "updatedAt": "2026-12-04T14:39:26Z",
+   "updatedAt": "2026-12-04T14:57:13Z",
    "worstMs": 22156
   },
   "timings/warsh/wahrani_warsh.jz": {
@@ -2237,7 +2288,7 @@
   "timings/warsh/wahrani_warsh.jz"
  ],
  "stats": {
-  "failedSurahs": 22,
+  "failedSurahs": 25,
   "fixedSurahs": 24,
   "promotedIndexes": 7
  },
