@@ -1,0 +1,54 @@
+name: تشخيص محلي عديم التخزين لتوقيت الحصري قالون
+run-name: "قياس مستقل: الحصري قالون، طه (المطلع والآية 7)"
+on:
+  push:
+    branches: [codex/husary-qalun-20-witness-20261204]
+    paths: [ops/probes/husary-qalun-20-20261204.txt]
+permissions:
+  contents: read
+concurrency:
+  group: husary-qalun-20-independent-20261204
+  cancel-in-progress: false
+jobs:
+  witness:
+    if: github.repository == 'mwqwf/rafiq-align-ci' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: الاعتماديات في قرص المشغّل المؤقّت
+        run: |
+          command -v ffmpeg
+          python -m pip install --only-binary=:all: --timeout 45 --retries 2 numpy==1.26.4 faster-whisper==1.1.1 rapidfuzz==3.14.6 requests==2.32.3
+      - name: شاهد رقمي بلا نشر التفريغ أو التخزين
+        env:
+          HF_HOME: ${{ runner.temp }}/hf-indexing-witness
+        run: |
+          set -euo pipefail
+          export PYTHONDONTWRITEBYTECODE=1
+          out="$(mktemp -d)"
+          url="https://server13.mp3quran.net/husr/Rewayat-Qalon-A-n-Nafi/020.mp3"
+          python tools/index_qa/whisper_witness.py --url "$url" --surah 20 --riwaya qalun --model medium --out "$out" --ayahs "1:5000-19200,1001:231000-245000,7:75000-92000,1007:285000-306900"
+          python - "$out/whisper_s020.json" <<'PY'
+          import json, sys
+          sys.path.insert(0, "tools/index_qa")
+          import pin_heard as PH
+          d = json.load(open(sys.argv[1], encoding="utf-8"))
+          assert d["sha256"] == "fb039705a16970138fe630e0ca01fddbe10d3637e41fa8afa7f6af6a93443a26", "بصمة التسجيل تغيرت؛ لا شهادة"
+          assert d["surah"] == 20 and d["riwaya"] == "qalun" and d["model"] == "medium"
+          for key, ayah in [(1, 1), (1001, 1), (7, 7), (1007, 7)]:
+              ref = PH.ref_words_for("qalun", 20, ayah)
+              k = min(3, len(ref))
+              ts = PH._norm_words(d["ayahs"][str(key)]["words"])
+              hits = [(PH._sim([v[0] for v in ts[i:i+k]], ref[:k]), ts[i][1],
+                        min(v[2] for v in ts[i:i+k])) for i in range(len(ts)-k+1)]
+              hit = max(hits, default=(0.0, None, 0.0))
+              print(json.dumps({"ayah": ayah, "window": d["ayahs"][str(key)]["windowMs"],
+                  "startMs": hit[1], "similarity": round(hit[0], 4),
+                  "minWordP": round(hit[2], 4), "diagnosticOnly": True}), flush=True)
+          PY
