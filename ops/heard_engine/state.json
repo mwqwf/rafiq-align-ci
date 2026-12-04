@@ -1519,7 +1519,8 @@
     "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
     "2026-12-04T10:37:23Z س4: ثُبّتت 24 آيةً → rakbawi_qalun.88c55018.jz",
     "2026-12-04T10:37:25Z س25: ثُبّتت 5 آيةً → rakbawi_qalun.1820ed4a.jz",
-    "2026-12-04T10:37:29Z س42: ثُبّتت 4 آيةً → rakbawi_qalun.280bfeca.jz"
+    "2026-12-04T10:37:29Z س42: ثُبّتت 4 آيةً → rakbawi_qalun.280bfeca.jz",
+    "2026-12-04T10:53:23Z الفحص البنيويّ سليم"
    ],
    "fixedSurahs": [
     4,
@@ -1529,7 +1530,7 @@
    "key": "timings/qalun/rakbawi_qalun.jz",
    "liveSha8": "121e4c31",
    "pendingFailed": 0,
-   "stage": "struct",
+   "stage": "gate_launch",
    "surahResults": {
     "25": "pinned",
     "4": "pinned",
@@ -1541,7 +1542,7 @@
     42
    ],
    "totalDev": 33,
-   "updatedAt": "2026-12-04T10:37:29Z",
+   "updatedAt": "2026-12-04T10:53:23Z",
    "worstMs": 39216
   },
   "timings/qalun/shaykhna_qalun.jz": {
@@ -1758,7 +1759,8 @@
     "2026-12-04T10:21:04Z س18: ثُبّتت 2 آيةً → husary_warsh.2eca2fe6.jz",
     "2026-12-04T10:21:07Z س24: ثُبّتت 1 آيةً → husary_warsh.6ba84f7e.jz",
     "2026-12-04T10:21:09Z س64: ثُبّتت 2 آيةً → husary_warsh.b4b31b00.jz",
-    "2026-12-04T10:37:15Z الفحص البنيويّ سليم"
+    "2026-12-04T10:37:15Z الفحص البنيويّ سليم",
+    "2026-12-04T10:53:41Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     3,
@@ -1767,10 +1769,20 @@
     24,
     64
    ],
+   "gatesAt": "2026-12-04T10:53:41Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/warsh/husary_warsh.jz",
    "liveSha8": "5bb94fbb",
    "pendingFailed": 0,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "12": "pinned",
     "18": "pinned",
@@ -1786,7 +1798,7 @@
     64
    ],
    "totalDev": 47,
-   "updatedAt": "2026-12-04T10:37:15Z",
+   "updatedAt": "2026-12-04T10:53:41Z",
    "worstMs": 48716
   },
   "timings/warsh/iraoui_warsh.jz": {
@@ -1846,15 +1858,26 @@
    "events": [
     "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
     "2026-12-04T10:20:58Z س42: ثُبّتت 4 آيةً → m_abdulkareem_warsh.4df8a7a8.jz",
-    "2026-12-04T10:37:17Z الفحص البنيويّ سليم"
+    "2026-12-04T10:37:17Z الفحص البنيويّ سليم",
+    "2026-12-04T10:53:55Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     42
    ],
+   "gatesAt": "2026-12-04T10:53:55Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/warsh/m_abdulkareem_warsh.jz",
    "liveSha8": "45f17f37",
    "pendingFailed": 0,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "42": "pinned"
    },
@@ -1862,7 +1885,7 @@
     42
    ],
    "totalDev": 4,
-   "updatedAt": "2026-12-04T10:37:17Z",
+   "updatedAt": "2026-12-04T10:53:55Z",
    "worstMs": 64774
   },
   "timings/warsh/masarawy_warsh.jz": {
