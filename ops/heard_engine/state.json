@@ -1334,7 +1334,8 @@
     "2026-12-04T05:52:29Z تُؤجَّل الترقية: في الأسطول سيرٌ جارٍ قد يُرقّي ['agent_cmd.yml']",
     "2026-12-04T06:09:14Z رُقّي",
     "2026-12-04T06:25:58Z أُطلق قياسُ سماعٍ جديدٌ للسور 2,18,39",
-    "2026-12-04T07:28:39Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد"
+    "2026-12-04T07:28:39Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد",
+    "2026-12-04T11:35:41Z أُعيد إلى الطابور: تبدّل الحيّ وما زال فيه انحراف"
    ],
    "fixedSurahs": [
     2,
@@ -1352,13 +1353,13 @@
     "audio_qa.yml:rs4"
    ],
    "key": "timings/qalun/husary_qalun.jz",
-   "liveSha8": "d05fc017",
+   "liveSha8": "90261561",
    "newSha8": "90261561",
    "pendingFailed": 1,
    "promotedAt": "2026-12-04T06:09:14Z",
    "residual": {},
    "runRef": "47281267283",
-   "stage": "done",
+   "stage": "queued",
    "surahResults": {
     "18": "pinned",
     "2": "pinned",
@@ -1366,13 +1367,10 @@
     "39": "pinned"
    },
    "surahs": [
-    2,
-    18,
-    20,
-    39
+    20
    ],
-   "totalDev": 82,
-   "updatedAt": "2026-12-04T07:28:39Z",
+   "totalDev": 12,
+   "updatedAt": "2026-12-04T11:35:41Z",
    "verified": true,
    "verifyAt": "2026-12-04T06:25:58Z",
    "worstMs": 226434
@@ -1515,13 +1513,15 @@
    "cand": "timings-staging/qalun/rakbawi_qalun.280bfeca.jz",
    "candAt": "2026-12-04T10:37:29Z",
    "candSha8": "280bfeca",
+   "checks": 0,
    "events": [
     "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
     "2026-12-04T10:37:23Z س4: ثُبّتت 24 آيةً → rakbawi_qalun.88c55018.jz",
     "2026-12-04T10:37:25Z س25: ثُبّتت 5 آيةً → rakbawi_qalun.1820ed4a.jz",
     "2026-12-04T10:37:29Z س42: ثُبّتت 4 آيةً → rakbawi_qalun.280bfeca.jz",
     "2026-12-04T10:53:23Z الفحص البنيويّ سليم",
-    "2026-12-04T11:09:47Z أُطلقت 7 تشغيلات بوّابات"
+    "2026-12-04T11:09:47Z أُطلقت 7 تشغيلات بوّابات",
+    "2026-12-04T11:35:48Z اكتملت البوّابات"
    ],
    "fixedSurahs": [
     4,
@@ -1541,7 +1541,7 @@
    "key": "timings/qalun/rakbawi_qalun.jz",
    "liveSha8": "121e4c31",
    "pendingFailed": 0,
-   "stage": "gating",
+   "stage": "promote_check",
    "surahResults": {
     "25": "pinned",
     "4": "pinned",
@@ -1553,7 +1553,7 @@
     42
    ],
    "totalDev": 33,
-   "updatedAt": "2026-12-04T11:09:47Z",
+   "updatedAt": "2026-12-04T11:35:48Z",
    "worstMs": 39216
   },
   "timings/qalun/shaykhna_qalun.jz": {
@@ -1872,7 +1872,8 @@
     "2026-12-04T10:20:58Z س42: ثُبّتت 4 آيةً → m_abdulkareem_warsh.4df8a7a8.jz",
     "2026-12-04T10:37:17Z الفحص البنيويّ سليم",
     "2026-12-04T10:53:55Z أُطلقت 7 تشغيلات بوّابات",
-    "2026-12-04T11:09:58Z اكتملت البوّابات"
+    "2026-12-04T11:09:58Z اكتملت البوّابات",
+    "2026-12-04T11:36:44Z الحكمُ: جاهزٌ للترقية"
    ],
    "fixedSurahs": [
     42
@@ -1890,7 +1891,7 @@
    "key": "timings/warsh/m_abdulkareem_warsh.jz",
    "liveSha8": "45f17f37",
    "pendingFailed": 0,
-   "stage": "promote_check",
+   "stage": "promoting",
    "surahResults": {
     "42": "pinned"
    },
@@ -1898,7 +1899,7 @@
     42
    ],
    "totalDev": 4,
-   "updatedAt": "2026-12-04T11:09:58Z",
+   "updatedAt": "2026-12-04T11:36:44Z",
    "worstMs": 64774
   },
   "timings/warsh/masarawy_warsh.jz": {
@@ -1981,7 +1982,7 @@
   }
  },
  "paused": false,
- "plannedAt": "2026-12-04T05:17:40Z",
+ "plannedAt": "2026-12-04T11:35:41Z",
  "riwayat": [
   "qalun",
   "warsh",
