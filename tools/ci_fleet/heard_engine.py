@@ -525,6 +525,11 @@ def tick(ops, st, only=None):
                       and not any(i["stage"] not in ("done", "failed") for i in st["items"].values()))):
         merge_plan(st, scan_live(ops))
     items = st["items"]
+    # مفتاحٌ صريحٌ وُسم منتهياً زوراً (‏لم يُجرَّ ولم يُرقَّ) يُعاد إلى الطابور بلا انتظار إعادة تخطيط
+    o = items.get(only) if only else None
+    if o and o["stage"] == "done" and not o.get("attempts") and not o.get("promotedAt"):
+        o["stage"] = "queued"
+        log(o, "أُعيد إلى الطابور: وُسم منتهياً زوراً قبل أن يُجرَّ")
     active = [i for i in items.values() if i["stage"] not in ("queued", "done", "failed")]
     for it in active:
         try:

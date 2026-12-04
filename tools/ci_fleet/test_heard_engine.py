@@ -215,6 +215,15 @@ class Tick(unittest.TestCase):
         E.merge_plan(st, plan)
         self.assertEqual(st["items"][k]["stage"], "queued")
 
+    def test_explicit_only_requeues_falsely_done(self):
+        st, ops, started = self.mk(0), Fake(), []
+        k = "timings/warsh/w.jz"
+        st["riwayat"] = ["hafs"]
+        st["items"][k] = item("done", key=k, worstMs=9000)
+        E.pin_item = lambda o, it: started.append(it["key"])
+        E.tick(ops, st, k)
+        self.assertEqual(started, [k])
+
     def test_explicit_only_bypasses_riwaya_filter(self):
         # تقسيمُ القائد: الخيطُ الآخرُ يُشغّل مفاتيحَ غير حفص بـ`tick <مفتاح>` صريحاً، والنبضةُ المجدولةُ تبقى حفصاً.
         st, ops, started = self.mk(2), Fake(), []
