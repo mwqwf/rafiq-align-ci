@@ -1325,19 +1325,32 @@
    "worstMs": 21446
   },
   "timings/qalun/dokali.jz": {
-   "attempts": 0,
+   "attempts": 1,
+   "cand": "timings-staging/qalun/dokali.450f1d53.jz",
+   "candAt": "2026-12-04T23:19:53Z",
+   "candSha8": "450f1d53",
    "events": [
-    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن"
+    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
+    "2026-12-04T23:19:52Z س20: بقيت كالحيّ — ⛔ 20:27: حدودٌ غيرُ صاعدة (226180→220308، والسابقة تنتهي 218254)",
+    "2026-12-04T23:19:53Z س23: ثُبّتت 6 آيةً → dokali.450f1d53.jz"
+   ],
+   "fixedSurahs": [
+    23
    ],
    "key": "timings/qalun/dokali.jz",
    "liveSha8": "60ef781f",
-   "stage": "queued",
+   "pendingFailed": 1,
+   "stage": "struct",
+   "surahResults": {
+    "20": "failed: ⛔ 20:27: حدودٌ غيرُ صاعدة (226180→220308، والسابقة تنتهي 218254)",
+    "23": "pinned"
+   },
    "surahs": [
     20,
     23
    ],
    "totalDev": 13,
-   "updatedAt": "2026-12-04T05:17:40Z",
+   "updatedAt": "2026-12-04T23:19:53Z",
    "worstMs": 10936
   },
   "timings/qalun/fakhfakh_qalun.jz": {
@@ -2253,7 +2266,8 @@
     "2026-12-04T21:55:47Z اكتملت البوّابات",
     "2026-12-04T22:13:09Z الحكمُ: جاهزٌ للترقية",
     "2026-12-04T22:30:06Z رُقّي",
-    "2026-12-04T22:46:44Z أُطلق قياسُ سماعٍ جديدٌ للسور 7,70"
+    "2026-12-04T22:46:44Z أُطلق قياسُ سماعٍ جديدٌ للسور 7,70",
+    "2026-12-04T23:19:35Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد"
    ],
    "fixedSurahs": [
     7,
@@ -2271,9 +2285,12 @@
    ],
    "key": "timings/warsh/iraoui_warsh.jz",
    "liveSha8": "2168a6ce",
+   "newSha8": "cb365315",
    "pendingFailed": 0,
    "promotedAt": "2026-12-04T22:30:06Z",
-   "stage": "verifying",
+   "residual": {},
+   "runRef": "47441169126",
+   "stage": "done",
    "surahResults": {
     "7": "pinned",
     "70": "pinned"
@@ -2283,7 +2300,8 @@
     70
    ],
    "totalDev": 16,
-   "updatedAt": "2026-12-04T22:46:44Z",
+   "updatedAt": "2026-12-04T23:19:35Z",
+   "verified": true,
    "verifyAt": "2026-12-04T22:46:44Z",
    "worstMs": 11824
   },
@@ -2501,15 +2519,26 @@
    "events": [
     "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
     "2026-12-04T22:48:12Z س2: ثُبّتت 19 آيةً → qazabri.c5c88fd6.jz",
-    "2026-12-04T23:03:56Z الفحص البنيويّ سليم"
+    "2026-12-04T23:03:56Z الفحص البنيويّ سليم",
+    "2026-12-04T23:19:49Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     2
    ],
+   "gatesAt": "2026-12-04T23:19:49Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/warsh/qazabri.jz",
    "liveSha8": "fc3fb8d2",
    "pendingFailed": 0,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "2": "pinned"
    },
@@ -2517,7 +2546,7 @@
     2
    ],
    "totalDev": 19,
-   "updatedAt": "2026-12-04T23:03:56Z",
+   "updatedAt": "2026-12-04T23:19:49Z",
    "worstMs": 11725
   },
   "timings/warsh/rabbani_warsh.jz": {
@@ -2668,8 +2697,8 @@
  ],
  "stats": {
   "failedSurahs": 38,
-  "fixedSurahs": 45,
-  "promotedIndexes": 15
+  "fixedSurahs": 47,
+  "promotedIndexes": 16
  },
  "version": 1
 }
