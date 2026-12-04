@@ -1703,7 +1703,8 @@
    "events": [
     "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
     "2026-12-04T15:13:28Z س48: ثُبّتت 4 آيةً → sneineh_qalun.bf5f380e.jz",
-    "2026-12-04T15:13:30Z س76: ثُبّتت 7 آيةً → sneineh_qalun.fa08d249.jz"
+    "2026-12-04T15:13:30Z س76: ثُبّتت 7 آيةً → sneineh_qalun.fa08d249.jz",
+    "2026-12-04T15:29:08Z الفحص البنيويّ سليم"
    ],
    "fixedSurahs": [
     48,
@@ -1712,7 +1713,7 @@
    "key": "timings/qalun/sneineh_qalun.jz",
    "liveSha8": "ed8f920d",
    "pendingFailed": 0,
-   "stage": "struct",
+   "stage": "gate_launch",
    "surahResults": {
     "48": "pinned",
     "76": "pinned"
@@ -1722,7 +1723,7 @@
     76
    ],
    "totalDev": 11,
-   "updatedAt": "2026-12-04T15:13:30Z",
+   "updatedAt": "2026-12-04T15:29:08Z",
    "worstMs": 18468
   },
   "timings/qalun/suhaim_qalun.jz": {
@@ -1772,17 +1773,28 @@
     "2026-12-04T14:57:17Z س2: ثُبّتت 5 آيةً → trablsi.3120ac65.jz",
     "2026-12-04T14:57:19Z س20: ثُبّتت 16 آيةً → trablsi.a9eec3a2.jz",
     "2026-12-04T14:57:21Z س33: ثُبّتت 26 آيةً → trablsi.f69c022d.jz",
-    "2026-12-04T15:13:20Z الفحص البنيويّ سليم"
+    "2026-12-04T15:13:20Z الفحص البنيويّ سليم",
+    "2026-12-04T15:29:24Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     2,
     20,
     33
    ],
+   "gatesAt": "2026-12-04T15:29:24Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/qalun/trablsi.jz",
    "liveSha8": "e46c0fb0",
    "pendingFailed": 0,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "2": "pinned",
     "20": "pinned",
@@ -1794,7 +1806,7 @@
     33
    ],
    "totalDev": 47,
-   "updatedAt": "2026-12-04T15:13:20Z",
+   "updatedAt": "2026-12-04T15:29:24Z",
    "worstMs": 19666
   },
   "timings/shuba/deban_shuba.jz": {
