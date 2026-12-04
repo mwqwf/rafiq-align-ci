@@ -51,11 +51,13 @@
    "cand": "timings-staging/douri/nourin_douri.c99e892f.jz",
    "candAt": "2026-12-04T20:35:24Z",
    "candSha8": "c99e892f",
+   "checks": 0,
    "events": [
     "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
     "2026-12-04T20:35:24Z س14: ثُبّتت 3 آيةً → nourin_douri.c99e892f.jz",
     "2026-12-04T20:51:06Z الفحص البنيويّ سليم",
-    "2026-12-04T21:07:02Z أُطلقت 7 تشغيلات بوّابات"
+    "2026-12-04T21:07:02Z أُطلقت 7 تشغيلات بوّابات",
+    "2026-12-04T21:38:42Z اكتملت البوّابات"
    ],
    "fixedSurahs": [
     14
@@ -73,7 +75,7 @@
    "key": "timings/douri/nourin_douri.jz",
    "liveSha8": "ae097468",
    "pendingFailed": 0,
-   "stage": "gating",
+   "stage": "promote_check",
    "surahResults": {
     "14": "pinned"
    },
@@ -81,7 +83,7 @@
     14
    ],
    "totalDev": 3,
-   "updatedAt": "2026-12-04T21:07:02Z",
+   "updatedAt": "2026-12-04T21:38:42Z",
    "worstMs": 12898
   },
   "timings/hafs/3siri.jz": {
@@ -2235,16 +2237,27 @@
     "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
     "2026-12-04T21:07:11Z س7: ثُبّتت 8 آيةً → iraoui_warsh.4d610fd9.jz",
     "2026-12-04T21:07:12Z س70: ثُبّتت 8 آيةً → iraoui_warsh.cb365315.jz",
-    "2026-12-04T21:22:58Z الفحص البنيويّ سليم"
+    "2026-12-04T21:22:58Z الفحص البنيويّ سليم",
+    "2026-12-04T21:38:55Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     7,
     70
    ],
+   "gatesAt": "2026-12-04T21:38:55Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/warsh/iraoui_warsh.jz",
    "liveSha8": "2168a6ce",
    "pendingFailed": 0,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "7": "pinned",
     "70": "pinned"
@@ -2254,7 +2267,7 @@
     70
    ],
    "totalDev": 16,
-   "updatedAt": "2026-12-04T21:22:58Z",
+   "updatedAt": "2026-12-04T21:38:55Z",
    "worstMs": 11824
   },
   "timings/warsh/koshi_warsh.jz": {
@@ -2548,15 +2561,26 @@
    "events": [
     "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
     "2026-12-04T21:07:09Z س7: ثُبّتت 3 آيةً → wahrani_warsh.d1ea559d.jz",
-    "2026-12-04T21:22:59Z الفحص البنيويّ سليم"
+    "2026-12-04T21:22:59Z الفحص البنيويّ سليم",
+    "2026-12-04T21:39:09Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     7
    ],
+   "gatesAt": "2026-12-04T21:39:09Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/warsh/wahrani_warsh.jz",
    "liveSha8": "9b51ae16",
    "pendingFailed": 0,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "7": "pinned"
    },
@@ -2564,7 +2588,7 @@
     7
    ],
    "totalDev": 3,
-   "updatedAt": "2026-12-04T21:22:59Z",
+   "updatedAt": "2026-12-04T21:39:09Z",
    "worstMs": 12248
   }
  },
