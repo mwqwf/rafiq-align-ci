@@ -6,7 +6,7 @@ run-name: "whisper-witness س${{ inputs.surah }} · ${{ inputs.reason }}"
 #    لآياتٍ مرساتُها في خريطة CTC دون شرط الجودة (‏3siri س56: 68 و69 مدموجتان في 67).
 # ⚖️ قارئٌ محض: لا سرَّ ولا دلوَ ولا كتابة (‏`contents: read`)، والأثرُ مخرَجُ تشغيلةٍ يُقرأ بـ`gh api` كخريطة السماع.
 #    التفريغُ مرشّحٌ للتوقيت فقط ولا يُكتب منه نصٌّ قرآنيٌّ في أيّ فهرس.
-# 💰 مستودعٌ عامّ + عدّاد ubuntu-latest القياسيّ · مهلةٌ 60 دقيقة · أثرٌ واحدٌ صغيرٌ (JSON) لسبعة أيّام.
+# 💰 مستودعٌ عامّ + عدّاد ubuntu-latest القياسيّ · مهلةٌ 60 دقيقة · أثرٌ واحدٌ صغيرٌ ليومٍ واحد؛ تُؤرشف بايتاتُ ZIP الأصلية قبل الانقضاء لمن يحتاج الشاهد.
 on:
   workflow_dispatch:
     inputs:
@@ -37,7 +37,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "${{ env.PY }}"}
       - name: كاش ffmpeg (بديلُ apt المعلَّق · لا يغيّر النسخة)
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: .qa-tools/apt-tree
           key: qa-ffmpeg-apt-tree-v1-${{ hashFiles('tools/ci_fleet/install_qa_ffmpeg.py') }}
@@ -49,7 +49,7 @@ jobs:
       - name: اختباراتُ الأداة أوّلاً
         run: python -m unittest tools/index_qa/test_pin_heard_witness.py tools/index_qa/test_pin_heard.py tools/index_qa/test_witness_large_model.py
       - name: كاش النموذج
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: .hf
           key: whisper-witness-${{ inputs.model }}-fw111-v1
@@ -72,4 +72,4 @@ jobs:
           path: |
             out/whisper_s*.json
             out/witness.log
-          retention-days: 90
+          retention-days: 1
