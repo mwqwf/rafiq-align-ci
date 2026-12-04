@@ -1,5 +1,5 @@
 {
- "failStreak": 1,
+ "failStreak": 0,
  "halted": null,
  "items": {
   "timings/douri/husary_douri.jz": {
@@ -1523,7 +1523,8 @@
     "2026-12-04T11:09:47Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-04T11:35:48Z اكتملت البوّابات",
     "2026-12-04T11:53:05Z الحكمُ: جاهزٌ للترقية",
-    "2026-12-04T12:10:52Z رُقّي"
+    "2026-12-04T12:10:52Z رُقّي",
+    "2026-12-04T12:27:26Z أُطلق قياسُ سماعٍ جديدٌ للسور 4,25,42"
    ],
    "fixedSurahs": [
     4,
@@ -1544,7 +1545,7 @@
    "liveSha8": "121e4c31",
    "pendingFailed": 0,
    "promotedAt": "2026-12-04T12:10:52Z",
-   "stage": "verify_launch",
+   "stage": "verifying",
    "surahResults": {
     "25": "pinned",
     "4": "pinned",
@@ -1556,7 +1557,8 @@
     42
    ],
    "totalDev": 33,
-   "updatedAt": "2026-12-04T12:10:52Z",
+   "updatedAt": "2026-12-04T12:27:26Z",
+   "verifyAt": "2026-12-04T12:27:26Z",
    "worstMs": 39216
   },
   "timings/qalun/shaykhna_qalun.jz": {
@@ -1777,7 +1779,8 @@
     "2026-12-04T10:37:15Z الفحص البنيويّ سليم",
     "2026-12-04T10:53:41Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-04T11:53:11Z اكتملت البوّابات",
-    "2026-12-04T12:11:41Z الحكمُ: جاهزٌ للترقية"
+    "2026-12-04T12:11:41Z الحكمُ: جاهزٌ للترقية",
+    "2026-12-04T12:28:34Z رُقّي"
    ],
    "fixedSurahs": [
     3,
@@ -1799,7 +1802,8 @@
    "key": "timings/warsh/husary_warsh.jz",
    "liveSha8": "5bb94fbb",
    "pendingFailed": 0,
-   "stage": "promoting",
+   "promotedAt": "2026-12-04T12:28:34Z",
+   "stage": "verify_launch",
    "surahResults": {
     "12": "pinned",
     "18": "pinned",
@@ -1815,7 +1819,7 @@
     64
    ],
    "totalDev": 47,
-   "updatedAt": "2026-12-04T12:11:41Z",
+   "updatedAt": "2026-12-04T12:28:34Z",
    "worstMs": 48716
   },
   "timings/warsh/iraoui_warsh.jz": {
@@ -1851,20 +1855,37 @@
    "worstMs": 17753
   },
   "timings/warsh/laghdaf_shinqiti.jz": {
-   "attempts": 0,
+   "attempts": 1,
+   "cand": "timings-staging/warsh/laghdaf_shinqiti.1ba019cd.jz",
+   "candAt": "2026-12-04T12:28:45Z",
+   "candSha8": "1ba019cd",
    "events": [
-    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن"
+    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
+    "2026-12-04T12:28:41Z س8: ثُبّتت 2 آيةً → laghdaf_shinqiti.8550f7ac.jz",
+    "2026-12-04T12:28:43Z س31: ثُبّتت 3 آيةً → laghdaf_shinqiti.7d920535.jz",
+    "2026-12-04T12:28:45Z س54: ثُبّتت 1 آيةً → laghdaf_shinqiti.1ba019cd.jz"
+   ],
+   "fixedSurahs": [
+    8,
+    31,
+    54
    ],
    "key": "timings/warsh/laghdaf_shinqiti.jz",
    "liveSha8": "5ad78aaa",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "31": "pinned",
+    "54": "pinned",
+    "8": "pinned"
+   },
    "surahs": [
     8,
     31,
     54
    ],
    "totalDev": 6,
-   "updatedAt": "2026-12-04T05:17:40Z",
+   "updatedAt": "2026-12-04T12:28:45Z",
    "worstMs": 32231
   },
   "timings/warsh/m_abdulkareem_warsh.jz": {
@@ -1881,7 +1902,8 @@
     "2026-12-04T11:09:58Z اكتملت البوّابات",
     "2026-12-04T11:36:44Z الحكمُ: جاهزٌ للترقية",
     "2026-12-04T11:54:15Z رُقّي",
-    "2026-12-04T12:11:44Z أُطلق قياسُ سماعٍ جديدٌ للسور 42"
+    "2026-12-04T12:11:44Z أُطلق قياسُ سماعٍ جديدٌ للسور 42",
+    "2026-12-04T12:28:37Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد"
    ],
    "fixedSurahs": [
     42
@@ -1898,9 +1920,12 @@
    ],
    "key": "timings/warsh/m_abdulkareem_warsh.jz",
    "liveSha8": "45f17f37",
+   "newSha8": "4df8a7a8",
    "pendingFailed": 0,
    "promotedAt": "2026-12-04T11:54:15Z",
-   "stage": "verifying",
+   "residual": {},
+   "runRef": "47331980441",
+   "stage": "done",
    "surahResults": {
     "42": "pinned"
    },
@@ -1908,7 +1933,8 @@
     42
    ],
    "totalDev": 4,
-   "updatedAt": "2026-12-04T12:11:44Z",
+   "updatedAt": "2026-12-04T12:28:37Z",
+   "verified": true,
    "verifyAt": "2026-12-04T12:11:44Z",
    "worstMs": 64774
   },
@@ -2031,8 +2057,8 @@
  ],
  "stats": {
   "failedSurahs": 7,
-  "fixedSurahs": 14,
-  "promotedIndexes": 3
+  "fixedSurahs": 15,
+  "promotedIndexes": 4
  },
  "version": 1
 }
