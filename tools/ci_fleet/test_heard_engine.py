@@ -202,6 +202,19 @@ class Tick(unittest.TestCase):
         self.assertNotIn("timings/qalun/q.jz", started)
         self.assertEqual(len(started), 2)
 
+    def test_merge_plan_does_not_mark_out_of_scope_done(self):
+        st = self.mk(0)
+        st["riwayat"] = ["hafs"]
+        k = "timings/qalun/q.jz"
+        st["items"][k] = item("queued", key=k)
+        plan = [{"key": k, "worstMs": 5000, "totalDev": 3, "surahs": [2], "liveSha8": "abcd1234"}]
+        E.merge_plan(st, plan)
+        self.assertEqual(st["items"][k]["stage"], "queued")
+        st["items"][k]["stage"] = "done"          # وُسم زوراً سابقاً (لم يُجرَّ)
+        st["items"][k]["attempts"] = 0
+        E.merge_plan(st, plan)
+        self.assertEqual(st["items"][k]["stage"], "queued")
+
     def test_explicit_only_bypasses_riwaya_filter(self):
         # تقسيمُ القائد: الخيطُ الآخرُ يُشغّل مفاتيحَ غير حفص بـ`tick <مفتاح>` صريحاً، والنبضةُ المجدولةُ تبقى حفصاً.
         st, ops, started = self.mk(2), Fake(), []

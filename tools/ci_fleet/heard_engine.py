@@ -189,6 +189,14 @@ def merge_plan(st, plans):
     seen = set()
     for p in plans:
         if not riwaya_ok(st, p["key"]):
+            # خارجَ نطاق الروايات: لا يُوسَم «منتهياً» زوراً (‏عطبٌ مقيس 2026-12-04)؛ ومن وُسم كذلك (‏لم يُجرَّ ولم يُرقَّ) يُعاد إلى الطابور
+            old = st["items"].get(p["key"])
+            if old is not None:
+                seen.add(p["key"])
+                if old["stage"] == "done" and not old.get("attempts") and not old.get("promotedAt"):
+                    old.update(stage="queued", worstMs=p["worstMs"], totalDev=p["totalDev"],
+                               surahs=sorted(int(x) for x in p["surahs"]), liveSha8=p["liveSha8"])
+                    log(old, "أُعيد إلى الطابور: وُسم منتهياً زوراً خارجَ نطاق الروايات")
             continue
         seen.add(p["key"])
         it = st["items"].get(p["key"])
@@ -205,7 +213,7 @@ def merge_plan(st, plans):
             it.update(worstMs=p["worstMs"], totalDev=p["totalDev"], surahs=sorted(int(s) for s in p["surahs"]),
                       liveSha8=p["liveSha8"])
     for k, it in st["items"].items():
-        if k not in seen and it["stage"] == "queued":
+        if k not in seen and it["stage"] == "queued" and riwaya_ok(st, k):
             it["stage"] = "done"
             log(it, "لا انحرافَ ≥ الحدّ في الحيّ الآن")
     st["plannedAt"] = now_iso()
