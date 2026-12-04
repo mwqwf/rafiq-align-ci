@@ -1,5 +1,5 @@
 {
- "failStreak": 1,
+ "failStreak": 2,
  "halted": null,
  "items": {
   "timings/douri/husary_douri.jz": {
@@ -47,18 +47,29 @@
    "worstMs": 19769
   },
   "timings/douri/nourin_douri.jz": {
-   "attempts": 0,
+   "attempts": 1,
+   "cand": "timings-staging/douri/nourin_douri.c99e892f.jz",
+   "candAt": "2026-12-04T20:35:24Z",
+   "candSha8": "c99e892f",
    "events": [
-    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن"
+    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
+    "2026-12-04T20:35:24Z س14: ثُبّتت 3 آيةً → nourin_douri.c99e892f.jz"
+   ],
+   "fixedSurahs": [
+    14
    ],
    "key": "timings/douri/nourin_douri.jz",
    "liveSha8": "ae097468",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "14": "pinned"
+   },
    "surahs": [
     14
    ],
    "totalDev": 3,
-   "updatedAt": "2026-12-04T05:17:40Z",
+   "updatedAt": "2026-12-04T20:35:24Z",
    "worstMs": 12898
   },
   "timings/hafs/3siri.jz": {
@@ -1971,7 +1982,8 @@
     "2026-12-04T19:12:36Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-04T19:44:37Z اكتملت البوّابات",
     "2026-12-04T20:01:04Z الحكمُ: جاهزٌ للترقية",
-    "2026-12-04T20:18:26Z رُقّي"
+    "2026-12-04T20:18:26Z رُقّي",
+    "2026-12-04T20:35:15Z أُطلق قياسُ سماعٍ جديدٌ للسور 3,9"
    ],
    "fixedSurahs": [
     3,
@@ -1991,7 +2003,7 @@
    "liveSha8": "e169bff4",
    "pendingFailed": 0,
    "promotedAt": "2026-12-04T20:18:26Z",
-   "stage": "verify_launch",
+   "stage": "verifying",
    "surahResults": {
     "3": "pinned",
     "9": "pinned"
@@ -2001,7 +2013,8 @@
     9
    ],
    "totalDev": 15,
-   "updatedAt": "2026-12-04T20:18:26Z",
+   "updatedAt": "2026-12-04T20:35:15Z",
+   "verifyAt": "2026-12-04T20:35:15Z",
    "worstMs": 16347
   },
   "timings/warsh/benkirane_warsh.jz": {
@@ -2041,6 +2054,7 @@
    "worstMs": 23886
   },
   "timings/warsh/gharbi_warsh.jz": {
+   "_counted": true,
    "attempts": 1,
    "cand": "timings-staging/warsh/gharbi_warsh.ae4f75c6.jz",
    "candAt": "2026-12-04T20:19:37Z",
@@ -2050,7 +2064,8 @@
     "2026-12-04T20:19:32Z س2: ثُبّتت 9 آيةً → gharbi_warsh.015d00ff.jz",
     "2026-12-04T20:19:34Z س4: ثُبّتت 10 آيةً → gharbi_warsh.062f217e.jz",
     "2026-12-04T20:19:35Z س5: ثُبّتت 5 آيةً → gharbi_warsh.fd8b4937.jz",
-    "2026-12-04T20:19:37Z س58: ثُبّتت 2 آيةً → gharbi_warsh.ae4f75c6.jz"
+    "2026-12-04T20:19:37Z س58: ثُبّتت 2 آيةً → gharbi_warsh.ae4f75c6.jz",
+    "2026-12-04T20:35:17Z رُدّ بنيوياً: ⇒ الحكم: موقوف — قرارُ منتَجٍ مطلوب: سورٌ محذوفةٌ **بإعلانٍ وسبب**: [36] (السبب: انحرافُ السماع في المنشور (محرّك heard_engine): س58 2 آيةً أقصاها 15ث؛ تثبيت | ⚠️ حدود الحكم (تُقرأ معه لا بعده): ليست أذناً بشرية بل تفريغ whisper q8 مقابَلاً بالنص؛ | والمجال عنقوديٌّ واسعٌ بطبعه — وحجمُ العيّنة يُطبع مع الحكم لا هنا."
    ],
    "fixedSurahs": [
     2,
@@ -2061,7 +2076,8 @@
    "key": "timings/warsh/gharbi_warsh.jz",
    "liveSha8": "d774e631",
    "pendingFailed": 0,
-   "stage": "struct",
+   "reason": "رُدّ بنيوياً: ⇒ الحكم: موقوف — قرارُ منتَجٍ مطلوب: سورٌ محذوفةٌ **بإعلانٍ وسبب**: [36] (السبب: انحرافُ السماع في المنشور (محرّك heard_engine): س58 2 آيةً أقصاها 15ث؛ تثبيت | ⚠️ حدود الحكم (تُقرأ معه لا بعده): ليست أذناً بشرية بل تفريغ whisper q8 مقابَلاً بالنص؛ | والمجال عنقوديٌّ واسعٌ بطبعه — وحجمُ العيّنة يُطبع مع الحكم لا هنا.",
+   "stage": "failed",
    "surahResults": {
     "2": "pinned",
     "4": "pinned",
@@ -2075,7 +2091,7 @@
     58
    ],
    "totalDev": 26,
-   "updatedAt": "2026-12-04T20:19:37Z",
+   "updatedAt": "2026-12-04T20:35:17Z",
    "worstMs": 14768
   },
   "timings/warsh/harraz_warsh.jz": {
@@ -2363,7 +2379,8 @@
     "2026-12-04T19:12:48Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-04T19:44:43Z اكتملت البوّابات",
     "2026-12-04T20:01:44Z الحكمُ: جاهزٌ للترقية",
-    "2026-12-04T20:19:29Z رُقّي"
+    "2026-12-04T20:19:29Z رُقّي",
+    "2026-12-04T20:35:20Z أُطلق قياسُ سماعٍ جديدٌ للسور 3"
    ],
    "fixedSurahs": [
     3
@@ -2382,7 +2399,7 @@
    "liveSha8": "361f5fb1",
    "pendingFailed": 0,
    "promotedAt": "2026-12-04T20:19:29Z",
-   "stage": "verify_launch",
+   "stage": "verifying",
    "surahResults": {
     "3": "pinned"
    },
@@ -2390,7 +2407,8 @@
     3
    ],
    "totalDev": 8,
-   "updatedAt": "2026-12-04T20:19:29Z",
+   "updatedAt": "2026-12-04T20:35:20Z",
+   "verifyAt": "2026-12-04T20:35:20Z",
    "worstMs": 15936
   },
   "timings/warsh/noah_warsh.jz": {
@@ -2540,7 +2558,7 @@
   "timings/warsh/wahrani_warsh.jz"
  ],
  "stats": {
-  "failedSurahs": 34,
+  "failedSurahs": 38,
   "fixedSurahs": 41,
   "promotedIndexes": 12
  },
