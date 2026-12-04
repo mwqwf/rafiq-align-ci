@@ -1769,6 +1769,7 @@
    "cand": "timings-staging/qalun/tareq_qalun.df273aed.jz",
    "candAt": "2026-12-04T17:26:48Z",
    "candSha8": "df273aed",
+   "checks": 0,
    "events": [
     "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
     "2026-12-04T17:26:38Z س3: ثُبّتت 12 آيةً → tareq_qalun.98afd1b3.jz",
@@ -1780,7 +1781,8 @@
     "2026-12-04T17:26:47Z س81: بقيت كالحيّ — ⛔ 81:17: حدودٌ غيرُ صاعدة (84880→80497، والسابقة تنتهي 77201)",
     "2026-12-04T17:26:48Z س83: ثُبّتت 1 آيةً → tareq_qalun.df273aed.jz",
     "2026-12-04T17:51:14Z الفحص البنيويّ سليم",
-    "2026-12-04T18:07:11Z أُطلقت 7 تشغيلات بوّابات"
+    "2026-12-04T18:07:11Z أُطلقت 7 تشغيلات بوّابات",
+    "2026-12-04T18:38:49Z اكتملت البوّابات"
    ],
    "fixedSurahs": [
     3,
@@ -1803,7 +1805,7 @@
    "key": "timings/qalun/tareq_qalun.jz",
    "liveSha8": "f2bfc486",
    "pendingFailed": 2,
-   "stage": "gating",
+   "stage": "promote_check",
    "surahResults": {
     "23": "pinned",
     "24": "pinned",
@@ -1825,7 +1827,7 @@
     83
    ],
    "totalDev": 69,
-   "updatedAt": "2026-12-04T18:07:11Z",
+   "updatedAt": "2026-12-04T18:38:49Z",
    "worstMs": 17218
   },
   "timings/qalun/trablsi.jz": {
@@ -1845,7 +1847,8 @@
     "2026-12-04T16:52:16Z الحكمُ: جاهزٌ للترقية",
     "2026-12-04T17:08:03Z تُؤجَّل الترقية: في الأسطول سيرٌ جارٍ قد يُرقّي ['keepalive.yml']",
     "2026-12-04T17:25:33Z رُقّي",
-    "2026-12-04T17:51:17Z أُطلق قياسُ سماعٍ جديدٌ للسور 2,20,33"
+    "2026-12-04T17:51:17Z أُطلق قياسُ سماعٍ جديدٌ للسور 2,20,33",
+    "2026-12-04T18:38:51Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد"
    ],
    "fixedSurahs": [
     2,
@@ -1864,9 +1867,12 @@
    ],
    "key": "timings/qalun/trablsi.jz",
    "liveSha8": "e46c0fb0",
+   "newSha8": "f69c022d",
    "pendingFailed": 0,
    "promotedAt": "2026-12-04T17:25:33Z",
-   "stage": "verifying",
+   "residual": {},
+   "runRef": "47391457226",
+   "stage": "done",
    "surahResults": {
     "2": "pinned",
     "20": "pinned",
@@ -1878,7 +1884,8 @@
     33
    ],
    "totalDev": 47,
-   "updatedAt": "2026-12-04T17:51:17Z",
+   "updatedAt": "2026-12-04T18:38:51Z",
+   "verified": true,
    "verifyAt": "2026-12-04T17:51:17Z",
    "worstMs": 19666
   },
@@ -1940,7 +1947,8 @@
    "events": [
     "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
     "2026-12-04T18:23:03Z س3: ثُبّتت 6 آيةً → basit_warsh.2eae60fa.jz",
-    "2026-12-04T18:23:05Z س9: ثُبّتت 9 آيةً → basit_warsh.4b65feb8.jz"
+    "2026-12-04T18:23:05Z س9: ثُبّتت 9 آيةً → basit_warsh.4b65feb8.jz",
+    "2026-12-04T18:38:52Z الفحص البنيويّ سليم"
    ],
    "fixedSurahs": [
     3,
@@ -1949,7 +1957,7 @@
    "key": "timings/warsh/basit_warsh.jz",
    "liveSha8": "e169bff4",
    "pendingFailed": 0,
-   "stage": "struct",
+   "stage": "gate_launch",
    "surahResults": {
     "3": "pinned",
     "9": "pinned"
@@ -1959,7 +1967,7 @@
     9
    ],
    "totalDev": 15,
-   "updatedAt": "2026-12-04T18:23:05Z",
+   "updatedAt": "2026-12-04T18:38:52Z",
    "worstMs": 16347
   },
   "timings/warsh/benkirane_warsh.jz": {
@@ -2289,18 +2297,29 @@
    "worstMs": 64774
   },
   "timings/warsh/masarawy_warsh.jz": {
-   "attempts": 0,
+   "attempts": 1,
+   "cand": "timings-staging/warsh/masarawy_warsh.a371abea.jz",
+   "candAt": "2026-12-04T18:38:55Z",
+   "candSha8": "a371abea",
    "events": [
-    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن"
+    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
+    "2026-12-04T18:38:55Z س3: ثُبّتت 8 آيةً → masarawy_warsh.a371abea.jz"
+   ],
+   "fixedSurahs": [
+    3
    ],
    "key": "timings/warsh/masarawy_warsh.jz",
    "liveSha8": "361f5fb1",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "3": "pinned"
+   },
    "surahs": [
     3
    ],
    "totalDev": 8,
-   "updatedAt": "2026-12-04T05:17:40Z",
+   "updatedAt": "2026-12-04T18:38:55Z",
    "worstMs": 15936
   },
   "timings/warsh/noah_warsh.jz": {
@@ -2451,8 +2470,8 @@
  ],
  "stats": {
   "failedSurahs": 31,
-  "fixedSurahs": 32,
-  "promotedIndexes": 10
+  "fixedSurahs": 35,
+  "promotedIndexes": 11
  },
  "version": 1
 }
