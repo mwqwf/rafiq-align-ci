@@ -1520,17 +1520,28 @@
     "2026-12-04T10:37:23Z س4: ثُبّتت 24 آيةً → rakbawi_qalun.88c55018.jz",
     "2026-12-04T10:37:25Z س25: ثُبّتت 5 آيةً → rakbawi_qalun.1820ed4a.jz",
     "2026-12-04T10:37:29Z س42: ثُبّتت 4 آيةً → rakbawi_qalun.280bfeca.jz",
-    "2026-12-04T10:53:23Z الفحص البنيويّ سليم"
+    "2026-12-04T10:53:23Z الفحص البنيويّ سليم",
+    "2026-12-04T11:09:47Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     4,
     25,
     42
    ],
+   "gatesAt": "2026-12-04T11:09:47Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/qalun/rakbawi_qalun.jz",
    "liveSha8": "121e4c31",
    "pendingFailed": 0,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "25": "pinned",
     "4": "pinned",
@@ -1542,7 +1553,7 @@
     42
    ],
    "totalDev": 33,
-   "updatedAt": "2026-12-04T10:53:23Z",
+   "updatedAt": "2026-12-04T11:09:47Z",
    "worstMs": 39216
   },
   "timings/qalun/shaykhna_qalun.jz": {
@@ -1855,11 +1866,13 @@
    "cand": "timings-staging/warsh/m_abdulkareem_warsh.4df8a7a8.jz",
    "candAt": "2026-12-04T10:20:58Z",
    "candSha8": "4df8a7a8",
+   "checks": 0,
    "events": [
     "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
     "2026-12-04T10:20:58Z س42: ثُبّتت 4 آيةً → m_abdulkareem_warsh.4df8a7a8.jz",
     "2026-12-04T10:37:17Z الفحص البنيويّ سليم",
-    "2026-12-04T10:53:55Z أُطلقت 7 تشغيلات بوّابات"
+    "2026-12-04T10:53:55Z أُطلقت 7 تشغيلات بوّابات",
+    "2026-12-04T11:09:58Z اكتملت البوّابات"
    ],
    "fixedSurahs": [
     42
@@ -1877,7 +1890,7 @@
    "key": "timings/warsh/m_abdulkareem_warsh.jz",
    "liveSha8": "45f17f37",
    "pendingFailed": 0,
-   "stage": "gating",
+   "stage": "promote_check",
    "surahResults": {
     "42": "pinned"
    },
@@ -1885,7 +1898,7 @@
     42
    ],
    "totalDev": 4,
-   "updatedAt": "2026-12-04T10:53:55Z",
+   "updatedAt": "2026-12-04T11:09:58Z",
    "worstMs": 64774
   },
   "timings/warsh/masarawy_warsh.jz": {
