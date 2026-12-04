@@ -1,5 +1,5 @@
 {
- "failStreak": 1,
+ "failStreak": 0,
  "halted": null,
  "items": {
   "timings/douri/husary_douri.jz": {
@@ -13,7 +13,8 @@
     "2026-12-04T13:32:46Z س64: ثُبّتت 9 آيةً → husary_douri.dbfb3d37.jz",
     "2026-12-04T13:48:21Z الفحص البنيويّ سليم",
     "2026-12-04T14:05:07Z أُطلقت 7 تشغيلات بوّابات",
-    "2026-12-04T14:21:57Z اكتملت البوّابات"
+    "2026-12-04T14:21:57Z اكتملت البوّابات",
+    "2026-12-04T14:38:33Z الحكمُ: جاهزٌ للترقية"
    ],
    "fixedSurahs": [
     64
@@ -31,7 +32,7 @@
    "key": "timings/douri/husary_douri.jz",
    "liveSha8": "a452f01b",
    "pendingFailed": 0,
-   "stage": "promote_check",
+   "stage": "promoting",
    "surahResults": {
     "64": "pinned"
    },
@@ -39,7 +40,7 @@
     64
    ],
    "totalDev": 9,
-   "updatedAt": "2026-12-04T14:21:57Z",
+   "updatedAt": "2026-12-04T14:38:33Z",
    "worstMs": 19769
   },
   "timings/douri/nourin_douri.jz": {
@@ -1515,19 +1516,33 @@
    "worstMs": 59631
   },
   "timings/qalun/jelmam_qalun.jz": {
-   "attempts": 0,
+   "attempts": 1,
+   "cand": "timings-staging/qalun/jelmam_qalun.04238b94.jz",
+   "candAt": "2026-12-04T14:39:31Z",
+   "candSha8": "04238b94",
    "events": [
-    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن"
+    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
+    "2026-12-04T14:39:29Z س3: ثُبّتت 1 آيةً → jelmam_qalun.bdd89079.jz",
+    "2026-12-04T14:39:31Z س45: ثُبّتت 2 آيةً → jelmam_qalun.04238b94.jz"
+   ],
+   "fixedSurahs": [
+    3,
+    45
    ],
    "key": "timings/qalun/jelmam_qalun.jz",
    "liveSha8": "e042ef8f",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "3": "pinned",
+    "45": "pinned"
+   },
    "surahs": [
     3,
     45
    ],
    "totalDev": 3,
-   "updatedAt": "2026-12-04T05:17:40Z",
+   "updatedAt": "2026-12-04T14:39:31Z",
    "worstMs": 19723
   },
   "timings/qalun/maroush_qalun.jz": {
@@ -1729,7 +1744,8 @@
     "2026-12-04T13:32:40Z اكتملت البوّابات",
     "2026-12-04T13:49:05Z الحكمُ: جاهزٌ للترقية",
     "2026-12-04T14:06:09Z رُقّي",
-    "2026-12-04T14:22:00Z أُطلق قياسُ سماعٍ جديدٌ للسور 72"
+    "2026-12-04T14:22:00Z أُطلق قياسُ سماعٍ جديدٌ للسور 72",
+    "2026-12-04T14:38:35Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد"
    ],
    "fixedSurahs": [
     72
@@ -1746,9 +1762,12 @@
    ],
    "key": "timings/shuba/deban_shuba.jz",
    "liveSha8": "7e9a9e51",
+   "newSha8": "4772e992",
    "pendingFailed": 0,
    "promotedAt": "2026-12-04T14:06:09Z",
-   "stage": "verifying",
+   "residual": {},
+   "runRef": "47353162000",
+   "stage": "done",
    "surahResults": {
     "72": "pinned"
    },
@@ -1756,7 +1775,8 @@
     72
    ],
    "totalDev": 4,
-   "updatedAt": "2026-12-04T14:22:00Z",
+   "updatedAt": "2026-12-04T14:38:35Z",
+   "verified": true,
    "verifyAt": "2026-12-04T14:22:00Z",
    "worstMs": 24446
   },
@@ -2123,7 +2143,8 @@
     "2026-12-04T13:16:47Z س28: ثُبّتت 3 آيةً → rabbani_warsh.90e47079.jz",
     "2026-12-04T13:32:42Z الفحص البنيويّ سليم",
     "2026-12-04T13:49:18Z أُطلقت 7 تشغيلات بوّابات",
-    "2026-12-04T14:22:06Z اكتملت البوّابات"
+    "2026-12-04T14:22:06Z اكتملت البوّابات",
+    "2026-12-04T14:39:26Z الحكمُ: جاهزٌ للترقية"
    ],
    "fixedSurahs": [
     8,
@@ -2144,7 +2165,7 @@
    "key": "timings/warsh/rabbani_warsh.jz",
    "liveSha8": "94b6b3d0",
    "pendingFailed": 0,
-   "stage": "promote_check",
+   "stage": "promoting",
    "surahResults": {
     "11": "pinned",
     "17": "pinned",
@@ -2158,7 +2179,7 @@
     28
    ],
    "totalDev": 7,
-   "updatedAt": "2026-12-04T14:22:06Z",
+   "updatedAt": "2026-12-04T14:39:26Z",
    "worstMs": 22156
   },
   "timings/warsh/wahrani_warsh.jz": {
@@ -2217,8 +2238,8 @@
  ],
  "stats": {
   "failedSurahs": 22,
-  "fixedSurahs": 23,
-  "promotedIndexes": 6
+  "fixedSurahs": 24,
+  "promotedIndexes": 7
  },
  "version": 1
 }
