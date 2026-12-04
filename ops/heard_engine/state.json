@@ -1,5 +1,5 @@
 {
- "failStreak": 2,
+ "failStreak": 0,
  "halted": null,
  "items": {
   "timings/douri/husary_douri.jz": {
@@ -54,15 +54,26 @@
    "events": [
     "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
     "2026-12-04T20:35:24Z س14: ثُبّتت 3 آيةً → nourin_douri.c99e892f.jz",
-    "2026-12-04T20:51:06Z الفحص البنيويّ سليم"
+    "2026-12-04T20:51:06Z الفحص البنيويّ سليم",
+    "2026-12-04T21:07:02Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     14
    ],
+   "gatesAt": "2026-12-04T21:07:02Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/douri/nourin_douri.jz",
    "liveSha8": "ae097468",
    "pendingFailed": 0,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "14": "pinned"
    },
@@ -70,7 +81,7 @@
     14
    ],
    "totalDev": 3,
-   "updatedAt": "2026-12-04T20:51:06Z",
+   "updatedAt": "2026-12-04T21:07:02Z",
    "worstMs": 12898
   },
   "timings/hafs/3siri.jz": {
@@ -1984,7 +1995,8 @@
     "2026-12-04T19:44:37Z اكتملت البوّابات",
     "2026-12-04T20:01:04Z الحكمُ: جاهزٌ للترقية",
     "2026-12-04T20:18:26Z رُقّي",
-    "2026-12-04T20:35:15Z أُطلق قياسُ سماعٍ جديدٌ للسور 3,9"
+    "2026-12-04T20:35:15Z أُطلق قياسُ سماعٍ جديدٌ للسور 3,9",
+    "2026-12-04T21:07:05Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد"
    ],
    "fixedSurahs": [
     3,
@@ -2002,9 +2014,12 @@
    ],
    "key": "timings/warsh/basit_warsh.jz",
    "liveSha8": "e169bff4",
+   "newSha8": "4b65feb8",
    "pendingFailed": 0,
    "promotedAt": "2026-12-04T20:18:26Z",
-   "stage": "verifying",
+   "residual": {},
+   "runRef": "47420089918",
+   "stage": "done",
    "surahResults": {
     "3": "pinned",
     "9": "pinned"
@@ -2014,7 +2029,8 @@
     9
    ],
    "totalDev": 15,
-   "updatedAt": "2026-12-04T20:35:15Z",
+   "updatedAt": "2026-12-04T21:07:05Z",
+   "verified": true,
    "verifyAt": "2026-12-04T20:35:15Z",
    "worstMs": 16347
   },
@@ -2211,19 +2227,33 @@
    "worstMs": 48716
   },
   "timings/warsh/iraoui_warsh.jz": {
-   "attempts": 0,
+   "attempts": 1,
+   "cand": "timings-staging/warsh/iraoui_warsh.cb365315.jz",
+   "candAt": "2026-12-04T21:07:12Z",
+   "candSha8": "cb365315",
    "events": [
-    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن"
+    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
+    "2026-12-04T21:07:11Z س7: ثُبّتت 8 آيةً → iraoui_warsh.4d610fd9.jz",
+    "2026-12-04T21:07:12Z س70: ثُبّتت 8 آيةً → iraoui_warsh.cb365315.jz"
+   ],
+   "fixedSurahs": [
+    7,
+    70
    ],
    "key": "timings/warsh/iraoui_warsh.jz",
    "liveSha8": "2168a6ce",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "7": "pinned",
+    "70": "pinned"
+   },
    "surahs": [
     7,
     70
    ],
    "totalDev": 16,
-   "updatedAt": "2026-12-04T05:17:40Z",
+   "updatedAt": "2026-12-04T21:07:12Z",
    "worstMs": 11824
   },
   "timings/warsh/koshi_warsh.jz": {
@@ -2381,7 +2411,8 @@
     "2026-12-04T19:44:43Z اكتملت البوّابات",
     "2026-12-04T20:01:44Z الحكمُ: جاهزٌ للترقية",
     "2026-12-04T20:19:29Z رُقّي",
-    "2026-12-04T20:35:20Z أُطلق قياسُ سماعٍ جديدٌ للسور 3"
+    "2026-12-04T20:35:20Z أُطلق قياسُ سماعٍ جديدٌ للسور 3",
+    "2026-12-04T21:07:07Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد"
    ],
    "fixedSurahs": [
     3
@@ -2398,9 +2429,12 @@
    ],
    "key": "timings/warsh/masarawy_warsh.jz",
    "liveSha8": "361f5fb1",
+   "newSha8": "a371abea",
    "pendingFailed": 0,
    "promotedAt": "2026-12-04T20:19:29Z",
-   "stage": "verifying",
+   "residual": {},
+   "runRef": "47420104443",
+   "stage": "done",
    "surahResults": {
     "3": "pinned"
    },
@@ -2408,7 +2442,8 @@
     3
    ],
    "totalDev": 8,
-   "updatedAt": "2026-12-04T20:35:20Z",
+   "updatedAt": "2026-12-04T21:07:07Z",
+   "verified": true,
    "verifyAt": "2026-12-04T20:35:20Z",
    "worstMs": 15936
   },
@@ -2505,18 +2540,29 @@
    "worstMs": 22156
   },
   "timings/warsh/wahrani_warsh.jz": {
-   "attempts": 0,
+   "attempts": 1,
+   "cand": "timings-staging/warsh/wahrani_warsh.d1ea559d.jz",
+   "candAt": "2026-12-04T21:07:09Z",
+   "candSha8": "d1ea559d",
    "events": [
-    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن"
+    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
+    "2026-12-04T21:07:09Z س7: ثُبّتت 3 آيةً → wahrani_warsh.d1ea559d.jz"
+   ],
+   "fixedSurahs": [
+    7
    ],
    "key": "timings/warsh/wahrani_warsh.jz",
    "liveSha8": "9b51ae16",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "7": "pinned"
+   },
    "surahs": [
     7
    ],
    "totalDev": 3,
-   "updatedAt": "2026-12-04T05:17:40Z",
+   "updatedAt": "2026-12-04T21:07:09Z",
    "worstMs": 12248
   }
  },
@@ -2560,8 +2606,8 @@
  ],
  "stats": {
   "failedSurahs": 38,
-  "fixedSurahs": 41,
-  "promotedIndexes": 12
+  "fixedSurahs": 44,
+  "promotedIndexes": 14
  },
  "version": 1
 }
