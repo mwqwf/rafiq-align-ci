@@ -1700,12 +1700,14 @@
    "cand": "timings-staging/qalun/sneineh_qalun.fa08d249.jz",
    "candAt": "2026-12-04T15:13:30Z",
    "candSha8": "fa08d249",
+   "checks": 0,
    "events": [
     "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
     "2026-12-04T15:13:28Z س48: ثُبّتت 4 آيةً → sneineh_qalun.bf5f380e.jz",
     "2026-12-04T15:13:30Z س76: ثُبّتت 7 آيةً → sneineh_qalun.fa08d249.jz",
     "2026-12-04T15:29:08Z الفحص البنيويّ سليم",
-    "2026-12-04T15:45:19Z أُطلقت 7 تشغيلات بوّابات"
+    "2026-12-04T15:45:19Z أُطلقت 7 تشغيلات بوّابات",
+    "2026-12-04T16:17:29Z اكتملت البوّابات"
    ],
    "fixedSurahs": [
     48,
@@ -1724,7 +1726,7 @@
    "key": "timings/qalun/sneineh_qalun.jz",
    "liveSha8": "ed8f920d",
    "pendingFailed": 0,
-   "stage": "gating",
+   "stage": "promote_check",
    "surahResults": {
     "48": "pinned",
     "76": "pinned"
@@ -1734,7 +1736,7 @@
     76
    ],
    "totalDev": 11,
-   "updatedAt": "2026-12-04T15:45:19Z",
+   "updatedAt": "2026-12-04T16:17:29Z",
    "worstMs": 18468
   },
   "timings/qalun/suhaim_qalun.jz": {
@@ -2080,16 +2082,27 @@
     "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
     "2026-12-04T15:45:32Z س3: ثُبّتت 7 آيةً → koshi_warsh.cca27e90.jz",
     "2026-12-04T15:45:34Z س53: ثُبّتت 3 آيةً → koshi_warsh.93d8227b.jz",
-    "2026-12-04T16:01:24Z الفحص البنيويّ سليم"
+    "2026-12-04T16:01:24Z الفحص البنيويّ سليم",
+    "2026-12-04T16:17:52Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     3,
     53
    ],
+   "gatesAt": "2026-12-04T16:17:52Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/warsh/koshi_warsh.jz",
    "liveSha8": "a824eb93",
    "pendingFailed": 0,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "3": "pinned",
     "53": "pinned"
@@ -2099,7 +2112,7 @@
     53
    ],
    "totalDev": 10,
-   "updatedAt": "2026-12-04T16:01:24Z",
+   "updatedAt": "2026-12-04T16:17:52Z",
    "worstMs": 17753
   },
   "timings/warsh/laghdaf_shinqiti.jz": {
