@@ -1,10 +1,10 @@
 # معين 6.61 — تجميدُ صفحاتٍ من الشاملة لمصادر الفقه/العقيدة (مستودعٌ عامّ، عدّادٌ قياسيّ مجّاني، دقائقُ معدودة).
-# يُطلَق بدفع تعديلٍ على ops/shamela41/request.json في فرعٍ claude/** ويودع الناتج في ops/shamela41/out.
+# يُطلَق بدفع تعديلٍ على ops/shamela41/request.json في فرعٍ claude/** ويودع الناتج في ops/shamela41/out/<اسم ملف الطلب>.json. للخيوط المتوازية: ملفٌّ باسمٍ فريد ops/shamela41/requests/<الخيط>_<الغرض>.json.
 name: shamela41
 on:
   push:
     branches: ["claude/**"]
-    paths: ["ops/shamela41/request.json"]
+    paths: ["ops/shamela41/request.json", "ops/shamela41/requests/*.json"]
 permissions:
   contents: write
 jobs:
@@ -13,10 +13,16 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: python3 tools/shamela41/fetch.py
+      - name: جلب
+        run: |
+          export REQ_FILES="$(git diff --name-only HEAD^ HEAD -- ops/shamela41/request.json ops/shamela41/requests | tr "\n" " ")"
+          echo "طلبات: $REQ_FILES"
+          python3 tools/shamela41/fetch.py
       - name: إيداع الناتج
         run: |
           git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
