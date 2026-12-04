@@ -3,18 +3,29 @@
  "halted": null,
  "items": {
   "timings/douri/husary_douri.jz": {
-   "attempts": 0,
+   "attempts": 1,
+   "cand": "timings-staging/douri/husary_douri.dbfb3d37.jz",
+   "candAt": "2026-12-04T13:32:46Z",
+   "candSha8": "dbfb3d37",
    "events": [
-    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن"
+    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
+    "2026-12-04T13:32:46Z س64: ثُبّتت 9 آيةً → husary_douri.dbfb3d37.jz"
+   ],
+   "fixedSurahs": [
+    64
    ],
    "key": "timings/douri/husary_douri.jz",
    "liveSha8": "a452f01b",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "64": "pinned"
+   },
    "surahs": [
     64
    ],
    "totalDev": 9,
-   "updatedAt": "2026-12-04T05:17:40Z",
+   "updatedAt": "2026-12-04T13:32:46Z",
    "worstMs": 19769
   },
   "timings/douri/nourin_douri.jz": {
@@ -1695,11 +1706,13 @@
    "cand": "timings-staging/shuba/deban_shuba.4772e992.jz",
    "candAt": "2026-12-04T12:44:38Z",
    "candSha8": "4772e992",
+   "checks": 0,
    "events": [
     "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
     "2026-12-04T12:44:38Z س72: ثُبّتت 4 آيةً → deban_shuba.4772e992.jz",
     "2026-12-04T13:00:26Z الفحص البنيويّ سليم",
-    "2026-12-04T13:16:34Z أُطلقت 7 تشغيلات بوّابات"
+    "2026-12-04T13:16:34Z أُطلقت 7 تشغيلات بوّابات",
+    "2026-12-04T13:32:40Z اكتملت البوّابات"
    ],
    "fixedSurahs": [
     72
@@ -1717,7 +1730,7 @@
    "key": "timings/shuba/deban_shuba.jz",
    "liveSha8": "7e9a9e51",
    "pendingFailed": 0,
-   "stage": "gating",
+   "stage": "promote_check",
    "surahResults": {
     "72": "pinned"
    },
@@ -1725,7 +1738,7 @@
     72
    ],
    "totalDev": 4,
-   "updatedAt": "2026-12-04T13:16:34Z",
+   "updatedAt": "2026-12-04T13:32:40Z",
    "worstMs": 24446
   },
   "timings/warsh/basit_warsh.jz": {
@@ -2087,7 +2100,8 @@
     "2026-12-04T13:16:41Z س8: ثُبّتت 1 آيةً → rabbani_warsh.33e74c86.jz",
     "2026-12-04T13:16:43Z س11: ثُبّتت 2 آيةً → rabbani_warsh.81c10a68.jz",
     "2026-12-04T13:16:45Z س17: ثُبّتت 1 آيةً → rabbani_warsh.b5780877.jz",
-    "2026-12-04T13:16:47Z س28: ثُبّتت 3 آيةً → rabbani_warsh.90e47079.jz"
+    "2026-12-04T13:16:47Z س28: ثُبّتت 3 آيةً → rabbani_warsh.90e47079.jz",
+    "2026-12-04T13:32:42Z الفحص البنيويّ سليم"
    ],
    "fixedSurahs": [
     8,
@@ -2098,7 +2112,7 @@
    "key": "timings/warsh/rabbani_warsh.jz",
    "liveSha8": "94b6b3d0",
    "pendingFailed": 0,
-   "stage": "struct",
+   "stage": "gate_launch",
    "surahResults": {
     "11": "pinned",
     "17": "pinned",
@@ -2112,7 +2126,7 @@
     28
    ],
    "totalDev": 7,
-   "updatedAt": "2026-12-04T13:16:47Z",
+   "updatedAt": "2026-12-04T13:32:42Z",
    "worstMs": 22156
   },
   "timings/warsh/wahrani_warsh.jz": {
