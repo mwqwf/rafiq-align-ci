@@ -1,0 +1,73 @@
+name: شاهد التوقيت المستقل للكهف والزمر
+run-name: "قياس رقيم: الكهف 107 والزمر 66–67 للحصري قالون"
+on:
+  push:
+    branches: [codex/husary-qalun-18-39-witness-20261204]
+    paths: [ops/probes/husary-qalun-18-39-20261204.txt]
+permissions:
+  contents: read
+concurrency:
+  group: husary-qalun-18-39-independent-20261204
+  cancel-in-progress: false
+jobs:
+  witness:
+    if: github.repository == 'mwqwf/rafiq-align-ci' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - surah: 18
+            file: '018'
+            sha: 4a3b985ac60c36e8acefad57ec8d5c189487cc7ddf1b6c9b8c0a2ecdd72f8027
+            windows: '107:2476000-2513000'
+          - surah: 39
+            file: '039'
+            sha: 42ca977803898e0a7c9ee52a62a300b2bd97669cb63aeaddcf9a211aff734090
+            windows: '66:1705000-1737000,67:1712000-1758000'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: اعتماديات مؤقتة
+        run: |
+          sudo apt-get -o Acquire::Retries=2 -qq update
+          sudo apt-get -o Acquire::Retries=2 -qq install -y ffmpeg
+          python -m pip install --only-binary=:all: --timeout 45 --retries 2 numpy==1.26.4 faster-whisper==1.1.1 rapidfuzz==3.14.6 requests==2.32.3
+      - name: سبر رقمي على صوت الناشر دون حفظ أو نشر
+        env:
+          HF_HOME: ${{ runner.temp }}/hf-indexing-witness
+          SURAH: ${{ matrix.surah }}
+          FILE: ${{ matrix.file }}
+          WANT_SHA: ${{ matrix.sha }}
+          WINDOWS: ${{ matrix.windows }}
+        run: |
+          set -euo pipefail
+          export PYTHONDONTWRITEBYTECODE=1
+          out="$(mktemp -d)"
+          url="https://server13.mp3quran.net/husr/Rewayat-Qalon-A-n-Nafi/$FILE.mp3"
+          python tools/index_qa/whisper_witness.py --url "$url" --surah "$SURAH" --riwaya qalun --model medium --out "$out" --ayahs "$WINDOWS"
+          python - "$out/whisper_s$FILE.json" <<'PY'
+          import json, os, sys
+          sys.path.insert(0, "tools/index_qa")
+          import pin_heard as PH
+          d = json.load(open(sys.argv[1], encoding="utf-8"))
+          surah = int(os.environ["SURAH"])
+          assert d["sha256"] == os.environ["WANT_SHA"], "تبدلت بصمة الصوت، لا شهادة"
+          assert d["surah"] == surah and d["riwaya"] == "qalun" and d["model"] == "medium"
+          for key, window in d["ayahs"].items():
+              a = int(key)
+              ref = PH.ref_words_for("qalun", surah, a)
+              k = min(3, len(ref))
+              ts = PH._norm_words(window["words"])
+              hits = [(PH._sim([v[0] for v in ts[i:i+k]], ref[:k]), ts[i][1],
+                        min(v[2] for v in ts[i:i+k])) for i in range(len(ts)-k+1)]
+              hit = max(hits, default=(0.0, None, 0.0))
+              print(json.dumps({"surah": surah, "ayah": a, "window": window["windowMs"],
+                  "startMs": hit[1], "similarity": round(hit[0], 4),
+                  "minWordP": round(hit[2], 4), "diagnosticOnly": True}), flush=True)
+          PY
