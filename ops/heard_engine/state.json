@@ -1,5 +1,5 @@
 {
- "failStreak": 0,
+ "failStreak": 1,
  "halted": null,
  "items": {
   "timings/douri/husary_douri.jz": {
@@ -1524,7 +1524,8 @@
     "2026-12-04T11:35:48Z اكتملت البوّابات",
     "2026-12-04T11:53:05Z الحكمُ: جاهزٌ للترقية",
     "2026-12-04T12:10:52Z رُقّي",
-    "2026-12-04T12:27:26Z أُطلق قياسُ سماعٍ جديدٌ للسور 4,25,42"
+    "2026-12-04T12:27:26Z أُطلق قياسُ سماعٍ جديدٌ للسور 4,25,42",
+    "2026-12-04T12:44:29Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد"
    ],
    "fixedSurahs": [
     4,
@@ -1543,9 +1544,12 @@
    ],
    "key": "timings/qalun/rakbawi_qalun.jz",
    "liveSha8": "121e4c31",
+   "newSha8": "280bfeca",
    "pendingFailed": 0,
    "promotedAt": "2026-12-04T12:10:52Z",
-   "stage": "verifying",
+   "residual": {},
+   "runRef": "47334406639",
+   "stage": "done",
    "surahResults": {
     "25": "pinned",
     "4": "pinned",
@@ -1557,7 +1561,8 @@
     42
    ],
    "totalDev": 33,
-   "updatedAt": "2026-12-04T12:27:26Z",
+   "updatedAt": "2026-12-04T12:44:29Z",
+   "verified": true,
    "verifyAt": "2026-12-04T12:27:26Z",
    "worstMs": 39216
   },
@@ -1649,18 +1654,29 @@
    "worstMs": 19666
   },
   "timings/shuba/deban_shuba.jz": {
-   "attempts": 0,
+   "attempts": 1,
+   "cand": "timings-staging/shuba/deban_shuba.4772e992.jz",
+   "candAt": "2026-12-04T12:44:38Z",
+   "candSha8": "4772e992",
    "events": [
-    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن"
+    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
+    "2026-12-04T12:44:38Z س72: ثُبّتت 4 آيةً → deban_shuba.4772e992.jz"
+   ],
+   "fixedSurahs": [
+    72
    ],
    "key": "timings/shuba/deban_shuba.jz",
    "liveSha8": "7e9a9e51",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "72": "pinned"
+   },
    "surahs": [
     72
    ],
    "totalDev": 4,
-   "updatedAt": "2026-12-04T05:17:40Z",
+   "updatedAt": "2026-12-04T12:44:38Z",
    "worstMs": 24446
   },
   "timings/warsh/basit_warsh.jz": {
@@ -1680,20 +1696,36 @@
    "worstMs": 16347
   },
   "timings/warsh/benkirane_warsh.jz": {
-   "attempts": 0,
+   "attempts": 1,
+   "cand": "timings-staging/warsh/benkirane_warsh.7c8c2278.jz",
+   "candAt": "2026-12-04T12:44:44Z",
+   "candSha8": "7c8c2278",
    "events": [
-    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن"
+    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
+    "2026-12-04T12:44:41Z س63: ثُبّتت 1 آيةً → benkirane_warsh.3a16113d.jz",
+    "2026-12-04T12:44:42Z س77: بقيت كالحيّ — ⛔ 77:48: حدودٌ غيرُ صاعدة (250957→234817، والسابقة تنتهي 250957)",
+    "2026-12-04T12:44:44Z س84: ثُبّتت 8 آيةً → benkirane_warsh.7c8c2278.jz"
+   ],
+   "fixedSurahs": [
+    63,
+    84
    ],
    "key": "timings/warsh/benkirane_warsh.jz",
    "liveSha8": "3844c1b5",
-   "stage": "queued",
+   "pendingFailed": 1,
+   "stage": "struct",
+   "surahResults": {
+    "63": "pinned",
+    "77": "failed: ⛔ 77:48: حدودٌ غيرُ صاعدة (250957→234817، والسابقة تنتهي 250957)",
+    "84": "pinned"
+   },
    "surahs": [
     63,
     77,
     84
    ],
    "totalDev": 26,
-   "updatedAt": "2026-12-04T05:17:40Z",
+   "updatedAt": "2026-12-04T12:44:44Z",
    "worstMs": 23886
   },
   "timings/warsh/gharbi_warsh.jz": {
@@ -1780,7 +1812,8 @@
     "2026-12-04T10:53:41Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-04T11:53:11Z اكتملت البوّابات",
     "2026-12-04T12:11:41Z الحكمُ: جاهزٌ للترقية",
-    "2026-12-04T12:28:34Z رُقّي"
+    "2026-12-04T12:28:34Z رُقّي",
+    "2026-12-04T12:44:33Z أُطلق قياسُ سماعٍ جديدٌ للسور 3,12,18,24,64"
    ],
    "fixedSurahs": [
     3,
@@ -1803,7 +1836,7 @@
    "liveSha8": "5bb94fbb",
    "pendingFailed": 0,
    "promotedAt": "2026-12-04T12:28:34Z",
-   "stage": "verify_launch",
+   "stage": "verifying",
    "surahResults": {
     "12": "pinned",
     "18": "pinned",
@@ -1819,7 +1852,8 @@
     64
    ],
    "totalDev": 47,
-   "updatedAt": "2026-12-04T12:28:34Z",
+   "updatedAt": "2026-12-04T12:44:33Z",
+   "verifyAt": "2026-12-04T12:44:33Z",
    "worstMs": 48716
   },
   "timings/warsh/iraoui_warsh.jz": {
@@ -1855,6 +1889,7 @@
    "worstMs": 17753
   },
   "timings/warsh/laghdaf_shinqiti.jz": {
+   "_counted": true,
    "attempts": 1,
    "cand": "timings-staging/warsh/laghdaf_shinqiti.1ba019cd.jz",
    "candAt": "2026-12-04T12:28:45Z",
@@ -1863,7 +1898,8 @@
     "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
     "2026-12-04T12:28:41Z س8: ثُبّتت 2 آيةً → laghdaf_shinqiti.8550f7ac.jz",
     "2026-12-04T12:28:43Z س31: ثُبّتت 3 آيةً → laghdaf_shinqiti.7d920535.jz",
-    "2026-12-04T12:28:45Z س54: ثُبّتت 1 آيةً → laghdaf_shinqiti.1ba019cd.jz"
+    "2026-12-04T12:28:45Z س54: ثُبّتت 1 آيةً → laghdaf_shinqiti.1ba019cd.jz",
+    "2026-12-04T12:44:34Z رُدّ بنيوياً: ⇒ الحكم: موقوف — قرارُ منتَجٍ مطلوب: سورٌ محذوفةٌ **بإعلانٍ وسبب**: [2, 26] (السبب: انحرافُ السماع في المنشور (محرّك heard_engine): س54 1 آيةً أقصاها 12ث؛ تث | ⚠️ حدود الحكم (تُقرأ معه لا بعده): ليست أذناً بشرية بل تفريغ whisper q8 مقابَلاً بالنص؛ | والمجال عنقوديٌّ واسعٌ بطبعه — وحجمُ العيّنة يُطبع مع الحكم لا هنا."
    ],
    "fixedSurahs": [
     8,
@@ -1873,7 +1909,8 @@
    "key": "timings/warsh/laghdaf_shinqiti.jz",
    "liveSha8": "5ad78aaa",
    "pendingFailed": 0,
-   "stage": "struct",
+   "reason": "رُدّ بنيوياً: ⇒ الحكم: موقوف — قرارُ منتَجٍ مطلوب: سورٌ محذوفةٌ **بإعلانٍ وسبب**: [2, 26] (السبب: انحرافُ السماع في المنشور (محرّك heard_engine): س54 1 آيةً أقصاها 12ث؛ تث | ⚠️ حدود الحكم (تُقرأ معه لا بعده): ليست أذناً بشرية بل تفريغ whisper q8 مقابَلاً بالنص؛ | والمجال عنقوديٌّ واسعٌ بطبعه — وحجمُ العيّنة يُطبع مع الحكم لا هنا.",
+   "stage": "failed",
    "surahResults": {
     "31": "pinned",
     "54": "pinned",
@@ -1885,7 +1922,7 @@
     54
    ],
    "totalDev": 6,
-   "updatedAt": "2026-12-04T12:28:45Z",
+   "updatedAt": "2026-12-04T12:44:34Z",
    "worstMs": 32231
   },
   "timings/warsh/m_abdulkareem_warsh.jz": {
@@ -2056,9 +2093,9 @@
   "timings/warsh/wahrani_warsh.jz"
  ],
  "stats": {
-  "failedSurahs": 7,
-  "fixedSurahs": 15,
-  "promotedIndexes": 4
+  "failedSurahs": 10,
+  "fixedSurahs": 18,
+  "promotedIndexes": 5
  },
  "version": 1
 }
