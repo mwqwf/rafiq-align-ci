@@ -1,5 +1,5 @@
 {
- "failStreak": 0,
+ "failStreak": 1,
  "halted": null,
  "items": {
   "timings/douri/husary_douri.jz": {
@@ -1511,20 +1511,37 @@
    "worstMs": 18616
   },
   "timings/qalun/rakbawi_qalun.jz": {
-   "attempts": 0,
+   "attempts": 1,
+   "cand": "timings-staging/qalun/rakbawi_qalun.280bfeca.jz",
+   "candAt": "2026-12-04T10:37:29Z",
+   "candSha8": "280bfeca",
    "events": [
-    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن"
+    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
+    "2026-12-04T10:37:23Z س4: ثُبّتت 24 آيةً → rakbawi_qalun.88c55018.jz",
+    "2026-12-04T10:37:25Z س25: ثُبّتت 5 آيةً → rakbawi_qalun.1820ed4a.jz",
+    "2026-12-04T10:37:29Z س42: ثُبّتت 4 آيةً → rakbawi_qalun.280bfeca.jz"
+   ],
+   "fixedSurahs": [
+    4,
+    25,
+    42
    ],
    "key": "timings/qalun/rakbawi_qalun.jz",
    "liveSha8": "121e4c31",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "25": "pinned",
+    "4": "pinned",
+    "42": "pinned"
+   },
    "surahs": [
     4,
     25,
     42
    ],
    "totalDev": 33,
-   "updatedAt": "2026-12-04T05:17:40Z",
+   "updatedAt": "2026-12-04T10:37:29Z",
    "worstMs": 39216
   },
   "timings/qalun/shaykhna_qalun.jz": {
@@ -1681,6 +1698,7 @@
    "worstMs": 14768
   },
   "timings/warsh/harraz_warsh.jz": {
+   "_counted": true,
    "attempts": 1,
    "cand": "timings-staging/warsh/harraz_warsh.6b02407c.jz",
    "candAt": "2026-12-04T10:21:21Z",
@@ -1692,7 +1710,8 @@
     "2026-12-04T10:21:15Z س34: ثُبّتت 1 آيةً → harraz_warsh.20389c53.jz",
     "2026-12-04T10:21:17Z س42: ثُبّتت 5 آيةً → harraz_warsh.ea5e4453.jz",
     "2026-12-04T10:21:19Z س47: ثُبّتت 7 آيةً → harraz_warsh.64e51dbb.jz",
-    "2026-12-04T10:21:21Z س79: ثُبّتت 3 آيةً → harraz_warsh.6b02407c.jz"
+    "2026-12-04T10:21:21Z س79: ثُبّتت 3 آيةً → harraz_warsh.6b02407c.jz",
+    "2026-12-04T10:37:14Z رُدّ بنيوياً: ⇒ الحكم: مرفوض (خلل بنيوي) | ⚠️ حدود الحكم (تُقرأ معه لا بعده): ليست أذناً بشرية بل تفريغ whisper q8 مقابَلاً بالنص؛ | والمجال عنقوديٌّ واسعٌ بطبعه — وحجمُ العيّنة يُطبع مع الحكم لا هنا."
    ],
    "fixedSurahs": [
     7,
@@ -1705,7 +1724,8 @@
    "key": "timings/warsh/harraz_warsh.jz",
    "liveSha8": "18c6e1db",
    "pendingFailed": 0,
-   "stage": "struct",
+   "reason": "رُدّ بنيوياً: ⇒ الحكم: مرفوض (خلل بنيوي) | ⚠️ حدود الحكم (تُقرأ معه لا بعده): ليست أذناً بشرية بل تفريغ whisper q8 مقابَلاً بالنص؛ | والمجال عنقوديٌّ واسعٌ بطبعه — وحجمُ العيّنة يُطبع مع الحكم لا هنا.",
+   "stage": "failed",
    "surahResults": {
     "11": "pinned",
     "34": "pinned",
@@ -1723,7 +1743,7 @@
     79
    ],
    "totalDev": 23,
-   "updatedAt": "2026-12-04T10:21:21Z",
+   "updatedAt": "2026-12-04T10:37:14Z",
    "worstMs": 43660
   },
   "timings/warsh/husary_warsh.jz": {
@@ -1737,7 +1757,8 @@
     "2026-12-04T10:21:02Z س12: ثُبّتت 35 آيةً → husary_warsh.97581ea7.jz",
     "2026-12-04T10:21:04Z س18: ثُبّتت 2 آيةً → husary_warsh.2eca2fe6.jz",
     "2026-12-04T10:21:07Z س24: ثُبّتت 1 آيةً → husary_warsh.6ba84f7e.jz",
-    "2026-12-04T10:21:09Z س64: ثُبّتت 2 آيةً → husary_warsh.b4b31b00.jz"
+    "2026-12-04T10:21:09Z س64: ثُبّتت 2 آيةً → husary_warsh.b4b31b00.jz",
+    "2026-12-04T10:37:15Z الفحص البنيويّ سليم"
    ],
    "fixedSurahs": [
     3,
@@ -1749,7 +1770,7 @@
    "key": "timings/warsh/husary_warsh.jz",
    "liveSha8": "5bb94fbb",
    "pendingFailed": 0,
-   "stage": "struct",
+   "stage": "gate_launch",
    "surahResults": {
     "12": "pinned",
     "18": "pinned",
@@ -1765,7 +1786,7 @@
     64
    ],
    "totalDev": 47,
-   "updatedAt": "2026-12-04T10:21:09Z",
+   "updatedAt": "2026-12-04T10:37:15Z",
    "worstMs": 48716
   },
   "timings/warsh/iraoui_warsh.jz": {
@@ -1824,7 +1845,8 @@
    "candSha8": "4df8a7a8",
    "events": [
     "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
-    "2026-12-04T10:20:58Z س42: ثُبّتت 4 آيةً → m_abdulkareem_warsh.4df8a7a8.jz"
+    "2026-12-04T10:20:58Z س42: ثُبّتت 4 آيةً → m_abdulkareem_warsh.4df8a7a8.jz",
+    "2026-12-04T10:37:17Z الفحص البنيويّ سليم"
    ],
    "fixedSurahs": [
     42
@@ -1832,7 +1854,7 @@
    "key": "timings/warsh/m_abdulkareem_warsh.jz",
    "liveSha8": "45f17f37",
    "pendingFailed": 0,
-   "stage": "struct",
+   "stage": "gate_launch",
    "surahResults": {
     "42": "pinned"
    },
@@ -1840,7 +1862,7 @@
     42
    ],
    "totalDev": 4,
-   "updatedAt": "2026-12-04T10:20:58Z",
+   "updatedAt": "2026-12-04T10:37:17Z",
    "worstMs": 64774
   },
   "timings/warsh/masarawy_warsh.jz": {
@@ -1961,7 +1983,7 @@
   "timings/warsh/wahrani_warsh.jz"
  ],
  "stats": {
-  "failedSurahs": 1,
+  "failedSurahs": 7,
   "fixedSurahs": 14,
   "promotedIndexes": 3
  },
