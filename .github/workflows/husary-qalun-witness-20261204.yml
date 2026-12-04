@@ -23,6 +23,8 @@ jobs:
           python-version: '3.11'
       - name: الاعتماديات في قرص المشغّل المؤقّت
         run: |
+          sudo apt-get -o Acquire::Retries=2 -qq update
+          sudo apt-get -o Acquire::Retries=2 -qq install -y ffmpeg
           command -v ffmpeg
           python -m pip install --only-binary=:all: --timeout 45 --retries 2 numpy==1.26.4 faster-whisper==1.1.1 rapidfuzz==3.14.6 requests==2.32.3
       - name: شاهد رقمي بلا نشر التفريغ أو التخزين
