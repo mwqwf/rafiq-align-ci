@@ -256,6 +256,15 @@ class Ops:
                              '[.workflow_runs[] | {id, status, conclusion, title: .display_title, at: .created_at}]')
         return json.loads(out) if rc == 0 and out.strip() else []
 
+    def steps(self, run_id):
+        """خطواتُ وظائف تشغيلةٍ [{name, status}] أو None إن تعذّرت القراءة."""
+        rc, out, _ = self.gh("api", f"repos/{REPO}/actions/runs/{run_id}/jobs?per_page=50", "--jq",
+                             "[.jobs[].steps[]? | {name, status}]")
+        try:
+            return json.loads(out) if rc == 0 and out.strip() else None
+        except ValueError:
+            return None
+
     def dispatch(self, wf, **inputs):
         args = ["workflow", "run", wf, "--repo", REPO]
         for k, v in inputs.items():
@@ -392,9 +401,29 @@ def promote_check(ops, it):
 PROMOTERS = ("agent_cmd.yml", "restore.yml", "keepalive.yml")
 
 
+KEEPALIVE_PROMOTE_STEP = "رقِّ من عبر"
+
+
 def promotion_busy(ops):
-    """هل في الأسطول سيرٌ قد يُرقّي الآن؟ (‏قناةُ الأوامر · حلقةُ الاسترجاع · النبّاض) — لا ترقيةَ متزامنة (‏أمر القائد 2026-12-04)."""
-    return [wf for wf in PROMOTERS if any(r["status"] == "in_progress" for r in ops.runs(wf))]
+    """هل في الأسطول سيرٌ قد يُرقّي الآن؟ (‏قناةُ الأوامر · حلقةُ الاسترجاع · النبّاض) — لا ترقيةَ متزامنة (‏أمر القائد 2026-12-04).
+
+    ⭐ 2026-12-04: النبّاضُ `keepalive.yml` جارٍ أغلبَ الوقت، فحجبُه كلَّه أوقف كلَّ ترقيةٍ خمسَ ساعات. ولا يُرقّي إلا في
+    خطوة «رقِّ من عبر»، فيُعدّ مشغولاً **حين تجري تلك الخطوةُ وحدَها** (‏أو حين تتعذّر قراءةُ خطواته: الحيطةُ بالمجهول)."""
+    busy = []
+    for wf in PROMOTERS:
+        live = [r for r in ops.runs(wf) if r["status"] == "in_progress"]
+        if not live:
+            continue
+        if wf != "keepalive.yml":
+            busy.append(wf)
+            continue
+        for r in live:
+            steps = ops.steps(r["id"])
+            if steps is None or any(KEEPALIVE_PROMOTE_STEP in (s.get("name") or "") and s.get("status") == "in_progress"
+                                    for s in steps):
+                busy.append(wf)
+                break
+    return busy
 
 
 def promoting(ops, it):
