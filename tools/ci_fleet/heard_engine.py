@@ -184,11 +184,13 @@ def riwaya_ok(st, key):
     return not allow or key.split("/")[1] in allow
 
 
-def merge_plan(st, plans):
+def merge_plan(st, plans, only=None):
     """يدمج المسحَ في الحالة: الجديدُ يُضاف، والمنتهي (‏لم يعد منحرفاً) يُوسَم، والفاشلُ لا يُعاد ما لم يتبدّل الحيّ."""
+    def in_scope(key):
+        return key == only if only else riwaya_ok(st, key)
     seen = set()
     for p in plans:
-        if not riwaya_ok(st, p["key"]):
+        if not in_scope(p["key"]):
             continue
         seen.add(p["key"])
         it = st["items"].get(p["key"])
@@ -205,10 +207,11 @@ def merge_plan(st, plans):
             it.update(worstMs=p["worstMs"], totalDev=p["totalDev"], surahs=sorted(int(s) for s in p["surahs"]),
                       liveSha8=p["liveSha8"])
     for k, it in st["items"].items():
-        if k not in seen and it["stage"] == "queued":
+        if in_scope(k) and k not in seen and it["stage"] == "queued":
             it["stage"] = "done"
             log(it, "لا انحرافَ ≥ الحدّ في الحيّ الآن")
-    st["plannedAt"] = now_iso()
+    if not only:
+        st["plannedAt"] = now_iso()
     return st
 
 
@@ -439,28 +442,43 @@ def verifying(ops, it):
             log(it, it["reason"])
         return
     import heard_gate as H
+    import index_fields as I
     idx, live_sha = ops.live(it["key"])
+    if not live_sha.startswith(it["candSha8"]):
+        it.update(stage="done", verified=False, reason="تبدّلت بصمة الفهرس الحي بعد الترقية؛ لا يُنسب إليه القياس")
+        log(it, it["reason"])
+        return
     rep = ops.state_report(it["key"])
-    if rep.get("sha256") != live_sha:
-        log(it, "تقريرُ السماع على بصمةٍ غيرِ الحيّ الجديد — يُنتظر")
+    successful_runs = {str(run["id"]) for run in mine if run["conclusion"] == "success"}
+    if (rep.get("sha256") != live_sha or rep.get("src") != it["key"]
+            or str(rep.get("run")) not in successful_runs):
+        log(it, "لم يصلْ تقريرُ القياس الجديد على بصمة الحيّ ومن تشغيل مطابق — يُنتظر")
         it["verifyTries"] = it.get("verifyTries", 0) + 1
         if it["verifyTries"] > 6:
-            it.update(stage="done", verified=False, reason="قياسٌ جديدٌ لم يصل إلى الدلو على بصمة الحيّ")
+            it.update(stage="done", verified=False, reason="قياسٌ جديدٌ مطابقٌ لم يصل إلى الدلو")
         return
     maps = {int(k): v for k, v in (rep.get("maps") or {}).items()}
+    fresh = set(rep.get("measuredSurahs") or [])
     cs = H.by_surah(idx["entries"])
+    hashes = I.sha_by_surah(idx, cs)
     residual = {}
     for s in it["fixedSurahs"]:
         m = maps.get(s)
-        if not m:
-            residual[str(s)] = "بلا خريطة"
+        av = cs.get(s) or {}
+        refs = {v[2] for v in av.values()}
+        if s not in fresh:
+            residual[str(s)] = "لا قياس جديد في هذا التشغيل"
             continue
-        rows = H.surah_rows({a: v[0] for a, v in cs[s].items()}, m)
-        dev = [r for r in rows if r["status"] == "dev"]
-        if dev:
-            residual[str(s)] = f"{len(dev)} آيةً منحرفة (أقصاها {max(abs(r['devMs']) for r in dev) / 1000:.1f}ث)"
+        if (not m or m.get("surah") != s or not hashes.get(s) or m.get("sha256") != hashes[s]
+                or len(refs) != 1 or m.get("fileRef") not in refs):
+            residual[str(s)] = "خريطة السماع لا تطابق صوت السورة الحيّ"
+            continue
+        rows = H.surah_rows({a: v[0] for a, v in av.items()}, m)
+        why = H.surah_verdict(rows)
+        if why:
+            residual[str(s)] = why
     it.update(stage="done", verified=not residual, residual=residual, newSha8=live_sha[:8], runRef=rep.get("run"))
-    log(it, "تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد" if not residual else f"بقايا بعد القياس الجديد: {residual}")
+    log(it, "تحقّق: اجتازت السور المرقّاة فحص السماع الجديد" if not residual else f"بقايا بعد القياس الجديد: {residual}")
 
 
 STAGES = {"struct": struct_item, "gate_launch": gate_launch, "gating": gating, "promote_check": promote_check,
@@ -471,7 +489,11 @@ def finish_stats(st, it):
     if it["stage"] == "done" and it.get("promotedAt"):
         st["failStreak"] = 0
         st["stats"]["promotedIndexes"] += 1
-        st["stats"]["fixedSurahs"] += len(it.get("fixedSurahs") or [])
+        n = len(it.get("fixedSurahs") or [])
+        if it.get("verified") is True:
+            st["stats"]["fixedSurahs"] += n
+        else:
+            st["stats"]["unverifiedSurahs"] = st["stats"].get("unverifiedSurahs", 0) + n
         st["stats"]["failedSurahs"] += it.get("pendingFailed", 0)
     elif it["stage"] == "failed" and not it.get("_counted"):
         it["_counted"] = True
@@ -528,7 +550,7 @@ def main(argv=None):
     elif cmd == "tick":
         only = argv[1] if len(argv) > 1 and argv[1] else None
         if only and only not in st["items"]:
-            merge_plan(st, scan_live(ops))
+            merge_plan(st, scan_live(ops), only=only)
         st = tick(ops, st, only)
     elif cmd == "scope":          # scope none | scope key1,key2  (‏وَ riwayat:hafs,qalun)
         arg = argv[1] if len(argv) > 1 else "none"

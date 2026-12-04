@@ -238,11 +238,13 @@ jobs:
           print(f"■ {key} ({sha[:8]}) · خرائطُ جديدة {len(new)} · الجملة {len(maps)}")
           if new or (os.environ.get("REKEY") == "true" and maps and old.get("sha256") != sha):
               rep = {"sha256": sha, "src": key, "version": H.VERSION, "kind": "heard", "run": os.environ["RUN"],
-                     "ts": int(time.time()), "maps": {str(k): v for k, v in sorted(maps.items())}}
+                     "ts": int(time.time()), "measuredSurahs": sorted(new),
+                     "maps": {str(k): v for k, v in sorted(maps.items())}}
               s3.put_object(Bucket=c["bucket"], Key=sk, Body=json.dumps(rep, ensure_ascii=False).encode("utf-8"),
                             ContentType="application/json")
               back = json.loads(s3.get_object(Bucket=c["bucket"], Key=sk)["Body"].read())
-              assert back["sha256"] == sha and len(back["maps"]) == len(maps), "القراءةُ الراجعة لا تطابق"
+              assert (back["sha256"] == sha and len(back["maps"]) == len(maps)
+                      and back["measuredSurahs"] == sorted(new)), "القراءةُ الراجعة لا تطابق"
           ok = dev = unm = 0
           for s in sorted(new):
               st = {a: v[0] for a, v in cs.get(s, {}).items()}

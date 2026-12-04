@@ -168,6 +168,88 @@ class Stages(unittest.TestCase):
         self.assertEqual(it["stage"], "queued")
 
 
+class Verify(unittest.TestCase):
+    def setUp(self):
+        self.it = item("verifying", verifyAt=ago(120), promotedAt=ago(140))
+        self.ops = Fake()
+        self.ops.run_list["heard_pub.yml"] = [
+            {"id": 99, "status": "completed", "conclusion": "success",
+             "title": self.it["key"], "at": ago(80)}]
+        self.sha = "b" * 64
+        self.live = {"audioSha256": ["a" * 64], "entries": [
+            {"ayahId": f"42:{a}", "startMs": a * 10000, "endMs": a * 10000 + 9000,
+             "fileRef": URL} for a in range(1, 7)]}
+        self.rep = {"run": "99", "sha256": self.sha, "src": self.it["key"],
+                    "measuredSurahs": [42], "maps": {"42": dict(cmap(None), surah=42)}}
+        self.ops.live = lambda _: (self.live, self.sha)
+        self.ops.state_report = lambda _: self.rep
+
+    def test_verified_only_with_fresh_matching_measurement(self):
+        E.verifying(self.ops, self.it)
+        self.assertTrue(self.it["verified"])
+        st = E.new_state()
+        E.finish_stats(st, self.it)
+        self.assertEqual(st["stats"]["fixedSurahs"], 1)
+
+    def test_inherited_map_is_not_verification(self):
+        self.rep["measuredSurahs"] = []
+        E.verifying(self.ops, self.it)
+        self.assertFalse(self.it["verified"])
+        self.assertIn("قياس", self.it["residual"]["42"])
+
+    def test_wrong_audio_signature_is_not_verification(self):
+        self.rep["maps"]["42"]["sha256"] = "f" * 64
+        E.verifying(self.ops, self.it)
+        self.assertFalse(self.it["verified"])
+
+    def test_map_without_measured_anchors_is_not_a_pass_or_a_fix(self):
+        self.rep["maps"]["42"]["anchors"] = {}
+        E.verifying(self.ops, self.it)
+        self.assertFalse(self.it["verified"])
+        st = E.new_state()
+        E.finish_stats(st, self.it)
+        self.assertEqual(st["stats"]["fixedSurahs"], 0)
+        self.assertEqual(st["stats"]["promotedIndexes"], 1)
+        self.assertEqual(st["stats"]["unverifiedSurahs"], 1)
+
+    def test_unrelated_run_cannot_verify_current_promotion(self):
+        self.rep["run"] = "98"
+        E.verifying(self.ops, self.it)
+        self.assertEqual("verifying", self.it["stage"])
+
+    def test_live_overwritten_by_another_candidate_cannot_pass(self):
+        self.sha = self.rep["sha256"] = "c" * 64
+        E.verifying(self.ops, self.it)
+        self.assertFalse(self.it["verified"])
+
+
+class Replan(unittest.TestCase):
+    def setUp(self):
+        self.st = E.new_state()
+        self.hafs = "timings/hafs/a.jz"
+        self.qalun = "timings/qalun/b.jz"
+
+    @staticmethod
+    def plan(key, drift=17000):
+        return {"key": key, "liveSha8": "12345678", "worstMs": drift,
+                "totalDev": 1, "surahs": {"42": {}}}
+
+    def test_hafs_replan_does_not_mark_unexamined_qalun_done(self):
+        self.st["items"] = {key: item("queued", key=key) for key in (self.hafs, self.qalun)}
+        E.merge_plan(self.st, [self.plan(self.qalun)])
+        self.assertEqual(self.st["items"][self.hafs]["stage"], "done")
+        self.assertEqual(self.st["items"][self.qalun]["stage"], "queued")
+
+    def test_explicit_replan_adds_only_requested_out_of_scope_key(self):
+        self.st["items"][self.hafs] = item("queued", key=self.hafs)
+        other = "timings/qalun/c.jz"
+        E.merge_plan(self.st, [self.plan(self.qalun), self.plan(other)], only=self.qalun)
+        self.assertEqual(self.st["items"][self.hafs]["stage"], "queued")
+        self.assertEqual(self.st["items"][self.qalun]["stage"], "queued")
+        self.assertNotIn(other, self.st["items"])
+        self.assertIsNone(self.st["plannedAt"])
+
+
 class Tick(unittest.TestCase):
     def mk(self, n, scope=None):
         st = E.new_state()
