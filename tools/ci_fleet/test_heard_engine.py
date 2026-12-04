@@ -57,6 +57,9 @@ class Fake:
     def runs(self, wf):
         return self.run_list.get(wf, [])
 
+    def steps(self, run_id):
+        return getattr(self, "step_list", {}).get(run_id, [])
+
     def tool(self, rel, *a, timeout=0):
         self.calls.append((rel, a))
         return self.tool_out.get(rel, (0, ""))
@@ -207,6 +210,18 @@ class Tick(unittest.TestCase):
         E.pin_item = lambda o, it: started.append(it["key"])
         E.tick(ops, st, "timings/qalun/q.jz")
         self.assertEqual(started, ["timings/qalun/q.jz"])
+
+    def test_keepalive_busy_only_in_promote_step(self):
+        ops = Fake()
+        ops.run_list = {"keepalive.yml": [{"id": 7, "status": "in_progress"}]}
+        ops.step_list = {7: [{"name": "احكم", "status": "in_progress"}, {"name": "رقِّ من عبر", "status": "queued"}]}
+        self.assertEqual(E.promotion_busy(ops), [])
+        ops.step_list = {7: [{"name": "رقِّ من عبر", "status": "in_progress"}]}
+        self.assertEqual(E.promotion_busy(ops), ["keepalive.yml"])
+        ops.step_list = {7: None}
+        self.assertEqual(E.promotion_busy(ops), ["keepalive.yml"])
+        ops.run_list = {"agent_cmd.yml": [{"id": 8, "status": "in_progress"}]}
+        self.assertEqual(E.promotion_busy(ops), ["agent_cmd.yml"])
 
     def test_fleet_guard_starts_nothing(self):
         st, ops, started = self.mk(2), Fake(fleet=25), []

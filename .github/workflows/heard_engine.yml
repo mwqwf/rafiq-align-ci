@@ -80,3 +80,14 @@ jobs:
             done
             [ "$ok" = 1 ] || { echo "⚠️ فشل دفعُ الحالة"; exit 1; }
           fi
+      - name: النبضةُ التالية (بديلُ جدولٍ لا يشتعل)
+        # ⭐ 2026-12-04: جدولُ cron لهذا السير لم يشتعل مرّةً منذ أُضيف، فتوقّف الطابورُ ساعات.
+        #    فتُطلق كلُّ نبضةٍ تاليتَها بعد ربع ساعة ما دام في الحالة عملٌ نشطٌ أو منتظِرٌ في النطاق ولم يُوقَف المحرّك.
+        #    ومجموعةُ التزامن تُبقي نبضةً واحدةً منتظِرة، فلا تتكاثر. مستودعٌ عامّ وubuntu-latest: دقائقُ مجّانيّة.
+        if: ${{ success() && (inputs.action == '' || inputs.action == 'tick' || github.event_name == 'schedule') }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git fetch origin main --quiet && git checkout -q origin/main -- ops/heard_engine/state.json || true
+          more=$(python3 -c "import json;d=json.load(open('ops/heard_engine/state.json'));print(int(not d.get('halted') and not d.get('paused') and any(i['stage'] not in ('done','failed') for i in d['items'].values())))")
+          if [ "$more" = 1 ]; then sleep 900; gh workflow run heard_engine.yml --repo "$GITHUB_REPOSITORY" -f action=tick; fi
