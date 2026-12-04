@@ -1332,7 +1332,8 @@
    "events": [
     "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
     "2026-12-04T23:19:52Z س20: بقيت كالحيّ — ⛔ 20:27: حدودٌ غيرُ صاعدة (226180→220308، والسابقة تنتهي 218254)",
-    "2026-12-04T23:19:53Z س23: ثُبّتت 6 آيةً → dokali.450f1d53.jz"
+    "2026-12-04T23:19:53Z س23: ثُبّتت 6 آيةً → dokali.450f1d53.jz",
+    "2026-12-04T23:35:33Z الفحص البنيويّ سليم"
    ],
    "fixedSurahs": [
     23
@@ -1340,7 +1341,7 @@
    "key": "timings/qalun/dokali.jz",
    "liveSha8": "60ef781f",
    "pendingFailed": 1,
-   "stage": "struct",
+   "stage": "gate_launch",
    "surahResults": {
     "20": "failed: ⛔ 20:27: حدودٌ غيرُ صاعدة (226180→220308، والسابقة تنتهي 218254)",
     "23": "pinned"
@@ -1350,7 +1351,7 @@
     23
    ],
    "totalDev": 13,
-   "updatedAt": "2026-12-04T23:19:53Z",
+   "updatedAt": "2026-12-04T23:35:33Z",
    "worstMs": 10936
   },
   "timings/qalun/fakhfakh_qalun.jz": {
@@ -2497,18 +2498,29 @@
    "worstMs": 15936
   },
   "timings/warsh/noah_warsh.jz": {
-   "attempts": 0,
+   "attempts": 1,
+   "cand": "timings-staging/warsh/noah_warsh.2b4d8e8c.jz",
+   "candAt": "2026-12-04T23:35:44Z",
+   "candSha8": "2b4d8e8c",
    "events": [
-    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن"
+    "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
+    "2026-12-04T23:35:44Z س32: ثُبّتت 3 آيةً → noah_warsh.2b4d8e8c.jz"
+   ],
+   "fixedSurahs": [
+    32
    ],
    "key": "timings/warsh/noah_warsh.jz",
    "liveSha8": "c968cd33",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "32": "pinned"
+   },
    "surahs": [
     32
    ],
    "totalDev": 3,
-   "updatedAt": "2026-12-04T05:17:40Z",
+   "updatedAt": "2026-12-04T23:35:44Z",
    "worstMs": 10817
   },
   "timings/warsh/qazabri.jz": {
@@ -2625,7 +2637,8 @@
     "2026-12-04T22:13:14Z اكتملت البوّابات",
     "2026-12-04T22:30:58Z الحكمُ: جاهزٌ للترقية",
     "2026-12-04T22:48:08Z رُقّي",
-    "2026-12-04T23:03:58Z أُطلق قياسُ سماعٍ جديدٌ للسور 7"
+    "2026-12-04T23:03:58Z أُطلق قياسُ سماعٍ جديدٌ للسور 7",
+    "2026-12-04T23:35:41Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد"
    ],
    "fixedSurahs": [
     7
@@ -2642,9 +2655,12 @@
    ],
    "key": "timings/warsh/wahrani_warsh.jz",
    "liveSha8": "9b51ae16",
+   "newSha8": "d1ea559d",
    "pendingFailed": 0,
    "promotedAt": "2026-12-04T22:48:08Z",
-   "stage": "verifying",
+   "residual": {},
+   "runRef": "47443610428",
+   "stage": "done",
    "surahResults": {
     "7": "pinned"
    },
@@ -2652,7 +2668,8 @@
     7
    ],
    "totalDev": 3,
-   "updatedAt": "2026-12-04T23:03:58Z",
+   "updatedAt": "2026-12-04T23:35:41Z",
+   "verified": true,
    "verifyAt": "2026-12-04T23:03:58Z",
    "worstMs": 12248
   }
@@ -2697,8 +2714,8 @@
  ],
  "stats": {
   "failedSurahs": 38,
-  "fixedSurahs": 47,
-  "promotedIndexes": 16
+  "fixedSurahs": 48,
+  "promotedIndexes": 17
  },
  "version": 1
 }
