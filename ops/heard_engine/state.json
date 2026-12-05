@@ -1498,11 +1498,13 @@
    "cand": "timings-staging/qalun/huthaify_qalun.b1286208.jz",
    "candAt": "2026-12-05T01:20:39Z",
    "candSha8": "b1286208",
+   "checks": 0,
    "events": [
     "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
     "2026-12-05T01:20:39Z س2: ثُبّتت 4 آيةً → huthaify_qalun.b1286208.jz",
     "2026-12-05T01:36:16Z الفحص البنيويّ سليم",
-    "2026-12-05T01:53:03Z أُطلقت 7 تشغيلات بوّابات"
+    "2026-12-05T01:53:03Z أُطلقت 7 تشغيلات بوّابات",
+    "2026-12-05T02:41:17Z اكتملت البوّابات"
    ],
    "fixedSurahs": [
     2
@@ -1520,7 +1522,7 @@
    "key": "timings/qalun/huthaify_qalun.jz",
    "liveSha8": "62d42b54",
    "pendingFailed": 0,
-   "stage": "gating",
+   "stage": "promote_check",
    "surahResults": {
     "2": "pinned"
    },
@@ -1528,7 +1530,7 @@
     2
    ],
    "totalDev": 4,
-   "updatedAt": "2026-12-05T01:53:03Z",
+   "updatedAt": "2026-12-05T02:41:17Z",
    "worstMs": 10287
   },
   "timings/qalun/janaini_qalun.jz": {
@@ -2552,7 +2554,8 @@
     "2026-12-05T01:37:06Z الحكمُ: جاهزٌ للترقية",
     "2026-12-05T01:53:07Z تُؤجَّل الترقية: في الأسطول سيرٌ جارٍ قد يُرقّي ['keepalive.yml']",
     "2026-12-05T02:09:47Z رُقّي",
-    "2026-12-05T02:25:32Z أُطلق قياسُ سماعٍ جديدٌ للسور 32"
+    "2026-12-05T02:25:32Z أُطلق قياسُ سماعٍ جديدٌ للسور 32",
+    "2026-12-05T02:41:20Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد"
    ],
    "fixedSurahs": [
     32
@@ -2569,9 +2572,12 @@
    ],
    "key": "timings/warsh/noah_warsh.jz",
    "liveSha8": "c968cd33",
+   "newSha8": "2b4d8e8c",
    "pendingFailed": 0,
    "promotedAt": "2026-12-05T02:09:47Z",
-   "stage": "verifying",
+   "residual": {},
+   "runRef": "47467446028",
+   "stage": "done",
    "surahResults": {
     "32": "pinned"
    },
@@ -2579,7 +2585,8 @@
     32
    ],
    "totalDev": 3,
-   "updatedAt": "2026-12-05T02:25:32Z",
+   "updatedAt": "2026-12-05T02:41:20Z",
+   "verified": true,
    "verifyAt": "2026-12-05T02:25:32Z",
    "worstMs": 10817
   },
@@ -2780,8 +2787,8 @@
  ],
  "stats": {
   "failedSurahs": 42,
-  "fixedSurahs": 49,
-  "promotedIndexes": 18
+  "fixedSurahs": 50,
+  "promotedIndexes": 19
  },
  "version": 1
 }
