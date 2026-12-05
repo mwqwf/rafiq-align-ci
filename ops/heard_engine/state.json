@@ -1336,7 +1336,8 @@
     "2026-12-04T23:19:53Z س23: ثُبّتت 6 آيةً → dokali.450f1d53.jz",
     "2026-12-04T23:35:33Z الفحص البنيويّ سليم",
     "2026-12-05T00:13:25Z أُطلقت 7 تشغيلات بوّابات",
-    "2026-12-05T00:29:15Z اكتملت البوّابات"
+    "2026-12-05T00:29:15Z اكتملت البوّابات",
+    "2026-12-05T00:45:51Z الحكمُ: جاهزٌ للترقية"
    ],
    "fixedSurahs": [
     23
@@ -1354,7 +1355,7 @@
    "key": "timings/qalun/dokali.jz",
    "liveSha8": "60ef781f",
    "pendingFailed": 1,
-   "stage": "promote_check",
+   "stage": "promoting",
    "surahResults": {
     "20": "failed: ⛔ 20:27: حدودٌ غيرُ صاعدة (226180→220308، والسابقة تنتهي 218254)",
     "23": "pinned"
@@ -1364,7 +1365,7 @@
     23
    ],
    "totalDev": 13,
-   "updatedAt": "2026-12-05T00:29:15Z",
+   "updatedAt": "2026-12-05T00:45:51Z",
    "worstMs": 10936
   },
   "timings/qalun/fakhfakh_qalun.jz": {
@@ -2514,15 +2515,26 @@
     "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
     "2026-12-04T23:35:44Z س32: ثُبّتت 3 آيةً → noah_warsh.2b4d8e8c.jz",
     "2026-12-05T00:13:27Z الفحص البنيويّ سليم",
-    "2026-12-05T00:29:16Z الأسطول ≥ 20: لا إطلاق في هذه الجولة"
+    "2026-12-05T00:29:16Z الأسطول ≥ 20: لا إطلاق في هذه الجولة",
+    "2026-12-05T00:46:04Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     32
    ],
+   "gatesAt": "2026-12-05T00:46:04Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/warsh/noah_warsh.jz",
    "liveSha8": "c968cd33",
    "pendingFailed": 0,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "32": "pinned"
    },
@@ -2530,7 +2542,7 @@
     32
    ],
    "totalDev": 3,
-   "updatedAt": "2026-12-05T00:29:16Z",
+   "updatedAt": "2026-12-05T00:46:04Z",
    "worstMs": 10817
   },
   "timings/warsh/qazabri.jz": {
@@ -2544,7 +2556,8 @@
     "2026-12-04T22:48:12Z س2: ثُبّتت 19 آيةً → qazabri.c5c88fd6.jz",
     "2026-12-04T23:03:56Z الفحص البنيويّ سليم",
     "2026-12-04T23:19:49Z أُطلقت 7 تشغيلات بوّابات",
-    "2026-12-05T00:29:21Z اكتملت البوّابات"
+    "2026-12-05T00:29:21Z اكتملت البوّابات",
+    "2026-12-05T00:46:55Z الحكمُ: جاهزٌ للترقية"
    ],
    "fixedSurahs": [
     2
@@ -2562,7 +2575,7 @@
    "key": "timings/warsh/qazabri.jz",
    "liveSha8": "fc3fb8d2",
    "pendingFailed": 0,
-   "stage": "promote_check",
+   "stage": "promoting",
    "surahResults": {
     "2": "pinned"
    },
@@ -2570,7 +2583,7 @@
     2
    ],
    "totalDev": 19,
-   "updatedAt": "2026-12-05T00:29:21Z",
+   "updatedAt": "2026-12-05T00:46:55Z",
    "worstMs": 11725
   },
   "timings/warsh/rabbani_warsh.jz": {
