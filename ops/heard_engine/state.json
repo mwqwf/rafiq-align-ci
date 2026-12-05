@@ -1,5 +1,5 @@
 {
- "failStreak": 0,
+ "failStreak": 1,
  "halted": null,
  "items": {
   "timings/douri/husary_douri.jz": {
@@ -1325,7 +1325,8 @@
    "worstMs": 21446
   },
   "timings/qalun/dokali.jz": {
-   "attempts": 1,
+   "_counted": true,
+   "attempts": 2,
    "cand": "timings-staging/qalun/dokali.450f1d53.jz",
    "candAt": "2026-12-04T23:19:53Z",
    "candSha8": "450f1d53",
@@ -1340,7 +1341,9 @@
     "2026-12-05T00:45:51Z الحكمُ: جاهزٌ للترقية",
     "2026-12-05T01:03:35Z رُقّي",
     "2026-12-05T01:20:30Z أُطلق قياسُ سماعٍ جديدٌ للسور 23",
-    "2026-12-05T01:36:15Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد"
+    "2026-12-05T01:36:15Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد",
+    "2026-12-05T06:38:41Z أُعيد إلى الطابور: تبدّل الحيّ وما زال فيه انحراف",
+    "2026-12-05T06:38:44Z س20: بقيت كالحيّ — ⛔ 20:27: حدودٌ غيرُ صاعدة (226180→220308، والسابقة تنتهي 218254)"
    ],
    "fixedSurahs": [
     23
@@ -1356,23 +1359,22 @@
     "audio_qa.yml:rs4"
    ],
    "key": "timings/qalun/dokali.jz",
-   "liveSha8": "60ef781f",
+   "liveSha8": "450f1d53",
    "newSha8": "450f1d53",
    "pendingFailed": 1,
    "promotedAt": "2026-12-05T01:03:35Z",
+   "reason": "كلُّ السور ردّها pin_heard: س20: ⛔ 20:27: حدودٌ غيرُ صاعدة (226180→220308، والسابقة تنتهي 218254)",
    "residual": {},
    "runRef": "47460690108",
-   "stage": "done",
+   "stage": "failed",
    "surahResults": {
-    "20": "failed: ⛔ 20:27: حدودٌ غيرُ صاعدة (226180→220308، والسابقة تنتهي 218254)",
-    "23": "pinned"
+    "20": "failed: ⛔ 20:27: حدودٌ غيرُ صاعدة (226180→220308، والسابقة تنتهي 218254)"
    },
    "surahs": [
-    20,
-    23
+    20
    ],
-   "totalDev": 13,
-   "updatedAt": "2026-12-05T01:36:15Z",
+   "totalDev": 7,
+   "updatedAt": "2026-12-05T06:38:44Z",
    "verified": true,
    "verifyAt": "2026-12-05T01:20:30Z",
    "worstMs": 10936
@@ -2758,7 +2760,7 @@
   }
  },
  "paused": false,
- "plannedAt": "2026-12-05T00:13:09Z",
+ "plannedAt": "2026-12-05T06:38:41Z",
  "riwayat": [
   "qalun",
   "warsh",
@@ -2796,7 +2798,7 @@
   "timings/warsh/wahrani_warsh.jz"
  ],
  "stats": {
-  "failedSurahs": 42,
+  "failedSurahs": 43,
   "fixedSurahs": 51,
   "promotedIndexes": 20
  },
