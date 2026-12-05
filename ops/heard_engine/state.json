@@ -1333,15 +1333,26 @@
     "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
     "2026-12-04T23:19:52Z س20: بقيت كالحيّ — ⛔ 20:27: حدودٌ غيرُ صاعدة (226180→220308، والسابقة تنتهي 218254)",
     "2026-12-04T23:19:53Z س23: ثُبّتت 6 آيةً → dokali.450f1d53.jz",
-    "2026-12-04T23:35:33Z الفحص البنيويّ سليم"
+    "2026-12-04T23:35:33Z الفحص البنيويّ سليم",
+    "2026-12-05T00:13:25Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     23
    ],
+   "gatesAt": "2026-12-05T00:13:25Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/qalun/dokali.jz",
    "liveSha8": "60ef781f",
    "pendingFailed": 1,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "20": "failed: ⛔ 20:27: حدودٌ غيرُ صاعدة (226180→220308، والسابقة تنتهي 218254)",
     "23": "pinned"
@@ -1351,7 +1362,7 @@
     23
    ],
    "totalDev": 13,
-   "updatedAt": "2026-12-04T23:35:33Z",
+   "updatedAt": "2026-12-05T00:13:25Z",
    "worstMs": 10936
   },
   "timings/qalun/fakhfakh_qalun.jz": {
@@ -1842,7 +1853,8 @@
     "2026-12-04T18:55:31Z الحكمُ: جاهزٌ للترقية",
     "2026-12-04T19:12:24Z رُقّي",
     "2026-12-04T19:28:34Z أُطلق قياسُ سماعٍ جديدٌ للسور 3,6,23,24,32,83",
-    "2026-12-04T20:00:21Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد"
+    "2026-12-04T20:00:21Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد",
+    "2026-12-05T00:13:09Z أُعيد إلى الطابور: تبدّل الحيّ وما زال فيه انحراف"
    ],
    "fixedSurahs": [
     3,
@@ -1863,13 +1875,13 @@
     "audio_qa.yml:rs4"
    ],
    "key": "timings/qalun/tareq_qalun.jz",
-   "liveSha8": "f2bfc486",
+   "liveSha8": "df273aed",
    "newSha8": "df273aed",
    "pendingFailed": 2,
    "promotedAt": "2026-12-04T19:12:24Z",
    "residual": {},
    "runRef": "47408673005",
-   "stage": "done",
+   "stage": "queued",
    "surahResults": {
     "23": "pinned",
     "24": "pinned",
@@ -1881,20 +1893,14 @@
     "83": "pinned"
    },
    "surahs": [
-    3,
-    6,
-    23,
-    24,
-    32,
     56,
-    81,
-    83
+    81
    ],
-   "totalDev": 69,
-   "updatedAt": "2026-12-04T20:00:21Z",
+   "totalDev": 18,
+   "updatedAt": "2026-12-05T00:13:09Z",
    "verified": true,
    "verifyAt": "2026-12-04T19:28:34Z",
-   "worstMs": 17218
+   "worstMs": 11801
   },
   "timings/qalun/trablsi.jz": {
    "attempts": 1,
@@ -2504,7 +2510,8 @@
    "candSha8": "2b4d8e8c",
    "events": [
     "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
-    "2026-12-04T23:35:44Z س32: ثُبّتت 3 آيةً → noah_warsh.2b4d8e8c.jz"
+    "2026-12-04T23:35:44Z س32: ثُبّتت 3 آيةً → noah_warsh.2b4d8e8c.jz",
+    "2026-12-05T00:13:27Z الفحص البنيويّ سليم"
    ],
    "fixedSurahs": [
     32
@@ -2512,7 +2519,7 @@
    "key": "timings/warsh/noah_warsh.jz",
    "liveSha8": "c968cd33",
    "pendingFailed": 0,
-   "stage": "struct",
+   "stage": "gate_launch",
    "surahResults": {
     "32": "pinned"
    },
@@ -2520,7 +2527,7 @@
     32
    ],
    "totalDev": 3,
-   "updatedAt": "2026-12-04T23:35:44Z",
+   "updatedAt": "2026-12-05T00:13:27Z",
    "worstMs": 10817
   },
   "timings/warsh/qazabri.jz": {
@@ -2675,7 +2682,7 @@
   }
  },
  "paused": false,
- "plannedAt": "2026-12-04T17:51:13Z",
+ "plannedAt": "2026-12-05T00:13:09Z",
  "riwayat": [
   "qalun",
   "warsh",
