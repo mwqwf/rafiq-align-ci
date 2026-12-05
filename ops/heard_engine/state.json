@@ -1,5 +1,5 @@
 {
- "failStreak": 2,
+ "failStreak": 0,
  "halted": null,
  "items": {
   "timings/douri/husary_douri.jz": {
@@ -1339,7 +1339,8 @@
     "2026-12-05T00:29:15Z اكتملت البوّابات",
     "2026-12-05T00:45:51Z الحكمُ: جاهزٌ للترقية",
     "2026-12-05T01:03:35Z رُقّي",
-    "2026-12-05T01:20:30Z أُطلق قياسُ سماعٍ جديدٌ للسور 23"
+    "2026-12-05T01:20:30Z أُطلق قياسُ سماعٍ جديدٌ للسور 23",
+    "2026-12-05T01:36:15Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد"
    ],
    "fixedSurahs": [
     23
@@ -1356,9 +1357,12 @@
    ],
    "key": "timings/qalun/dokali.jz",
    "liveSha8": "60ef781f",
+   "newSha8": "450f1d53",
    "pendingFailed": 1,
    "promotedAt": "2026-12-05T01:03:35Z",
-   "stage": "verifying",
+   "residual": {},
+   "runRef": "47460690108",
+   "stage": "done",
    "surahResults": {
     "20": "failed: ⛔ 20:27: حدودٌ غيرُ صاعدة (226180→220308، والسابقة تنتهي 218254)",
     "23": "pinned"
@@ -1368,7 +1372,8 @@
     23
    ],
    "totalDev": 13,
-   "updatedAt": "2026-12-05T01:20:30Z",
+   "updatedAt": "2026-12-05T01:36:15Z",
+   "verified": true,
    "verifyAt": "2026-12-05T01:20:30Z",
    "worstMs": 10936
   },
@@ -1495,7 +1500,8 @@
    "candSha8": "b1286208",
    "events": [
     "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
-    "2026-12-05T01:20:39Z س2: ثُبّتت 4 آيةً → huthaify_qalun.b1286208.jz"
+    "2026-12-05T01:20:39Z س2: ثُبّتت 4 آيةً → huthaify_qalun.b1286208.jz",
+    "2026-12-05T01:36:16Z الفحص البنيويّ سليم"
    ],
    "fixedSurahs": [
     2
@@ -1503,7 +1509,7 @@
    "key": "timings/qalun/huthaify_qalun.jz",
    "liveSha8": "62d42b54",
    "pendingFailed": 0,
-   "stage": "struct",
+   "stage": "gate_launch",
    "surahResults": {
     "2": "pinned"
    },
@@ -1511,7 +1517,7 @@
     2
    ],
    "totalDev": 4,
-   "updatedAt": "2026-12-05T01:20:39Z",
+   "updatedAt": "2026-12-05T01:36:16Z",
    "worstMs": 10287
   },
   "timings/qalun/janaini_qalun.jz": {
@@ -2531,7 +2537,8 @@
     "2026-12-05T00:13:27Z الفحص البنيويّ سليم",
     "2026-12-05T00:29:16Z الأسطول ≥ 20: لا إطلاق في هذه الجولة",
     "2026-12-05T00:46:04Z أُطلقت 7 تشغيلات بوّابات",
-    "2026-12-05T01:20:35Z اكتملت البوّابات"
+    "2026-12-05T01:20:35Z اكتملت البوّابات",
+    "2026-12-05T01:37:06Z الحكمُ: جاهزٌ للترقية"
    ],
    "fixedSurahs": [
     32
@@ -2549,7 +2556,7 @@
    "key": "timings/warsh/noah_warsh.jz",
    "liveSha8": "c968cd33",
    "pendingFailed": 0,
-   "stage": "promote_check",
+   "stage": "promoting",
    "surahResults": {
     "32": "pinned"
    },
@@ -2557,7 +2564,7 @@
     32
    ],
    "totalDev": 3,
-   "updatedAt": "2026-12-05T01:20:35Z",
+   "updatedAt": "2026-12-05T01:37:06Z",
    "worstMs": 10817
   },
   "timings/warsh/qazabri.jz": {
@@ -2756,9 +2763,9 @@
   "timings/warsh/wahrani_warsh.jz"
  ],
  "stats": {
-  "failedSurahs": 41,
-  "fixedSurahs": 48,
-  "promotedIndexes": 17
+  "failedSurahs": 42,
+  "fixedSurahs": 49,
+  "promotedIndexes": 18
  },
  "version": 1
 }
