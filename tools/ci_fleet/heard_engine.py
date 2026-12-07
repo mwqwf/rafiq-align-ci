@@ -447,6 +447,9 @@ def promoting(ops, it):
         log(it, "رُقّي")
         return
     why = next((l.strip() for l in reversed(out.splitlines()) if "⛔" in l), "؟")
+    # مخرجُ الترقية المردودة يُسجَّل (‏قراءةٌ فقط؛ مُنقَّحاً بـredact في سير العمل) ليُعرف سببُ الردّ لا آخرُ سطرٍ منه
+    it["promoteTail"] = out[-2500:]
+    print(f"   [{it['key'].split('/')[-1]}] ترقيةٌ مردودة — ذيلُ مخرج promote_atomic:\n{out[-2500:]}")
     if "الأصلُ تبدّل" in out:
         it.update(stage="queued", attempts=it.get("attempts", 0) + 1)
         log(it, "تبدّل الحيّ قبل الترقية — يعاد من البداية")
