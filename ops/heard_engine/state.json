@@ -1,5 +1,5 @@
 {
- "failStreak": 1,
+ "failStreak": 2,
  "halted": null,
  "handoff": {
   "at": "2026-12-07T18:05Z",
@@ -251,7 +251,8 @@
     "2026-12-07T22:30:26Z س54: ثُبّتت 4 آيةً → a_ahmed.15182c1f.jz",
     "2026-12-07T22:30:28Z س59: ثُبّتت 2 آيةً → a_ahmed.d63f6311.jz",
     "2026-12-07T22:30:29Z س66: ثُبّتت 1 آيةً → a_ahmed.2328459f.jz",
-    "2026-12-07T22:46:09Z الفحص البنيويّ سليم"
+    "2026-12-07T22:46:09Z الفحص البنيويّ سليم",
+    "2026-12-07T23:03:30Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     3,
@@ -272,10 +273,20 @@
     59,
     66
    ],
+   "gatesAt": "2026-12-07T23:03:30Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/hafs/a_ahmed.jz",
    "liveSha8": "d057c18b",
    "pendingFailed": 1,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "17": "pinned",
     "20": "pinned",
@@ -317,7 +328,7 @@
     66
    ],
    "totalDev": 76,
-   "updatedAt": "2026-12-07T22:46:09Z",
+   "updatedAt": "2026-12-07T23:03:30Z",
    "worstMs": 54104
   },
   "timings/hafs/a_alemadi.jz": {
@@ -583,11 +594,38 @@
    "worstMs": 21566
   },
   "timings/hafs/darweez.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/hafs/darweez.5e5522da.jz",
+   "candAt": "2026-12-07T23:03:44Z",
+   "candSha8": "5e5522da",
+   "events": [
+    "2026-12-07T23:03:37Z س16: ثُبّتت 1 آيةً → darweez.6756784e.jz",
+    "2026-12-07T23:03:38Z س32: ثُبّتت 7 آيةً → darweez.13eac03c.jz",
+    "2026-12-07T23:03:40Z س65: ثُبّتت 1 آيةً → darweez.03805cfd.jz",
+    "2026-12-07T23:03:41Z س67: ثُبّتت 6 آيةً → darweez.3f3c98be.jz",
+    "2026-12-07T23:03:43Z س75: ثُبّتت 5 آيةً → darweez.a9df20e5.jz",
+    "2026-12-07T23:03:44Z س76: ثُبّتت 6 آيةً → darweez.5e5522da.jz"
+   ],
+   "fixedSurahs": [
+    16,
+    32,
+    65,
+    67,
+    75,
+    76
+   ],
    "key": "timings/hafs/darweez.jz",
    "liveSha8": "2498acd7",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "16": "pinned",
+    "32": "pinned",
+    "65": "pinned",
+    "67": "pinned",
+    "75": "pinned",
+    "76": "pinned"
+   },
    "surahs": [
     16,
     32,
@@ -597,6 +635,7 @@
     76
    ],
    "totalDev": 26,
+   "updatedAt": "2026-12-07T23:03:44Z",
    "worstMs": 52604
   },
   "timings/hafs/f_khamery.jz": {
@@ -702,7 +741,8 @@
     "2026-12-07T17:56:46Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-07T19:03:19Z اكتملت البوّابات",
     "2026-12-07T22:29:45Z الحكمُ: جاهزٌ للترقية",
-    "2026-12-07T22:47:14Z رُقّي"
+    "2026-12-07T22:47:14Z رُقّي",
+    "2026-12-07T23:03:33Z أُطلق قياسُ سماعٍ جديدٌ للسور 5,10,11,13,17,20,27,28,29,30,35,40,44,45,46,47,48,51,61,64,69,70,77"
    ],
    "fixedSurahs": [
     5,
@@ -743,7 +783,7 @@
    "liveSha8": "3446e18f",
    "pendingFailed": 1,
    "promotedAt": "2026-12-07T22:47:14Z",
-   "stage": "verify_launch",
+   "stage": "verifying",
    "surahResults": {
     "10": "pinned",
     "11": "pinned",
@@ -797,7 +837,8 @@
     77
    ],
    "totalDev": 79,
-   "updatedAt": "2026-12-07T22:47:14Z",
+   "updatedAt": "2026-12-07T23:03:33Z",
+   "verifyAt": "2026-12-07T23:03:33Z",
    "worstMs": 54411
   },
   "timings/hafs/harthi.jz": {
@@ -1059,6 +1100,7 @@
    "worstMs": 13883
   },
   "timings/hafs/kyat.jz": {
+   "_counted": true,
    "attempts": 1,
    "cand": "timings-staging/hafs/kyat.34c7e56d.jz",
    "candAt": "2026-12-07T22:47:27Z",
@@ -1069,7 +1111,8 @@
     "2026-12-07T22:47:22Z س50: ثُبّتت 6 آيةً → kyat.79ad9a81.jz",
     "2026-12-07T22:47:24Z س60: ثُبّتت 2 آيةً → kyat.2f53565d.jz",
     "2026-12-07T22:47:26Z س63: ثُبّتت 1 آيةً → kyat.34c7e56d.jz",
-    "2026-12-07T22:47:27Z س74: بقيت كالحيّ — ⛔ 74:46: حدودٌ غيرُ صاعدة (176698→174347، والسابقة تنتهي 176698)"
+    "2026-12-07T22:47:27Z س74: بقيت كالحيّ — ⛔ 74:46: حدودٌ غيرُ صاعدة (176698→174347، والسابقة تنتهي 176698)",
+    "2026-12-07T23:03:34Z رُدّ بنيوياً: ⇒ الحكم: مرفوض (خلل بنيوي) | ⚠️ حدود الحكم (تُقرأ معه لا بعده): ليست أذناً بشرية بل تفريغ whisper q8 مقابَلاً بالنص؛ | والمجال عنقوديٌّ واسعٌ بطبعه — وحجمُ العيّنة يُطبع مع الحكم لا هنا."
    ],
    "fixedSurahs": [
     16,
@@ -1081,7 +1124,8 @@
    "key": "timings/hafs/kyat.jz",
    "liveSha8": "86b08a86",
    "pendingFailed": 1,
-   "stage": "struct",
+   "reason": "رُدّ بنيوياً: ⇒ الحكم: مرفوض (خلل بنيوي) | ⚠️ حدود الحكم (تُقرأ معه لا بعده): ليست أذناً بشرية بل تفريغ whisper q8 مقابَلاً بالنص؛ | والمجال عنقوديٌّ واسعٌ بطبعه — وحجمُ العيّنة يُطبع مع الحكم لا هنا.",
+   "stage": "failed",
    "surahResults": {
     "16": "pinned",
     "47": "pinned",
@@ -1099,7 +1143,7 @@
     74
    ],
    "totalDev": 30,
-   "updatedAt": "2026-12-07T22:47:27Z",
+   "updatedAt": "2026-12-07T23:03:34Z",
    "worstMs": 53725
   },
   "timings/hafs/lahoni.jz": {
@@ -3386,7 +3430,7 @@
  ],
  "scope": null,
  "stats": {
-  "failedSurahs": 99,
+  "failedSurahs": 105,
   "fixedSurahs": 77,
   "promotedIndexes": 24
  },
