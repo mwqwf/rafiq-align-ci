@@ -1,0 +1,19 @@
+# كناري «معين» اليوميّ بلا نموذج ولا خصم (x-mueen: route-only). مستودعٌ عامّ ⇒ دقائق ubuntu-latest مجّانية.
+# يحلّ محلّ كناري الصندوق الذاتي (متوقف). أيُّ مجسٍّ مخالف يُفشل التشغيلة فيظهر في تبويب Actions.
+name: mueen-canary
+on:
+  schedule:
+    - cron: "30 8 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mueen-canary
+  cancel-in-progress: false
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: python3 tools/mueen_canary/canary.py
