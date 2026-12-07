@@ -1,0 +1,109 @@
+{
+  "main": "7a085cf82cd2e53fe898167ad2bb7ad9b3de9362",
+  "sourceGitBlob": "68e05991e81f49f11f86b1ff936d47227607a579",
+  "handoff": {
+    "at": "2026-12-07T18:05Z",
+    "from": "خيط Claude لإصلاح حفص",
+    "hafsStages": {
+      "done": 2,
+      "failed": 5,
+      "gating": 2,
+      "promoting": 1,
+      "queued": 70
+    },
+    "note": "المحرّك يعمل ذاتياً (نبضة كل ربع ساعة) على كل الروايات والنطاق مفتوح. إن توقف (halted) بسبب ردود حرّاس متتالية فارفع halted وأطلق نبضة، بعد قراءة events. أوامر scope عبر dispatch تُلغيها مجموعة التزامن: عدّل هذا الملف بطلب دمج بدلها. مفتوح: (1) «لم يُرقَّ rc=0» رغم حكم جاهز (الزهراني، الحصري دوري) يحتاج تشخيصاً بـpromote.py --dry. (2) «حدود غير صاعدة» في pin_heard (عاصم 9، النفيس 10 و23، الزهراني 29، الأسيري 4، الحصري قالون 20) تحتاج إصلاح الأداة لا الحارس. (3) بعد فراغ الطابور: مسح سماع شامل heard_pub_rows.py --sweep للتحقق.",
+    "to": "Codex"
+  },
+  "items": {
+    "timings/hafs/alzain.jz": {
+      "stage": "queued",
+      "liveSha8": "79efdb40",
+      "totalDev": 2,
+      "surahs": [
+        22,
+        45
+      ]
+    },
+    "timings/hafs/h_dukhain.jz": {
+      "stage": "queued",
+      "liveSha8": "e126217d",
+      "totalDev": 2,
+      "surahs": [
+        9
+      ]
+    },
+    "timings/hafs/lahoni.jz": {
+      "stage": "queued",
+      "liveSha8": "8c4c79ed",
+      "totalDev": 2,
+      "surahs": [
+        9
+      ]
+    },
+    "timings/hafs/mansor.jz": {
+      "stage": "queued",
+      "liveSha8": "a75554d5",
+      "totalDev": 2,
+      "surahs": [
+        114
+      ]
+    },
+    "timings/hafs/mohsin_harthi.jz": {
+      "stage": "queued",
+      "liveSha8": "9c453a7f",
+      "totalDev": 2,
+      "surahs": [
+        7
+      ]
+    },
+    "timings/hafs/qasm.jz": {
+      "stage": "queued",
+      "liveSha8": "f667ac27",
+      "totalDev": 2,
+      "surahs": [
+        64
+      ]
+    },
+    "timings/hafs/rami.jz": {
+      "stage": "queued",
+      "liveSha8": "90d03bef",
+      "totalDev": 2,
+      "surahs": [
+        2
+      ]
+    },
+    "timings/hafs/saber.jz": {
+      "stage": "queued",
+      "liveSha8": "98b82179",
+      "totalDev": 2,
+      "surahs": [
+        9
+      ]
+    },
+    "timings/hafs/shah.jz": {
+      "stage": "queued",
+      "liveSha8": "a25f4f6f",
+      "totalDev": 2,
+      "surahs": [
+        3,
+        4
+      ]
+    },
+    "timings/hafs/taher.jz": {
+      "stage": "queued",
+      "liveSha8": "b6aba3ce",
+      "totalDev": 2,
+      "surahs": [
+        56
+      ]
+    },
+    "timings/hafs/yahya.jz": {
+      "stage": "queued",
+      "liveSha8": "38cde3da",
+      "totalDev": 2,
+      "surahs": [
+        40
+      ]
+    }
+  }
+}
