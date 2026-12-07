@@ -34,7 +34,8 @@ def main():
             if s == 429: time.sleep(20); s, r = post("/v1/ai/ask", body, tok, {"x-mueen": "route-only"})
             m = (r or {}).get("mueen") if isinstance(r, dict) else None
             dec, it, ws = (m or {}).get("decision"), (m or {}).get("intent"), (m or {}).get("wouldServe")
-            ok = s == 200 and dec == p["decision"] and (p["decision"] == "pass" or (it == p.get("intent") and ws is True))
+            # dataDependent: التمرير يقع عند جلب البيانات لا عند التوجيه، والتوجيه وحده يعطي serve
+            ok = s == 200 and ((dec == "serve" and p.get("dataDependent")) or (dec == p["decision"] and (p["decision"] == "pass" or (it == p.get("intent") and ws is True))))
             if not ok: bad.append((p["q"], p["decision"], p.get("intent"), s, dec, it))
             time.sleep(0.3)
     finally:
