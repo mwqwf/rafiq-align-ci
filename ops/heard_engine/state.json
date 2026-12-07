@@ -250,7 +250,8 @@
     "2026-12-07T22:30:24Z س52: ثُبّتت 8 آيةً → a_ahmed.7f55b3e8.jz",
     "2026-12-07T22:30:26Z س54: ثُبّتت 4 آيةً → a_ahmed.15182c1f.jz",
     "2026-12-07T22:30:28Z س59: ثُبّتت 2 آيةً → a_ahmed.d63f6311.jz",
-    "2026-12-07T22:30:29Z س66: ثُبّتت 1 آيةً → a_ahmed.2328459f.jz"
+    "2026-12-07T22:30:29Z س66: ثُبّتت 1 آيةً → a_ahmed.2328459f.jz",
+    "2026-12-07T22:46:09Z الفحص البنيويّ سليم"
    ],
    "fixedSurahs": [
     3,
@@ -274,7 +275,7 @@
    "key": "timings/hafs/a_ahmed.jz",
    "liveSha8": "d057c18b",
    "pendingFailed": 1,
-   "stage": "struct",
+   "stage": "gate_launch",
    "surahResults": {
     "17": "pinned",
     "20": "pinned",
@@ -316,7 +317,7 @@
     66
    ],
    "totalDev": 76,
-   "updatedAt": "2026-12-07T22:30:29Z",
+   "updatedAt": "2026-12-07T22:46:09Z",
    "worstMs": 54104
   },
   "timings/hafs/a_alemadi.jz": {
@@ -700,7 +701,8 @@
     "2026-12-07T17:39:39Z الفحص البنيويّ سليم",
     "2026-12-07T17:56:46Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-07T19:03:19Z اكتملت البوّابات",
-    "2026-12-07T22:29:45Z الحكمُ: جاهزٌ للترقية"
+    "2026-12-07T22:29:45Z الحكمُ: جاهزٌ للترقية",
+    "2026-12-07T22:47:14Z رُقّي"
    ],
    "fixedSurahs": [
     5,
@@ -740,7 +742,8 @@
    "key": "timings/hafs/habdan.jz",
    "liveSha8": "3446e18f",
    "pendingFailed": 1,
-   "stage": "promoting",
+   "promotedAt": "2026-12-07T22:47:14Z",
+   "stage": "verify_launch",
    "surahResults": {
     "10": "pinned",
     "11": "pinned",
@@ -794,7 +797,7 @@
     77
    ],
    "totalDev": 79,
-   "updatedAt": "2026-12-07T22:29:45Z",
+   "updatedAt": "2026-12-07T22:47:14Z",
    "worstMs": 54411
   },
   "timings/hafs/harthi.jz": {
@@ -1056,11 +1059,37 @@
    "worstMs": 13883
   },
   "timings/hafs/kyat.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/hafs/kyat.34c7e56d.jz",
+   "candAt": "2026-12-07T22:47:27Z",
+   "candSha8": "34c7e56d",
+   "events": [
+    "2026-12-07T22:47:18Z س16: ثُبّتت 9 آيةً → kyat.3eb62548.jz",
+    "2026-12-07T22:47:20Z س47: ثُبّتت 6 آيةً → kyat.619c8fa5.jz",
+    "2026-12-07T22:47:22Z س50: ثُبّتت 6 آيةً → kyat.79ad9a81.jz",
+    "2026-12-07T22:47:24Z س60: ثُبّتت 2 آيةً → kyat.2f53565d.jz",
+    "2026-12-07T22:47:26Z س63: ثُبّتت 1 آيةً → kyat.34c7e56d.jz",
+    "2026-12-07T22:47:27Z س74: بقيت كالحيّ — ⛔ 74:46: حدودٌ غيرُ صاعدة (176698→174347، والسابقة تنتهي 176698)"
+   ],
+   "fixedSurahs": [
+    16,
+    47,
+    50,
+    60,
+    63
+   ],
    "key": "timings/hafs/kyat.jz",
    "liveSha8": "86b08a86",
-   "stage": "queued",
+   "pendingFailed": 1,
+   "stage": "struct",
+   "surahResults": {
+    "16": "pinned",
+    "47": "pinned",
+    "50": "pinned",
+    "60": "pinned",
+    "63": "pinned",
+    "74": "failed: ⛔ 74:46: حدودٌ غيرُ صاعدة (176698→174347، والسابقة تنتهي 176698)"
+   },
    "surahs": [
     16,
     47,
@@ -1070,6 +1099,7 @@
     74
    ],
    "totalDev": 30,
+   "updatedAt": "2026-12-07T22:47:27Z",
    "worstMs": 53725
   },
   "timings/hafs/lahoni.jz": {
