@@ -1,0 +1,30 @@
+name: mass-delete-guard
+# حارس: يرفض أي طلب دمج يحذف أكثر من 500 ملف (حادث 7 ديسمبر: حذف 40893 ملفاً بالخطأ).
+# يعدّ بواجهة الطلب بلا سحب المستودع (الجذع ضخم).
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: عدّ الملفات المحذوفة
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          n=0
+          for p in 1 2 3 4 5 6 7 8 9 10; do
+            c=$(gh api "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files?per_page=300&page=$p" --jq '[.[]|select(.status=="removed")]|length')
+            n=$((n+c))
+            [ "$n" -gt 500 ] && break
+          done
+          echo "المحذوف: $n"
+          if [ "$n" -gt 500 ]; then
+            echo "::error::الطلب يحذف أكثر من 500 ملف — يُرفض"
+            exit 1
+          fi
