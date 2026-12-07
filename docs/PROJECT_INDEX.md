@@ -8,15 +8,15 @@
 |---|---|
 | `"ops/` | 2 |
 | `.agents/` | 18 |
-| `.github/` | 108 |
+| `.github/` | 109 |
 | `core/` | 17 |
 | `docs/` | 209 |
 | `jobs/` | 7 |
-| `ops/` | 90114 |
+| `ops/` | 90471 |
 | `results/` | 146 |
-| `tools/` | 5461 |
+| `tools/` | 5463 |
 
-## سير العمل (105)
+## سير العمل (106)
 | الملف | الاسم | المحفّزات | الجدول (cron UTC) | المشغّل |
 |---|---|---|---|---|
 | `agent-job.yml` | agent-job | push, workflow_dispatch, issues | — | ubuntu |
@@ -76,6 +76,7 @@
 | `mirror_sha_guard.yml` | rafiq-mirror-sha-guard | push, schedule, workflow_dispatch | 53 */3 * * * | ubuntu |
 | `model-id.yml` | model-id | push, workflow_dispatch | — | ubuntu |
 | `model-probe.yml` | model-probe | workflow_dispatch | — | ubuntu |
+| `mueen-canary.yml` | mueen-canary | schedule, workflow_dispatch | 30 8 * * * | ubuntu |
 | `mushaf_assets.yml` | mushaf_assets | workflow_dispatch | — | ubuntu |
 | `openers.yml` | rafiq-openers | workflow_dispatch | — | ubuntu |
 | `package-catalog-cloud.yml` | package-catalog-cloud | push, workflow_dispatch | — | ubuntu |
