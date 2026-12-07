@@ -639,17 +639,36 @@
    "worstMs": 22236
   },
   "timings/hafs/hatem.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/hafs/hatem.b4839a2b.jz",
+   "candAt": "2026-12-07T15:28:11Z",
+   "candSha8": "b4839a2b",
+   "events": [
+    "2026-12-07T15:28:07Z س3: ثُبّتت 3 آيةً → hatem.70b42969.jz",
+    "2026-12-07T15:28:09Z س24: ثُبّتت 3 آيةً → hatem.a898c7b1.jz",
+    "2026-12-07T15:28:11Z س29: ثُبّتت 12 آيةً → hatem.b4839a2b.jz"
+   ],
+   "fixedSurahs": [
+    3,
+    24,
+    29
+   ],
    "key": "timings/hafs/hatem.jz",
    "liveSha8": "c911cc6f",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "24": "pinned",
+    "29": "pinned",
+    "3": "pinned"
+   },
    "surahs": [
     3,
     24,
     29
    ],
    "totalDev": 18,
+   "updatedAt": "2026-12-07T15:28:11Z",
    "worstMs": 57609
   },
   "timings/hafs/hawashi.jz": {
@@ -874,7 +893,8 @@
     "2026-12-07T12:38:47Z س6: ثُبّتت 14 آيةً → mhsny.0fbdd77d.jz",
     "2026-12-07T12:55:52Z الفحص البنيويّ سليم",
     "2026-12-07T13:12:03Z أُطلقت 7 تشغيلات بوّابات",
-    "2026-12-07T15:17:56Z اكتملت البوّابات"
+    "2026-12-07T15:17:56Z اكتملت البوّابات",
+    "2026-12-07T15:28:01Z الحكمُ: جاهزٌ للترقية"
    ],
    "fixedSurahs": [
     6
@@ -892,7 +912,7 @@
    "key": "timings/hafs/mhsny.jz",
    "liveSha8": "5af48f2b",
    "pendingFailed": 0,
-   "stage": "promote_check",
+   "stage": "promoting",
    "surahResults": {
     "6": "pinned"
    },
@@ -900,7 +920,7 @@
     6
    ],
    "totalDev": 14,
-   "updatedAt": "2026-12-07T15:17:56Z",
+   "updatedAt": "2026-12-07T15:28:01Z",
    "worstMs": 85887
   },
   "timings/hafs/mohsin_harthi.jz": {
@@ -1037,7 +1057,8 @@
     "2026-12-07T12:56:09Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-07T14:31:58Z اكتملت البوّابات",
     "2026-12-07T14:49:35Z الحكمُ: جاهزٌ للترقية",
-    "2026-12-07T15:19:09Z رُقّي"
+    "2026-12-07T15:19:09Z رُقّي",
+    "2026-12-07T15:28:04Z أُطلق قياسُ سماعٍ جديدٌ للسور 2,6,7,11,14,17,19,21,30,34,35,36,43,50,53"
    ],
    "fixedSurahs": [
     2,
@@ -1070,7 +1091,7 @@
    "liveSha8": "9897ab4f",
    "pendingFailed": 2,
    "promotedAt": "2026-12-07T15:19:09Z",
-   "stage": "verify_launch",
+   "stage": "verifying",
    "surahResults": {
     "10": "failed: ⛔ 10:63: حدودٌ غيرُ صاعدة (1595347→1585992، والسابقة تنتهي 1595347)",
     "11": "pinned",
@@ -1110,7 +1131,8 @@
     53
    ],
    "totalDev": 290,
-   "updatedAt": "2026-12-07T15:19:09Z",
+   "updatedAt": "2026-12-07T15:28:04Z",
+   "verifyAt": "2026-12-07T15:28:04Z",
    "worstMs": 115427
   },
   "timings/hafs/obk.jz": {
