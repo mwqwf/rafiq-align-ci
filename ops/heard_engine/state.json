@@ -1,5 +1,5 @@
 {
- "failStreak": 2,
+ "failStreak": 3,
  "halted": null,
  "handoff": {
   "at": "2026-12-07T18:05Z",
@@ -594,6 +594,7 @@
    "worstMs": 21566
   },
   "timings/hafs/darweez.jz": {
+   "_counted": true,
    "attempts": 1,
    "cand": "timings-staging/hafs/darweez.5e5522da.jz",
    "candAt": "2026-12-07T23:03:44Z",
@@ -604,7 +605,8 @@
     "2026-12-07T23:03:40Z س65: ثُبّتت 1 آيةً → darweez.03805cfd.jz",
     "2026-12-07T23:03:41Z س67: ثُبّتت 6 آيةً → darweez.3f3c98be.jz",
     "2026-12-07T23:03:43Z س75: ثُبّتت 5 آيةً → darweez.a9df20e5.jz",
-    "2026-12-07T23:03:44Z س76: ثُبّتت 6 آيةً → darweez.5e5522da.jz"
+    "2026-12-07T23:03:44Z س76: ثُبّتت 6 آيةً → darweez.5e5522da.jz",
+    "2026-12-07T23:19:30Z رُدّ بنيوياً: ⇒ الحكم: موقوف — قرارُ منتَجٍ مطلوب: سورٌ محذوفةٌ **بإعلانٍ وسبب**: [39] (السبب: انحرافُ السماع في المنشور (محرّك heard_engine): س76 6 آيةً أقصاها 53ث؛ تثبيت | ⚠️ حدود الحكم (تُقرأ معه لا بعده): ليست أذناً بشرية بل تفريغ whisper q8 مقابَلاً بالنص؛ | والمجال عنقوديٌّ واسعٌ بطبعه — وحجمُ العيّنة يُطبع مع الحكم لا هنا."
    ],
    "fixedSurahs": [
     16,
@@ -617,7 +619,8 @@
    "key": "timings/hafs/darweez.jz",
    "liveSha8": "2498acd7",
    "pendingFailed": 0,
-   "stage": "struct",
+   "reason": "رُدّ بنيوياً: ⇒ الحكم: موقوف — قرارُ منتَجٍ مطلوب: سورٌ محذوفةٌ **بإعلانٍ وسبب**: [39] (السبب: انحرافُ السماع في المنشور (محرّك heard_engine): س76 6 آيةً أقصاها 53ث؛ تثبيت | ⚠️ حدود الحكم (تُقرأ معه لا بعده): ليست أذناً بشرية بل تفريغ whisper q8 مقابَلاً بالنص؛ | والمجال عنقوديٌّ واسعٌ بطبعه — وحجمُ العيّنة يُطبع مع الحكم لا هنا.",
+   "stage": "failed",
    "surahResults": {
     "16": "pinned",
     "32": "pinned",
@@ -635,7 +638,7 @@
     76
    ],
    "totalDev": 26,
-   "updatedAt": "2026-12-07T23:03:44Z",
+   "updatedAt": "2026-12-07T23:19:30Z",
    "worstMs": 52604
   },
   "timings/hafs/f_khamery.jz": {
@@ -1752,16 +1755,32 @@
    "worstMs": 10676
   },
   "timings/hafs/trabulsi.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/hafs/trabulsi.a0b06564.jz",
+   "candAt": "2026-12-07T23:19:36Z",
+   "candSha8": "a0b06564",
+   "events": [
+    "2026-12-07T23:19:34Z س74: ثُبّتت 18 آيةً → trabulsi.e2368ce4.jz",
+    "2026-12-07T23:19:36Z س76: ثُبّتت 3 آيةً → trabulsi.a0b06564.jz"
+   ],
+   "fixedSurahs": [
+    74,
+    76
+   ],
    "key": "timings/hafs/trabulsi.jz",
    "liveSha8": "06859847",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "74": "pinned",
+    "76": "pinned"
+   },
    "surahs": [
     74,
     76
    ],
    "totalDev": 21,
+   "updatedAt": "2026-12-07T23:19:36Z",
    "worstMs": 46384
   },
   "timings/hafs/twfeeq.jz": {
@@ -3430,7 +3449,7 @@
  ],
  "scope": null,
  "stats": {
-  "failedSurahs": 105,
+  "failedSurahs": 111,
   "fixedSurahs": 77,
   "promotedIndexes": 24
  },
