@@ -619,7 +619,8 @@
     "2026-12-07T17:23:57Z س69: ثُبّتت 6 آيةً → habdan.32398217.jz",
     "2026-12-07T17:23:59Z س70: ثُبّتت 3 آيةً → habdan.7a8abb72.jz",
     "2026-12-07T17:24:00Z س76: بقيت كالحيّ — ⛔ 76:10: حدودٌ غيرُ صاعدة (135940→116260، والسابقة تنتهي 135940)",
-    "2026-12-07T17:24:01Z س77: ثُبّتت 6 آيةً → habdan.1dc5dc08.jz"
+    "2026-12-07T17:24:01Z س77: ثُبّتت 6 آيةً → habdan.1dc5dc08.jz",
+    "2026-12-07T17:39:39Z الفحص البنيويّ سليم"
    ],
    "fixedSurahs": [
     5,
@@ -649,7 +650,7 @@
    "key": "timings/hafs/habdan.jz",
    "liveSha8": "3446e18f",
    "pendingFailed": 1,
-   "stage": "struct",
+   "stage": "gate_launch",
    "surahResults": {
     "10": "pinned",
     "11": "pinned",
@@ -703,7 +704,7 @@
     77
    ],
    "totalDev": 79,
-   "updatedAt": "2026-12-07T17:24:01Z",
+   "updatedAt": "2026-12-07T17:39:39Z",
    "worstMs": 54411
   },
   "timings/hafs/harthi.jz": {
@@ -771,7 +772,8 @@
     "2026-12-07T17:04:02Z س58: ثُبّتت 3 آيةً → hawashi.1683959a.jz",
     "2026-12-07T17:04:04Z س101: ثُبّتت 1 آيةً → hawashi.8a84fe2c.jz",
     "2026-12-07T17:04:05Z س104: ثُبّتت 3 آيةً → hawashi.a5bb2a97.jz",
-    "2026-12-07T17:19:49Z الفحص البنيويّ سليم"
+    "2026-12-07T17:19:49Z الفحص البنيويّ سليم",
+    "2026-12-07T17:39:55Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     4,
@@ -783,10 +785,20 @@
     101,
     104
    ],
+   "gatesAt": "2026-12-07T17:39:55Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/hafs/hawashi.jz",
    "liveSha8": "ae1107a4",
    "pendingFailed": 2,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "101": "pinned",
     "104": "pinned",
@@ -812,7 +824,7 @@
     104
    ],
    "totalDev": 71,
-   "updatedAt": "2026-12-07T17:19:49Z",
+   "updatedAt": "2026-12-07T17:39:55Z",
    "worstMs": 55601
   },
   "timings/hafs/hkm.jz": {
@@ -1508,7 +1520,8 @@
     "2026-12-07T16:16:22Z الأسطول ≥ 20: لا إطلاق في هذه الجولة",
     "2026-12-07T16:32:05Z الأسطول ≥ 20: لا إطلاق في هذه الجولة",
     "2026-12-07T16:47:57Z أُطلقت 7 تشغيلات بوّابات",
-    "2026-12-07T17:20:00Z اكتملت البوّابات"
+    "2026-12-07T17:20:00Z اكتملت البوّابات",
+    "2026-12-07T17:40:51Z الحكمُ: جاهزٌ للترقية"
    ],
    "fixedSurahs": [
     2,
@@ -1527,7 +1540,7 @@
    "key": "timings/hafs/swlim.jz",
    "liveSha8": "fff631f0",
    "pendingFailed": 0,
-   "stage": "promote_check",
+   "stage": "promoting",
    "surahResults": {
     "2": "pinned",
     "45": "pinned"
@@ -1537,7 +1550,7 @@
     45
    ],
    "totalDev": 9,
-   "updatedAt": "2026-12-07T17:20:00Z",
+   "updatedAt": "2026-12-07T17:40:51Z",
    "worstMs": 56708
   },
   "timings/hafs/taher.jz": {
