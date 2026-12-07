@@ -8,15 +8,15 @@
 |---|---|
 | `"ops/` | 2 |
 | `.agents/` | 18 |
-| `.github/` | 109 |
+| `.github/` | 110 |
 | `core/` | 17 |
 | `docs/` | 209 |
 | `jobs/` | 7 |
-| `ops/` | 90476 |
+| `ops/` | 90514 |
 | `results/` | 146 |
 | `tools/` | 5463 |
 
-## سير العمل (106)
+## سير العمل (107)
 | الملف | الاسم | المحفّزات | الجدول (cron UTC) | المشغّل |
 |---|---|---|---|---|
 | `agent-job.yml` | agent-job | push, workflow_dispatch, issues | — | ubuntu |
@@ -72,6 +72,7 @@
 | `keepalive-contract.yml` | keepalive-contract | push, workflow_dispatch | — | ubuntu |
 | `keepalive.yml` | rafiq-keepalive | schedule, workflow_dispatch | 17 * * * * | ubuntu |
 | `legacy-key-guard.yml` | legacy-key-guard | push, pull_request, workflow_dispatch | — | ubuntu |
+| `mass_delete_guard.yml` | mass-delete-guard | pull_request | — | ubuntu |
 | `mirror_reciter.yml` | rafiq-mirror-reciter | workflow_dispatch | — | ubuntu |
 | `mirror_sha_guard.yml` | rafiq-mirror-sha-guard | push, schedule, workflow_dispatch | 53 */3 * * * | ubuntu |
 | `model-id.yml` | model-id | push, workflow_dispatch | — | ubuntu |
