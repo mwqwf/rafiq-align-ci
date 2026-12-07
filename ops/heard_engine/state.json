@@ -1,5 +1,5 @@
 {
- "failStreak": 4,
+ "failStreak": 5,
  "halted": null,
  "handoff": {
   "at": "2026-12-07T18:05Z",
@@ -232,6 +232,7 @@
    "cand": "timings-staging/hafs/a_ahmed.2328459f.jz",
    "candAt": "2026-12-07T22:30:29Z",
    "candSha8": "2328459f",
+   "checks": 0,
    "events": [
     "2026-12-07T22:29:57Z س3: ثُبّتت 6 آيةً → a_ahmed.7ce4056b.jz",
     "2026-12-07T22:29:59Z س5: ثُبّتت 3 آيةً → a_ahmed.1413a33f.jz",
@@ -252,7 +253,8 @@
     "2026-12-07T22:30:28Z س59: ثُبّتت 2 آيةً → a_ahmed.d63f6311.jz",
     "2026-12-07T22:30:29Z س66: ثُبّتت 1 آيةً → a_ahmed.2328459f.jz",
     "2026-12-07T22:46:09Z الفحص البنيويّ سليم",
-    "2026-12-07T23:03:30Z أُطلقت 7 تشغيلات بوّابات"
+    "2026-12-07T23:03:30Z أُطلقت 7 تشغيلات بوّابات",
+    "2026-12-07T23:51:54Z اكتملت البوّابات"
    ],
    "fixedSurahs": [
     3,
@@ -286,7 +288,7 @@
    "key": "timings/hafs/a_ahmed.jz",
    "liveSha8": "d057c18b",
    "pendingFailed": 1,
-   "stage": "gating",
+   "stage": "promote_check",
    "surahResults": {
     "17": "pinned",
     "20": "pinned",
@@ -328,7 +330,7 @@
     66
    ],
    "totalDev": 76,
-   "updatedAt": "2026-12-07T23:03:30Z",
+   "updatedAt": "2026-12-07T23:51:54Z",
    "worstMs": 54104
   },
   "timings/hafs/a_alemadi.jz": {
@@ -423,6 +425,7 @@
    "worstMs": 36033
   },
   "timings/hafs/abkar.jz": {
+   "_counted": true,
    "attempts": 1,
    "cand": "timings-staging/hafs/abkar.5ee2b83a.jz",
    "candAt": "2026-12-07T23:36:09Z",
@@ -444,7 +447,8 @@
     "2026-12-07T23:36:05Z س40: ثُبّتت 6 آيةً → abkar.f78d638d.jz",
     "2026-12-07T23:36:06Z س41: ثُبّتت 7 آيةً → abkar.02d0282e.jz",
     "2026-12-07T23:36:08Z س44: ثُبّتت 18 آيةً → abkar.5ee2b83a.jz",
-    "2026-12-07T23:36:09Z س55: بقيت كالحيّ — ⛔ 55:70: حدودٌ غيرُ صاعدة (525440→519127، والسابقة تنتهي 525440)"
+    "2026-12-07T23:36:09Z س55: بقيت كالحيّ — ⛔ 55:70: حدودٌ غيرُ صاعدة (525440→519127، والسابقة تنتهي 525440)",
+    "2026-12-07T23:51:55Z رُدّ بنيوياً: ⇒ الحكم: موقوف — قرارُ منتَجٍ مطلوب: سورٌ محذوفةٌ **بإعلانٍ وسبب**: [36] (السبب: انحرافُ السماع في المنشور (محرّك heard_engine): س44 18 آيةً أقصاها 36ث؛ تثبي | ⚠️ حدود الحكم (تُقرأ معه لا بعده): ليست أذناً بشرية بل تفريغ whisper q8 مقابَلاً بالنص؛ | والمجال عنقوديٌّ واسعٌ بطبعه — وحجمُ العيّنة يُطبع مع الحكم لا هنا."
    ],
    "fixedSurahs": [
     3,
@@ -467,7 +471,8 @@
    "key": "timings/hafs/abkar.jz",
    "liveSha8": "ecd90eb1",
    "pendingFailed": 1,
-   "stage": "struct",
+   "reason": "رُدّ بنيوياً: ⇒ الحكم: موقوف — قرارُ منتَجٍ مطلوب: سورٌ محذوفةٌ **بإعلانٍ وسبب**: [36] (السبب: انحرافُ السماع في المنشور (محرّك heard_engine): س44 18 آيةً أقصاها 36ث؛ تثبي | ⚠️ حدود الحكم (تُقرأ معه لا بعده): ليست أذناً بشرية بل تفريغ whisper q8 مقابَلاً بالنص؛ | والمجال عنقوديٌّ واسعٌ بطبعه — وحجمُ العيّنة يُطبع مع الحكم لا هنا.",
+   "stage": "failed",
    "surahResults": {
     "16": "pinned",
     "17": "pinned",
@@ -507,7 +512,7 @@
     55
    ],
    "totalDev": 118,
-   "updatedAt": "2026-12-07T23:36:09Z",
+   "updatedAt": "2026-12-07T23:51:55Z",
    "worstMs": 45817
   },
   "timings/hafs/afs.jz": {
@@ -535,15 +540,28 @@
    "worstMs": 10696
   },
   "timings/hafs/alosfor.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/hafs/alosfor.fb7ed51f.jz",
+   "candAt": "2026-12-07T23:52:01Z",
+   "candSha8": "fb7ed51f",
+   "events": [
+    "2026-12-07T23:52:01Z س41: ثُبّتت 5 آيةً → alosfor.fb7ed51f.jz"
+   ],
+   "fixedSurahs": [
+    41
+   ],
    "key": "timings/hafs/alosfor.jz",
    "liveSha8": "58629a50",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "41": "pinned"
+   },
    "surahs": [
     41
    ],
    "totalDev": 5,
+   "updatedAt": "2026-12-07T23:52:01Z",
    "worstMs": 44139
   },
   "timings/hafs/alzain.jz": {
@@ -3512,7 +3530,7 @@
  ],
  "scope": null,
  "stats": {
-  "failedSurahs": 113,
+  "failedSurahs": 130,
   "fixedSurahs": 77,
   "promotedIndexes": 24
  },
