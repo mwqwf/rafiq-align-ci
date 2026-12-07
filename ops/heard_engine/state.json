@@ -1,5 +1,5 @@
 {
- "failStreak": 2,
+ "failStreak": 3,
  "halted": null,
  "items": {
   "timings/douri/husary_douri.jz": {
@@ -337,6 +337,7 @@
    "worstMs": 13494
   },
   "timings/hafs/asim.jz": {
+   "_counted": true,
    "attempts": 1,
    "cand": "timings-staging/hafs/asim.21006b75.jz",
    "candAt": "2026-12-07T12:22:22Z",
@@ -348,7 +349,8 @@
     "2026-12-07T12:22:18Z س36: ثُبّتت 21 آيةً → asim.845474a3.jz",
     "2026-12-07T12:22:19Z س38: بقيت كالحيّ — ⛔ حكمُ السماع على السورة بعد التثبيت: المقيسُ 34/88 أقلُّ من النصف — ما لم يُحسم لم يُسمع",
     "2026-12-07T12:22:20Z س41: ثُبّتت 15 آيةً → asim.9798d8d0.jz",
-    "2026-12-07T12:22:22Z س83: ثُبّتت 4 آيةً → asim.21006b75.jz"
+    "2026-12-07T12:22:22Z س83: ثُبّتت 4 آيةً → asim.21006b75.jz",
+    "2026-12-07T12:38:40Z رُدّ بنيوياً: ⇒ الحكم: مرفوض (خلل بنيوي) | ⚠️ حدود الحكم (تُقرأ معه لا بعده): ليست أذناً بشرية بل تفريغ whisper q8 مقابَلاً بالنص؛ | والمجال عنقوديٌّ واسعٌ بطبعه — وحجمُ العيّنة يُطبع مع الحكم لا هنا."
    ],
    "fixedSurahs": [
     24,
@@ -360,7 +362,8 @@
    "key": "timings/hafs/asim.jz",
    "liveSha8": "727d0e80",
    "pendingFailed": 2,
-   "stage": "struct",
+   "reason": "رُدّ بنيوياً: ⇒ الحكم: مرفوض (خلل بنيوي) | ⚠️ حدود الحكم (تُقرأ معه لا بعده): ليست أذناً بشرية بل تفريغ whisper q8 مقابَلاً بالنص؛ | والمجال عنقوديٌّ واسعٌ بطبعه — وحجمُ العيّنة يُطبع مع الحكم لا هنا.",
+   "stage": "failed",
    "surahResults": {
     "24": "pinned",
     "35": "pinned",
@@ -380,7 +383,7 @@
     83
    ],
    "totalDev": 132,
-   "updatedAt": "2026-12-07T12:22:22Z",
+   "updatedAt": "2026-12-07T12:38:40Z",
    "worstMs": 1028900
   },
   "timings/hafs/balilah.jz": {
@@ -787,15 +790,28 @@
    "worstMs": 11187
   },
   "timings/hafs/mhsny.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/hafs/mhsny.0fbdd77d.jz",
+   "candAt": "2026-12-07T12:38:47Z",
+   "candSha8": "0fbdd77d",
+   "events": [
+    "2026-12-07T12:38:47Z س6: ثُبّتت 14 آيةً → mhsny.0fbdd77d.jz"
+   ],
+   "fixedSurahs": [
+    6
+   ],
    "key": "timings/hafs/mhsny.jz",
    "liveSha8": "5af48f2b",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "6": "pinned"
+   },
    "surahs": [
     6
    ],
    "totalDev": 14,
+   "updatedAt": "2026-12-07T12:38:47Z",
    "worstMs": 85887
   },
   "timings/hafs/mohsin_harthi.jz": {
@@ -926,7 +942,8 @@
     "2026-12-07T12:22:47Z س36: ثُبّتت 19 آيةً → nufais.d9869fa2.jz",
     "2026-12-07T12:22:49Z س43: ثُبّتت 21 آيةً → nufais.da9d2ad9.jz",
     "2026-12-07T12:22:51Z س50: ثُبّتت 11 آيةً → nufais.853f4f36.jz",
-    "2026-12-07T12:22:53Z س53: ثُبّتت 6 آيةً → nufais.48369548.jz"
+    "2026-12-07T12:22:53Z س53: ثُبّتت 6 آيةً → nufais.48369548.jz",
+    "2026-12-07T12:38:41Z الفحص البنيويّ سليم"
    ],
    "fixedSurahs": [
     2,
@@ -948,7 +965,7 @@
    "key": "timings/hafs/nufais.jz",
    "liveSha8": "9897ab4f",
    "pendingFailed": 2,
-   "stage": "struct",
+   "stage": "gate_launch",
    "surahResults": {
     "10": "failed: ⛔ 10:63: حدودٌ غيرُ صاعدة (1595347→1585992، والسابقة تنتهي 1595347)",
     "11": "pinned",
@@ -988,7 +1005,7 @@
     53
    ],
    "totalDev": 290,
-   "updatedAt": "2026-12-07T12:22:53Z",
+   "updatedAt": "2026-12-07T12:38:41Z",
    "worstMs": 115427
   },
   "timings/hafs/obk.jz": {
@@ -1316,11 +1333,61 @@
    "worstMs": 12373
   },
   "timings/hafs/zahrani.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/hafs/zahrani.fcbfad66.jz",
+   "candAt": "2026-12-07T12:39:14Z",
+   "candSha8": "fcbfad66",
+   "events": [
+    "2026-12-07T12:38:50Z س5: ثُبّتت 11 آيةً → zahrani.386bb767.jz",
+    "2026-12-07T12:38:52Z س9: ثُبّتت 8 آيةً → zahrani.ae21b62c.jz",
+    "2026-12-07T12:38:55Z س12: ثُبّتت 3 آيةً → zahrani.ac09dcce.jz",
+    "2026-12-07T12:38:57Z س17: ثُبّتت 11 آيةً → zahrani.a9e48217.jz",
+    "2026-12-07T12:38:58Z س29: بقيت كالحيّ — ⛔ 29:57: حدودٌ غيرُ صاعدة (1391550→1323482، والسابقة تنتهي 1391550)",
+    "2026-12-07T12:39:00Z س30: ثُبّتت 7 آيةً → zahrani.da1f3442.jz",
+    "2026-12-07T12:39:02Z س31: ثُبّتت 7 آيةً → zahrani.4e15b534.jz",
+    "2026-12-07T12:39:04Z س32: ثُبّتت 4 آيةً → zahrani.a1e088df.jz",
+    "2026-12-07T12:39:06Z س36: ثُبّتت 17 آيةً → zahrani.a542a063.jz",
+    "2026-12-07T12:39:08Z س38: ثُبّتت 17 آيةً → zahrani.69de497b.jz",
+    "2026-12-07T12:39:10Z س41: ثُبّتت 5 آيةً → zahrani.4ffc465f.jz",
+    "2026-12-07T12:39:11Z س52: ثُبّتت 7 آيةً → zahrani.fe1cade0.jz",
+    "2026-12-07T12:39:13Z س79: ثُبّتت 11 آيةً → zahrani.4c041c4e.jz",
+    "2026-12-07T12:39:14Z س89: ثُبّتت 4 آيةً → zahrani.fcbfad66.jz"
+   ],
+   "fixedSurahs": [
+    5,
+    9,
+    12,
+    17,
+    30,
+    31,
+    32,
+    36,
+    38,
+    41,
+    52,
+    79,
+    89
+   ],
    "key": "timings/hafs/zahrani.jz",
    "liveSha8": "7e7d910c",
-   "stage": "queued",
+   "pendingFailed": 1,
+   "stage": "struct",
+   "surahResults": {
+    "12": "pinned",
+    "17": "pinned",
+    "29": "failed: ⛔ 29:57: حدودٌ غيرُ صاعدة (1391550→1323482، والسابقة تنتهي 1391550)",
+    "30": "pinned",
+    "31": "pinned",
+    "32": "pinned",
+    "36": "pinned",
+    "38": "pinned",
+    "41": "pinned",
+    "5": "pinned",
+    "52": "pinned",
+    "79": "pinned",
+    "89": "pinned",
+    "9": "pinned"
+   },
    "surahs": [
     5,
     9,
@@ -1338,6 +1405,7 @@
     89
    ],
    "totalDev": 118,
+   "updatedAt": "2026-12-07T12:39:14Z",
    "worstMs": 82258
   },
   "timings/hafs/zaki.jz": {
@@ -2860,7 +2928,7 @@
  ],
  "scope": null,
  "stats": {
-  "failedSurahs": 45,
+  "failedSurahs": 52,
   "fixedSurahs": 51,
   "promotedIndexes": 20
  },
