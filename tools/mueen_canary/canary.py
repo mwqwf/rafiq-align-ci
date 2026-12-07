@@ -17,13 +17,21 @@ def post(path, body=None, tok=None, hdr=None, method="POST"):
     except Exception as e: return 0, {"error": type(e).__name__}
 def main():
     probes = json.loads((Path(__file__).parent / "probes.json").read_text("utf-8"))["probes"]
-    st, d = post("/v1/device", {"app_version": "qa-2.0", "platform": "qa"})
-    if st != 200 or not d or not d.get("token"): print(f"تعذّر تسجيل جهاز القياس (HTTP {st})"); return 2
-    tok = d["token"]; bad = []; t0 = time.time()
+    def reg():
+        st, d = post("/v1/device", {"app_version": "qa-2.0", "platform": "qa"})
+        return (d or {}).get("token") if st == 200 and isinstance(d, dict) else None
+    tok = reg()
+    if not tok: print("تعذّر تسجيل جهاز القياس"); return 2
+    bad = []; t0 = time.time(); used = 0
     try:
         for p in probes:
+            # سقفُ الخادم يقطع بعد ~240 نداءً للجهاز الواحد (429): جهازُ قياسٍ جديدٌ كلَّ 150 مجسّاً (يُحذف القديم)
+            if used >= 150:
+                post("/v1/device", None, tok, method="DELETE"); tok = reg() or tok; used = 0
+            used += 1
             body = {"q": p["q"], "lang": "ar", **({"ctx": p["ctx"]} if p.get("ctx") else {}), **({"hist": p["hist"]} if p.get("hist") else {})}
             s, r = post("/v1/ai/ask", body, tok, {"x-mueen": "route-only"})
+            if s == 429: time.sleep(20); s, r = post("/v1/ai/ask", body, tok, {"x-mueen": "route-only"})
             m = (r or {}).get("mueen") if isinstance(r, dict) else None
             dec, it, ws = (m or {}).get("decision"), (m or {}).get("intent"), (m or {}).get("wouldServe")
             ok = s == 200 and dec == p["decision"] and (p["decision"] == "pass" or (it == p.get("intent") and ws is True))
