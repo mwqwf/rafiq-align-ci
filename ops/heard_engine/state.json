@@ -1,6 +1,6 @@
 {
- "failStreak": 5,
- "halted": null,
+ "failStreak": 6,
+ "halted": "6 إخفاقاتٍ متتالية بلا نجاح — راجِع events قبل الاستئناف (2026-12-07T15:19:09Z)",
  "items": {
   "timings/douri/husary_douri.jz": {
    "_counted": true,
@@ -100,6 +100,7 @@
    "worstMs": 12898
   },
   "timings/hafs/3siri.jz": {
+   "_counted": true,
    "attempts": 1,
    "cand": "timings-staging/hafs/3siri.f816717d.jz",
    "candAt": "2026-12-07T14:51:23Z",
@@ -124,7 +125,8 @@
     "2026-12-07T14:51:17Z س43: ثُبّتت 6 آيةً → 3siri.0de8d3bd.jz",
     "2026-12-07T14:51:19Z س58: ثُبّتت 1 آيةً → 3siri.a84fc1f5.jz",
     "2026-12-07T14:51:22Z س78: ثُبّتت 4 آيةً → 3siri.0d01cc81.jz",
-    "2026-12-07T14:51:23Z س79: ثُبّتت 3 آيةً → 3siri.f816717d.jz"
+    "2026-12-07T14:51:23Z س79: ثُبّتت 3 آيةً → 3siri.f816717d.jz",
+    "2026-12-07T15:17:48Z رُدّ بنيوياً: ⇒ الحكم: موقوف — قرارُ منتَجٍ مطلوب: سورٌ محذوفةٌ **بإعلانٍ وسبب**: [10, 56] (السبب: انحرافُ السماع في المنشور (محرّك heard_engine): س79 3 آيةً أقصاها 20ث؛ ت | ⚠️ حدود الحكم (تُقرأ معه لا بعده): ليست أذناً بشرية بل تفريغ whisper q8 مقابَلاً بالنص؛ | والمجال عنقوديٌّ واسعٌ بطبعه — وحجمُ العيّنة يُطبع مع الحكم لا هنا."
    ],
    "fixedSurahs": [
     2,
@@ -150,7 +152,8 @@
    "key": "timings/hafs/3siri.jz",
    "liveSha8": "0d353a28",
    "pendingFailed": 1,
-   "stage": "struct",
+   "reason": "رُدّ بنيوياً: ⇒ الحكم: موقوف — قرارُ منتَجٍ مطلوب: سورٌ محذوفةٌ **بإعلانٍ وسبب**: [10, 56] (السبب: انحرافُ السماع في المنشور (محرّك heard_engine): س79 3 آيةً أقصاها 20ث؛ ت | ⚠️ حدود الحكم (تُقرأ معه لا بعده): ليست أذناً بشرية بل تفريغ whisper q8 مقابَلاً بالنص؛ | والمجال عنقوديٌّ واسعٌ بطبعه — وحجمُ العيّنة يُطبع مع الحكم لا هنا.",
+   "stage": "failed",
    "surahResults": {
     "11": "pinned",
     "13": "pinned",
@@ -196,7 +199,7 @@
     79
    ],
    "totalDev": 118,
-   "updatedAt": "2026-12-07T14:51:23Z",
+   "updatedAt": "2026-12-07T15:17:48Z",
    "worstMs": 71108
   },
   "timings/hafs/a_abdl.jz": {
@@ -866,10 +869,12 @@
    "cand": "timings-staging/hafs/mhsny.0fbdd77d.jz",
    "candAt": "2026-12-07T12:38:47Z",
    "candSha8": "0fbdd77d",
+   "checks": 0,
    "events": [
     "2026-12-07T12:38:47Z س6: ثُبّتت 14 آيةً → mhsny.0fbdd77d.jz",
     "2026-12-07T12:55:52Z الفحص البنيويّ سليم",
-    "2026-12-07T13:12:03Z أُطلقت 7 تشغيلات بوّابات"
+    "2026-12-07T13:12:03Z أُطلقت 7 تشغيلات بوّابات",
+    "2026-12-07T15:17:56Z اكتملت البوّابات"
    ],
    "fixedSurahs": [
     6
@@ -887,7 +892,7 @@
    "key": "timings/hafs/mhsny.jz",
    "liveSha8": "5af48f2b",
    "pendingFailed": 0,
-   "stage": "gating",
+   "stage": "promote_check",
    "surahResults": {
     "6": "pinned"
    },
@@ -895,7 +900,7 @@
     6
    ],
    "totalDev": 14,
-   "updatedAt": "2026-12-07T13:12:03Z",
+   "updatedAt": "2026-12-07T15:17:56Z",
    "worstMs": 85887
   },
   "timings/hafs/mohsin_harthi.jz": {
@@ -1031,7 +1036,8 @@
     "2026-12-07T12:38:41Z الفحص البنيويّ سليم",
     "2026-12-07T12:56:09Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-07T14:31:58Z اكتملت البوّابات",
-    "2026-12-07T14:49:35Z الحكمُ: جاهزٌ للترقية"
+    "2026-12-07T14:49:35Z الحكمُ: جاهزٌ للترقية",
+    "2026-12-07T15:19:09Z رُقّي"
    ],
    "fixedSurahs": [
     2,
@@ -1063,7 +1069,8 @@
    "key": "timings/hafs/nufais.jz",
    "liveSha8": "9897ab4f",
    "pendingFailed": 2,
-   "stage": "promoting",
+   "promotedAt": "2026-12-07T15:19:09Z",
+   "stage": "verify_launch",
    "surahResults": {
     "10": "failed: ⛔ 10:63: حدودٌ غيرُ صاعدة (1595347→1585992، والسابقة تنتهي 1595347)",
     "11": "pinned",
@@ -1103,7 +1110,7 @@
     53
    ],
    "totalDev": 290,
-   "updatedAt": "2026-12-07T14:49:35Z",
+   "updatedAt": "2026-12-07T15:19:09Z",
    "worstMs": 115427
   },
   "timings/hafs/obk.jz": {
@@ -3035,7 +3042,7 @@
   }
  },
  "paused": false,
- "plannedAt": "2026-12-07T08:57:50Z",
+ "plannedAt": "2026-12-07T15:17:47Z",
  "riwayat": [
   "hafs",
   "qalun",
@@ -3045,7 +3052,7 @@
  ],
  "scope": null,
  "stats": {
-  "failedSurahs": 67,
+  "failedSurahs": 87,
   "fixedSurahs": 51,
   "promotedIndexes": 20
  },
