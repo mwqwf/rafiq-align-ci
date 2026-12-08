@@ -1314,7 +1314,8 @@
    "candAt": "2026-12-08T09:12:31Z",
    "candSha8": "48b3ce09",
    "events": [
-    "2026-12-08T09:12:31Z س20: ثُبّتت 1 آيةً → ibrahim_dosri.48b3ce09.jz"
+    "2026-12-08T09:12:31Z س20: ثُبّتت 1 آيةً → ibrahim_dosri.48b3ce09.jz",
+    "2026-12-08T09:28:14Z الفحص البنيويّ سليم"
    ],
    "fixedSurahs": [
     20
@@ -1322,7 +1323,7 @@
    "key": "timings/hafs/ibrahim_dosri.jz",
    "liveSha8": "11997341",
    "pendingFailed": 0,
-   "stage": "struct",
+   "stage": "gate_launch",
    "surahResults": {
     "20": "pinned"
    },
@@ -1330,7 +1331,7 @@
     20
    ],
    "totalDev": 1,
-   "updatedAt": "2026-12-08T09:12:31Z",
+   "updatedAt": "2026-12-08T09:28:14Z",
    "worstMs": 25010
   },
   "timings/hafs/j_abdullah.jz": {
@@ -1913,15 +1914,26 @@
    "candSha8": "2dcd8343",
    "events": [
     "2026-12-08T08:56:42Z س72: ثُبّتت 5 آيةً → ra3ad.2dcd8343.jz",
-    "2026-12-08T09:12:25Z الفحص البنيويّ سليم"
+    "2026-12-08T09:12:25Z الفحص البنيويّ سليم",
+    "2026-12-08T09:28:28Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     72
    ],
+   "gatesAt": "2026-12-08T09:28:28Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/hafs/ra3ad.jz",
    "liveSha8": "5912e863",
    "pendingFailed": 0,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "72": "pinned"
    },
@@ -1929,7 +1941,7 @@
     72
    ],
    "totalDev": 5,
-   "updatedAt": "2026-12-08T09:12:25Z",
+   "updatedAt": "2026-12-08T09:28:28Z",
    "worstMs": 25067
   },
   "timings/hafs/rami.jz": {
