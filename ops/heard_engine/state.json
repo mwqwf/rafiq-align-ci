@@ -557,7 +557,8 @@
     "2026-12-08T00:57:48Z اكتملت البوّابات",
     "2026-12-08T01:14:50Z الحكمُ: جاهزٌ للترقية",
     "2026-12-08T01:32:04Z رُقّي",
-    "2026-12-08T01:47:56Z أُطلق قياسُ سماعٍ جديدٌ للسور 41"
+    "2026-12-08T01:47:56Z أُطلق قياسُ سماعٍ جديدٌ للسور 41",
+    "2026-12-08T02:04:27Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد"
    ],
    "fixedSurahs": [
     41
@@ -574,9 +575,12 @@
    ],
    "key": "timings/hafs/alosfor.jz",
    "liveSha8": "58629a50",
+   "newSha8": "fb7ed51f",
    "pendingFailed": 0,
    "promotedAt": "2026-12-08T01:32:04Z",
-   "stage": "verifying",
+   "residual": {},
+   "runRef": "47965573545",
+   "stage": "done",
    "surahResults": {
     "41": "pinned"
    },
@@ -584,7 +588,8 @@
     41
    ],
    "totalDev": 5,
-   "updatedAt": "2026-12-08T01:47:56Z",
+   "updatedAt": "2026-12-08T02:04:27Z",
+   "verified": true,
    "verifyAt": "2026-12-08T01:47:56Z",
    "worstMs": 44139
   },
@@ -1107,7 +1112,8 @@
     "2026-12-08T00:26:11Z س36: ثُبّتت 3 آيةً → i_sanankoua.f3880458.jz",
     "2026-12-08T00:41:59Z الفحص البنيويّ سليم",
     "2026-12-08T00:58:02Z أُطلقت 7 تشغيلات بوّابات",
-    "2026-12-08T01:48:02Z اكتملت البوّابات"
+    "2026-12-08T01:48:02Z اكتملت البوّابات",
+    "2026-12-08T02:05:16Z الحكمُ: جاهزٌ للترقية"
    ],
    "fixedSurahs": [
     2,
@@ -1127,7 +1133,7 @@
    "key": "timings/hafs/i_sanankoua.jz",
    "liveSha8": "6366b228",
    "pendingFailed": 0,
-   "stage": "promote_check",
+   "stage": "promoting",
    "surahResults": {
     "2": "pinned",
     "23": "pinned",
@@ -1139,7 +1145,7 @@
     36
    ],
    "totalDev": 9,
-   "updatedAt": "2026-12-08T01:48:02Z",
+   "updatedAt": "2026-12-08T02:05:16Z",
    "worstMs": 40980
   },
   "timings/hafs/ibrahim_dosri.jz": {
@@ -1790,15 +1796,28 @@
    "worstMs": 23831
   },
   "timings/hafs/soufi.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/hafs/soufi.813de8af.jz",
+   "candAt": "2026-12-08T02:06:25Z",
+   "candSha8": "813de8af",
+   "events": [
+    "2026-12-08T02:06:25Z س34: ثُبّتت 4 آيةً → soufi.813de8af.jz"
+   ],
+   "fixedSurahs": [
+    34
+   ],
    "key": "timings/hafs/soufi.jz",
    "liveSha8": "2a28bf10",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "34": "pinned"
+   },
    "surahs": [
     34
    ],
    "totalDev": 4,
+   "updatedAt": "2026-12-08T02:06:25Z",
    "worstMs": 39777
   },
   "timings/hafs/swlim.jz": {
@@ -2106,7 +2125,8 @@
     "2026-12-08T00:42:00Z الفحص البنيويّ سليم",
     "2026-12-08T00:58:17Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-08T01:32:16Z اكتملت البوّابات",
-    "2026-12-08T01:48:46Z الحكمُ: جاهزٌ للترقية"
+    "2026-12-08T01:48:46Z الحكمُ: جاهزٌ للترقية",
+    "2026-12-08T02:06:21Z رُقّي"
    ],
    "fixedSurahs": [
     3,
@@ -2129,7 +2149,8 @@
    "key": "timings/hafs/zaml.jz",
    "liveSha8": "497b8208",
    "pendingFailed": 3,
-   "stage": "promoting",
+   "promotedAt": "2026-12-08T02:06:21Z",
+   "stage": "verify_launch",
    "surahResults": {
     "22": "pinned",
     "23": "failed: ⛔ 23:107: حدودٌ غيرُ صاعدة (1034420→999627، والسابقة تنتهي 1034420)",
@@ -2153,7 +2174,7 @@
     69
    ],
    "totalDev": 111,
-   "updatedAt": "2026-12-08T01:48:46Z",
+   "updatedAt": "2026-12-08T02:06:21Z",
    "worstMs": 42633
   },
   "timings/qalun/akri_qalun.jz": {
@@ -3642,8 +3663,8 @@
  "scope": null,
  "stats": {
   "failedSurahs": 149,
-  "fixedSurahs": 100,
-  "promotedIndexes": 25
+  "fixedSurahs": 101,
+  "promotedIndexes": 26
  },
  "version": 1
 }
