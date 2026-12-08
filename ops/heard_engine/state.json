@@ -1,5 +1,5 @@
 {
- "failStreak": 0,
+ "failStreak": 1,
  "halted": null,
  "handoff": {
   "at": "2026-12-07T18:05Z",
@@ -1110,16 +1110,32 @@
    "worstMs": 28800
   },
   "timings/hafs/harthi.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/hafs/harthi.36923ef8.jz",
+   "candAt": "2026-12-08T12:28:18Z",
+   "candSha8": "36923ef8",
+   "events": [
+    "2026-12-08T12:28:16Z س12: ثُبّتت 17 آيةً → harthi.07e0d29e.jz",
+    "2026-12-08T12:28:18Z س20: ثُبّتت 4 آيةً → harthi.36923ef8.jz"
+   ],
+   "fixedSurahs": [
+    12,
+    20
+   ],
    "key": "timings/hafs/harthi.jz",
    "liveSha8": "f44271b5",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "12": "pinned",
+    "20": "pinned"
+   },
    "surahs": [
     12,
     20
    ],
    "totalDev": 21,
+   "updatedAt": "2026-12-08T12:28:18Z",
    "worstMs": 22236
   },
   "timings/hafs/hatem.jz": {
@@ -2005,7 +2021,8 @@
     "2026-12-08T10:36:25Z س76: ثُبّتت 1 آيةً → ryan.389d8db8.jz",
     "2026-12-08T11:03:32Z الفحص البنيويّ سليم",
     "2026-12-08T11:19:41Z أُطلقت 7 تشغيلات بوّابات",
-    "2026-12-08T12:09:42Z اكتملت البوّابات"
+    "2026-12-08T12:09:42Z اكتملت البوّابات",
+    "2026-12-08T12:27:03Z الحكمُ: جاهزٌ للترقية"
    ],
    "fixedSurahs": [
     3,
@@ -2036,7 +2053,7 @@
    "key": "timings/hafs/ryan.jz",
    "liveSha8": "618b2020",
    "pendingFailed": 1,
-   "stage": "promote_check",
+   "stage": "promoting",
    "surahResults": {
     "10": "pinned",
     "12": "pinned",
@@ -2072,7 +2089,7 @@
     76
    ],
    "totalDev": 81,
-   "updatedAt": "2026-12-08T12:09:42Z",
+   "updatedAt": "2026-12-08T12:27:03Z",
    "worstMs": 23970
   },
   "timings/hafs/s_hashemi.jz": {
@@ -2176,6 +2193,7 @@
    "worstMs": 16369
   },
   "timings/hafs/shamrani.jz": {
+   "_counted": true,
    "attempts": 1,
    "cand": "timings-staging/hafs/shamrani.02b85b2d.jz",
    "candAt": "2026-12-08T11:03:46Z",
@@ -2188,7 +2206,8 @@
     "2026-12-08T11:19:42Z الفحص البنيويّ سليم",
     "2026-12-08T11:36:43Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-08T11:53:52Z اكتملت البوّابات",
-    "2026-12-08T12:10:34Z الحكمُ: جاهزٌ للترقية"
+    "2026-12-08T12:10:34Z الحكمُ: جاهزٌ للترقية",
+    "2026-12-08T12:28:10Z تعذّرت الترقية: ⛔ لم يُرقَّ (rc=0) · أُعيد تجميدُ 836e4170: نعم"
    ],
    "fixedSurahs": [
     21,
@@ -2208,7 +2227,9 @@
    "key": "timings/hafs/shamrani.jz",
    "liveSha8": "836e4170",
    "pendingFailed": 0,
-   "stage": "promoting",
+   "promoteTail": "بـ`pooled_samples` (‏ملحٌ مجهول أو محرّكان أو رافضان)، ولا يُعَدّ مرفوضاً بهذا السطر\n  🔇 timings-staging/hafs/shamrani.836e4170.jz: أحكامٌ صوتيّةٌ موجودة (4: k1+k2+k3+k4) **ولا ممثِّلَ للتجميع** — يُفحص بـ`pooled_samples` (‏ملحٌ مجهول أو محرّكان أو رافضان)، ولا يُعَدّ مرفوضاً بهذا السطر\n  🔇 timings-staging/hafs/shamrani.8676b1a7.jz: أحكامٌ صوتيّةٌ موجودة (4: fixS286761+fixS286762+fixS286763+fixS286764) **ولا ممثِّلَ للتجميع** — يُفحص بـ`pooled_samples` (‏ملحٌ مجهول أو محرّكان أو رافضان)، ولا يُعَدّ مرفوضاً بهذا السطر\n  🔇 timings-staging/hafs/shamrani.9a12b013.jz: أحكامٌ صوتيّةٌ موجودة (4: shdrop79bR1A+shdrop79bR1B+shdrop79bR1C+shdrop79bR1D) **ولا ممثِّلَ للتجميع** — يُفحص بـ`pooled_samples` (‏ملحٌ مجهول أو محرّكان أو رافضان)، ولا يُعَدّ مرفوضاً بهذا السطر\n  🔇 timings-staging/hafs/shamrani.9ff06a9d.jz: أحكامٌ صوتيّةٌ موجودة (13: hs1+hs2+hs3+hs4+hs5+hs6+hs7+hs8+hs9+k1+k2+k3+k4) **ولا ممثِّلَ للتجميع** — يُفحص بـ`pooled_samples` (‏ملحٌ مجهول أو محرّكان أو رافضان)، ولا يُعَدّ مرفوضاً بهذا السطر\n  🔇 timings-staging/hafs/shamrani.a9dfbf9c.jz: أحكامٌ صوتيّةٌ موجودة (4: t2shamran1031p1R1A+t2shamran1031p1R1B+t2shamran1031p1R1C+t2shamran1031p1R1D) **ولا ممثِّلَ للتجميع** — يُفحص بـ`pooled_samples` (‏ملحٌ مجهول أو محرّكان أو رافضان)، ولا يُعَدّ مرفوضاً بهذا السطر\n  🔇 timings-staging/hafs/shamrani.b03358e5.jz: أحكامٌ صوتيّةٌ موجودة (4: k1+k2+k3+k4) **ولا ممثِّلَ للتجميع** — يُفحص بـ`pooled_samples` (‏ملحٌ مجهول أو محرّكان أو رافضان)، ولا يُعَدّ مرفوضاً بهذا السطر\n  🔇 timings-staging/hafs/shamrani.d40578a5.jz: أحكامٌ صوتيّةٌ موجودة (4: abshamraniR1A+abshamraniR1B+abshamraniR1C+abshamraniR1D) **ولا ممثِّلَ للتجميع** — يُفحص بـ`pooled_samples` (‏ملحٌ مجهول أو محرّكان أو رافضان)، ولا يُعَدّ مرفوضاً بهذا السطر\n  ⏳ timings-staging/hafs/shamrani.02b85b2d.jz: تشخيص الكتالوج يصف فهرساً آخر (بصمةٌ مخالفة) — يُنتظر ولا يُرقّى\n  ⏳ timings-staging/hafs/shamrani.02b85b2d.jz: تشخيص الكتالوج يصف فهرساً آخر (بصمةٌ مخالفة) — يُنتظر ولا يُرقّى\n  ⏳ timings-staging/hafs/shamrani.02b85b2d.jz: تشخيص الكتالوج يصف فهرساً آخر (بصمةٌ مخالفة) — يُنتظر ولا يُرقّى\n  ⏳ timings-staging/hafs/shamrani.02b85b2d.jz: تشخيص الكتالوج يصف فهرساً آخر (بصمةٌ مخالفة) — يُنتظر ولا يُرقّى\nلا ترقية — ولا شيء كُتب.\nPROMOTION_RESULT_V1={\"verified\": []}\n⛔ بصمةُ المنشور 836e4170 لا تطابق 02b85b2d — لا تجميد\n🧊 timings/hafs/shamrani.jz\t836e4170fb7be45df7b119df17ab167b5c84ddef8b7a518e827a302b4bd31668\t# إعادةُ تجميد · إعادةُ تجميد 836e4170 بعد ترقيةٍ مردودة — لا هدفَ مفتوح\n⛔ لم يُرقَّ (rc=0) · أُعيد تجميدُ 836e4170: نعم\n",
+   "reason": "تعذّرت الترقية: ⛔ لم يُرقَّ (rc=0) · أُعيد تجميدُ 836e4170: نعم",
+   "stage": "failed",
    "surahResults": {
     "21": "pinned",
     "24": "pinned",
@@ -2220,7 +2241,7 @@
     35
    ],
    "totalDev": 5,
-   "updatedAt": "2026-12-08T12:10:34Z",
+   "updatedAt": "2026-12-08T12:28:10Z",
    "worstMs": 23831
   },
   "timings/hafs/soufi.jz": {
@@ -4190,7 +4211,7 @@
  ],
  "scope": null,
  "stats": {
-  "failedSurahs": 177,
+  "failedSurahs": 180,
   "fixedSurahs": 124,
   "promotedIndexes": 35
  },
