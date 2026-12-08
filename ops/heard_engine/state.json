@@ -1,5 +1,5 @@
 {
- "failStreak": 2,
+ "failStreak": 3,
  "halted": null,
  "handoff": {
   "at": "2026-12-07T18:05Z",
@@ -424,16 +424,27 @@
    "events": [
     "2026-12-08T04:17:22Z س3: ثُبّتت 2 آيةً → a_turki.ba55692b.jz",
     "2026-12-08T04:17:25Z س71: ثُبّتت 2 آيةً → a_turki.64d38084.jz",
-    "2026-12-08T04:45:32Z الفحص البنيويّ سليم"
+    "2026-12-08T04:45:32Z الفحص البنيويّ سليم",
+    "2026-12-08T05:02:58Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     3,
     71
    ],
+   "gatesAt": "2026-12-08T05:02:58Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/hafs/a_turki.jz",
    "liveSha8": "c0a43af2",
    "pendingFailed": 0,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "3": "pinned",
     "71": "pinned"
@@ -443,7 +454,7 @@
     71
    ],
    "totalDev": 4,
-   "updatedAt": "2026-12-08T04:45:32Z",
+   "updatedAt": "2026-12-08T05:02:58Z",
    "worstMs": 36033
   },
   "timings/hafs/abkar.jz": {
@@ -776,7 +787,8 @@
     "2026-12-08T03:26:34Z الفحص البنيويّ سليم",
     "2026-12-08T03:43:28Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-08T04:16:22Z اكتملت البوّابات",
-    "2026-12-08T04:46:16Z الحكمُ: جاهزٌ للترقية"
+    "2026-12-08T04:46:16Z الحكمُ: جاهزٌ للترقية",
+    "2026-12-08T05:03:54Z رُقّي"
    ],
    "fixedSurahs": [
     52
@@ -794,7 +806,8 @@
    "key": "timings/hafs/f_khamery.jz",
    "liveSha8": "ba6b2c4e",
    "pendingFailed": 0,
-   "stage": "promoting",
+   "promotedAt": "2026-12-08T05:03:54Z",
+   "stage": "verify_launch",
    "surahResults": {
     "52": "pinned"
    },
@@ -802,7 +815,7 @@
     52
    ],
    "totalDev": 9,
-   "updatedAt": "2026-12-08T04:46:16Z",
+   "updatedAt": "2026-12-08T05:03:54Z",
    "worstMs": 36196
   },
   "timings/hafs/gulan.jz": {
@@ -862,7 +875,8 @@
    "worstMs": 10547
   },
   "timings/hafs/habdan.jz": {
-   "attempts": 1,
+   "_counted": true,
+   "attempts": 2,
    "cand": "timings-staging/hafs/habdan.1dc5dc08.jz",
    "candAt": "2026-12-07T17:24:01Z",
    "candSha8": "1dc5dc08",
@@ -899,7 +913,8 @@
     "2026-12-07T22:47:14Z رُقّي",
     "2026-12-07T23:03:33Z أُطلق قياسُ سماعٍ جديدٌ للسور 5,10,11,13,17,20,27,28,29,30,35,40,44,45,46,47,48,51,61,64,69,70,77",
     "2026-12-08T00:25:49Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد",
-    "2026-12-08T04:45:31Z أُعيد إلى الطابور: تبدّل الحيّ وما زال فيه انحراف"
+    "2026-12-08T04:45:31Z أُعيد إلى الطابور: تبدّل الحيّ وما زال فيه انحراف",
+    "2026-12-08T05:03:56Z س76: بقيت كالحيّ — ⛔ 76:10: حدودٌ غيرُ صاعدة (135940→116260، والسابقة تنتهي 135940)"
    ],
    "fixedSurahs": [
     5,
@@ -941,40 +956,18 @@
    "newSha8": "1dc5dc08",
    "pendingFailed": 1,
    "promotedAt": "2026-12-07T22:47:14Z",
+   "reason": "كلُّ السور ردّها pin_heard: س76: ⛔ 76:10: حدودٌ غيرُ صاعدة (135940→116260، والسابقة تنتهي 135940)",
    "residual": {},
    "runRef": "47940511825",
-   "stage": "queued",
+   "stage": "failed",
    "surahResults": {
-    "10": "pinned",
-    "11": "pinned",
-    "13": "pinned",
-    "17": "pinned",
-    "20": "pinned",
-    "27": "pinned",
-    "28": "pinned",
-    "29": "pinned",
-    "30": "pinned",
-    "35": "pinned",
-    "40": "pinned",
-    "44": "pinned",
-    "45": "pinned",
-    "46": "pinned",
-    "47": "pinned",
-    "48": "pinned",
-    "5": "pinned",
-    "51": "pinned",
-    "61": "pinned",
-    "64": "pinned",
-    "69": "pinned",
-    "70": "pinned",
-    "76": "failed: ⛔ 76:10: حدودٌ غيرُ صاعدة (135940→116260، والسابقة تنتهي 135940)",
-    "77": "pinned"
+    "76": "failed: ⛔ 76:10: حدودٌ غيرُ صاعدة (135940→116260، والسابقة تنتهي 135940)"
    },
    "surahs": [
     76
    ],
    "totalDev": 5,
-   "updatedAt": "2026-12-08T04:45:31Z",
+   "updatedAt": "2026-12-08T05:03:56Z",
    "verified": true,
    "verifyAt": "2026-12-07T23:03:33Z",
    "worstMs": 28800
@@ -3756,7 +3749,7 @@
  ],
  "scope": null,
  "stats": {
-  "failedSurahs": 160,
+  "failedSurahs": 161,
   "fixedSurahs": 111,
   "promotedIndexes": 29
  },
