@@ -1318,7 +1318,8 @@
     "2026-12-08T09:12:31Z س20: ثُبّتت 1 آيةً → ibrahim_dosri.48b3ce09.jz",
     "2026-12-08T09:28:14Z الفحص البنيويّ سليم",
     "2026-12-08T09:44:17Z أُطلقت 7 تشغيلات بوّابات",
-    "2026-12-08T10:00:20Z اكتملت البوّابات"
+    "2026-12-08T10:00:20Z اكتملت البوّابات",
+    "2026-12-08T10:17:40Z الحكمُ: جاهزٌ للترقية"
    ],
    "fixedSurahs": [
     20
@@ -1336,7 +1337,7 @@
    "key": "timings/hafs/ibrahim_dosri.jz",
    "liveSha8": "11997341",
    "pendingFailed": 0,
-   "stage": "promote_check",
+   "stage": "promoting",
    "surahResults": {
     "20": "pinned"
    },
@@ -1344,7 +1345,7 @@
     20
    ],
    "totalDev": 1,
-   "updatedAt": "2026-12-08T10:00:20Z",
+   "updatedAt": "2026-12-08T10:17:40Z",
    "worstMs": 25010
   },
   "timings/hafs/j_abdullah.jz": {
@@ -1931,7 +1932,8 @@
     "2026-12-08T09:12:25Z الفحص البنيويّ سليم",
     "2026-12-08T09:28:28Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-08T09:44:25Z اكتملت البوّابات",
-    "2026-12-08T10:01:10Z الحكمُ: جاهزٌ للترقية"
+    "2026-12-08T10:01:10Z الحكمُ: جاهزٌ للترقية",
+    "2026-12-08T10:18:45Z رُقّي"
    ],
    "fixedSurahs": [
     72
@@ -1949,7 +1951,8 @@
    "key": "timings/hafs/ra3ad.jz",
    "liveSha8": "5912e863",
    "pendingFailed": 0,
-   "stage": "promoting",
+   "promotedAt": "2026-12-08T10:18:45Z",
+   "stage": "verify_launch",
    "surahResults": {
     "72": "pinned"
    },
@@ -1957,7 +1960,7 @@
     72
    ],
    "totalDev": 5,
-   "updatedAt": "2026-12-08T10:01:10Z",
+   "updatedAt": "2026-12-08T10:18:45Z",
    "worstMs": 25067
   },
   "timings/hafs/rami.jz": {
@@ -2334,16 +2337,27 @@
    "events": [
     "2026-12-08T09:44:30Z س2: ثُبّتت 3 آيةً → twfeeq.cd1a1db9.jz",
     "2026-12-08T09:44:32Z س9: ثُبّتت 3 آيةً → twfeeq.fa590fe8.jz",
-    "2026-12-08T10:01:11Z الفحص البنيويّ سليم"
+    "2026-12-08T10:01:11Z الفحص البنيويّ سليم",
+    "2026-12-08T10:19:01Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     2,
     9
    ],
+   "gatesAt": "2026-12-08T10:19:01Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/hafs/twfeeq.jz",
    "liveSha8": "ca744277",
    "pendingFailed": 0,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "2": "pinned",
     "9": "pinned"
@@ -2353,7 +2367,7 @@
     9
    ],
    "totalDev": 6,
-   "updatedAt": "2026-12-08T10:01:11Z",
+   "updatedAt": "2026-12-08T10:19:01Z",
    "worstMs": 24997
   },
   "timings/hafs/wdod.jz": {
