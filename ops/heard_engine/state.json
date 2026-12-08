@@ -853,16 +853,27 @@
     "2026-12-08T12:45:27Z س5: ثُبّتت 3 آيةً → buajan.d7557583.jz",
     "2026-12-08T12:45:29Z س39: ثُبّتت 1 آيةً → buajan.253ab7a7.jz",
     "2026-12-08T12:45:30Z س106: بقيت كالحيّ — ⛔ 106:2: حدودٌ غيرُ صاعدة (31920→25403، والسابقة تنتهي 31920)",
-    "2026-12-08T13:01:11Z الفحص البنيويّ سليم"
+    "2026-12-08T13:01:11Z الفحص البنيويّ سليم",
+    "2026-12-08T13:17:25Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     5,
     39
    ],
+   "gatesAt": "2026-12-08T13:17:25Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/hafs/buajan.jz",
    "liveSha8": "838414e3",
    "pendingFailed": 1,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "106": "failed: ⛔ 106:2: حدودٌ غيرُ صاعدة (31920→25403، والسابقة تنتهي 31920)",
     "39": "pinned",
@@ -874,7 +885,7 @@
     106
    ],
    "totalDev": 6,
-   "updatedAt": "2026-12-08T13:01:11Z",
+   "updatedAt": "2026-12-08T13:17:25Z",
    "worstMs": 21566
   },
   "timings/hafs/darweez.jz": {
@@ -1133,11 +1144,13 @@
    "cand": "timings-staging/hafs/harthi.36923ef8.jz",
    "candAt": "2026-12-08T12:28:18Z",
    "candSha8": "36923ef8",
+   "checks": 0,
    "events": [
     "2026-12-08T12:28:16Z س12: ثُبّتت 17 آيةً → harthi.07e0d29e.jz",
     "2026-12-08T12:28:18Z س20: ثُبّتت 4 آيةً → harthi.36923ef8.jz",
     "2026-12-08T12:44:10Z الفحص البنيويّ سليم",
-    "2026-12-08T13:01:27Z أُطلقت 7 تشغيلات بوّابات"
+    "2026-12-08T13:01:27Z أُطلقت 7 تشغيلات بوّابات",
+    "2026-12-08T13:17:33Z اكتملت البوّابات"
    ],
    "fixedSurahs": [
     12,
@@ -1156,7 +1169,7 @@
    "key": "timings/hafs/harthi.jz",
    "liveSha8": "f44271b5",
    "pendingFailed": 0,
-   "stage": "gating",
+   "stage": "promote_check",
    "surahResults": {
     "12": "pinned",
     "20": "pinned"
@@ -1166,7 +1179,7 @@
     20
    ],
    "totalDev": 21,
-   "updatedAt": "2026-12-08T13:01:27Z",
+   "updatedAt": "2026-12-08T13:17:33Z",
    "worstMs": 22236
   },
   "timings/hafs/hatem.jz": {
