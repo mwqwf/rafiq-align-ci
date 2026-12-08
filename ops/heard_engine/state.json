@@ -749,15 +749,28 @@
    "worstMs": 52604
   },
   "timings/hafs/f_khamery.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/hafs/f_khamery.9e9d48f8.jz",
+   "candAt": "2026-12-08T03:10:59Z",
+   "candSha8": "9e9d48f8",
+   "events": [
+    "2026-12-08T03:10:59Z س52: ثُبّتت 9 آيةً → f_khamery.9e9d48f8.jz"
+   ],
+   "fixedSurahs": [
+    52
+   ],
    "key": "timings/hafs/f_khamery.jz",
    "liveSha8": "ba6b2c4e",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "52": "pinned"
+   },
    "surahs": [
     52
    ],
    "totalDev": 9,
+   "updatedAt": "2026-12-08T03:10:59Z",
    "worstMs": 36196
   },
   "timings/hafs/gulan.jz": {
@@ -1115,7 +1128,8 @@
     "2026-12-08T01:48:02Z اكتملت البوّابات",
     "2026-12-08T02:05:16Z الحكمُ: جاهزٌ للترقية",
     "2026-12-08T02:23:04Z رُقّي",
-    "2026-12-08T02:38:48Z أُطلق قياسُ سماعٍ جديدٌ للسور 2,23,36"
+    "2026-12-08T02:38:48Z أُطلق قياسُ سماعٍ جديدٌ للسور 2,23,36",
+    "2026-12-08T03:10:47Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد"
    ],
    "fixedSurahs": [
     2,
@@ -1134,9 +1148,12 @@
    ],
    "key": "timings/hafs/i_sanankoua.jz",
    "liveSha8": "6366b228",
+   "newSha8": "f3880458",
    "pendingFailed": 0,
    "promotedAt": "2026-12-08T02:23:04Z",
-   "stage": "verifying",
+   "residual": {},
+   "runRef": "47972502772",
+   "stage": "done",
    "surahResults": {
     "2": "pinned",
     "23": "pinned",
@@ -1148,7 +1165,8 @@
     36
    ],
    "totalDev": 9,
-   "updatedAt": "2026-12-08T02:38:48Z",
+   "updatedAt": "2026-12-08T03:10:47Z",
+   "verified": true,
    "verifyAt": "2026-12-08T02:38:48Z",
    "worstMs": 40980
   },
@@ -1418,7 +1436,8 @@
     "2026-12-08T02:54:59Z س7: ثُبّتت 6 آيةً → mousa.11e0e6e6.jz",
     "2026-12-08T02:55:01Z س19: ثُبّتت 8 آيةً → mousa.c4c22fe5.jz",
     "2026-12-08T02:55:03Z س26: ثُبّتت 2 آيةً → mousa.95ba0f58.jz",
-    "2026-12-08T02:55:06Z س30: ثُبّتت 3 آيةً → mousa.fbc0e3c5.jz"
+    "2026-12-08T02:55:06Z س30: ثُبّتت 3 آيةً → mousa.fbc0e3c5.jz",
+    "2026-12-08T03:10:49Z الفحص البنيويّ سليم"
    ],
    "fixedSurahs": [
     4,
@@ -1430,7 +1449,7 @@
    "key": "timings/hafs/mousa.jz",
    "liveSha8": "95850df8",
    "pendingFailed": 0,
-   "stage": "struct",
+   "stage": "gate_launch",
    "surahResults": {
     "19": "pinned",
     "26": "pinned",
@@ -1446,7 +1465,7 @@
     30
    ],
    "totalDev": 66,
-   "updatedAt": "2026-12-08T02:55:06Z",
+   "updatedAt": "2026-12-08T03:10:49Z",
    "worstMs": 38580
   },
   "timings/hafs/muftah_sultany.jz": {
@@ -1829,10 +1848,12 @@
    "cand": "timings-staging/hafs/soufi.813de8af.jz",
    "candAt": "2026-12-08T02:06:25Z",
    "candSha8": "813de8af",
+   "checks": 0,
    "events": [
     "2026-12-08T02:06:25Z س34: ثُبّتت 4 آيةً → soufi.813de8af.jz",
     "2026-12-08T02:23:05Z الفحص البنيويّ سليم",
-    "2026-12-08T02:39:01Z أُطلقت 7 تشغيلات بوّابات"
+    "2026-12-08T02:39:01Z أُطلقت 7 تشغيلات بوّابات",
+    "2026-12-08T03:10:54Z اكتملت البوّابات"
    ],
    "fixedSurahs": [
     34
@@ -1850,7 +1871,7 @@
    "key": "timings/hafs/soufi.jz",
    "liveSha8": "2a28bf10",
    "pendingFailed": 0,
-   "stage": "gating",
+   "stage": "promote_check",
    "surahResults": {
     "34": "pinned"
    },
@@ -1858,7 +1879,7 @@
     34
    ],
    "totalDev": 4,
-   "updatedAt": "2026-12-08T02:39:01Z",
+   "updatedAt": "2026-12-08T03:10:54Z",
    "worstMs": 39777
   },
   "timings/hafs/swlim.jz": {
@@ -3711,8 +3732,8 @@
  "scope": null,
  "stats": {
   "failedSurahs": 152,
-  "fixedSurahs": 107,
-  "promotedIndexes": 27
+  "fixedSurahs": 110,
+  "promotedIndexes": 28
  },
  "version": 1
 }
