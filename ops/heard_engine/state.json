@@ -1315,15 +1315,26 @@
    "candSha8": "48b3ce09",
    "events": [
     "2026-12-08T09:12:31Z س20: ثُبّتت 1 آيةً → ibrahim_dosri.48b3ce09.jz",
-    "2026-12-08T09:28:14Z الفحص البنيويّ سليم"
+    "2026-12-08T09:28:14Z الفحص البنيويّ سليم",
+    "2026-12-08T09:44:17Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     20
    ],
+   "gatesAt": "2026-12-08T09:44:17Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/hafs/ibrahim_dosri.jz",
    "liveSha8": "11997341",
    "pendingFailed": 0,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "20": "pinned"
    },
@@ -1331,7 +1342,7 @@
     20
    ],
    "totalDev": 1,
-   "updatedAt": "2026-12-08T09:28:14Z",
+   "updatedAt": "2026-12-08T09:44:17Z",
    "worstMs": 25010
   },
   "timings/hafs/j_abdullah.jz": {
@@ -1912,10 +1923,12 @@
    "cand": "timings-staging/hafs/ra3ad.2dcd8343.jz",
    "candAt": "2026-12-08T08:56:42Z",
    "candSha8": "2dcd8343",
+   "checks": 0,
    "events": [
     "2026-12-08T08:56:42Z س72: ثُبّتت 5 آيةً → ra3ad.2dcd8343.jz",
     "2026-12-08T09:12:25Z الفحص البنيويّ سليم",
-    "2026-12-08T09:28:28Z أُطلقت 7 تشغيلات بوّابات"
+    "2026-12-08T09:28:28Z أُطلقت 7 تشغيلات بوّابات",
+    "2026-12-08T09:44:25Z اكتملت البوّابات"
    ],
    "fixedSurahs": [
     72
@@ -1933,7 +1946,7 @@
    "key": "timings/hafs/ra3ad.jz",
    "liveSha8": "5912e863",
    "pendingFailed": 0,
-   "stage": "gating",
+   "stage": "promote_check",
    "surahResults": {
     "72": "pinned"
    },
@@ -1941,7 +1954,7 @@
     72
    ],
    "totalDev": 5,
-   "updatedAt": "2026-12-08T09:28:28Z",
+   "updatedAt": "2026-12-08T09:44:25Z",
    "worstMs": 25067
   },
   "timings/hafs/rami.jz": {
@@ -2227,7 +2240,8 @@
     "2026-12-08T08:22:03Z اكتملت البوّابات",
     "2026-12-08T08:39:42Z الحكمُ: جاهزٌ للترقية",
     "2026-12-08T08:56:38Z رُقّي",
-    "2026-12-08T09:12:28Z أُطلق قياسُ سماعٍ جديدٌ للسور 9,21"
+    "2026-12-08T09:12:28Z أُطلق قياسُ سماعٍ جديدٌ للسور 9,21",
+    "2026-12-08T09:44:28Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد"
    ],
    "fixedSurahs": [
     9,
@@ -2245,9 +2259,12 @@
    ],
    "key": "timings/hafs/tblawi.jz",
    "liveSha8": "e25969f7",
+   "newSha8": "74cb94d4",
    "pendingFailed": 0,
    "promotedAt": "2026-12-08T08:56:38Z",
-   "stage": "verifying",
+   "residual": {},
+   "runRef": "48027026591",
+   "stage": "done",
    "surahResults": {
     "21": "pinned",
     "9": "pinned"
@@ -2257,7 +2274,8 @@
     21
    ],
    "totalDev": 8,
-   "updatedAt": "2026-12-08T09:12:28Z",
+   "updatedAt": "2026-12-08T09:44:28Z",
+   "verified": true,
    "verifyAt": "2026-12-08T09:12:28Z",
    "worstMs": 25247
   },
@@ -2306,16 +2324,32 @@
    "worstMs": 46384
   },
   "timings/hafs/twfeeq.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/hafs/twfeeq.fa590fe8.jz",
+   "candAt": "2026-12-08T09:44:32Z",
+   "candSha8": "fa590fe8",
+   "events": [
+    "2026-12-08T09:44:30Z س2: ثُبّتت 3 آيةً → twfeeq.cd1a1db9.jz",
+    "2026-12-08T09:44:32Z س9: ثُبّتت 3 آيةً → twfeeq.fa590fe8.jz"
+   ],
+   "fixedSurahs": [
+    2,
+    9
+   ],
    "key": "timings/hafs/twfeeq.jz",
    "liveSha8": "ca744277",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "2": "pinned",
+    "9": "pinned"
+   },
    "surahs": [
     2,
     9
    ],
    "totalDev": 6,
+   "updatedAt": "2026-12-08T09:44:32Z",
    "worstMs": 24997
   },
   "timings/hafs/wdod.jz": {
@@ -4024,8 +4058,8 @@
  "scope": null,
  "stats": {
   "failedSurahs": 176,
-  "fixedSurahs": 121,
-  "promotedIndexes": 33
+  "fixedSurahs": 123,
+  "promotedIndexes": 34
  },
  "version": 1
 }
