@@ -1477,15 +1477,26 @@
    "candSha8": "d2c0b14d",
    "events": [
     "2026-12-08T21:38:01Z س7: ثُبّتت 5 آيةً → hkm.d2c0b14d.jz",
-    "2026-12-08T21:53:38Z الفحص البنيويّ سليم"
+    "2026-12-08T21:53:38Z الفحص البنيويّ سليم",
+    "2026-12-08T22:11:30Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     7
    ],
+   "gatesAt": "2026-12-08T22:11:30Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/hafs/hkm.jz",
    "liveSha8": "a67a6bf3",
    "pendingFailed": 0,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "7": "pinned"
    },
@@ -1493,7 +1504,7 @@
     7
    ],
    "totalDev": 5,
-   "updatedAt": "2026-12-08T21:53:38Z",
+   "updatedAt": "2026-12-08T22:11:30Z",
    "worstMs": 17230
   },
   "timings/hafs/i_sanankoua.jz": {
@@ -2076,7 +2087,8 @@
     "2026-12-08T21:05:05Z الفحص البنيويّ سليم",
     "2026-12-08T21:21:04Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-08T21:37:10Z اكتملت البوّابات",
-    "2026-12-08T21:54:20Z الحكمُ: جاهزٌ للترقية"
+    "2026-12-08T21:54:20Z الحكمُ: جاهزٌ للترقية",
+    "2026-12-08T22:11:34Z تُؤجَّل الترقية: في الأسطول سيرٌ جارٍ قد يُرقّي ['keepalive.yml']"
    ],
    "fixedSurahs": [
     17
@@ -2104,7 +2116,7 @@
     20
    ],
    "totalDev": 11,
-   "updatedAt": "2026-12-08T21:54:20Z",
+   "updatedAt": "2026-12-08T22:11:34Z",
    "worstMs": 18919
   },
   "timings/hafs/nufais.jz": {
@@ -2211,7 +2223,8 @@
     "2026-12-08T20:49:21Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-08T21:21:10Z اكتملت البوّابات",
     "2026-12-08T21:37:57Z الحكمُ: جاهزٌ للترقية",
-    "2026-12-08T21:55:24Z رُقّي"
+    "2026-12-08T21:55:24Z رُقّي",
+    "2026-12-08T22:11:37Z أُطلق قياسُ سماعٍ جديدٌ للسور 9,14,19,20,33,35"
    ],
    "fixedSurahs": [
     9,
@@ -2235,7 +2248,7 @@
    "liveSha8": "5b3f937b",
    "pendingFailed": 1,
    "promotedAt": "2026-12-08T21:55:24Z",
-   "stage": "verify_launch",
+   "stage": "verifying",
    "surahResults": {
     "14": "pinned",
     "19": "pinned",
@@ -2255,7 +2268,8 @@
     35
    ],
    "totalDev": 20,
-   "updatedAt": "2026-12-08T21:55:24Z",
+   "updatedAt": "2026-12-08T22:11:37Z",
+   "verifyAt": "2026-12-08T22:11:37Z",
    "worstMs": 19209
   },
   "timings/hafs/peshawa.jz": {
