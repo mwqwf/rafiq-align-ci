@@ -1481,7 +1481,8 @@
     "2026-12-08T21:53:38Z الفحص البنيويّ سليم",
     "2026-12-08T22:11:30Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-08T22:44:09Z اكتملت البوّابات",
-    "2026-12-08T23:00:57Z الحكمُ: جاهزٌ للترقية"
+    "2026-12-08T23:00:57Z الحكمُ: جاهزٌ للترقية",
+    "2026-12-08T23:17:45Z رُقّي"
    ],
    "fixedSurahs": [
     7
@@ -1499,7 +1500,8 @@
    "key": "timings/hafs/hkm.jz",
    "liveSha8": "a67a6bf3",
    "pendingFailed": 0,
-   "stage": "promoting",
+   "promotedAt": "2026-12-08T23:17:45Z",
+   "stage": "verify_launch",
    "surahResults": {
     "7": "pinned"
    },
@@ -1507,7 +1509,7 @@
     7
    ],
    "totalDev": 5,
-   "updatedAt": "2026-12-08T23:00:57Z",
+   "updatedAt": "2026-12-08T23:17:45Z",
    "worstMs": 17230
   },
   "timings/hafs/i_sanankoua.jz": {
@@ -1842,15 +1844,26 @@
    "candSha8": "cf538e99",
    "events": [
     "2026-12-08T22:44:15Z س9: ثُبّتت 2 آيةً → lahoni.cf538e99.jz",
-    "2026-12-08T23:00:59Z الفحص البنيويّ سليم"
+    "2026-12-08T23:00:59Z الفحص البنيويّ سليم",
+    "2026-12-08T23:17:59Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     9
    ],
+   "gatesAt": "2026-12-08T23:17:59Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/hafs/lahoni.jz",
    "liveSha8": "8c4c79ed",
    "pendingFailed": 0,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "9": "pinned"
    },
@@ -1858,7 +1871,7 @@
     9
    ],
    "totalDev": 2,
-   "updatedAt": "2026-12-08T23:00:59Z",
+   "updatedAt": "2026-12-08T23:17:59Z",
    "worstMs": 16511
   },
   "timings/hafs/lhdan.jz": {
@@ -2032,10 +2045,12 @@
    "cand": "timings-staging/hafs/muftah_sultany.9af0e899.jz",
    "candAt": "2026-12-08T22:28:19Z",
    "candSha8": "9af0e899",
+   "checks": 0,
    "events": [
     "2026-12-08T22:28:19Z س24: ثُبّتت 3 آيةً → muftah_sultany.9af0e899.jz",
     "2026-12-08T22:44:10Z الفحص البنيويّ سليم",
-    "2026-12-08T23:01:16Z أُطلقت 7 تشغيلات بوّابات"
+    "2026-12-08T23:01:16Z أُطلقت 7 تشغيلات بوّابات",
+    "2026-12-08T23:18:06Z اكتملت البوّابات"
    ],
    "fixedSurahs": [
     24
@@ -2053,7 +2068,7 @@
    "key": "timings/hafs/muftah_sultany.jz",
    "liveSha8": "d1cc43bf",
    "pendingFailed": 0,
-   "stage": "gating",
+   "stage": "promote_check",
    "surahResults": {
     "24": "pinned"
    },
@@ -2061,7 +2076,7 @@
     24
    ],
    "totalDev": 3,
-   "updatedAt": "2026-12-08T23:01:16Z",
+   "updatedAt": "2026-12-08T23:18:06Z",
    "worstMs": 17062
   },
   "timings/hafs/mustafa.jz": {
