@@ -1,5 +1,5 @@
 {
- "failStreak": 0,
+ "failStreak": 1,
  "halted": null,
  "handoff": {
   "at": "2026-12-07T18:05Z",
@@ -1442,7 +1442,8 @@
     "2026-12-08T14:57:07Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-08T15:13:15Z اكتملت البوّابات",
     "2026-12-08T15:30:09Z الحكمُ: جاهزٌ للترقية",
-    "2026-12-08T15:47:15Z رُقّي"
+    "2026-12-08T15:47:15Z رُقّي",
+    "2026-12-08T16:04:08Z أُطلق قياسُ سماعٍ جديدٌ للسور 41,63"
    ],
    "fixedSurahs": [
     41,
@@ -1462,7 +1463,7 @@
    "liveSha8": "0450c92e",
    "pendingFailed": 0,
    "promotedAt": "2026-12-08T15:47:15Z",
-   "stage": "verify_launch",
+   "stage": "verifying",
    "surahResults": {
     "41": "pinned",
     "63": "pinned"
@@ -1472,7 +1473,8 @@
     63
    ],
    "totalDev": 5,
-   "updatedAt": "2026-12-08T15:47:15Z",
+   "updatedAt": "2026-12-08T16:04:08Z",
+   "verifyAt": "2026-12-08T16:04:08Z",
    "worstMs": 21431
   },
   "timings/hafs/jaleel.jz": {
@@ -2210,7 +2212,8 @@
     "2026-12-08T14:41:15Z س9: ثُبّتت 5 آيةً → s_hashemi.3e762968.jz",
     "2026-12-08T14:57:08Z الفحص البنيويّ سليم",
     "2026-12-08T15:13:30Z أُطلقت 7 تشغيلات بوّابات",
-    "2026-12-08T15:47:26Z اكتملت البوّابات"
+    "2026-12-08T15:47:26Z اكتملت البوّابات",
+    "2026-12-08T16:05:00Z الحكمُ: جاهزٌ للترقية"
    ],
    "fixedSurahs": [
     9
@@ -2228,7 +2231,7 @@
    "key": "timings/hafs/s_hashemi.jz",
    "liveSha8": "b9f32f95",
    "pendingFailed": 0,
-   "stage": "promote_check",
+   "stage": "promoting",
    "surahResults": {
     "9": "pinned"
    },
@@ -2236,7 +2239,7 @@
     9
    ],
    "totalDev": 5,
-   "updatedAt": "2026-12-08T15:47:26Z",
+   "updatedAt": "2026-12-08T16:05:00Z",
    "worstMs": 21255
   },
   "timings/hafs/saad.jz": {
@@ -2279,15 +2282,28 @@
    "worstMs": 14510
   },
   "timings/hafs/sahood.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/hafs/sahood.c0087ac5.jz",
+   "candAt": "2026-12-08T16:06:07Z",
+   "candSha8": "c0087ac5",
+   "events": [
+    "2026-12-08T16:06:07Z س9: ثُبّتت 5 آيةً → sahood.c0087ac5.jz"
+   ],
+   "fixedSurahs": [
+    9
+   ],
    "key": "timings/hafs/sahood.jz",
    "liveSha8": "81e472c3",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "9": "pinned"
+   },
    "surahs": [
     9
    ],
    "totalDev": 5,
+   "updatedAt": "2026-12-08T16:06:07Z",
    "worstMs": 20871
   },
   "timings/hafs/salah_hashim_m.jz": {
@@ -2780,6 +2796,7 @@
    "worstMs": 82258
   },
   "timings/hafs/zaki.jz": {
+   "_counted": true,
    "attempts": 1,
    "cand": "timings-staging/hafs/zaki.b6eccdc9.jz",
    "candAt": "2026-12-08T14:09:18Z",
@@ -2793,7 +2810,8 @@
     "2026-12-08T14:25:05Z الفحص البنيويّ سليم",
     "2026-12-08T14:41:11Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-08T15:30:23Z اكتملت البوّابات",
-    "2026-12-08T15:48:14Z الحكمُ: جاهزٌ للترقية"
+    "2026-12-08T15:48:14Z الحكمُ: جاهزٌ للترقية",
+    "2026-12-08T16:06:03Z تعذّرت الترقية: ⛔ لم يُرقَّ (rc=0) · أُعيد تجميدُ 3581654c: نعم"
    ],
    "fixedSurahs": [
     16,
@@ -2814,7 +2832,9 @@
    "key": "timings/hafs/zaki.jz",
    "liveSha8": "3581654c",
    "pendingFailed": 0,
-   "stage": "promoting",
+   "promoteTail": "ٌ موجودة (4: zrl1111dA+zrl1111dB+zrl1111dC+zrl1111dD) **ولا ممثِّلَ للتجميع** — يُفحص بـ`pooled_samples` (‏ملحٌ مجهول أو محرّكان أو رافضان)، ولا يُعَدّ مرفوضاً بهذا السطر\n  🔇 timings-staging/hafs/zaki.a3e61a46.jz: أحكامٌ صوتيّةٌ موجودة (4: zrl1111bA+zrl1111bB+zrl1111bC+zrl1111bD) **ولا ممثِّلَ للتجميع** — يُفحص بـ`pooled_samples` (‏ملحٌ مجهول أو محرّكان أو رافضان)، ولا يُعَدّ مرفوضاً بهذا السطر\n  🔇 timings-staging/hafs/zaki.b767acf5.jz: أحكامٌ صوتيّةٌ موجودة (4: fixTb7671+fixTb7672+fixTb7673+fixTb7674) **ولا ممثِّلَ للتجميع** — يُفحص بـ`pooled_samples` (‏ملحٌ مجهول أو محرّكان أو رافضان)، ولا يُعَدّ مرفوضاً بهذا السطر\n  🔇 timings-staging/hafs/zaki.d83205c5.jz: أحكامٌ صوتيّةٌ موجودة (4: zrl1111gA+zrl1111gB+zrl1111gC+zrl1111gD) **ولا ممثِّلَ للتجميع** — يُفحص بـ`pooled_samples` (‏ملحٌ مجهول أو محرّكان أو رافضان)، ولا يُعَدّ مرفوضاً بهذا السطر\n  🔇 timings-staging/hafs/zaki.dc20b8fc.jz: أحكامٌ صوتيّةٌ موجودة (4: c3_zakiR1A+c3_zakiR1B+c3_zakiR1C+c3_zakiR1D) **ولا ممثِّلَ للتجميع** — يُفحص بـ`pooled_samples` (‏ملحٌ مجهول أو محرّكان أو رافضان)، ولا يُعَدّ مرفوضاً بهذا السطر\n  🔇 timings-staging/hafs/zaki.e6cb8131.jz: أحكامٌ صوتيّةٌ موجودة (4: zrl1110A+zrl1110B+zrl1110C+zrl1110D) **ولا ممثِّلَ للتجميع** — يُفحص بـ`pooled_samples` (‏ملحٌ مجهول أو محرّكان أو رافضان)، ولا يُعَدّ مرفوضاً بهذا السطر\n  🔇 timings-staging/hafs/zaki.fb74220e.jz: أحكامٌ صوتيّةٌ موجودة (4: zrl1111cA+zrl1111cB+zrl1111cC+zrl1111cD) **ولا ممثِّلَ للتجميع** — يُفحص بـ`pooled_samples` (‏ملحٌ مجهول أو محرّكان أو رافضان)، ولا يُعَدّ مرفوضاً بهذا السطر\n  🔇 timings-staging/hafs/zaki.partial113.0078e2a1.jz: أحكامٌ صوتيّةٌ موجودة (4: k1+k2+k3+k4) **ولا ممثِّلَ للتجميع** — يُفحص بـ`pooled_samples` (‏ملحٌ مجهول أو محرّكان أو رافضان)، ولا يُعَدّ مرفوضاً بهذا السطر\n  ⏳ timings-staging/hafs/zaki.b6eccdc9.jz: تشخيص الكتالوج يصف فهرساً آخر (بصمةٌ مخالفة) — يُنتظر ولا يُرقّى\n  ⏳ timings-staging/hafs/zaki.b6eccdc9.jz: تشخيص الكتالوج يصف فهرساً آخر (بصمةٌ مخالفة) — يُنتظر ولا يُرقّى\n  ⏳ timings-staging/hafs/zaki.b6eccdc9.jz: تشخيص الكتالوج يصف فهرساً آخر (بصمةٌ مخالفة) — يُنتظر ولا يُرقّى\n  ⏳ timings-staging/hafs/zaki.b6eccdc9.jz: تشخيص الكتالوج يصف فهرساً آخر (بصمةٌ مخالفة) — يُنتظر ولا يُرقّى\nلا ترقية — ولا شيء كُتب.\nPROMOTION_RESULT_V1={\"verified\": []}\n⛔ بصمةُ المنشور 3581654c لا تطابق b6eccdc9 — لا تجميد\n🧊 timings/hafs/zaki.jz\t3581654c1eb09b97d9c9e002eba0cb818908240c8d984ca4df289afd5cb480cd\t# إعادةُ تجميد · إعادةُ تجميد 3581654c بعد ترقيةٍ مردودة — لا هدفَ مفتوح\n⛔ لم يُرقَّ (rc=0) · أُعيد تجميدُ 3581654c: نعم\n",
+   "reason": "تعذّرت الترقية: ⛔ لم يُرقَّ (rc=0) · أُعيد تجميدُ 3581654c: نعم",
+   "stage": "failed",
    "surahResults": {
     "16": "pinned",
     "17": "pinned",
@@ -2828,7 +2848,7 @@
     30
    ],
    "totalDev": 17,
-   "updatedAt": "2026-12-08T15:48:14Z",
+   "updatedAt": "2026-12-08T16:06:03Z",
    "worstMs": 21505
   },
   "timings/hafs/zaml.jz": {
@@ -4388,7 +4408,7 @@
  ],
  "scope": null,
  "stats": {
-  "failedSurahs": 182,
+  "failedSurahs": 186,
   "fixedSurahs": 144,
   "promotedIndexes": 39
  },
