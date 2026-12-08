@@ -1,5 +1,5 @@
 {
- "failStreak": 0,
+ "failStreak": 1,
  "halted": null,
  "handoff": {
   "at": "2026-12-07T18:05Z",
@@ -401,6 +401,7 @@
    "worstMs": 14975
   },
   "timings/hafs/a_alshahhat.jz": {
+   "_counted": true,
    "attempts": 1,
    "cand": "timings-staging/hafs/a_alshahhat.3bbf8454.jz",
    "candAt": "2026-12-08T21:21:18Z",
@@ -409,7 +410,8 @@
     "2026-12-08T21:21:14Z س3: ثُبّتت 3 آيةً → a_alshahhat.298cbc2f.jz",
     "2026-12-08T21:21:15Z س18: ثُبّتت 2 آيةً → a_alshahhat.d0fb320b.jz",
     "2026-12-08T21:21:17Z س58: ثُبّتت 1 آيةً → a_alshahhat.c27e3d46.jz",
-    "2026-12-08T21:21:18Z س92: ثُبّتت 3 آيةً → a_alshahhat.3bbf8454.jz"
+    "2026-12-08T21:21:18Z س92: ثُبّتت 3 آيةً → a_alshahhat.3bbf8454.jz",
+    "2026-12-08T21:37:03Z رُدّ بنيوياً: ⇒ الحكم: مرفوض (خلل بنيوي) | ⚠️ حدود الحكم (تُقرأ معه لا بعده): ليست أذناً بشرية بل تفريغ whisper q8 مقابَلاً بالنص؛ | والمجال عنقوديٌّ واسعٌ بطبعه — وحجمُ العيّنة يُطبع مع الحكم لا هنا."
    ],
    "fixedSurahs": [
     3,
@@ -420,7 +422,8 @@
    "key": "timings/hafs/a_alshahhat.jz",
    "liveSha8": "787ac471",
    "pendingFailed": 0,
-   "stage": "struct",
+   "reason": "رُدّ بنيوياً: ⇒ الحكم: مرفوض (خلل بنيوي) | ⚠️ حدود الحكم (تُقرأ معه لا بعده): ليست أذناً بشرية بل تفريغ whisper q8 مقابَلاً بالنص؛ | والمجال عنقوديٌّ واسعٌ بطبعه — وحجمُ العيّنة يُطبع مع الحكم لا هنا.",
+   "stage": "failed",
    "surahResults": {
     "18": "pinned",
     "3": "pinned",
@@ -434,7 +437,7 @@
     92
    ],
    "totalDev": 9,
-   "updatedAt": "2026-12-08T21:21:18Z",
+   "updatedAt": "2026-12-08T21:37:03Z",
    "worstMs": 18182
   },
   "timings/hafs/a_binaoun.jz": {
@@ -1468,15 +1471,28 @@
    "worstMs": 14147
   },
   "timings/hafs/hkm.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/hafs/hkm.d2c0b14d.jz",
+   "candAt": "2026-12-08T21:38:01Z",
+   "candSha8": "d2c0b14d",
+   "events": [
+    "2026-12-08T21:38:01Z س7: ثُبّتت 5 آيةً → hkm.d2c0b14d.jz"
+   ],
+   "fixedSurahs": [
+    7
+   ],
    "key": "timings/hafs/hkm.jz",
    "liveSha8": "a67a6bf3",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "7": "pinned"
+   },
    "surahs": [
     7
    ],
    "totalDev": 5,
+   "updatedAt": "2026-12-08T21:38:01Z",
    "worstMs": 17230
   },
   "timings/hafs/i_sanankoua.jz": {
@@ -2052,11 +2068,13 @@
    "cand": "timings-staging/hafs/nathier.ba4e2b86.jz",
    "candAt": "2026-12-08T20:49:26Z",
    "candSha8": "ba4e2b86",
+   "checks": 0,
    "events": [
     "2026-12-08T20:49:25Z س17: ثُبّتت 8 آيةً → nathier.ba4e2b86.jz",
     "2026-12-08T20:49:26Z س20: بقيت كالحيّ — ⛔ 20:17: حدودٌ غيرُ صاعدة (163720→149701، والسابقة تنتهي 144720)",
     "2026-12-08T21:05:05Z الفحص البنيويّ سليم",
-    "2026-12-08T21:21:04Z أُطلقت 7 تشغيلات بوّابات"
+    "2026-12-08T21:21:04Z أُطلقت 7 تشغيلات بوّابات",
+    "2026-12-08T21:37:10Z اكتملت البوّابات"
    ],
    "fixedSurahs": [
     17
@@ -2074,7 +2092,7 @@
    "key": "timings/hafs/nathier.jz",
    "liveSha8": "36d4fb1c",
    "pendingFailed": 1,
-   "stage": "gating",
+   "stage": "promote_check",
    "surahResults": {
     "17": "pinned",
     "20": "failed: ⛔ 20:17: حدودٌ غيرُ صاعدة (163720→149701، والسابقة تنتهي 144720)"
@@ -2084,7 +2102,7 @@
     20
    ],
    "totalDev": 11,
-   "updatedAt": "2026-12-08T21:21:04Z",
+   "updatedAt": "2026-12-08T21:37:10Z",
    "worstMs": 18919
   },
   "timings/hafs/nufais.jz": {
@@ -2189,7 +2207,8 @@
     "2026-12-08T20:15:02Z س35: ثُبّتت 2 آيةً → obk.cac18673.jz",
     "2026-12-08T20:33:21Z الفحص البنيويّ سليم",
     "2026-12-08T20:49:21Z أُطلقت 7 تشغيلات بوّابات",
-    "2026-12-08T21:21:10Z اكتملت البوّابات"
+    "2026-12-08T21:21:10Z اكتملت البوّابات",
+    "2026-12-08T21:37:57Z الحكمُ: جاهزٌ للترقية"
    ],
    "fixedSurahs": [
     9,
@@ -2212,7 +2231,7 @@
    "key": "timings/hafs/obk.jz",
    "liveSha8": "5b3f937b",
    "pendingFailed": 1,
-   "stage": "promote_check",
+   "stage": "promoting",
    "surahResults": {
     "14": "pinned",
     "19": "pinned",
@@ -2232,7 +2251,7 @@
     35
    ],
    "totalDev": 20,
-   "updatedAt": "2026-12-08T21:21:10Z",
+   "updatedAt": "2026-12-08T21:37:57Z",
    "worstMs": 19209
   },
   "timings/hafs/peshawa.jz": {
@@ -4678,7 +4697,7 @@
  ],
  "scope": null,
  "stats": {
-  "failedSurahs": 197,
+  "failedSurahs": 201,
   "fixedSurahs": 150,
   "promotedIndexes": 44
  },
