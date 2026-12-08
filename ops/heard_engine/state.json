@@ -852,7 +852,8 @@
    "events": [
     "2026-12-08T12:45:27Z س5: ثُبّتت 3 آيةً → buajan.d7557583.jz",
     "2026-12-08T12:45:29Z س39: ثُبّتت 1 آيةً → buajan.253ab7a7.jz",
-    "2026-12-08T12:45:30Z س106: بقيت كالحيّ — ⛔ 106:2: حدودٌ غيرُ صاعدة (31920→25403، والسابقة تنتهي 31920)"
+    "2026-12-08T12:45:30Z س106: بقيت كالحيّ — ⛔ 106:2: حدودٌ غيرُ صاعدة (31920→25403، والسابقة تنتهي 31920)",
+    "2026-12-08T13:01:11Z الفحص البنيويّ سليم"
    ],
    "fixedSurahs": [
     5,
@@ -861,7 +862,7 @@
    "key": "timings/hafs/buajan.jz",
    "liveSha8": "838414e3",
    "pendingFailed": 1,
-   "stage": "struct",
+   "stage": "gate_launch",
    "surahResults": {
     "106": "failed: ⛔ 106:2: حدودٌ غيرُ صاعدة (31920→25403، والسابقة تنتهي 31920)",
     "39": "pinned",
@@ -873,7 +874,7 @@
     106
    ],
    "totalDev": 6,
-   "updatedAt": "2026-12-08T12:45:30Z",
+   "updatedAt": "2026-12-08T13:01:11Z",
    "worstMs": 21566
   },
   "timings/hafs/darweez.jz": {
@@ -1135,16 +1136,27 @@
    "events": [
     "2026-12-08T12:28:16Z س12: ثُبّتت 17 آيةً → harthi.07e0d29e.jz",
     "2026-12-08T12:28:18Z س20: ثُبّتت 4 آيةً → harthi.36923ef8.jz",
-    "2026-12-08T12:44:10Z الفحص البنيويّ سليم"
+    "2026-12-08T12:44:10Z الفحص البنيويّ سليم",
+    "2026-12-08T13:01:27Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     12,
     20
    ],
+   "gatesAt": "2026-12-08T13:01:27Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/hafs/harthi.jz",
    "liveSha8": "f44271b5",
    "pendingFailed": 0,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "12": "pinned",
     "20": "pinned"
@@ -1154,7 +1166,7 @@
     20
    ],
    "totalDev": 21,
-   "updatedAt": "2026-12-08T12:44:10Z",
+   "updatedAt": "2026-12-08T13:01:27Z",
    "worstMs": 22236
   },
   "timings/hafs/hatem.jz": {
@@ -2042,7 +2054,8 @@
     "2026-12-08T11:19:41Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-08T12:09:42Z اكتملت البوّابات",
     "2026-12-08T12:27:03Z الحكمُ: جاهزٌ للترقية",
-    "2026-12-08T12:45:21Z رُقّي"
+    "2026-12-08T12:45:21Z رُقّي",
+    "2026-12-08T13:01:30Z أُطلق قياسُ سماعٍ جديدٌ للسور 3,8,10,12,16,20,23,35,41,44,46,67,70,76"
    ],
    "fixedSurahs": [
     3,
@@ -2074,7 +2087,7 @@
    "liveSha8": "618b2020",
    "pendingFailed": 1,
    "promotedAt": "2026-12-08T12:45:21Z",
-   "stage": "verify_launch",
+   "stage": "verifying",
    "surahResults": {
     "10": "pinned",
     "12": "pinned",
@@ -2110,7 +2123,8 @@
     76
    ],
    "totalDev": 81,
-   "updatedAt": "2026-12-08T12:45:21Z",
+   "updatedAt": "2026-12-08T13:01:30Z",
+   "verifyAt": "2026-12-08T13:01:30Z",
    "worstMs": 23970
   },
   "timings/hafs/s_hashemi.jz": {
