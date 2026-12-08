@@ -225,7 +225,8 @@
     "2026-12-08T18:52:22Z س5: ثُبّتت 9 آيةً → a_abdl.a4dc964c.jz",
     "2026-12-08T19:08:01Z الفحص البنيويّ سليم",
     "2026-12-08T19:25:24Z أُطلقت 7 تشغيلات بوّابات",
-    "2026-12-08T19:57:24Z اكتملت البوّابات"
+    "2026-12-08T19:57:24Z اكتملت البوّابات",
+    "2026-12-08T20:13:59Z الحكمُ: جاهزٌ للترقية"
    ],
    "fixedSurahs": [
     5
@@ -243,7 +244,7 @@
    "key": "timings/hafs/a_abdl.jz",
    "liveSha8": "959bcafa",
    "pendingFailed": 0,
-   "stage": "promote_check",
+   "stage": "promoting",
    "surahResults": {
     "5": "pinned"
    },
@@ -251,7 +252,7 @@
     5
    ],
    "totalDev": 9,
-   "updatedAt": "2026-12-08T19:57:24Z",
+   "updatedAt": "2026-12-08T20:13:59Z",
    "worstMs": 19479
   },
   "timings/hafs/a_ahmed.jz": {
@@ -1041,7 +1042,8 @@
     "2026-12-08T18:35:55Z س40: ثُبّتت 6 آيةً → gulan.9354c816.jz",
     "2026-12-08T18:51:31Z الفحص البنيويّ سليم",
     "2026-12-08T19:08:17Z أُطلقت 7 تشغيلات بوّابات",
-    "2026-12-08T19:57:31Z اكتملت البوّابات"
+    "2026-12-08T19:57:31Z اكتملت البوّابات",
+    "2026-12-08T20:14:49Z الحكمُ: جاهزٌ للترقية"
    ],
    "fixedSurahs": [
     12,
@@ -1067,7 +1069,7 @@
    "key": "timings/hafs/gulan.jz",
    "liveSha8": "f4fd20df",
    "pendingFailed": 0,
-   "stage": "promote_check",
+   "stage": "promoting",
    "surahResults": {
     "12": "pinned",
     "13": "pinned",
@@ -1091,7 +1093,7 @@
     40
    ],
    "totalDev": 54,
-   "updatedAt": "2026-12-08T19:57:31Z",
+   "updatedAt": "2026-12-08T20:14:49Z",
    "worstMs": 19709
   },
   "timings/hafs/h_abudalal.jz": {
@@ -2110,11 +2112,40 @@
    "worstMs": 115427
   },
   "timings/hafs/obk.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/hafs/obk.cac18673.jz",
+   "candAt": "2026-12-08T20:15:02Z",
+   "candSha8": "cac18673",
+   "events": [
+    "2026-12-08T20:14:54Z س9: ثُبّتت 1 آيةً → obk.f093fc6c.jz",
+    "2026-12-08T20:14:55Z س14: ثُبّتت 4 آيةً → obk.48507209.jz",
+    "2026-12-08T20:14:57Z س19: ثُبّتت 1 آيةً → obk.028d610f.jz",
+    "2026-12-08T20:14:58Z س20: ثُبّتت 4 آيةً → obk.090684f1.jz",
+    "2026-12-08T20:14:59Z س26: بقيت كالحيّ — ⛔ 26:218: حدودٌ غيرُ صاعدة (1194820→1192308، والسابقة تنتهي 1194820)",
+    "2026-12-08T20:15:01Z س33: ثُبّتت 3 آيةً → obk.e9e57549.jz",
+    "2026-12-08T20:15:02Z س35: ثُبّتت 2 آيةً → obk.cac18673.jz"
+   ],
+   "fixedSurahs": [
+    9,
+    14,
+    19,
+    20,
+    33,
+    35
+   ],
    "key": "timings/hafs/obk.jz",
    "liveSha8": "5b3f937b",
-   "stage": "queued",
+   "pendingFailed": 1,
+   "stage": "struct",
+   "surahResults": {
+    "14": "pinned",
+    "19": "pinned",
+    "20": "pinned",
+    "26": "failed: ⛔ 26:218: حدودٌ غيرُ صاعدة (1194820→1192308، والسابقة تنتهي 1194820)",
+    "33": "pinned",
+    "35": "pinned",
+    "9": "pinned"
+   },
    "surahs": [
     9,
     14,
@@ -2125,6 +2156,7 @@
     35
    ],
    "totalDev": 20,
+   "updatedAt": "2026-12-08T20:15:02Z",
    "worstMs": 19209
   },
   "timings/hafs/peshawa.jz": {
@@ -2220,7 +2252,8 @@
     "2026-12-08T18:35:35Z اكتملت البوّابات",
     "2026-12-08T18:52:14Z الحكمُ: جاهزٌ للترقية",
     "2026-12-08T19:09:29Z رُقّي",
-    "2026-12-08T19:25:34Z أُطلق قياسُ سماعٍ جديدٌ للسور 2"
+    "2026-12-08T19:25:34Z أُطلق قياسُ سماعٍ جديدٌ للسور 2",
+    "2026-12-08T20:14:51Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد"
    ],
    "fixedSurahs": [
     2
@@ -2237,9 +2270,12 @@
    ],
    "key": "timings/hafs/rami.jz",
    "liveSha8": "90d03bef",
+   "newSha8": "f8cb5bc4",
    "pendingFailed": 0,
    "promotedAt": "2026-12-08T19:09:29Z",
-   "stage": "verifying",
+   "residual": {},
+   "runRef": "48141888936",
+   "stage": "done",
    "surahResults": {
     "2": "pinned"
    },
@@ -2247,7 +2283,8 @@
     2
    ],
    "totalDev": 2,
-   "updatedAt": "2026-12-08T19:25:34Z",
+   "updatedAt": "2026-12-08T20:14:51Z",
+   "verified": true,
    "verifyAt": "2026-12-08T19:25:34Z",
    "worstMs": 20383
   },
@@ -4577,8 +4614,8 @@
  "scope": null,
  "stats": {
   "failedSurahs": 187,
-  "fixedSurahs": 148,
-  "promotedIndexes": 42
+  "fixedSurahs": 149,
+  "promotedIndexes": 43
  },
  "version": 1
 }
