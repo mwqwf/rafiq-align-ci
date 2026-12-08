@@ -1313,10 +1313,12 @@
    "cand": "timings-staging/hafs/ibrahim_dosri.48b3ce09.jz",
    "candAt": "2026-12-08T09:12:31Z",
    "candSha8": "48b3ce09",
+   "checks": 0,
    "events": [
     "2026-12-08T09:12:31Z س20: ثُبّتت 1 آيةً → ibrahim_dosri.48b3ce09.jz",
     "2026-12-08T09:28:14Z الفحص البنيويّ سليم",
-    "2026-12-08T09:44:17Z أُطلقت 7 تشغيلات بوّابات"
+    "2026-12-08T09:44:17Z أُطلقت 7 تشغيلات بوّابات",
+    "2026-12-08T10:00:20Z اكتملت البوّابات"
    ],
    "fixedSurahs": [
     20
@@ -1334,7 +1336,7 @@
    "key": "timings/hafs/ibrahim_dosri.jz",
    "liveSha8": "11997341",
    "pendingFailed": 0,
-   "stage": "gating",
+   "stage": "promote_check",
    "surahResults": {
     "20": "pinned"
    },
@@ -1342,7 +1344,7 @@
     20
    ],
    "totalDev": 1,
-   "updatedAt": "2026-12-08T09:44:17Z",
+   "updatedAt": "2026-12-08T10:00:20Z",
    "worstMs": 25010
   },
   "timings/hafs/j_abdullah.jz": {
@@ -1928,7 +1930,8 @@
     "2026-12-08T08:56:42Z س72: ثُبّتت 5 آيةً → ra3ad.2dcd8343.jz",
     "2026-12-08T09:12:25Z الفحص البنيويّ سليم",
     "2026-12-08T09:28:28Z أُطلقت 7 تشغيلات بوّابات",
-    "2026-12-08T09:44:25Z اكتملت البوّابات"
+    "2026-12-08T09:44:25Z اكتملت البوّابات",
+    "2026-12-08T10:01:10Z الحكمُ: جاهزٌ للترقية"
    ],
    "fixedSurahs": [
     72
@@ -1946,7 +1949,7 @@
    "key": "timings/hafs/ra3ad.jz",
    "liveSha8": "5912e863",
    "pendingFailed": 0,
-   "stage": "promote_check",
+   "stage": "promoting",
    "surahResults": {
     "72": "pinned"
    },
@@ -1954,7 +1957,7 @@
     72
    ],
    "totalDev": 5,
-   "updatedAt": "2026-12-08T09:44:25Z",
+   "updatedAt": "2026-12-08T10:01:10Z",
    "worstMs": 25067
   },
   "timings/hafs/rami.jz": {
@@ -2330,7 +2333,8 @@
    "candSha8": "fa590fe8",
    "events": [
     "2026-12-08T09:44:30Z س2: ثُبّتت 3 آيةً → twfeeq.cd1a1db9.jz",
-    "2026-12-08T09:44:32Z س9: ثُبّتت 3 آيةً → twfeeq.fa590fe8.jz"
+    "2026-12-08T09:44:32Z س9: ثُبّتت 3 آيةً → twfeeq.fa590fe8.jz",
+    "2026-12-08T10:01:11Z الفحص البنيويّ سليم"
    ],
    "fixedSurahs": [
     2,
@@ -2339,7 +2343,7 @@
    "key": "timings/hafs/twfeeq.jz",
    "liveSha8": "ca744277",
    "pendingFailed": 0,
-   "stage": "struct",
+   "stage": "gate_launch",
    "surahResults": {
     "2": "pinned",
     "9": "pinned"
@@ -2349,7 +2353,7 @@
     9
    ],
    "totalDev": 6,
-   "updatedAt": "2026-12-08T09:44:32Z",
+   "updatedAt": "2026-12-08T10:01:11Z",
    "worstMs": 24997
   },
   "timings/hafs/wdod.jz": {
