@@ -1,5 +1,5 @@
 {
- "failStreak": 2,
+ "failStreak": 0,
  "halted": null,
  "handoff": {
   "at": "2026-12-07T18:05Z",
@@ -434,7 +434,8 @@
     "2026-12-08T07:48:21Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-08T08:05:26Z اكتملت البوّابات",
     "2026-12-08T08:21:53Z الحكمُ: جاهزٌ للترقية",
-    "2026-12-08T08:38:47Z رُقّي"
+    "2026-12-08T08:38:47Z رُقّي",
+    "2026-12-08T08:55:25Z أُطلق قياسُ سماعٍ جديدٌ للسور 19"
    ],
    "fixedSurahs": [
     19
@@ -453,7 +454,7 @@
    "liveSha8": "47ccd45d",
    "pendingFailed": 0,
    "promotedAt": "2026-12-08T08:38:47Z",
-   "stage": "verify_launch",
+   "stage": "verifying",
    "surahResults": {
     "19": "pinned"
    },
@@ -461,7 +462,8 @@
     19
    ],
    "totalDev": 19,
-   "updatedAt": "2026-12-08T08:38:47Z",
+   "updatedAt": "2026-12-08T08:55:25Z",
+   "verifyAt": "2026-12-08T08:55:25Z",
    "worstMs": 25297
   },
   "timings/hafs/a_klb.jz": {
@@ -777,7 +779,8 @@
     "2026-12-08T07:15:48Z اكتملت البوّابات",
     "2026-12-08T07:32:30Z الحكمُ: جاهزٌ للترقية",
     "2026-12-08T07:49:29Z رُقّي",
-    "2026-12-08T08:05:29Z أُطلق قياسُ سماعٍ جديدٌ للسور 2,16,21,29,39,74"
+    "2026-12-08T08:05:29Z أُطلق قياسُ سماعٍ جديدٌ للسور 2,16,21,29,39,74",
+    "2026-12-08T08:55:28Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد"
    ],
    "fixedSurahs": [
     2,
@@ -799,9 +802,12 @@
    ],
    "key": "timings/hafs/balilah.jz",
    "liveSha8": "3e901010",
+   "newSha8": "2725c138",
    "pendingFailed": 1,
    "promotedAt": "2026-12-08T07:49:29Z",
-   "stage": "verifying",
+   "residual": {},
+   "runRef": "48016314696",
+   "stage": "done",
    "surahResults": {
     "106": "failed: ⛔ 106:1: حدودٌ غيرُ صاعدة (18400→8009، والسابقة تنتهي -1)",
     "16": "pinned",
@@ -821,7 +827,8 @@
     106
    ],
    "totalDev": 91,
-   "updatedAt": "2026-12-08T08:05:29Z",
+   "updatedAt": "2026-12-08T08:55:28Z",
+   "verified": true,
    "verifyAt": "2026-12-08T08:05:29Z",
    "worstMs": 28013
   },
@@ -1882,15 +1889,28 @@
    "worstMs": 12939
   },
   "timings/hafs/ra3ad.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/hafs/ra3ad.2dcd8343.jz",
+   "candAt": "2026-12-08T08:56:42Z",
+   "candSha8": "2dcd8343",
+   "events": [
+    "2026-12-08T08:56:42Z س72: ثُبّتت 5 آيةً → ra3ad.2dcd8343.jz"
+   ],
+   "fixedSurahs": [
+    72
+   ],
    "key": "timings/hafs/ra3ad.jz",
    "liveSha8": "5912e863",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "72": "pinned"
+   },
    "surahs": [
     72
    ],
    "totalDev": 5,
+   "updatedAt": "2026-12-08T08:56:42Z",
    "worstMs": 25067
   },
   "timings/hafs/rami.jz": {
@@ -2174,7 +2194,8 @@
     "2026-12-08T07:32:31Z الفحص البنيويّ سليم",
     "2026-12-08T07:49:44Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-08T08:22:03Z اكتملت البوّابات",
-    "2026-12-08T08:39:42Z الحكمُ: جاهزٌ للترقية"
+    "2026-12-08T08:39:42Z الحكمُ: جاهزٌ للترقية",
+    "2026-12-08T08:56:38Z رُقّي"
    ],
    "fixedSurahs": [
     9,
@@ -2193,7 +2214,8 @@
    "key": "timings/hafs/tblawi.jz",
    "liveSha8": "e25969f7",
    "pendingFailed": 0,
-   "stage": "promoting",
+   "promotedAt": "2026-12-08T08:56:38Z",
+   "stage": "verify_launch",
    "surahResults": {
     "21": "pinned",
     "9": "pinned"
@@ -2203,7 +2225,7 @@
     21
    ],
    "totalDev": 8,
-   "updatedAt": "2026-12-08T08:39:42Z",
+   "updatedAt": "2026-12-08T08:56:38Z",
    "worstMs": 25247
   },
   "timings/hafs/thubti.jz": {
@@ -3968,9 +3990,9 @@
  ],
  "scope": null,
  "stats": {
-  "failedSurahs": 175,
-  "fixedSurahs": 114,
-  "promotedIndexes": 31
+  "failedSurahs": 176,
+  "fixedSurahs": 120,
+  "promotedIndexes": 32
  },
  "version": 1
 }
