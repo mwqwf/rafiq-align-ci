@@ -1,5 +1,5 @@
 {
- "failStreak": 3,
+ "failStreak": 0,
  "halted": null,
  "handoff": {
   "at": "2026-12-07T18:05Z",
@@ -384,7 +384,8 @@
    "candAt": "2026-12-08T05:19:50Z",
    "candSha8": "c57995a4",
    "events": [
-    "2026-12-08T05:19:50Z س75: ثُبّتت 6 آيةً → a_binaoun.c57995a4.jz"
+    "2026-12-08T05:19:50Z س75: ثُبّتت 6 آيةً → a_binaoun.c57995a4.jz",
+    "2026-12-08T05:35:30Z الفحص البنيويّ سليم"
    ],
    "fixedSurahs": [
     75
@@ -392,7 +393,7 @@
    "key": "timings/hafs/a_binaoun.jz",
    "liveSha8": "8bf7f0c0",
    "pendingFailed": 0,
-   "stage": "struct",
+   "stage": "gate_launch",
    "surahResults": {
     "75": "pinned"
    },
@@ -400,7 +401,7 @@
     75
    ],
    "totalDev": 6,
-   "updatedAt": "2026-12-08T05:19:50Z",
+   "updatedAt": "2026-12-08T05:35:30Z",
    "worstMs": 28671
   },
   "timings/hafs/a_ghailan.jz": {
@@ -434,11 +435,13 @@
    "cand": "timings-staging/hafs/a_turki.64d38084.jz",
    "candAt": "2026-12-08T04:17:25Z",
    "candSha8": "64d38084",
+   "checks": 0,
    "events": [
     "2026-12-08T04:17:22Z س3: ثُبّتت 2 آيةً → a_turki.ba55692b.jz",
     "2026-12-08T04:17:25Z س71: ثُبّتت 2 آيةً → a_turki.64d38084.jz",
     "2026-12-08T04:45:32Z الفحص البنيويّ سليم",
-    "2026-12-08T05:02:58Z أُطلقت 7 تشغيلات بوّابات"
+    "2026-12-08T05:02:58Z أُطلقت 7 تشغيلات بوّابات",
+    "2026-12-08T05:35:38Z اكتملت البوّابات"
    ],
    "fixedSurahs": [
     3,
@@ -457,7 +460,7 @@
    "key": "timings/hafs/a_turki.jz",
    "liveSha8": "c0a43af2",
    "pendingFailed": 0,
-   "stage": "gating",
+   "stage": "promote_check",
    "surahResults": {
     "3": "pinned",
     "71": "pinned"
@@ -467,7 +470,7 @@
     71
    ],
    "totalDev": 4,
-   "updatedAt": "2026-12-08T05:02:58Z",
+   "updatedAt": "2026-12-08T05:35:38Z",
    "worstMs": 36033
   },
   "timings/hafs/abkar.jz": {
@@ -802,7 +805,8 @@
     "2026-12-08T04:16:22Z اكتملت البوّابات",
     "2026-12-08T04:46:16Z الحكمُ: جاهزٌ للترقية",
     "2026-12-08T05:03:54Z رُقّي",
-    "2026-12-08T05:19:46Z أُطلق قياسُ سماعٍ جديدٌ للسور 52"
+    "2026-12-08T05:19:46Z أُطلق قياسُ سماعٍ جديدٌ للسور 52",
+    "2026-12-08T05:35:40Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد"
    ],
    "fixedSurahs": [
     52
@@ -819,9 +823,12 @@
    ],
    "key": "timings/hafs/f_khamery.jz",
    "liveSha8": "ba6b2c4e",
+   "newSha8": "9e9d48f8",
    "pendingFailed": 0,
    "promotedAt": "2026-12-08T05:03:54Z",
-   "stage": "verifying",
+   "residual": {},
+   "runRef": "47993394728",
+   "stage": "done",
    "surahResults": {
     "52": "pinned"
    },
@@ -829,7 +836,8 @@
     52
    ],
    "totalDev": 9,
-   "updatedAt": "2026-12-08T05:19:46Z",
+   "updatedAt": "2026-12-08T05:35:40Z",
+   "verified": true,
    "verifyAt": "2026-12-08T05:19:46Z",
    "worstMs": 36196
   },
@@ -3765,8 +3773,8 @@
  "scope": null,
  "stats": {
   "failedSurahs": 161,
-  "fixedSurahs": 111,
-  "promotedIndexes": 29
+  "fixedSurahs": 112,
+  "promotedIndexes": 30
  },
  "version": 1
 }
