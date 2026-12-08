@@ -1,5 +1,5 @@
 {
- "failStreak": 1,
+ "failStreak": 0,
  "halted": null,
  "handoff": {
   "at": "2026-12-07T18:05Z",
@@ -997,11 +997,47 @@
    "worstMs": 36196
   },
   "timings/hafs/gulan.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/hafs/gulan.9354c816.jz",
+   "candAt": "2026-12-08T18:35:55Z",
+   "candSha8": "9354c816",
+   "events": [
+    "2026-12-08T18:35:40Z س12: ثُبّتت 2 آيةً → gulan.ed130cf5.jz",
+    "2026-12-08T18:35:42Z س13: ثُبّتت 4 آيةً → gulan.f4f1136b.jz",
+    "2026-12-08T18:35:44Z س14: ثُبّتت 6 آيةً → gulan.123f74be.jz",
+    "2026-12-08T18:35:46Z س17: ثُبّتت 11 آيةً → gulan.3c3e51d7.jz",
+    "2026-12-08T18:35:48Z س18: ثُبّتت 9 آيةً → gulan.ffaae48c.jz",
+    "2026-12-08T18:35:50Z س24: ثُبّتت 3 آيةً → gulan.3bcd6ef8.jz",
+    "2026-12-08T18:35:51Z س27: ثُبّتت 10 آيةً → gulan.f84bdd75.jz",
+    "2026-12-08T18:35:53Z س39: ثُبّتت 3 آيةً → gulan.be661ec8.jz",
+    "2026-12-08T18:35:55Z س40: ثُبّتت 6 آيةً → gulan.9354c816.jz"
+   ],
+   "fixedSurahs": [
+    12,
+    13,
+    14,
+    17,
+    18,
+    24,
+    27,
+    39,
+    40
+   ],
    "key": "timings/hafs/gulan.jz",
    "liveSha8": "f4fd20df",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "12": "pinned",
+    "13": "pinned",
+    "14": "pinned",
+    "17": "pinned",
+    "18": "pinned",
+    "24": "pinned",
+    "27": "pinned",
+    "39": "pinned",
+    "40": "pinned"
+   },
    "surahs": [
     12,
     13,
@@ -1014,6 +1050,7 @@
     40
    ],
    "totalDev": 54,
+   "updatedAt": "2026-12-08T18:35:55Z",
    "worstMs": 19709
   },
   "timings/hafs/h_abudalal.jz": {
@@ -1029,7 +1066,8 @@
     "2026-12-08T17:28:07Z اكتملت البوّابات",
     "2026-12-08T17:44:45Z الحكمُ: جاهزٌ للترقية",
     "2026-12-08T18:02:34Z رُقّي",
-    "2026-12-08T18:19:38Z أُطلق قياسُ سماعٍ جديدٌ للسور 11"
+    "2026-12-08T18:19:38Z أُطلق قياسُ سماعٍ جديدٌ للسور 11",
+    "2026-12-08T18:35:29Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد"
    ],
    "fixedSurahs": [
     11
@@ -1046,9 +1084,12 @@
    ],
    "key": "timings/hafs/h_abudalal.jz",
    "liveSha8": "ba7af998",
+   "newSha8": "22c70721",
    "pendingFailed": 0,
    "promotedAt": "2026-12-08T18:02:34Z",
-   "stage": "verifying",
+   "residual": {},
+   "runRef": "48128838426",
+   "stage": "done",
    "surahResults": {
     "11": "pinned"
    },
@@ -1056,7 +1097,8 @@
     11
    ],
    "totalDev": 1,
-   "updatedAt": "2026-12-08T18:19:38Z",
+   "updatedAt": "2026-12-08T18:35:29Z",
+   "verified": true,
    "verifyAt": "2026-12-08T18:19:38Z",
    "worstMs": 20381
   },
@@ -2127,12 +2169,14 @@
    "cand": "timings-staging/hafs/rami.f8cb5bc4.jz",
    "candAt": "2026-12-08T16:23:08Z",
    "candSha8": "f8cb5bc4",
+   "checks": 0,
    "events": [
     "2026-12-08T16:23:08Z س2: ثُبّتت 2 آيةً → rami.f8cb5bc4.jz",
     "2026-12-08T16:38:56Z الفحص البنيويّ سليم",
     "2026-12-08T16:55:07Z الأسطول ≥ 20: لا إطلاق في هذه الجولة",
     "2026-12-08T17:28:08Z الأسطول ≥ 20: لا إطلاق في هذه الجولة",
-    "2026-12-08T17:45:00Z أُطلقت 7 تشغيلات بوّابات"
+    "2026-12-08T17:45:00Z أُطلقت 7 تشغيلات بوّابات",
+    "2026-12-08T18:35:35Z اكتملت البوّابات"
    ],
    "fixedSurahs": [
     2
@@ -2150,7 +2194,7 @@
    "key": "timings/hafs/rami.jz",
    "liveSha8": "90d03bef",
    "pendingFailed": 0,
-   "stage": "gating",
+   "stage": "promote_check",
    "surahResults": {
     "2": "pinned"
    },
@@ -2158,7 +2202,7 @@
     2
    ],
    "totalDev": 2,
-   "updatedAt": "2026-12-08T17:45:00Z",
+   "updatedAt": "2026-12-08T18:35:35Z",
    "worstMs": 20383
   },
   "timings/hafs/ryan.jz": {
@@ -4482,8 +4526,8 @@
  "scope": null,
  "stats": {
   "failedSurahs": 187,
-  "fixedSurahs": 146,
-  "promotedIndexes": 40
+  "fixedSurahs": 147,
+  "promotedIndexes": 41
  },
  "version": 1
 }
