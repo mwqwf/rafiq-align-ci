@@ -453,7 +453,8 @@
     "2026-12-08T04:45:32Z الفحص البنيويّ سليم",
     "2026-12-08T05:02:58Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-08T05:35:38Z اكتملت البوّابات",
-    "2026-12-08T05:52:33Z الحكمُ: جاهزٌ للترقية"
+    "2026-12-08T05:52:33Z الحكمُ: جاهزٌ للترقية",
+    "2026-12-08T06:09:30Z رُقّي"
    ],
    "fixedSurahs": [
     3,
@@ -472,7 +473,8 @@
    "key": "timings/hafs/a_turki.jz",
    "liveSha8": "c0a43af2",
    "pendingFailed": 0,
-   "stage": "promoting",
+   "promotedAt": "2026-12-08T06:09:30Z",
+   "stage": "verify_launch",
    "surahResults": {
     "3": "pinned",
     "71": "pinned"
@@ -482,7 +484,7 @@
     71
    ],
    "totalDev": 4,
-   "updatedAt": "2026-12-08T05:52:33Z",
+   "updatedAt": "2026-12-08T06:09:30Z",
    "worstMs": 36033
   },
   "timings/hafs/abkar.jz": {
@@ -713,11 +715,40 @@
    "worstMs": 1028900
   },
   "timings/hafs/balilah.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/hafs/balilah.2725c138.jz",
+   "candAt": "2026-12-08T06:09:44Z",
+   "candSha8": "2725c138",
+   "events": [
+    "2026-12-08T06:09:33Z س2: ثُبّتت 41 آيةً → balilah.1cd31b6c.jz",
+    "2026-12-08T06:09:35Z س16: ثُبّتت 6 آيةً → balilah.9f8e5e40.jz",
+    "2026-12-08T06:09:37Z س21: ثُبّتت 16 آيةً → balilah.263a3d90.jz",
+    "2026-12-08T06:09:39Z س29: ثُبّتت 6 آيةً → balilah.d38413ab.jz",
+    "2026-12-08T06:09:41Z س39: ثُبّتت 11 آيةً → balilah.6c6b7b61.jz",
+    "2026-12-08T06:09:43Z س74: ثُبّتت 9 آيةً → balilah.2725c138.jz",
+    "2026-12-08T06:09:44Z س106: بقيت كالحيّ — ⛔ 106:1: حدودٌ غيرُ صاعدة (18400→8009، والسابقة تنتهي -1)"
+   ],
+   "fixedSurahs": [
+    2,
+    16,
+    21,
+    29,
+    39,
+    74
+   ],
    "key": "timings/hafs/balilah.jz",
    "liveSha8": "3e901010",
-   "stage": "queued",
+   "pendingFailed": 1,
+   "stage": "struct",
+   "surahResults": {
+    "106": "failed: ⛔ 106:1: حدودٌ غيرُ صاعدة (18400→8009، والسابقة تنتهي -1)",
+    "16": "pinned",
+    "2": "pinned",
+    "21": "pinned",
+    "29": "pinned",
+    "39": "pinned",
+    "74": "pinned"
+   },
    "surahs": [
     2,
     16,
@@ -728,6 +759,7 @@
     106
    ],
    "totalDev": 91,
+   "updatedAt": "2026-12-08T06:09:44Z",
    "worstMs": 28013
   },
   "timings/hafs/bari.jz": {
