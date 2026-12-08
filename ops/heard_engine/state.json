@@ -227,7 +227,8 @@
     "2026-12-08T19:25:24Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-08T19:57:24Z اكتملت البوّابات",
     "2026-12-08T20:13:59Z الحكمُ: جاهزٌ للترقية",
-    "2026-12-08T20:32:01Z رُقّي"
+    "2026-12-08T20:32:01Z رُقّي",
+    "2026-12-08T20:49:07Z أُطلق قياسُ سماعٍ جديدٌ للسور 5"
    ],
    "fixedSurahs": [
     5
@@ -246,7 +247,7 @@
    "liveSha8": "959bcafa",
    "pendingFailed": 0,
    "promotedAt": "2026-12-08T20:32:01Z",
-   "stage": "verify_launch",
+   "stage": "verifying",
    "surahResults": {
     "5": "pinned"
    },
@@ -254,7 +255,8 @@
     5
    ],
    "totalDev": 9,
-   "updatedAt": "2026-12-08T20:32:01Z",
+   "updatedAt": "2026-12-08T20:49:07Z",
+   "verifyAt": "2026-12-08T20:49:07Z",
    "worstMs": 19479
   },
   "timings/hafs/a_ahmed.jz": {
@@ -2019,16 +2021,31 @@
    "worstMs": 15657
   },
   "timings/hafs/nathier.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/hafs/nathier.ba4e2b86.jz",
+   "candAt": "2026-12-08T20:49:26Z",
+   "candSha8": "ba4e2b86",
+   "events": [
+    "2026-12-08T20:49:25Z س17: ثُبّتت 8 آيةً → nathier.ba4e2b86.jz",
+    "2026-12-08T20:49:26Z س20: بقيت كالحيّ — ⛔ 20:17: حدودٌ غيرُ صاعدة (163720→149701، والسابقة تنتهي 144720)"
+   ],
+   "fixedSurahs": [
+    17
+   ],
    "key": "timings/hafs/nathier.jz",
    "liveSha8": "36d4fb1c",
-   "stage": "queued",
+   "pendingFailed": 1,
+   "stage": "struct",
+   "surahResults": {
+    "17": "pinned",
+    "20": "failed: ⛔ 20:17: حدودٌ غيرُ صاعدة (163720→149701، والسابقة تنتهي 144720)"
+   },
    "surahs": [
     17,
     20
    ],
    "totalDev": 11,
+   "updatedAt": "2026-12-08T20:49:26Z",
    "worstMs": 18919
   },
   "timings/hafs/nufais.jz": {
@@ -2130,7 +2147,8 @@
     "2026-12-08T20:14:59Z س26: بقيت كالحيّ — ⛔ 26:218: حدودٌ غيرُ صاعدة (1194820→1192308، والسابقة تنتهي 1194820)",
     "2026-12-08T20:15:01Z س33: ثُبّتت 3 آيةً → obk.e9e57549.jz",
     "2026-12-08T20:15:02Z س35: ثُبّتت 2 آيةً → obk.cac18673.jz",
-    "2026-12-08T20:33:21Z الفحص البنيويّ سليم"
+    "2026-12-08T20:33:21Z الفحص البنيويّ سليم",
+    "2026-12-08T20:49:21Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     9,
@@ -2140,10 +2158,20 @@
     33,
     35
    ],
+   "gatesAt": "2026-12-08T20:49:21Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/hafs/obk.jz",
    "liveSha8": "5b3f937b",
    "pendingFailed": 1,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "14": "pinned",
     "19": "pinned",
@@ -2163,7 +2191,7 @@
     35
    ],
    "totalDev": 20,
-   "updatedAt": "2026-12-08T20:33:21Z",
+   "updatedAt": "2026-12-08T20:49:21Z",
    "worstMs": 19209
   },
   "timings/hafs/peshawa.jz": {
