@@ -427,10 +427,12 @@
    "cand": "timings-staging/hafs/a_ghailan.dfd6856e.jz",
    "candAt": "2026-12-08T07:15:54Z",
    "candSha8": "dfd6856e",
+   "checks": 0,
    "events": [
     "2026-12-08T07:15:54Z س19: ثُبّتت 19 آيةً → a_ghailan.dfd6856e.jz",
     "2026-12-08T07:31:38Z الفحص البنيويّ سليم",
-    "2026-12-08T07:48:21Z أُطلقت 7 تشغيلات بوّابات"
+    "2026-12-08T07:48:21Z أُطلقت 7 تشغيلات بوّابات",
+    "2026-12-08T08:05:26Z اكتملت البوّابات"
    ],
    "fixedSurahs": [
     19
@@ -448,7 +450,7 @@
    "key": "timings/hafs/a_ghailan.jz",
    "liveSha8": "47ccd45d",
    "pendingFailed": 0,
-   "stage": "gating",
+   "stage": "promote_check",
    "surahResults": {
     "19": "pinned"
    },
@@ -456,7 +458,7 @@
     19
    ],
    "totalDev": 19,
-   "updatedAt": "2026-12-08T07:48:21Z",
+   "updatedAt": "2026-12-08T08:05:26Z",
    "worstMs": 25297
   },
   "timings/hafs/a_klb.jz": {
@@ -771,7 +773,8 @@
     "2026-12-08T06:42:36Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-08T07:15:48Z اكتملت البوّابات",
     "2026-12-08T07:32:30Z الحكمُ: جاهزٌ للترقية",
-    "2026-12-08T07:49:29Z رُقّي"
+    "2026-12-08T07:49:29Z رُقّي",
+    "2026-12-08T08:05:29Z أُطلق قياسُ سماعٍ جديدٌ للسور 2,16,21,29,39,74"
    ],
    "fixedSurahs": [
     2,
@@ -795,7 +798,7 @@
    "liveSha8": "3e901010",
    "pendingFailed": 1,
    "promotedAt": "2026-12-08T07:49:29Z",
-   "stage": "verify_launch",
+   "stage": "verifying",
    "surahResults": {
     "106": "failed: ⛔ 106:1: حدودٌ غيرُ صاعدة (18400→8009، والسابقة تنتهي -1)",
     "16": "pinned",
@@ -815,7 +818,8 @@
     106
    ],
    "totalDev": 91,
-   "updatedAt": "2026-12-08T07:49:29Z",
+   "updatedAt": "2026-12-08T08:05:29Z",
+   "verifyAt": "2026-12-08T08:05:29Z",
    "worstMs": 28013
   },
   "timings/hafs/bari.jz": {
