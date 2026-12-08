@@ -1,5 +1,5 @@
 {
- "failStreak": 1,
+ "failStreak": 2,
  "halted": null,
  "handoff": {
   "at": "2026-12-07T18:05Z",
@@ -423,15 +423,28 @@
    "worstMs": 28671
   },
   "timings/hafs/a_ghailan.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/hafs/a_ghailan.dfd6856e.jz",
+   "candAt": "2026-12-08T07:15:54Z",
+   "candSha8": "dfd6856e",
+   "events": [
+    "2026-12-08T07:15:54Z س19: ثُبّتت 19 آيةً → a_ghailan.dfd6856e.jz"
+   ],
+   "fixedSurahs": [
+    19
+   ],
    "key": "timings/hafs/a_ghailan.jz",
    "liveSha8": "47ccd45d",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "19": "pinned"
+   },
    "surahs": [
     19
    ],
    "totalDev": 19,
+   "updatedAt": "2026-12-08T07:15:54Z",
    "worstMs": 25297
   },
   "timings/hafs/a_klb.jz": {
@@ -733,6 +746,7 @@
    "cand": "timings-staging/hafs/balilah.2725c138.jz",
    "candAt": "2026-12-08T06:09:44Z",
    "candSha8": "2725c138",
+   "checks": 0,
    "events": [
     "2026-12-08T06:09:33Z س2: ثُبّتت 41 آيةً → balilah.1cd31b6c.jz",
     "2026-12-08T06:09:35Z س16: ثُبّتت 6 آيةً → balilah.9f8e5e40.jz",
@@ -742,7 +756,8 @@
     "2026-12-08T06:09:43Z س74: ثُبّتت 9 آيةً → balilah.2725c138.jz",
     "2026-12-08T06:09:44Z س106: بقيت كالحيّ — ⛔ 106:1: حدودٌ غيرُ صاعدة (18400→8009، والسابقة تنتهي -1)",
     "2026-12-08T06:25:43Z الفحص البنيويّ سليم",
-    "2026-12-08T06:42:36Z أُطلقت 7 تشغيلات بوّابات"
+    "2026-12-08T06:42:36Z أُطلقت 7 تشغيلات بوّابات",
+    "2026-12-08T07:15:48Z اكتملت البوّابات"
    ],
    "fixedSurahs": [
     2,
@@ -765,7 +780,7 @@
    "key": "timings/hafs/balilah.jz",
    "liveSha8": "3e901010",
    "pendingFailed": 1,
-   "stage": "gating",
+   "stage": "promote_check",
    "surahResults": {
     "106": "failed: ⛔ 106:1: حدودٌ غيرُ صاعدة (18400→8009، والسابقة تنتهي -1)",
     "16": "pinned",
@@ -785,7 +800,7 @@
     106
    ],
    "totalDev": 91,
-   "updatedAt": "2026-12-08T06:42:36Z",
+   "updatedAt": "2026-12-08T07:15:48Z",
    "worstMs": 28013
   },
   "timings/hafs/bari.jz": {
@@ -1285,6 +1300,7 @@
    "worstMs": 21431
   },
   "timings/hafs/jaleel.jz": {
+   "_counted": true,
    "attempts": 1,
    "cand": "timings-staging/hafs/jaleel.066b1320.jz",
    "candAt": "2026-12-08T07:00:03Z",
@@ -1301,7 +1317,8 @@
     "2026-12-08T06:59:57Z س25: ثُبّتت 4 آيةً → jaleel.4275ae52.jz",
     "2026-12-08T07:00:00Z س38: ثُبّتت 1 آيةً → jaleel.2e131bd8.jz",
     "2026-12-08T07:00:01Z س56: ثُبّتت 4 آيةً → jaleel.d044e82d.jz",
-    "2026-12-08T07:00:03Z س75: ثُبّتت 2 آيةً → jaleel.066b1320.jz"
+    "2026-12-08T07:00:03Z س75: ثُبّتت 2 آيةً → jaleel.066b1320.jz",
+    "2026-12-08T07:15:49Z رُدّ بنيوياً: ⇒ الحكم: موقوف — قرارُ منتَجٍ مطلوب: سورٌ محذوفةٌ **بإعلانٍ وسبب**: [1] (السبب: انحرافُ السماع في المنشور (محرّك heard_engine): س75 2 آيةً أقصاها 11ث؛ تثبيتُ | ⚠️ حدود الحكم (تُقرأ معه لا بعده): ليست أذناً بشرية بل تفريغ whisper q8 مقابَلاً بالنص؛ | والمجال عنقوديٌّ واسعٌ بطبعه — وحجمُ العيّنة يُطبع مع الحكم لا هنا."
    ],
    "fixedSurahs": [
     9,
@@ -1320,7 +1337,8 @@
    "key": "timings/hafs/jaleel.jz",
    "liveSha8": "748b67dd",
    "pendingFailed": 0,
-   "stage": "struct",
+   "reason": "رُدّ بنيوياً: ⇒ الحكم: موقوف — قرارُ منتَجٍ مطلوب: سورٌ محذوفةٌ **بإعلانٍ وسبب**: [1] (السبب: انحرافُ السماع في المنشور (محرّك heard_engine): س75 2 آيةً أقصاها 11ث؛ تثبيتُ | ⚠️ حدود الحكم (تُقرأ معه لا بعده): ليست أذناً بشرية بل تفريغ whisper q8 مقابَلاً بالنص؛ | والمجال عنقوديٌّ واسعٌ بطبعه — وحجمُ العيّنة يُطبع مع الحكم لا هنا.",
+   "stage": "failed",
    "surahResults": {
     "10": "pinned",
     "11": "pinned",
@@ -1350,7 +1368,7 @@
     75
    ],
    "totalDev": 53,
-   "updatedAt": "2026-12-08T07:00:03Z",
+   "updatedAt": "2026-12-08T07:15:49Z",
    "worstMs": 26407
   },
   "timings/hafs/jamal.jz": {
@@ -2123,16 +2141,32 @@
    "worstMs": 10511
   },
   "timings/hafs/tblawi.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/hafs/tblawi.74cb94d4.jz",
+   "candAt": "2026-12-08T07:15:58Z",
+   "candSha8": "74cb94d4",
+   "events": [
+    "2026-12-08T07:15:56Z س9: ثُبّتت 5 آيةً → tblawi.1cbbe109.jz",
+    "2026-12-08T07:15:58Z س21: ثُبّتت 3 آيةً → tblawi.74cb94d4.jz"
+   ],
+   "fixedSurahs": [
+    9,
+    21
+   ],
    "key": "timings/hafs/tblawi.jz",
    "liveSha8": "e25969f7",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "21": "pinned",
+    "9": "pinned"
+   },
    "surahs": [
     9,
     21
    ],
    "totalDev": 8,
+   "updatedAt": "2026-12-08T07:15:58Z",
    "worstMs": 25247
   },
   "timings/hafs/thubti.jz": {
@@ -3897,7 +3931,7 @@
  ],
  "scope": null,
  "stats": {
-  "failedSurahs": 163,
+  "failedSurahs": 175,
   "fixedSurahs": 114,
   "promotedIndexes": 31
  },
