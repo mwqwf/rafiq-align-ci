@@ -1,5 +1,5 @@
 {
- "failStreak": 1,
+ "failStreak": 2,
  "halted": null,
  "handoff": {
   "at": "2026-12-07T18:05Z",
@@ -2011,15 +2011,28 @@
    "worstMs": 38580
   },
   "timings/hafs/muftah_sultany.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/hafs/muftah_sultany.9af0e899.jz",
+   "candAt": "2026-12-08T22:28:19Z",
+   "candSha8": "9af0e899",
+   "events": [
+    "2026-12-08T22:28:19Z س24: ثُبّتت 3 آيةً → muftah_sultany.9af0e899.jz"
+   ],
+   "fixedSurahs": [
+    24
+   ],
    "key": "timings/hafs/muftah_sultany.jz",
    "liveSha8": "d1cc43bf",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "24": "pinned"
+   },
    "surahs": [
     24
    ],
    "totalDev": 3,
+   "updatedAt": "2026-12-08T22:28:19Z",
    "worstMs": 17062
   },
   "timings/hafs/mustafa.jz": {
@@ -2076,6 +2089,7 @@
    "worstMs": 15657
   },
   "timings/hafs/nathier.jz": {
+   "_counted": true,
    "attempts": 1,
    "cand": "timings-staging/hafs/nathier.ba4e2b86.jz",
    "candAt": "2026-12-08T20:49:26Z",
@@ -2088,7 +2102,8 @@
     "2026-12-08T21:21:04Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-08T21:37:10Z اكتملت البوّابات",
     "2026-12-08T21:54:20Z الحكمُ: جاهزٌ للترقية",
-    "2026-12-08T22:11:34Z تُؤجَّل الترقية: في الأسطول سيرٌ جارٍ قد يُرقّي ['keepalive.yml']"
+    "2026-12-08T22:11:34Z تُؤجَّل الترقية: في الأسطول سيرٌ جارٍ قد يُرقّي ['keepalive.yml']",
+    "2026-12-08T22:28:14Z تعذّرت الترقية: ⛔ لم يُرقَّ (rc=0) · أُعيد تجميدُ 36d4fb1c: نعم"
    ],
    "fixedSurahs": [
     17
@@ -2106,7 +2121,9 @@
    "key": "timings/hafs/nathier.jz",
    "liveSha8": "36d4fb1c",
    "pendingFailed": 1,
-   "stage": "promoting",
+   "promoteTail": "ٌ موجودة (15: ci+ci3+ci4+ci5+ci6+ci7+ci8+en1+en2+en3+en4+k1+k2+k3+k4) **ولا ممثِّلَ للتجميع** — يُفحص بـ`pooled_samples` (‏ملحٌ مجهول أو محرّكان أو رافضان)، ولا يُعَدّ مرفوضاً بهذا السطر\n  🔇 timings-staging/hafs/nathier.147b1820.jz: أحكامٌ صوتيّةٌ موجودة (6: ci+ci2+k1+k2+k3+k4) **ولا ممثِّلَ للتجميع** — يُفحص بـ`pooled_samples` (‏ملحٌ مجهول أو محرّكان أو رافضان)، ولا يُعَدّ مرفوضاً بهذا السطر\n  🔇 timings-staging/hafs/nathier.36d4fb1c.jz: أحكامٌ صوتيّةٌ موجودة (4: k1+k2+k3+k4) **ولا ممثِّلَ للتجميع** — يُفحص بـ`pooled_samples` (‏ملحٌ مجهول أو محرّكان أو رافضان)، ولا يُعَدّ مرفوضاً بهذا السطر\n  🔇 timings-staging/hafs/nathier.379d12c0.jz: أحكامٌ صوتيّةٌ موجودة (4: t2nathier1031p1R1A+t2nathier1031p1R1B+t2nathier1031p1R1C+t2nathier1031p1R1D) **ولا ممثِّلَ للتجميع** — يُفحص بـ`pooled_samples` (‏ملحٌ مجهول أو محرّكان أو رافضان)، ولا يُعَدّ مرفوضاً بهذا السطر\n  🔇 timings-staging/hafs/nathier.3ce1cb7b.jz: أحكامٌ صوتيّةٌ موجودة (4: rs1+rs2+rs3+rs4) **ولا ممثِّلَ للتجميع** — يُفحص بـ`pooled_samples` (‏ملحٌ مجهول أو محرّكان أو رافضان)، ولا يُعَدّ مرفوضاً بهذا السطر\n  🔇 timings-staging/hafs/nathier.409a3ef1.jz: أحكامٌ صوتيّةٌ موجودة (4: hd1+hd2+hd3+hd4) **ولا ممثِّلَ للتجميع** — يُفحص بـ`pooled_samples` (‏ملحٌ مجهول أو محرّكان أو رافضان)، ولا يُعَدّ مرفوضاً بهذا السطر\n  🔇 timings-staging/hafs/nathier.97773431.jz: أحكامٌ صوتيّةٌ موجودة (4: c3_nathierR1A+c3_nathierR1B+c3_nathierR1C+c3_nathierR1D) **ولا ممثِّلَ للتجميع** — يُفحص بـ`pooled_samples` (‏ملحٌ مجهول أو محرّكان أو رافضان)، ولا يُعَدّ مرفوضاً بهذا السطر\n  🔇 timings-staging/hafs/nathier.cda92da9.jz: أحكامٌ صوتيّةٌ موجودة (4: hd1+hd2+hd3+hd4) **ولا ممثِّلَ للتجميع** — يُفحص بـ`pooled_samples` (‏ملحٌ مجهول أو محرّكان أو رافضان)، ولا يُعَدّ مرفوضاً بهذا السطر\n  ⏳ timings-staging/hafs/nathier.ba4e2b86.jz: تشخيص الكتالوج يصف فهرساً آخر (بصمةٌ مخالفة) — يُنتظر ولا يُرقّى\n  ⏳ timings-staging/hafs/nathier.ba4e2b86.jz: تشخيص الكتالوج يصف فهرساً آخر (بصمةٌ مخالفة) — يُنتظر ولا يُرقّى\n  ⏳ timings-staging/hafs/nathier.ba4e2b86.jz: تشخيص الكتالوج يصف فهرساً آخر (بصمةٌ مخالفة) — يُنتظر ولا يُرقّى\n  ⏳ timings-staging/hafs/nathier.ba4e2b86.jz: تشخيص الكتالوج يصف فهرساً آخر (بصمةٌ مخالفة) — يُنتظر ولا يُرقّى\nلا ترقية — ولا شيء كُتب.\nPROMOTION_RESULT_V1={\"verified\": []}\n⛔ بصمةُ المنشور 36d4fb1c لا تطابق ba4e2b86 — لا تجميد\n🧊 timings/hafs/nathier.jz\t36d4fb1c1018466c017b835a9c5d19ca9c946b35ca749dce4ff23a64171fd8a0\t# إعادةُ تجميد · إعادةُ تجميد 36d4fb1c بعد ترقيةٍ مردودة — لا هدفَ مفتوح\n⛔ لم يُرقَّ (rc=0) · أُعيد تجميدُ 36d4fb1c: نعم\n",
+   "reason": "تعذّرت الترقية: ⛔ لم يُرقَّ (rc=0) · أُعيد تجميدُ 36d4fb1c: نعم",
+   "stage": "failed",
    "surahResults": {
     "17": "pinned",
     "20": "failed: ⛔ 20:17: حدودٌ غيرُ صاعدة (163720→149701، والسابقة تنتهي 144720)"
@@ -2116,7 +2133,7 @@
     20
    ],
    "totalDev": 11,
-   "updatedAt": "2026-12-08T22:11:34Z",
+   "updatedAt": "2026-12-08T22:28:14Z",
    "worstMs": 18919
   },
   "timings/hafs/nufais.jz": {
@@ -4715,7 +4732,7 @@
  ],
  "scope": null,
  "stats": {
-  "failedSurahs": 201,
+  "failedSurahs": 203,
   "fixedSurahs": 150,
   "promotedIndexes": 44
  },
