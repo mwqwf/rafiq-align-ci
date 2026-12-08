@@ -754,7 +754,8 @@
    "candAt": "2026-12-08T03:10:59Z",
    "candSha8": "9e9d48f8",
    "events": [
-    "2026-12-08T03:10:59Z س52: ثُبّتت 9 آيةً → f_khamery.9e9d48f8.jz"
+    "2026-12-08T03:10:59Z س52: ثُبّتت 9 آيةً → f_khamery.9e9d48f8.jz",
+    "2026-12-08T03:26:34Z الفحص البنيويّ سليم"
    ],
    "fixedSurahs": [
     52
@@ -762,7 +763,7 @@
    "key": "timings/hafs/f_khamery.jz",
    "liveSha8": "ba6b2c4e",
    "pendingFailed": 0,
-   "stage": "struct",
+   "stage": "gate_launch",
    "surahResults": {
     "52": "pinned"
    },
@@ -770,7 +771,7 @@
     52
    ],
    "totalDev": 9,
-   "updatedAt": "2026-12-08T03:10:59Z",
+   "updatedAt": "2026-12-08T03:26:34Z",
    "worstMs": 36196
   },
   "timings/hafs/gulan.jz": {
@@ -1437,7 +1438,8 @@
     "2026-12-08T02:55:01Z س19: ثُبّتت 8 آيةً → mousa.c4c22fe5.jz",
     "2026-12-08T02:55:03Z س26: ثُبّتت 2 آيةً → mousa.95ba0f58.jz",
     "2026-12-08T02:55:06Z س30: ثُبّتت 3 آيةً → mousa.fbc0e3c5.jz",
-    "2026-12-08T03:10:49Z الفحص البنيويّ سليم"
+    "2026-12-08T03:10:49Z الفحص البنيويّ سليم",
+    "2026-12-08T03:26:48Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     4,
@@ -1446,10 +1448,20 @@
     26,
     30
    ],
+   "gatesAt": "2026-12-08T03:26:48Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/hafs/mousa.jz",
    "liveSha8": "95850df8",
    "pendingFailed": 0,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "19": "pinned",
     "26": "pinned",
@@ -1465,7 +1477,7 @@
     30
    ],
    "totalDev": 66,
-   "updatedAt": "2026-12-08T03:10:49Z",
+   "updatedAt": "2026-12-08T03:26:48Z",
    "worstMs": 38580
   },
   "timings/hafs/muftah_sultany.jz": {
@@ -1853,7 +1865,8 @@
     "2026-12-08T02:06:25Z س34: ثُبّتت 4 آيةً → soufi.813de8af.jz",
     "2026-12-08T02:23:05Z الفحص البنيويّ سليم",
     "2026-12-08T02:39:01Z أُطلقت 7 تشغيلات بوّابات",
-    "2026-12-08T03:10:54Z اكتملت البوّابات"
+    "2026-12-08T03:10:54Z اكتملت البوّابات",
+    "2026-12-08T03:27:31Z الحكمُ: جاهزٌ للترقية"
    ],
    "fixedSurahs": [
     34
@@ -1871,7 +1884,7 @@
    "key": "timings/hafs/soufi.jz",
    "liveSha8": "2a28bf10",
    "pendingFailed": 0,
-   "stage": "promote_check",
+   "stage": "promoting",
    "surahResults": {
     "34": "pinned"
    },
@@ -1879,7 +1892,7 @@
     34
    ],
    "totalDev": 4,
-   "updatedAt": "2026-12-08T03:10:54Z",
+   "updatedAt": "2026-12-08T03:27:31Z",
    "worstMs": 39777
   },
   "timings/hafs/swlim.jz": {
