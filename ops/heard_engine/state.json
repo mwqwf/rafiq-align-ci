@@ -1409,11 +1409,35 @@
    "worstMs": 13919
   },
   "timings/hafs/mousa.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/hafs/mousa.fbc0e3c5.jz",
+   "candAt": "2026-12-08T02:55:06Z",
+   "candSha8": "fbc0e3c5",
+   "events": [
+    "2026-12-08T02:54:57Z س4: ثُبّتت 47 آيةً → mousa.4bb04dd4.jz",
+    "2026-12-08T02:54:59Z س7: ثُبّتت 6 آيةً → mousa.11e0e6e6.jz",
+    "2026-12-08T02:55:01Z س19: ثُبّتت 8 آيةً → mousa.c4c22fe5.jz",
+    "2026-12-08T02:55:03Z س26: ثُبّتت 2 آيةً → mousa.95ba0f58.jz",
+    "2026-12-08T02:55:06Z س30: ثُبّتت 3 آيةً → mousa.fbc0e3c5.jz"
+   ],
+   "fixedSurahs": [
+    4,
+    7,
+    19,
+    26,
+    30
+   ],
    "key": "timings/hafs/mousa.jz",
    "liveSha8": "95850df8",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "19": "pinned",
+    "26": "pinned",
+    "30": "pinned",
+    "4": "pinned",
+    "7": "pinned"
+   },
    "surahs": [
     4,
     7,
@@ -1422,6 +1446,7 @@
     30
    ],
    "totalDev": 66,
+   "updatedAt": "2026-12-08T02:55:06Z",
    "worstMs": 38580
   },
   "timings/hafs/muftah_sultany.jz": {
@@ -2143,7 +2168,8 @@
     "2026-12-08T01:32:16Z اكتملت البوّابات",
     "2026-12-08T01:48:46Z الحكمُ: جاهزٌ للترقية",
     "2026-12-08T02:06:21Z رُقّي",
-    "2026-12-08T02:23:08Z أُطلق قياسُ سماعٍ جديدٌ للسور 3,8,22,48,66,69"
+    "2026-12-08T02:23:08Z أُطلق قياسُ سماعٍ جديدٌ للسور 3,8,22,48,66,69",
+    "2026-12-08T02:54:53Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد"
    ],
    "fixedSurahs": [
     3,
@@ -2165,9 +2191,12 @@
    ],
    "key": "timings/hafs/zaml.jz",
    "liveSha8": "497b8208",
+   "newSha8": "24519b1d",
    "pendingFailed": 3,
    "promotedAt": "2026-12-08T02:06:21Z",
-   "stage": "verifying",
+   "residual": {},
+   "runRef": "47970366608",
+   "stage": "done",
    "surahResults": {
     "22": "pinned",
     "23": "failed: ⛔ 23:107: حدودٌ غيرُ صاعدة (1034420→999627، والسابقة تنتهي 1034420)",
@@ -2191,7 +2220,8 @@
     69
    ],
    "totalDev": 111,
-   "updatedAt": "2026-12-08T02:23:08Z",
+   "updatedAt": "2026-12-08T02:54:53Z",
+   "verified": true,
    "verifyAt": "2026-12-08T02:23:08Z",
    "worstMs": 42633
   },
@@ -3680,9 +3710,9 @@
  ],
  "scope": null,
  "stats": {
-  "failedSurahs": 149,
-  "fixedSurahs": 101,
-  "promotedIndexes": 26
+  "failedSurahs": 152,
+  "fixedSurahs": 107,
+  "promotedIndexes": 27
  },
  "version": 1
 }
