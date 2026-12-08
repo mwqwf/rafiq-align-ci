@@ -388,7 +388,8 @@
     "2026-12-08T05:19:50Z س75: ثُبّتت 6 آيةً → a_binaoun.c57995a4.jz",
     "2026-12-08T05:35:30Z الفحص البنيويّ سليم",
     "2026-12-08T05:51:38Z أُطلقت 7 تشغيلات بوّابات",
-    "2026-12-08T06:25:38Z اكتملت البوّابات"
+    "2026-12-08T06:25:38Z اكتملت البوّابات",
+    "2026-12-08T06:42:19Z الحكمُ: جاهزٌ للترقية"
    ],
    "fixedSurahs": [
     75
@@ -406,7 +407,7 @@
    "key": "timings/hafs/a_binaoun.jz",
    "liveSha8": "8bf7f0c0",
    "pendingFailed": 0,
-   "stage": "promote_check",
+   "stage": "promoting",
    "surahResults": {
     "75": "pinned"
    },
@@ -414,7 +415,7 @@
     75
    ],
    "totalDev": 6,
-   "updatedAt": "2026-12-08T06:25:38Z",
+   "updatedAt": "2026-12-08T06:42:19Z",
    "worstMs": 28671
   },
   "timings/hafs/a_ghailan.jz": {
@@ -731,7 +732,8 @@
     "2026-12-08T06:09:41Z س39: ثُبّتت 11 آيةً → balilah.6c6b7b61.jz",
     "2026-12-08T06:09:43Z س74: ثُبّتت 9 آيةً → balilah.2725c138.jz",
     "2026-12-08T06:09:44Z س106: بقيت كالحيّ — ⛔ 106:1: حدودٌ غيرُ صاعدة (18400→8009، والسابقة تنتهي -1)",
-    "2026-12-08T06:25:43Z الفحص البنيويّ سليم"
+    "2026-12-08T06:25:43Z الفحص البنيويّ سليم",
+    "2026-12-08T06:42:36Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     2,
@@ -741,10 +743,20 @@
     39,
     74
    ],
+   "gatesAt": "2026-12-08T06:42:36Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/hafs/balilah.jz",
    "liveSha8": "3e901010",
    "pendingFailed": 1,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "106": "failed: ⛔ 106:1: حدودٌ غيرُ صاعدة (18400→8009، والسابقة تنتهي -1)",
     "16": "pinned",
@@ -764,7 +776,7 @@
     106
    ],
    "totalDev": 91,
-   "updatedAt": "2026-12-08T06:25:43Z",
+   "updatedAt": "2026-12-08T06:42:36Z",
    "worstMs": 28013
   },
   "timings/hafs/bari.jz": {
