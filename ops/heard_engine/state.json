@@ -1,5 +1,5 @@
 {
- "failStreak": 1,
+ "failStreak": 2,
  "halted": null,
  "handoff": {
   "at": "2026-12-07T18:05Z",
@@ -388,13 +388,15 @@
    "worstMs": 10257
   },
   "timings/hafs/a_alqrafi.jz": {
+   "_counted": true,
    "attempts": 1,
    "cand": "timings-staging/hafs/a_alqrafi.a9540db1.jz",
    "candAt": "2026-12-09T03:24:24Z",
    "candSha8": "a9540db1",
    "events": [
     "2026-12-09T03:24:23Z س14: ثُبّتت 1 آيةً → a_alqrafi.dd6335bd.jz",
-    "2026-12-09T03:24:24Z س27: ثُبّتت 2 آيةً → a_alqrafi.a9540db1.jz"
+    "2026-12-09T03:24:24Z س27: ثُبّتت 2 آيةً → a_alqrafi.a9540db1.jz",
+    "2026-12-09T03:40:08Z رُدّ بنيوياً: ⇒ الحكم: موقوف — قرارُ منتَجٍ مطلوب: سورٌ محذوفةٌ **بإعلانٍ وسبب**: [30] (السبب: انحرافُ السماع في المنشور (محرّك heard_engine): س27 2 آيةً أقصاها 12ث؛ تثبيت | ⚠️ حدود الحكم (تُقرأ معه لا بعده): ليست أذناً بشرية بل تفريغ whisper q8 مقابَلاً بالنص؛ | والمجال عنقوديٌّ واسعٌ بطبعه — وحجمُ العيّنة يُطبع مع الحكم لا هنا."
    ],
    "fixedSurahs": [
     14,
@@ -403,7 +405,8 @@
    "key": "timings/hafs/a_alqrafi.jz",
    "liveSha8": "bb9effb2",
    "pendingFailed": 0,
-   "stage": "struct",
+   "reason": "رُدّ بنيوياً: ⇒ الحكم: موقوف — قرارُ منتَجٍ مطلوب: سورٌ محذوفةٌ **بإعلانٍ وسبب**: [30] (السبب: انحرافُ السماع في المنشور (محرّك heard_engine): س27 2 آيةً أقصاها 12ث؛ تثبيت | ⚠️ حدود الحكم (تُقرأ معه لا بعده): ليست أذناً بشرية بل تفريغ whisper q8 مقابَلاً بالنص؛ | والمجال عنقوديٌّ واسعٌ بطبعه — وحجمُ العيّنة يُطبع مع الحكم لا هنا.",
+   "stage": "failed",
    "surahResults": {
     "14": "pinned",
     "27": "pinned"
@@ -413,7 +416,7 @@
     27
    ],
    "totalDev": 3,
-   "updatedAt": "2026-12-09T03:24:24Z",
+   "updatedAt": "2026-12-09T03:40:08Z",
    "worstMs": 14975
   },
   "timings/hafs/a_alshahhat.jz": {
@@ -2187,7 +2190,8 @@
    "candSha8": "f8dfdfb7",
    "events": [
     "2026-12-09T03:24:26Z س7: ثُبّتت 13 آيةً → namh.c5fd90ae.jz",
-    "2026-12-09T03:24:27Z س11: ثُبّتت 16 آيةً → namh.f8dfdfb7.jz"
+    "2026-12-09T03:24:27Z س11: ثُبّتت 16 آيةً → namh.f8dfdfb7.jz",
+    "2026-12-09T03:40:09Z الفحص البنيويّ سليم"
    ],
    "fixedSurahs": [
     7,
@@ -2196,7 +2200,7 @@
    "key": "timings/hafs/namh.jz",
    "liveSha8": "14ee957a",
    "pendingFailed": 0,
-   "stage": "struct",
+   "stage": "gate_launch",
    "surahResults": {
     "11": "pinned",
     "7": "pinned"
@@ -2206,7 +2210,7 @@
     11
    ],
    "totalDev": 29,
-   "updatedAt": "2026-12-09T03:24:27Z",
+   "updatedAt": "2026-12-09T03:40:09Z",
    "worstMs": 14613
   },
   "timings/hafs/nasser_almajed.jz": {
@@ -2786,15 +2790,28 @@
    "worstMs": 56177
   },
   "timings/hafs/saber.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/hafs/saber.fdc79adc.jz",
+   "candAt": "2026-12-09T03:40:20Z",
+   "candSha8": "fdc79adc",
+   "events": [
+    "2026-12-09T03:40:20Z س9: ثُبّتت 2 آيةً → saber.fdc79adc.jz"
+   ],
+   "fixedSurahs": [
+    9
+   ],
    "key": "timings/hafs/saber.jz",
    "liveSha8": "98b82179",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "9": "pinned"
+   },
    "surahs": [
     9
    ],
    "totalDev": 2,
+   "updatedAt": "2026-12-09T03:40:20Z",
    "worstMs": 14510
   },
   "timings/hafs/sahood.jz": {
@@ -5017,7 +5034,7 @@
  ],
  "scope": null,
  "stats": {
-  "failedSurahs": 211,
+  "failedSurahs": 213,
   "fixedSurahs": 166,
   "promotedIndexes": 50
  },
