@@ -1189,7 +1189,8 @@
    "candAt": "2026-12-09T00:39:47Z",
    "candSha8": "b6bffe26",
    "events": [
-    "2026-12-09T00:39:47Z س9: ثُبّتت 2 آيةً → h_dukhain.b6bffe26.jz"
+    "2026-12-09T00:39:47Z س9: ثُبّتت 2 آيةً → h_dukhain.b6bffe26.jz",
+    "2026-12-09T00:55:25Z الفحص البنيويّ سليم"
    ],
    "fixedSurahs": [
     9
@@ -1197,7 +1198,7 @@
    "key": "timings/hafs/h_dukhain.jz",
    "liveSha8": "e126217d",
    "pendingFailed": 0,
-   "stage": "struct",
+   "stage": "gate_launch",
    "surahResults": {
     "9": "pinned"
    },
@@ -1205,7 +1206,7 @@
     9
    ],
    "totalDev": 2,
-   "updatedAt": "2026-12-09T00:39:47Z",
+   "updatedAt": "2026-12-09T00:55:25Z",
    "worstMs": 15771
   },
   "timings/hafs/h_saleh.jz": {
@@ -2381,7 +2382,8 @@
     "2026-12-09T00:39:40Z س59: ثُبّتت 4 آيةً → peshawa.527fef82.jz",
     "2026-12-09T00:39:41Z س78: ثُبّتت 2 آيةً → peshawa.63589ac1.jz",
     "2026-12-09T00:39:42Z س81: بقيت كالحيّ — ⛔ 81:18: حدودٌ غيرُ صاعدة (71700→64066، والسابقة تنتهي 71700)",
-    "2026-12-09T00:39:44Z س82: ثُبّتت 1 آيةً → peshawa.523abdc6.jz"
+    "2026-12-09T00:39:44Z س82: ثُبّتت 1 آيةً → peshawa.523abdc6.jz",
+    "2026-12-09T00:55:26Z الفحص البنيويّ سليم"
    ],
    "fixedSurahs": [
     12,
@@ -2393,7 +2395,7 @@
    "key": "timings/hafs/peshawa.jz",
    "liveSha8": "61636844",
    "pendingFailed": 1,
-   "stage": "struct",
+   "stage": "gate_launch",
    "surahResults": {
     "12": "pinned",
     "19": "pinned",
@@ -2411,7 +2413,7 @@
     82
    ],
    "totalDev": 18,
-   "updatedAt": "2026-12-09T00:39:44Z",
+   "updatedAt": "2026-12-09T00:55:26Z",
    "worstMs": 15937
   },
   "timings/hafs/qasm.jz": {
@@ -2770,16 +2772,27 @@
    "events": [
     "2026-12-09T00:22:40Z س3: ثُبّتت 1 آيةً → shah.77d14d2d.jz",
     "2026-12-09T00:22:43Z س4: ثُبّتت 1 آيةً → shah.7668f980.jz",
-    "2026-12-09T00:39:32Z الفحص البنيويّ سليم"
+    "2026-12-09T00:39:32Z الفحص البنيويّ سليم",
+    "2026-12-09T00:55:41Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     3,
     4
    ],
+   "gatesAt": "2026-12-09T00:55:41Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/hafs/shah.jz",
    "liveSha8": "a25f4f6f",
    "pendingFailed": 0,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "3": "pinned",
     "4": "pinned"
@@ -2789,7 +2802,7 @@
     4
    ],
    "totalDev": 2,
-   "updatedAt": "2026-12-09T00:39:32Z",
+   "updatedAt": "2026-12-09T00:55:41Z",
    "worstMs": 16369
   },
   "timings/hafs/shamrani.jz": {
