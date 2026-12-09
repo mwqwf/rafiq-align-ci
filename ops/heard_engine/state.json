@@ -1195,7 +1195,8 @@
     "2026-12-09T01:11:28Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-09T01:43:49Z اكتملت البوّابات",
     "2026-12-09T02:01:58Z الحكمُ: جاهزٌ للترقية",
-    "2026-12-09T02:20:46Z رُقّي"
+    "2026-12-09T02:20:46Z رُقّي",
+    "2026-12-09T02:36:33Z أُطلق قياسُ سماعٍ جديدٌ للسور 9"
    ],
    "fixedSurahs": [
     9
@@ -1214,7 +1215,7 @@
    "liveSha8": "e126217d",
    "pendingFailed": 0,
    "promotedAt": "2026-12-09T02:20:46Z",
-   "stage": "verify_launch",
+   "stage": "verifying",
    "surahResults": {
     "9": "pinned"
    },
@@ -1222,7 +1223,8 @@
     9
    ],
    "totalDev": 2,
-   "updatedAt": "2026-12-09T02:20:46Z",
+   "updatedAt": "2026-12-09T02:36:33Z",
+   "verifyAt": "2026-12-09T02:36:33Z",
    "worstMs": 15771
   },
   "timings/hafs/h_saleh.jz": {
@@ -2405,7 +2407,8 @@
     "2026-12-09T01:27:52Z اكتملت البوّابات",
     "2026-12-09T01:44:41Z الحكمُ: جاهزٌ للترقية",
     "2026-12-09T02:03:05Z رُقّي",
-    "2026-12-09T02:20:49Z أُطلق قياسُ سماعٍ جديدٌ للسور 12,19,59,78,82"
+    "2026-12-09T02:20:49Z أُطلق قياسُ سماعٍ جديدٌ للسور 12,19,59,78,82",
+    "2026-12-09T02:36:35Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد"
    ],
    "fixedSurahs": [
     12,
@@ -2426,9 +2429,12 @@
    ],
    "key": "timings/hafs/peshawa.jz",
    "liveSha8": "61636844",
+   "newSha8": "523abdc6",
    "pendingFailed": 1,
    "promotedAt": "2026-12-09T02:03:05Z",
-   "stage": "verifying",
+   "residual": {},
+   "runRef": "48212316532",
+   "stage": "done",
    "surahResults": {
     "12": "pinned",
     "19": "pinned",
@@ -2446,7 +2452,8 @@
     82
    ],
    "totalDev": 18,
-   "updatedAt": "2026-12-09T02:20:49Z",
+   "updatedAt": "2026-12-09T02:36:35Z",
+   "verified": true,
    "verifyAt": "2026-12-09T02:20:49Z",
    "worstMs": 15937
   },
@@ -3166,16 +3173,32 @@
    "worstMs": 24997
   },
   "timings/hafs/wdod.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/hafs/wdod.057a98cb.jz",
+   "candAt": "2026-12-09T02:36:41Z",
+   "candSha8": "057a98cb",
+   "events": [
+    "2026-12-09T02:36:40Z س3: ثُبّتت 2 آيةً → wdod.3a0aa1fa.jz",
+    "2026-12-09T02:36:41Z س5: ثُبّتت 2 آيةً → wdod.057a98cb.jz"
+   ],
+   "fixedSurahs": [
+    3,
+    5
+   ],
    "key": "timings/hafs/wdod.jz",
    "liveSha8": "30196772",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "3": "pinned",
+    "5": "pinned"
+   },
    "surahs": [
     3,
     5
    ],
    "totalDev": 4,
+   "updatedAt": "2026-12-09T02:36:41Z",
    "worstMs": 15731
   },
   "timings/hafs/yahya.jz": {
@@ -4911,9 +4934,9 @@
  ],
  "scope": null,
  "stats": {
-  "failedSurahs": 205,
-  "fixedSurahs": 158,
-  "promotedIndexes": 47
+  "failedSurahs": 206,
+  "fixedSurahs": 163,
+  "promotedIndexes": 48
  },
  "version": 1
 }
