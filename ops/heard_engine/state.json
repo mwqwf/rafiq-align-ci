@@ -803,15 +803,28 @@
    "worstMs": 12198
   },
   "timings/hafs/alijon.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/hafs/alijon.c6ac9459.jz",
+   "candAt": "2026-12-09T14:06:07Z",
+   "candSha8": "c6ac9459",
+   "events": [
+    "2026-12-09T14:06:07Z س40: ثُبّتت 1 آيةً → alijon.c6ac9459.jz"
+   ],
+   "fixedSurahs": [
+    40
+   ],
    "key": "timings/hafs/alijon.jz",
    "liveSha8": "2238da43",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "40": "pinned"
+   },
    "surahs": [
     40
    ],
    "totalDev": 1,
+   "updatedAt": "2026-12-09T14:06:07Z",
    "worstMs": 10696
   },
   "timings/hafs/alosfor.jz": {
@@ -2457,10 +2470,12 @@
    "cand": "timings-staging/hafs/mustafa.da4adf5f.jz",
    "candAt": "2026-12-09T13:00:17Z",
    "candSha8": "da4adf5f",
+   "checks": 0,
    "events": [
     "2026-12-09T13:00:17Z س4: ثُبّتت 4 آيةً → mustafa.da4adf5f.jz",
     "2026-12-09T13:15:59Z الفحص البنيويّ سليم",
-    "2026-12-09T13:32:00Z أُطلقت 7 تشغيلات بوّابات"
+    "2026-12-09T13:32:00Z أُطلقت 7 تشغيلات بوّابات",
+    "2026-12-09T14:05:49Z اكتملت البوّابات"
    ],
    "fixedSurahs": [
     4
@@ -2478,7 +2493,7 @@
    "key": "timings/hafs/mustafa.jz",
    "liveSha8": "c01fd1de",
    "pendingFailed": 0,
-   "stage": "gating",
+   "stage": "promote_check",
    "surahResults": {
     "4": "pinned"
    },
@@ -2486,7 +2501,7 @@
     4
    ],
    "totalDev": 4,
-   "updatedAt": "2026-12-09T13:32:00Z",
+   "updatedAt": "2026-12-09T14:05:49Z",
    "worstMs": 11118
   },
   "timings/hafs/nabil.jz": {
@@ -3293,15 +3308,26 @@
    "candSha8": "9a41e219",
    "events": [
     "2026-12-09T13:32:47Z س46: ثُبّتت 1 آيةً → salah_hashim_m.9a41e219.jz",
-    "2026-12-09T13:49:54Z الفحص البنيويّ سليم"
+    "2026-12-09T13:49:54Z الفحص البنيويّ سليم",
+    "2026-12-09T14:06:03Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     46
    ],
+   "gatesAt": "2026-12-09T14:06:03Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/hafs/salah_hashim_m.jz",
    "liveSha8": "5b4d4056",
    "pendingFailed": 0,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "46": "pinned"
    },
@@ -3309,7 +3335,7 @@
     46
    ],
    "totalDev": 1,
-   "updatedAt": "2026-12-09T13:49:54Z",
+   "updatedAt": "2026-12-09T14:06:03Z",
    "worstMs": 10993
   },
   "timings/hafs/sayed.jz": {
