@@ -560,7 +560,8 @@
    "events": [
     "2026-12-09T11:22:38Z س8: ثُبّتت 2 آيةً → a_klb.ff3b2564.jz",
     "2026-12-09T11:22:40Z س10: ثُبّتت 1 آيةً → a_klb.c4223899.jz",
-    "2026-12-09T11:22:42Z س52: ثُبّتت 3 آيةً → a_klb.584f7f3e.jz"
+    "2026-12-09T11:22:42Z س52: ثُبّتت 3 آيةً → a_klb.584f7f3e.jz",
+    "2026-12-09T11:38:26Z الفحص البنيويّ سليم"
    ],
    "fixedSurahs": [
     8,
@@ -570,7 +571,7 @@
    "key": "timings/hafs/a_klb.jz",
    "liveSha8": "7f110ac0",
    "pendingFailed": 0,
-   "stage": "struct",
+   "stage": "gate_launch",
    "surahResults": {
     "10": "pinned",
     "52": "pinned",
@@ -582,7 +583,7 @@
     52
    ],
    "totalDev": 6,
-   "updatedAt": "2026-12-09T11:22:42Z",
+   "updatedAt": "2026-12-09T11:38:26Z",
    "worstMs": 11797
   },
   "timings/hafs/a_turki.jz": {
@@ -739,7 +740,8 @@
     "2026-12-09T10:16:52Z س24: ثُبّتت 1 آيةً → afs.5907a55f.jz",
     "2026-12-09T10:32:32Z الفحص البنيويّ سليم",
     "2026-12-09T10:48:35Z أُطلقت 7 تشغيلات بوّابات",
-    "2026-12-09T11:21:25Z اكتملت البوّابات"
+    "2026-12-09T11:21:25Z اكتملت البوّابات",
+    "2026-12-09T11:39:10Z الحكمُ: جاهزٌ للترقية"
    ],
    "fixedSurahs": [
     24
@@ -757,7 +759,7 @@
    "key": "timings/hafs/afs.jz",
    "liveSha8": "2fe0f8e3",
    "pendingFailed": 0,
-   "stage": "promote_check",
+   "stage": "promoting",
    "surahResults": {
     "24": "pinned"
    },
@@ -765,7 +767,7 @@
     24
    ],
    "totalDev": 1,
-   "updatedAt": "2026-12-09T11:21:25Z",
+   "updatedAt": "2026-12-09T11:39:10Z",
    "worstMs": 12198
   },
   "timings/hafs/alijon.jz": {
@@ -2422,15 +2424,28 @@
    "worstMs": 11118
   },
   "timings/hafs/nabil.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/hafs/nabil.55ec28c6.jz",
+   "candAt": "2026-12-09T11:39:13Z",
+   "candSha8": "55ec28c6",
+   "events": [
+    "2026-12-09T11:39:13Z س2: ثُبّتت 7 آيةً → nabil.55ec28c6.jz"
+   ],
+   "fixedSurahs": [
+    2
+   ],
    "key": "timings/hafs/nabil.jz",
    "liveSha8": "1690e8a1",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "2": "pinned"
+   },
    "surahs": [
     2
    ],
    "totalDev": 7,
+   "updatedAt": "2026-12-09T11:39:13Z",
    "worstMs": 11548
   },
   "timings/hafs/namh.jz": {
