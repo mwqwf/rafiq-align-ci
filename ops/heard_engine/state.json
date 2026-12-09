@@ -2191,16 +2191,27 @@
    "events": [
     "2026-12-09T03:24:26Z س7: ثُبّتت 13 آيةً → namh.c5fd90ae.jz",
     "2026-12-09T03:24:27Z س11: ثُبّتت 16 آيةً → namh.f8dfdfb7.jz",
-    "2026-12-09T03:40:09Z الفحص البنيويّ سليم"
+    "2026-12-09T03:40:09Z الفحص البنيويّ سليم",
+    "2026-12-09T03:56:11Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     7,
     11
    ],
+   "gatesAt": "2026-12-09T03:56:11Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/hafs/namh.jz",
    "liveSha8": "14ee957a",
    "pendingFailed": 0,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "11": "pinned",
     "7": "pinned"
@@ -2210,7 +2221,7 @@
     11
    ],
    "totalDev": 29,
-   "updatedAt": "2026-12-09T03:40:09Z",
+   "updatedAt": "2026-12-09T03:56:11Z",
    "worstMs": 14613
   },
   "timings/hafs/nasser_almajed.jz": {
@@ -2795,7 +2806,8 @@
    "candAt": "2026-12-09T03:40:20Z",
    "candSha8": "fdc79adc",
    "events": [
-    "2026-12-09T03:40:20Z س9: ثُبّتت 2 آيةً → saber.fdc79adc.jz"
+    "2026-12-09T03:40:20Z س9: ثُبّتت 2 آيةً → saber.fdc79adc.jz",
+    "2026-12-09T03:56:12Z الفحص البنيويّ سليم"
    ],
    "fixedSurahs": [
     9
@@ -2803,7 +2815,7 @@
    "key": "timings/hafs/saber.jz",
    "liveSha8": "98b82179",
    "pendingFailed": 0,
-   "stage": "struct",
+   "stage": "gate_launch",
    "surahResults": {
     "9": "pinned"
    },
@@ -2811,7 +2823,7 @@
     9
    ],
    "totalDev": 2,
-   "updatedAt": "2026-12-09T03:40:20Z",
+   "updatedAt": "2026-12-09T03:56:12Z",
    "worstMs": 14510
   },
   "timings/hafs/sahood.jz": {
@@ -3264,12 +3276,14 @@
    "cand": "timings-staging/hafs/wdod.057a98cb.jz",
    "candAt": "2026-12-09T02:36:41Z",
    "candSha8": "057a98cb",
+   "checks": 0,
    "events": [
     "2026-12-09T02:36:40Z س3: ثُبّتت 2 آيةً → wdod.3a0aa1fa.jz",
     "2026-12-09T02:36:41Z س5: ثُبّتت 2 آيةً → wdod.057a98cb.jz",
     "2026-12-09T02:52:26Z الفحص البنيويّ سليم",
     "2026-12-09T03:08:26Z الأسطول ≥ 20: لا إطلاق في هذه الجولة",
-    "2026-12-09T03:24:20Z أُطلقت 7 تشغيلات بوّابات"
+    "2026-12-09T03:24:20Z أُطلقت 7 تشغيلات بوّابات",
+    "2026-12-09T03:56:17Z اكتملت البوّابات"
    ],
    "fixedSurahs": [
     3,
@@ -3288,7 +3302,7 @@
    "key": "timings/hafs/wdod.jz",
    "liveSha8": "30196772",
    "pendingFailed": 0,
-   "stage": "gating",
+   "stage": "promote_check",
    "surahResults": {
     "3": "pinned",
     "5": "pinned"
@@ -3298,7 +3312,7 @@
     5
    ],
    "totalDev": 4,
-   "updatedAt": "2026-12-09T03:24:20Z",
+   "updatedAt": "2026-12-09T03:56:17Z",
    "worstMs": 15731
   },
   "timings/hafs/yahya.jz": {
