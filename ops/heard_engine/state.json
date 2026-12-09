@@ -1847,7 +1847,8 @@
     "2026-12-09T07:46:28Z س72: ثُبّتت 3 آيةً → jamal.7843d5a4.jz",
     "2026-12-09T08:02:05Z الفحص البنيويّ سليم",
     "2026-12-09T08:18:44Z أُطلقت 7 تشغيلات بوّابات",
-    "2026-12-09T08:35:38Z اكتملت البوّابات"
+    "2026-12-09T08:35:38Z اكتملت البوّابات",
+    "2026-12-09T08:52:26Z الحكمُ: جاهزٌ للترقية"
    ],
    "fixedSurahs": [
     72
@@ -1865,7 +1866,7 @@
    "key": "timings/hafs/jamal.jz",
    "liveSha8": "1616f94f",
    "pendingFailed": 0,
-   "stage": "promote_check",
+   "stage": "promoting",
    "surahResults": {
     "72": "pinned"
    },
@@ -1873,7 +1874,7 @@
     72
    ],
    "totalDev": 3,
-   "updatedAt": "2026-12-09T08:35:38Z",
+   "updatedAt": "2026-12-09T08:52:26Z",
    "worstMs": 13028
   },
   "timings/hafs/kafi.jz": {
@@ -1890,7 +1891,8 @@
     "2026-12-09T07:46:22Z اكتملت البوّابات",
     "2026-12-09T08:02:45Z الحكمُ: جاهزٌ للترقية",
     "2026-12-09T08:19:49Z رُقّي",
-    "2026-12-09T08:35:40Z أُطلق قياسُ سماعٍ جديدٌ للسور 64,79"
+    "2026-12-09T08:35:40Z أُطلق قياسُ سماعٍ جديدٌ للسور 64,79",
+    "2026-12-09T08:52:29Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد"
    ],
    "fixedSurahs": [
     64,
@@ -1908,9 +1910,12 @@
    ],
    "key": "timings/hafs/kafi.jz",
    "liveSha8": "48fe6415",
+   "newSha8": "7e66ef9a",
    "pendingFailed": 0,
    "promotedAt": "2026-12-09T08:19:49Z",
-   "stage": "verifying",
+   "residual": {},
+   "runRef": "48262320317",
+   "stage": "done",
    "surahResults": {
     "64": "pinned",
     "79": "pinned"
@@ -1920,7 +1925,8 @@
     79
    ],
    "totalDev": 6,
-   "updatedAt": "2026-12-09T08:35:40Z",
+   "updatedAt": "2026-12-09T08:52:29Z",
+   "verified": true,
    "verifyAt": "2026-12-09T08:35:40Z",
    "worstMs": 13080
   },
@@ -3550,16 +3556,32 @@
    "worstMs": 10237
   },
   "timings/hafs/yousef.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/hafs/yousef.e5bfcacc.jz",
+   "candAt": "2026-12-09T08:52:42Z",
+   "candSha8": "e5bfcacc",
+   "events": [
+    "2026-12-09T08:52:40Z س4: ثُبّتت 13 آيةً → yousef.04262e53.jz",
+    "2026-12-09T08:52:42Z س23: ثُبّتت 12 آيةً → yousef.e5bfcacc.jz"
+   ],
+   "fixedSurahs": [
+    4,
+    23
+   ],
    "key": "timings/hafs/yousef.jz",
    "liveSha8": "b08edbc3",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "23": "pinned",
+    "4": "pinned"
+   },
    "surahs": [
     4,
     23
    ],
    "totalDev": 25,
+   "updatedAt": "2026-12-09T08:52:42Z",
    "worstMs": 12373
   },
   "timings/hafs/zahrani.jz": {
@@ -5271,8 +5293,8 @@
  "scope": null,
  "stats": {
   "failedSurahs": 221,
-  "fixedSurahs": 172,
-  "promotedIndexes": 54
+  "fixedSurahs": 174,
+  "promotedIndexes": 55
  },
  "version": 1
 }
