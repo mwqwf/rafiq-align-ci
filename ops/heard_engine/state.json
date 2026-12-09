@@ -790,7 +790,8 @@
    "candSha8": "ef4eb7bc",
    "events": [
     "2026-12-09T05:37:02Z س22: ثُبّتت 1 آيةً → alzain.98965413.jz",
-    "2026-12-09T05:37:04Z س45: ثُبّتت 1 آيةً → alzain.ef4eb7bc.jz"
+    "2026-12-09T05:37:04Z س45: ثُبّتت 1 آيةً → alzain.ef4eb7bc.jz",
+    "2026-12-09T06:07:00Z الفحص البنيويّ سليم"
    ],
    "fixedSurahs": [
     22,
@@ -799,7 +800,7 @@
    "key": "timings/hafs/alzain.jz",
    "liveSha8": "79efdb40",
    "pendingFailed": 0,
-   "stage": "struct",
+   "stage": "gate_launch",
    "surahResults": {
     "22": "pinned",
     "45": "pinned"
@@ -809,7 +810,7 @@
     45
    ],
    "totalDev": 2,
-   "updatedAt": "2026-12-09T05:37:04Z",
+   "updatedAt": "2026-12-09T06:07:00Z",
    "worstMs": 13494
   },
   "timings/hafs/asim.jz": {
@@ -2082,15 +2083,26 @@
    "candSha8": "c37e1485",
    "events": [
     "2026-12-09T05:20:00Z س7: ثُبّتت 2 آيةً → mohsin_harthi.c37e1485.jz",
-    "2026-12-09T05:35:50Z الفحص البنيويّ سليم"
+    "2026-12-09T05:35:50Z الفحص البنيويّ سليم",
+    "2026-12-09T06:07:15Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     7
    ],
+   "gatesAt": "2026-12-09T06:07:15Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/hafs/mohsin_harthi.jz",
    "liveSha8": "9c453a7f",
    "pendingFailed": 0,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "7": "pinned"
    },
@@ -2098,7 +2110,7 @@
     7
    ],
    "totalDev": 2,
-   "updatedAt": "2026-12-09T05:35:50Z",
+   "updatedAt": "2026-12-09T06:07:15Z",
    "worstMs": 13919
   },
   "timings/hafs/mousa.jz": {
@@ -2546,7 +2558,8 @@
     "2026-12-09T01:44:41Z الحكمُ: جاهزٌ للترقية",
     "2026-12-09T02:03:05Z رُقّي",
     "2026-12-09T02:20:49Z أُطلق قياسُ سماعٍ جديدٌ للسور 12,19,59,78,82",
-    "2026-12-09T02:36:35Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد"
+    "2026-12-09T02:36:35Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد",
+    "2026-12-09T06:06:58Z أُعيد إلى الطابور: تبدّل الحيّ وما زال فيه انحراف"
    ],
    "fixedSurahs": [
     12,
@@ -2566,13 +2579,13 @@
     "audio_qa.yml:rs4"
    ],
    "key": "timings/hafs/peshawa.jz",
-   "liveSha8": "61636844",
+   "liveSha8": "523abdc6",
    "newSha8": "523abdc6",
    "pendingFailed": 1,
    "promotedAt": "2026-12-09T02:03:05Z",
    "residual": {},
    "runRef": "48212316532",
-   "stage": "done",
+   "stage": "queued",
    "surahResults": {
     "12": "pinned",
     "19": "pinned",
@@ -2582,18 +2595,13 @@
     "82": "pinned"
    },
    "surahs": [
-    12,
-    19,
-    59,
-    78,
-    81,
-    82
+    81
    ],
-   "totalDev": 18,
-   "updatedAt": "2026-12-09T02:36:35Z",
+   "totalDev": 2,
+   "updatedAt": "2026-12-09T06:06:58Z",
    "verified": true,
    "verifyAt": "2026-12-09T02:20:49Z",
-   "worstMs": 15937
+   "worstMs": 10434
   },
   "timings/hafs/qasm.jz": {
    "attempts": 0,
@@ -2871,7 +2879,8 @@
     "2026-12-09T04:46:40Z اكتملت البوّابات",
     "2026-12-09T05:04:00Z الحكمُ: جاهزٌ للترقية",
     "2026-12-09T05:19:53Z تُؤجَّل الترقية: في الأسطول سيرٌ جارٍ قد يُرقّي ['keepalive.yml']",
-    "2026-12-09T05:36:59Z رُقّي"
+    "2026-12-09T05:36:59Z رُقّي",
+    "2026-12-09T06:07:18Z أُطلق قياسُ سماعٍ جديدٌ للسور 9"
    ],
    "fixedSurahs": [
     9
@@ -2890,7 +2899,7 @@
    "liveSha8": "98b82179",
    "pendingFailed": 0,
    "promotedAt": "2026-12-09T05:36:59Z",
-   "stage": "verify_launch",
+   "stage": "verifying",
    "surahResults": {
     "9": "pinned"
    },
@@ -2898,7 +2907,8 @@
     9
    ],
    "totalDev": 2,
-   "updatedAt": "2026-12-09T05:36:59Z",
+   "updatedAt": "2026-12-09T06:07:18Z",
+   "verifyAt": "2026-12-09T06:07:18Z",
    "worstMs": 14510
   },
   "timings/hafs/sahood.jz": {
@@ -5123,7 +5133,7 @@
   }
  },
  "paused": false,
- "plannedAt": "2026-12-08T23:47:48Z",
+ "plannedAt": "2026-12-09T06:06:58Z",
  "riwayat": [
   "hafs",
   "qalun",
