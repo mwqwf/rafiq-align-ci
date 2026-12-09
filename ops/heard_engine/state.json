@@ -1442,10 +1442,12 @@
    "cand": "timings-staging/hafs/h_saleh.66bea6c9.jz",
    "candAt": "2026-12-09T15:47:23Z",
    "candSha8": "66bea6c9",
+   "checks": 0,
    "events": [
     "2026-12-09T15:47:23Z س50: ثُبّتت 1 آيةً → h_saleh.66bea6c9.jz",
     "2026-12-09T16:03:19Z الفحص البنيويّ سليم",
-    "2026-12-09T16:19:45Z أُطلقت 7 تشغيلات بوّابات"
+    "2026-12-09T16:19:45Z أُطلقت 7 تشغيلات بوّابات",
+    "2026-12-09T16:52:58Z اكتملت البوّابات"
    ],
    "fixedSurahs": [
     50
@@ -1463,7 +1465,7 @@
    "key": "timings/hafs/h_saleh.jz",
    "liveSha8": "5805dee1",
    "pendingFailed": 0,
-   "stage": "gating",
+   "stage": "promote_check",
    "surahResults": {
     "50": "pinned"
    },
@@ -1471,7 +1473,7 @@
     50
    ],
    "totalDev": 1,
-   "updatedAt": "2026-12-09T16:19:45Z",
+   "updatedAt": "2026-12-09T16:52:58Z",
    "worstMs": 10547
   },
   "timings/hafs/habdan.jz": {
@@ -3647,15 +3649,26 @@
    "candSha8": "63da01fb",
    "events": [
     "2026-12-09T16:19:54Z س56: ثُبّتت 2 آيةً → taher.63da01fb.jz",
-    "2026-12-09T16:35:46Z الفحص البنيويّ سليم"
+    "2026-12-09T16:35:46Z الفحص البنيويّ سليم",
+    "2026-12-09T16:53:14Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     56
    ],
+   "gatesAt": "2026-12-09T16:53:14Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/hafs/taher.jz",
    "liveSha8": "b6aba3ce",
    "pendingFailed": 0,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "56": "pinned"
    },
@@ -3663,7 +3676,7 @@
     56
    ],
    "totalDev": 2,
-   "updatedAt": "2026-12-09T16:35:46Z",
+   "updatedAt": "2026-12-09T16:53:14Z",
    "worstMs": 10511
   },
   "timings/hafs/tblawi.jz": {
@@ -3730,7 +3743,8 @@
     "2026-12-09T15:47:18Z الفحص البنيويّ سليم",
     "2026-12-09T16:03:36Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-09T16:19:51Z اكتملت البوّابات",
-    "2026-12-09T16:36:39Z الحكمُ: جاهزٌ للترقية"
+    "2026-12-09T16:36:39Z الحكمُ: جاهزٌ للترقية",
+    "2026-12-09T16:54:20Z رُقّي"
    ],
    "fixedSurahs": [
     38
@@ -3748,7 +3762,8 @@
    "key": "timings/hafs/thubti.jz",
    "liveSha8": "93693a36",
    "pendingFailed": 0,
-   "stage": "promoting",
+   "promotedAt": "2026-12-09T16:54:20Z",
+   "stage": "verify_launch",
    "surahResults": {
     "38": "pinned"
    },
@@ -3756,7 +3771,7 @@
     38
    ],
    "totalDev": 1,
-   "updatedAt": "2026-12-09T16:36:39Z",
+   "updatedAt": "2026-12-09T16:54:20Z",
    "worstMs": 10676
   },
   "timings/hafs/trabulsi.jz": {
