@@ -1,5 +1,5 @@
 {
- "failStreak": 1,
+ "failStreak": 0,
  "halted": null,
  "handoff": {
   "at": "2026-12-07T18:05Z",
@@ -567,7 +567,8 @@
     "2026-12-09T12:26:18Z اكتملت البوّابات",
     "2026-12-09T12:43:17Z الحكمُ: جاهزٌ للترقية",
     "2026-12-09T13:00:08Z رُقّي",
-    "2026-12-09T13:15:58Z أُطلق قياسُ سماعٍ جديدٌ للسور 8,10,52"
+    "2026-12-09T13:15:58Z أُطلق قياسُ سماعٍ جديدٌ للسور 8,10,52",
+    "2026-12-09T13:31:45Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد"
    ],
    "fixedSurahs": [
     8,
@@ -586,9 +587,12 @@
    ],
    "key": "timings/hafs/a_klb.jz",
    "liveSha8": "7f110ac0",
+   "newSha8": "584f7f3e",
    "pendingFailed": 0,
    "promotedAt": "2026-12-09T13:00:08Z",
-   "stage": "verifying",
+   "residual": {},
+   "runRef": "48310367840",
+   "stage": "done",
    "surahResults": {
     "10": "pinned",
     "52": "pinned",
@@ -600,7 +604,8 @@
     52
    ],
    "totalDev": 6,
-   "updatedAt": "2026-12-09T13:15:58Z",
+   "updatedAt": "2026-12-09T13:31:45Z",
+   "verified": true,
    "verifyAt": "2026-12-09T13:15:58Z",
    "worstMs": 11797
   },
@@ -2454,15 +2459,26 @@
    "candSha8": "da4adf5f",
    "events": [
     "2026-12-09T13:00:17Z س4: ثُبّتت 4 آيةً → mustafa.da4adf5f.jz",
-    "2026-12-09T13:15:59Z الفحص البنيويّ سليم"
+    "2026-12-09T13:15:59Z الفحص البنيويّ سليم",
+    "2026-12-09T13:32:00Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     4
    ],
+   "gatesAt": "2026-12-09T13:32:00Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/hafs/mustafa.jz",
    "liveSha8": "c01fd1de",
    "pendingFailed": 0,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "4": "pinned"
    },
@@ -2470,7 +2486,7 @@
     4
    ],
    "totalDev": 4,
-   "updatedAt": "2026-12-09T13:15:59Z",
+   "updatedAt": "2026-12-09T13:32:00Z",
    "worstMs": 11118
   },
   "timings/hafs/nabil.jz": {
@@ -2483,7 +2499,8 @@
     "2026-12-09T11:39:13Z س2: ثُبّتت 7 آيةً → nabil.55ec28c6.jz",
     "2026-12-09T11:56:21Z الفحص البنيويّ سليم",
     "2026-12-09T12:26:34Z أُطلقت 7 تشغيلات بوّابات",
-    "2026-12-09T13:16:06Z اكتملت البوّابات"
+    "2026-12-09T13:16:06Z اكتملت البوّابات",
+    "2026-12-09T13:32:44Z الحكمُ: جاهزٌ للترقية"
    ],
    "fixedSurahs": [
     2
@@ -2501,7 +2518,7 @@
    "key": "timings/hafs/nabil.jz",
    "liveSha8": "1690e8a1",
    "pendingFailed": 0,
-   "stage": "promote_check",
+   "stage": "promoting",
    "surahResults": {
     "2": "pinned"
    },
@@ -2509,7 +2526,7 @@
     2
    ],
    "totalDev": 7,
-   "updatedAt": "2026-12-09T13:16:06Z",
+   "updatedAt": "2026-12-09T13:32:44Z",
    "worstMs": 11548
   },
   "timings/hafs/namh.jz": {
@@ -3266,15 +3283,28 @@
    "worstMs": 20871
   },
   "timings/hafs/salah_hashim_m.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/hafs/salah_hashim_m.9a41e219.jz",
+   "candAt": "2026-12-09T13:32:47Z",
+   "candSha8": "9a41e219",
+   "events": [
+    "2026-12-09T13:32:47Z س46: ثُبّتت 1 آيةً → salah_hashim_m.9a41e219.jz"
+   ],
+   "fixedSurahs": [
+    46
+   ],
    "key": "timings/hafs/salah_hashim_m.jz",
    "liveSha8": "5b4d4056",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "46": "pinned"
+   },
    "surahs": [
     46
    ],
    "totalDev": 1,
+   "updatedAt": "2026-12-09T13:32:47Z",
    "worstMs": 10993
   },
   "timings/hafs/sayed.jz": {
@@ -5489,8 +5519,8 @@
  "scope": null,
  "stats": {
   "failedSurahs": 225,
-  "fixedSurahs": 179,
-  "promotedIndexes": 59
+  "fixedSurahs": 182,
+  "promotedIndexes": 60
  },
  "version": 1
 }
