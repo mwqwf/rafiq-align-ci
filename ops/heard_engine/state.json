@@ -1,5 +1,5 @@
 {
- "failStreak": 0,
+ "failStreak": 1,
  "halted": null,
  "handoff": {
   "at": "2026-12-07T18:05Z",
@@ -784,16 +784,32 @@
    "worstMs": 44139
   },
   "timings/hafs/alzain.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/hafs/alzain.ef4eb7bc.jz",
+   "candAt": "2026-12-09T05:37:04Z",
+   "candSha8": "ef4eb7bc",
+   "events": [
+    "2026-12-09T05:37:02Z س22: ثُبّتت 1 آيةً → alzain.98965413.jz",
+    "2026-12-09T05:37:04Z س45: ثُبّتت 1 آيةً → alzain.ef4eb7bc.jz"
+   ],
+   "fixedSurahs": [
+    22,
+    45
+   ],
    "key": "timings/hafs/alzain.jz",
    "liveSha8": "79efdb40",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "22": "pinned",
+    "45": "pinned"
+   },
    "surahs": [
     22,
     45
    ],
    "totalDev": 2,
+   "updatedAt": "2026-12-09T05:37:04Z",
    "worstMs": 13494
   },
   "timings/hafs/asim.jz": {
@@ -1835,6 +1851,7 @@
    "worstMs": 10500
   },
   "timings/hafs/kurdi.jz": {
+   "_counted": true,
    "attempts": 1,
    "cand": "timings-staging/hafs/kurdi.95d1cfc6.jz",
    "candAt": "2026-12-09T05:20:07Z",
@@ -1843,7 +1860,8 @@
     "2026-12-09T05:20:02Z س26: ثُبّتت 9 آيةً → kurdi.a2b8d6b2.jz",
     "2026-12-09T05:20:04Z س37: ثُبّتت 8 آيةً → kurdi.e7e6a7b6.jz",
     "2026-12-09T05:20:06Z س45: ثُبّتت 1 آيةً → kurdi.d6e40858.jz",
-    "2026-12-09T05:20:07Z س82: ثُبّتت 3 آيةً → kurdi.95d1cfc6.jz"
+    "2026-12-09T05:20:07Z س82: ثُبّتت 3 آيةً → kurdi.95d1cfc6.jz",
+    "2026-12-09T05:35:49Z رُدّ بنيوياً: ⇒ الحكم: موقوف — قرارُ منتَجٍ مطلوب: سورٌ محذوفةٌ **بإعلانٍ وسبب**: [4, 55] (السبب: انحرافُ السماع في المنشور (محرّك heard_engine): س82 3 آيةً أقصاها 11ث؛ تث | ⚠️ حدود الحكم (تُقرأ معه لا بعده): ليست أذناً بشرية بل تفريغ whisper q8 مقابَلاً بالنص؛ | والمجال عنقوديٌّ واسعٌ بطبعه — وحجمُ العيّنة يُطبع مع الحكم لا هنا."
    ],
    "fixedSurahs": [
     26,
@@ -1854,7 +1872,8 @@
    "key": "timings/hafs/kurdi.jz",
    "liveSha8": "cd85eecc",
    "pendingFailed": 0,
-   "stage": "struct",
+   "reason": "رُدّ بنيوياً: ⇒ الحكم: موقوف — قرارُ منتَجٍ مطلوب: سورٌ محذوفةٌ **بإعلانٍ وسبب**: [4, 55] (السبب: انحرافُ السماع في المنشور (محرّك heard_engine): س82 3 آيةً أقصاها 11ث؛ تث | ⚠️ حدود الحكم (تُقرأ معه لا بعده): ليست أذناً بشرية بل تفريغ whisper q8 مقابَلاً بالنص؛ | والمجال عنقوديٌّ واسعٌ بطبعه — وحجمُ العيّنة يُطبع مع الحكم لا هنا.",
+   "stage": "failed",
    "surahResults": {
     "26": "pinned",
     "37": "pinned",
@@ -1868,7 +1887,7 @@
     82
    ],
    "totalDev": 21,
-   "updatedAt": "2026-12-09T05:20:07Z",
+   "updatedAt": "2026-12-09T05:35:49Z",
    "worstMs": 13883
   },
   "timings/hafs/kyat.jz": {
@@ -2062,7 +2081,8 @@
    "candAt": "2026-12-09T05:20:00Z",
    "candSha8": "c37e1485",
    "events": [
-    "2026-12-09T05:20:00Z س7: ثُبّتت 2 آيةً → mohsin_harthi.c37e1485.jz"
+    "2026-12-09T05:20:00Z س7: ثُبّتت 2 آيةً → mohsin_harthi.c37e1485.jz",
+    "2026-12-09T05:35:50Z الفحص البنيويّ سليم"
    ],
    "fixedSurahs": [
     7
@@ -2070,7 +2090,7 @@
    "key": "timings/hafs/mohsin_harthi.jz",
    "liveSha8": "9c453a7f",
    "pendingFailed": 0,
-   "stage": "struct",
+   "stage": "gate_launch",
    "surahResults": {
     "7": "pinned"
    },
@@ -2078,7 +2098,7 @@
     7
    ],
    "totalDev": 2,
-   "updatedAt": "2026-12-09T05:20:00Z",
+   "updatedAt": "2026-12-09T05:35:50Z",
    "worstMs": 13919
   },
   "timings/hafs/mousa.jz": {
@@ -2850,7 +2870,8 @@
     "2026-12-09T04:12:18Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-09T04:46:40Z اكتملت البوّابات",
     "2026-12-09T05:04:00Z الحكمُ: جاهزٌ للترقية",
-    "2026-12-09T05:19:53Z تُؤجَّل الترقية: في الأسطول سيرٌ جارٍ قد يُرقّي ['keepalive.yml']"
+    "2026-12-09T05:19:53Z تُؤجَّل الترقية: في الأسطول سيرٌ جارٍ قد يُرقّي ['keepalive.yml']",
+    "2026-12-09T05:36:59Z رُقّي"
    ],
    "fixedSurahs": [
     9
@@ -2868,7 +2889,8 @@
    "key": "timings/hafs/saber.jz",
    "liveSha8": "98b82179",
    "pendingFailed": 0,
-   "stage": "promoting",
+   "promotedAt": "2026-12-09T05:36:59Z",
+   "stage": "verify_launch",
    "surahResults": {
     "9": "pinned"
    },
@@ -2876,7 +2898,7 @@
     9
    ],
    "totalDev": 2,
-   "updatedAt": "2026-12-09T05:19:53Z",
+   "updatedAt": "2026-12-09T05:36:59Z",
    "worstMs": 14510
   },
   "timings/hafs/sahood.jz": {
@@ -5111,7 +5133,7 @@
  ],
  "scope": null,
  "stats": {
-  "failedSurahs": 217,
+  "failedSurahs": 221,
   "fixedSurahs": 168,
   "promotedIndexes": 51
  },
