@@ -1,5 +1,5 @@
 {
- "failStreak": 1,
+ "failStreak": 3,
  "halted": null,
  "handoff": {
   "at": "2026-12-07T18:05Z",
@@ -553,17 +553,36 @@
    "worstMs": 25297
   },
   "timings/hafs/a_klb.jz": {
-   "attempts": 0,
-   "events": [],
+   "attempts": 1,
+   "cand": "timings-staging/hafs/a_klb.584f7f3e.jz",
+   "candAt": "2026-12-09T11:22:42Z",
+   "candSha8": "584f7f3e",
+   "events": [
+    "2026-12-09T11:22:38Z س8: ثُبّتت 2 آيةً → a_klb.ff3b2564.jz",
+    "2026-12-09T11:22:40Z س10: ثُبّتت 1 آيةً → a_klb.c4223899.jz",
+    "2026-12-09T11:22:42Z س52: ثُبّتت 3 آيةً → a_klb.584f7f3e.jz"
+   ],
+   "fixedSurahs": [
+    8,
+    10,
+    52
+   ],
    "key": "timings/hafs/a_klb.jz",
    "liveSha8": "7f110ac0",
-   "stage": "queued",
+   "pendingFailed": 0,
+   "stage": "struct",
+   "surahResults": {
+    "10": "pinned",
+    "52": "pinned",
+    "8": "pinned"
+   },
    "surahs": [
     8,
     10,
     52
    ],
    "totalDev": 6,
+   "updatedAt": "2026-12-09T11:22:42Z",
    "worstMs": 11797
   },
   "timings/hafs/a_turki.jz": {
@@ -715,10 +734,12 @@
    "cand": "timings-staging/hafs/afs.5907a55f.jz",
    "candAt": "2026-12-09T10:16:52Z",
    "candSha8": "5907a55f",
+   "checks": 0,
    "events": [
     "2026-12-09T10:16:52Z س24: ثُبّتت 1 آيةً → afs.5907a55f.jz",
     "2026-12-09T10:32:32Z الفحص البنيويّ سليم",
-    "2026-12-09T10:48:35Z أُطلقت 7 تشغيلات بوّابات"
+    "2026-12-09T10:48:35Z أُطلقت 7 تشغيلات بوّابات",
+    "2026-12-09T11:21:25Z اكتملت البوّابات"
    ],
    "fixedSurahs": [
     24
@@ -736,7 +757,7 @@
    "key": "timings/hafs/afs.jz",
    "liveSha8": "2fe0f8e3",
    "pendingFailed": 0,
-   "stage": "gating",
+   "stage": "promote_check",
    "surahResults": {
     "24": "pinned"
    },
@@ -744,7 +765,7 @@
     24
    ],
    "totalDev": 1,
-   "updatedAt": "2026-12-09T10:48:35Z",
+   "updatedAt": "2026-12-09T11:21:25Z",
    "worstMs": 12198
   },
   "timings/hafs/alijon.jz": {
@@ -976,6 +997,7 @@
    "worstMs": 11991
   },
   "timings/hafs/bari.jz": {
+   "_counted": true,
    "attempts": 1,
    "cand": "timings-staging/hafs/bari.e1602248.jz",
    "candAt": "2026-12-09T09:43:05Z",
@@ -986,7 +1008,8 @@
     "2026-12-09T09:58:53Z الفحص البنيويّ سليم",
     "2026-12-09T10:15:40Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-09T10:48:42Z اكتملت البوّابات",
-    "2026-12-09T11:05:25Z الحكمُ: جاهزٌ للترقية"
+    "2026-12-09T11:05:25Z الحكمُ: جاهزٌ للترقية",
+    "2026-12-09T11:22:34Z تعذّرت الترقية: ⛔ لم يُرقَّ (rc=0) · أُعيد تجميدُ eaf5a457: نعم"
    ],
    "fixedSurahs": [
     9
@@ -1004,7 +1027,9 @@
    "key": "timings/hafs/bari.jz",
    "liveSha8": "eaf5a457",
    "pendingFailed": 0,
-   "stage": "promoting",
+   "promoteTail": "✅ timings/hafs/bari.jz مجمَّدٌ أصلاً على eaf5a457\n🔓 رُفع التجميد عن timings/hafs/bari.jz — انحرافُ السماع في المنشور: تثبيتُ بدء الآيات المنحرفة في السور [9] على مراسيها المقيسة (محرّك heard_engine) بعد اجتياز البنية والمطالع والملوح الأربعة والإحصاء الشامل وبوّابة السماع.\n  ⚡ أحكامٌ من الذاكرة المحليّة: 22351 · نُزّل 0\n  ⚠️ timings-staging/hafs/bari.e1602248.jz: فحصُ المطالع مرّ، وفيه 1 كشفاً بلا تحقّق (‏suspect/tail) — لا يمنع ولا يُبنى عليه\n  ⚠️ timings-staging/hafs/bari.e1602248.jz: فحصُ المطالع مرّ، وفيه 1 كشفاً بلا تحقّق (‏suspect/tail) — لا يمنع ولا يُبنى عليه\n  ⚠️ timings-staging/hafs/bari.e1602248.jz: فحصُ المطالع مرّ، وفيه 1 كشفاً بلا تحقّق (‏suspect/tail) — لا يمنع ولا يُبنى عليه\n  ⚠️ timings-staging/hafs/bari.e1602248.jz: فحصُ المطالع مرّ، وفيه 1 كشفاً بلا تحقّق (‏suspect/tail) — لا يمنع ولا يُبنى عليه\nأحكامٌ مقروءة: 4 · مرشّحون: 4 · مرفوضون: 0\n  🔇 timings-staging/douri/nourin_siddig.3c694b42.jz: أحكامٌ صوتيّةٌ موجودة (4: k1+k2+k3+k4) **ولا ممثِّلَ للتجميع** — يُفحص بـ`pooled_samples` (‏ملحٌ مجهول أو محرّكان أو رافضان)، ولا يُعَدّ مرفوضاً بهذا السطر\n  🔇 timings-staging/hafs/en.81e7fa6c.jz: أحكامٌ صوتيّةٌ موجودة (15: ci+ci3+ci4+ci5+ci6+ci7+ci8+en1+en2+en3+en4+k1+k2+k3+k4) **ولا ممثِّلَ للتجميع** — يُفحص بـ`pooled_samples` (‏ملحٌ مجهول أو محرّكان أو رافضان)، ولا يُعَدّ مرفوضاً بهذا السطر\n  ⛔ timings-staging/hafs/bari.e1602248.jz: بوّابةُ السماع: س9: 1 آيةً مسّها التحويل ومرساتُها دون 0.5 بلا شاهد Whisper يشهد لنصّها في موضعها (الآيات 82)\n  ⛔ timings-staging/hafs/bari.e1602248.jz: بوّابةُ السماع: س9: 1 آيةً مسّها التحويل ومرساتُها دون 0.5 بلا شاهد Whisper يشهد لنصّها في موضعها (الآيات 82)\n  ⛔ timings-staging/hafs/bari.e1602248.jz: بوّابةُ السماع: س9: 1 آيةً مسّها التحويل ومرساتُها دون 0.5 بلا شاهد Whisper يشهد لنصّها في موضعها (الآيات 82)\n  ⛔ timings-staging/hafs/bari.e1602248.jz: بوّابةُ السماع: س9: 1 آيةً مسّها التحويل ومرساتُها دون 0.5 بلا شاهد Whisper يشهد لنصّها في موضعها (الآيات 82)\nلا ترقية — ولا شيء كُتب.\nPROMOTION_RESULT_V1={\"verified\": []}\n⛔ بصمةُ المنشور eaf5a457 لا تطابق e1602248 — لا تجميد\n🧊 timings/hafs/bari.jz\teaf5a45720bdfc502e4f1148f55a7db3bf94efa0df4dca1e73a98498a65840a7\t# إعادةُ تجميد · إعادةُ تجميد eaf5a457 بعد ترقيةٍ مردودة — لا هدفَ مفتوح\n⛔ لم يُرقَّ (rc=0) · أُعيد تجميدُ eaf5a457: نعم\n",
+   "reason": "تعذّرت الترقية: ⛔ لم يُرقَّ (rc=0) · أُعيد تجميدُ eaf5a457: نعم",
+   "stage": "failed",
    "surahResults": {
     "9": "pinned"
    },
@@ -1012,7 +1037,7 @@
     9
    ],
    "totalDev": 9,
-   "updatedAt": "2026-12-09T11:05:25Z",
+   "updatedAt": "2026-12-09T11:22:34Z",
    "worstMs": 12228
   },
   "timings/hafs/buajan.jz": {
@@ -2635,7 +2660,8 @@
    "worstMs": 115427
   },
   "timings/hafs/obk.jz": {
-   "attempts": 1,
+   "_counted": true,
+   "attempts": 2,
    "cand": "timings-staging/hafs/obk.cac18673.jz",
    "candAt": "2026-12-08T20:15:02Z",
    "candSha8": "cac18673",
@@ -2655,7 +2681,8 @@
     "2026-12-08T21:55:24Z رُقّي",
     "2026-12-08T22:11:37Z أُطلق قياسُ سماعٍ جديدٌ للسور 9,14,19,20,33,35",
     "2026-12-08T22:44:12Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد",
-    "2026-12-08T23:47:48Z أُعيد إلى الطابور: تبدّل الحيّ وما زال فيه انحراف"
+    "2026-12-08T23:47:48Z أُعيد إلى الطابور: تبدّل الحيّ وما زال فيه انحراف",
+    "2026-12-09T11:22:44Z س26: بقيت كالحيّ — ⛔ 26:218: حدودٌ غيرُ صاعدة (1194820→1192308، والسابقة تنتهي 1194820)"
    ],
    "fixedSurahs": [
     9,
@@ -2680,23 +2707,18 @@
    "newSha8": "cac18673",
    "pendingFailed": 1,
    "promotedAt": "2026-12-08T21:55:24Z",
+   "reason": "كلُّ السور ردّها pin_heard: س26: ⛔ 26:218: حدودٌ غيرُ صاعدة (1194820→1192308، والسابقة تنتهي 1194820)",
    "residual": {},
    "runRef": "48173666402",
-   "stage": "queued",
+   "stage": "failed",
    "surahResults": {
-    "14": "pinned",
-    "19": "pinned",
-    "20": "pinned",
-    "26": "failed: ⛔ 26:218: حدودٌ غيرُ صاعدة (1194820→1192308، والسابقة تنتهي 1194820)",
-    "33": "pinned",
-    "35": "pinned",
-    "9": "pinned"
+    "26": "failed: ⛔ 26:218: حدودٌ غيرُ صاعدة (1194820→1192308، والسابقة تنتهي 1194820)"
    },
    "surahs": [
     26
    ],
    "totalDev": 5,
-   "updatedAt": "2026-12-08T23:47:48Z",
+   "updatedAt": "2026-12-09T11:22:44Z",
    "verified": true,
    "verifyAt": "2026-12-08T22:11:37Z",
    "worstMs": 11716
@@ -5387,7 +5409,7 @@
  ],
  "scope": null,
  "stats": {
-  "failedSurahs": 222,
+  "failedSurahs": 224,
   "fixedSurahs": 178,
   "promotedIndexes": 58
  },
