@@ -557,12 +557,14 @@
    "cand": "timings-staging/hafs/a_klb.584f7f3e.jz",
    "candAt": "2026-12-09T11:22:42Z",
    "candSha8": "584f7f3e",
+   "checks": 0,
    "events": [
     "2026-12-09T11:22:38Z س8: ثُبّتت 2 آيةً → a_klb.ff3b2564.jz",
     "2026-12-09T11:22:40Z س10: ثُبّتت 1 آيةً → a_klb.c4223899.jz",
     "2026-12-09T11:22:42Z س52: ثُبّتت 3 آيةً → a_klb.584f7f3e.jz",
     "2026-12-09T11:38:26Z الفحص البنيويّ سليم",
-    "2026-12-09T11:55:07Z أُطلقت 7 تشغيلات بوّابات"
+    "2026-12-09T11:55:07Z أُطلقت 7 تشغيلات بوّابات",
+    "2026-12-09T12:26:18Z اكتملت البوّابات"
    ],
    "fixedSurahs": [
     8,
@@ -582,7 +584,7 @@
    "key": "timings/hafs/a_klb.jz",
    "liveSha8": "7f110ac0",
    "pendingFailed": 0,
-   "stage": "gating",
+   "stage": "promote_check",
    "surahResults": {
     "10": "pinned",
     "52": "pinned",
@@ -594,7 +596,7 @@
     52
    ],
    "totalDev": 6,
-   "updatedAt": "2026-12-09T11:55:07Z",
+   "updatedAt": "2026-12-09T12:26:18Z",
    "worstMs": 11797
   },
   "timings/hafs/a_turki.jz": {
@@ -753,7 +755,8 @@
     "2026-12-09T10:48:35Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-09T11:21:25Z اكتملت البوّابات",
     "2026-12-09T11:39:10Z الحكمُ: جاهزٌ للترقية",
-    "2026-12-09T11:56:20Z رُقّي"
+    "2026-12-09T11:56:20Z رُقّي",
+    "2026-12-09T12:26:21Z أُطلق قياسُ سماعٍ جديدٌ للسور 24"
    ],
    "fixedSurahs": [
     24
@@ -772,7 +775,7 @@
    "liveSha8": "2fe0f8e3",
    "pendingFailed": 0,
    "promotedAt": "2026-12-09T11:56:20Z",
-   "stage": "verify_launch",
+   "stage": "verifying",
    "surahResults": {
     "24": "pinned"
    },
@@ -780,7 +783,8 @@
     24
    ],
    "totalDev": 1,
-   "updatedAt": "2026-12-09T11:56:20Z",
+   "updatedAt": "2026-12-09T12:26:21Z",
+   "verifyAt": "2026-12-09T12:26:21Z",
    "worstMs": 12198
   },
   "timings/hafs/alijon.jz": {
@@ -2443,15 +2447,26 @@
    "candSha8": "55ec28c6",
    "events": [
     "2026-12-09T11:39:13Z س2: ثُبّتت 7 آيةً → nabil.55ec28c6.jz",
-    "2026-12-09T11:56:21Z الفحص البنيويّ سليم"
+    "2026-12-09T11:56:21Z الفحص البنيويّ سليم",
+    "2026-12-09T12:26:34Z أُطلقت 7 تشغيلات بوّابات"
    ],
    "fixedSurahs": [
     2
    ],
+   "gatesAt": "2026-12-09T12:26:34Z",
+   "gatesSent": [
+    "openers.yml:",
+    "heard_gate.yml:",
+    "splice_census.yml:",
+    "audio_qa.yml:rs1",
+    "audio_qa.yml:rs2",
+    "audio_qa.yml:rs3",
+    "audio_qa.yml:rs4"
+   ],
    "key": "timings/hafs/nabil.jz",
    "liveSha8": "1690e8a1",
    "pendingFailed": 0,
-   "stage": "gate_launch",
+   "stage": "gating",
    "surahResults": {
     "2": "pinned"
    },
@@ -2459,7 +2474,7 @@
     2
    ],
    "totalDev": 7,
-   "updatedAt": "2026-12-09T11:56:21Z",
+   "updatedAt": "2026-12-09T12:26:34Z",
    "worstMs": 11548
   },
   "timings/hafs/namh.jz": {
@@ -5428,7 +5443,7 @@
   }
  },
  "paused": false,
- "plannedAt": "2026-12-09T06:06:58Z",
+ "plannedAt": "2026-12-09T12:26:11Z",
  "riwayat": [
   "hafs",
   "qalun",
