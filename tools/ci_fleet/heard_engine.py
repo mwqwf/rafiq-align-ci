@@ -55,6 +55,7 @@ REPLAN_S = 6 * 3600
 GATE_TIMEOUT_S = 5 * 3600
 SALTS = ("rs1", "rs2", "rs3", "rs4")
 DIAG_STALE = "تشخيص الكتالوج يصف فهرساً آخر"
+DIAG_MAX_WAITS = 8
 KEY_RE = re.compile(r"timings/[a-z]+/[A-Za-z0-9_]+\.jz")
 PIN_OUT_RE = re.compile(r"إلى (timings-staging/\S+?\.jz) \((\d+) بايت · بصمة ([0-9a-f]{12})\)")
 
@@ -113,13 +114,29 @@ def plan_surah(starts, cmap, n_ayahs, min_worst_ms=MIN_WORST_MS):
     if worst < min_worst_ms:
         return None
     pins = {r["ayah"]: int(r["anchorMs"]) for r in dev}
+    # ⭐ 2026-12-10: مرساةٌ تتخطّى بدءَ جارتها غيرِ المثبَّتة (‏أو تسبقُ سابقتَها) لا يقبلها حارسُ الصعود في pin_heard،
+    # فكان يردّ السورةَ كلَّها (‏~20 فهرساً). تُسقَط تلك المرساةُ وحدَها من الخطّة وتبقى آيتُها كالحيّ وتُسمّى،
+    # ويُثبَّت الباقي. لا حارسَ يُرخى: كلُّ ما يُرسَل صاعدٌ أصلاً.
+    eff = {r["ayah"]: pins.get(r["ayah"], int(r["startMs"])) for r in rows}
+    dropped = []
+    while True:
+        order = sorted(eff)
+        bad = next((a for i, a in enumerate(order) if a in pins and (
+            (i and pins[a] <= eff[order[i - 1]]) or (i + 1 < len(order) and pins[a] >= eff[order[i + 1]]))), None)
+        if bad is None:
+            break
+        dropped.append(bad)
+        del pins[bad]
+        eff[bad] = int(next(r["startMs"] for r in rows if r["ayah"] == bad))
+    if not pins:
+        return None
     last_end = None
     if n_ayahs in pins:
         rec = (cmap.get("anchors") or {}).get(str(n_ayahs))
         if rec and rec[0]:
             last_end = int(rec[0][1])
     return {"dev": len(dev), "worstMs": worst, "pins": {str(a): v for a, v in sorted(pins.items())},
-            "lastEnd": last_end}
+            "lastEnd": last_end, "dropped": sorted(dropped)}
 
 
 def plan_index(key, idx, rep, live_sha):
@@ -298,6 +315,8 @@ def pin_item(ops, it):
     for s in sorted(int(x) for x in plan["surahs"]):
         pl = plan["surahs"][str(s)]
         pins = ",".join(f"{a}:{ms}" for a, ms in pl["pins"].items())
+        if pl.get("dropped"):
+            log(it, f"س{s}: مراسي الآيات {pl['dropped']} تخالف صعودَ جاراتها — تبقى كالحيّ")
         reason = (f"انحرافُ السماع في المنشور (محرّك heard_engine): س{s} {pl['dev']} آيةً أقصاها {pl['worstMs'] / 1000:.0f}ث؛ "
                   "تثبيتُ بدء كلٍّ منها على مرساتها المقيسة في خريطة السماع (state-heard) بشروط pin_heard كما هي، بلا إرخاء حارسٍ ولا عتبة.")
         args = ["--key", cur_key, "--sha", cur_sha8, "--surah", str(s), "--map-state", key,
@@ -454,6 +473,21 @@ def promoting(ops, it):
         it.update(stage="queued", attempts=it.get("attempts", 0) + 1)
         log(it, "تبدّل الحيّ قبل الترقية — يعاد من البداية")
         return
+    # ⭐ 2026-12-10: عرضُ `promote_check` يقف عند «الهدف مجمَّد» قبل فحص التشخيص، فلا يظهر «تشخيصٌ قديم» إلا
+    # داخل الترقية بعد رفع التجميد؛ وهناك يتخطّاه promote.py بـrc=0 فيُعاد التجميد. ذلك **انتظارٌ لا ردّ**
+    # (‏19 فهرساً رُدّت به): يُطلق diagnosis.yml مرّةً ويُعاد المحاولةُ في النبضات التالية، والحارسُ كما هو.
+    if DIAG_STALE in out:
+        waits = it.get("diagWaits", 0) + 1
+        it["diagWaits"] = waits
+        if not it.get("diagAt"):
+            who = "/".join([it["key"].split("/")[1], it["key"].split("/")[2][:-3]])
+            ok, err = ops.dispatch("diagnosis.yml", only=who)
+            it["diagAt"] = now_iso()
+            log(it, f"أُطلق diagnosis.yml لـ{who}" if ok else f"تعذّر إطلاق diagnosis.yml: {err}")
+        if waits < DIAG_MAX_WAITS:
+            log(it, f"تُؤجَّل الترقية: تشخيص الكتالوج لم يُجدَّد بعد ({waits}/{DIAG_MAX_WAITS})")
+            return
+        why = f"⛔ {DIAG_STALE} بعد {waits} محاولات"
     it.update(stage="failed", reason="تعذّرت الترقية: " + why[:300])
     log(it, it["reason"])
 
@@ -519,6 +553,21 @@ def finish_stats(st, it):
         st["stats"]["failedSurahs"] += len(it.get("surahs") or [])
 
 
+STALE_DIAG_RC0 = "تعذّرت الترقية: ⛔ لم يُرقَّ (rc=0)"
+
+
+def revive_stale_diag(st):
+    """مرّةً واحدة لكلّ عنصر: ما رُدّ بـrc=0 قبل إصلاح 2026-12-10 كان تشخيصاً قديماً لا حكماً، فيُعاد إلى الترقية."""
+    for it in st["items"].values():
+        if it.get("stage") == "failed" and STALE_DIAG_RC0 in (it.get("reason") or "") and "diagWaits" not in it:
+            if it.pop("_counted", None):
+                st["stats"]["failedSurahs"] -= len(it.get("surahs") or [])
+            it.pop("reason", None)
+            it.pop("diagAt", None)
+            it.update(stage="promoting", diagWaits=0)
+            log(it, "أُعيد إلى الترقية: ردُّ rc=0 كان تشخيصَ كتالوجٍ قديماً — يُجدَّد التشخيص وتُعاد المحاولة")
+
+
 def tick(ops, st, only=None):
     if st.get("paused") or st.get("halted"):
         print("⏸️ المحرّك موقوف:", st.get("halted") or "paused")
@@ -528,6 +577,7 @@ def tick(ops, st, only=None):
                       and not any(i["stage"] not in ("done", "failed") for i in st["items"].values()))):
         merge_plan(st, scan_live(ops))
     items = st["items"]
+    revive_stale_diag(st)
     # مفتاحٌ صريحٌ وُسم منتهياً زوراً (‏لم يُجرَّ ولم يُرقَّ) يُعاد إلى الطابور بلا انتظار إعادة تخطيط
     o = items.get(only) if only else None
     if o and o["stage"] == "done" and not o.get("attempts") and not o.get("promotedAt"):

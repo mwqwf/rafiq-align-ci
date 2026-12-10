@@ -43,6 +43,17 @@ class Plan(unittest.TestCase):
         self.assertIsNone(pl["lastEnd"])
 
 
+    def test_anchor_past_unpinned_neighbour_is_dropped_not_whole_surah(self):
+        m = cmap(None)
+        m["anchors"]["3"][1] = 0.1                                   # الثالثةُ غيرُ مقيسة: تبقى كالحيّ
+        st = starts({2: 12000, 5: 15000})
+        st[3] = 15000                                                # ومرساةُ الثانية (20ث) تتخطّى بدءَها
+        pl = E.plan_surah(st, m, 6)
+        self.assertEqual(pl["pins"], {"5": 50000})
+        self.assertEqual(pl["dropped"], [2])
+        st2 = starts({2: 12000}); st2[3] = 15000
+        self.assertIsNone(E.plan_surah(st2, m, 6))
+
 class Fake:
     def __init__(self, fleet=0):
         self.fleet, self.calls, self.dispatched, self.tool_out, self.run_list = fleet, [], [], {}, {}
@@ -156,6 +167,29 @@ class Stages(unittest.TestCase):
         ops2.tool_out["tools/ci_fleet/promote_atomic.py"] = (1, "⛔ لم يُرقَّ (rc=1)")
         E.promoting(ops2, it2)
         self.assertEqual(it2["stage"], "failed")
+
+    def test_promoting_stale_diag_waits_then_fails(self):
+        ops, it = Fake(), item("promoting")
+        out = f"  ⏳ c: {E.DIAG_STALE} (بصمةٌ مخالفة) — يُنتظر ولا يُرقّى\n⛔ لم يُرقَّ (rc=0) · أُعيد تجميدُ a: نعم"
+        ops.tool_out["tools/ci_fleet/promote_atomic.py"] = (1, out)
+        E.promoting(ops, it)
+        self.assertEqual(it["stage"], "promoting")
+        self.assertEqual([wf for wf, _ in ops.dispatched], ["diagnosis.yml"])
+        for _ in range(E.DIAG_MAX_WAITS - 1):
+            E.promoting(ops, it)
+        self.assertEqual(len(ops.dispatched), 1)
+        self.assertEqual(it["stage"], "failed")
+        self.assertIn(E.DIAG_STALE, it["reason"])
+
+    def test_old_rc0_failures_revived_once(self):
+        st = {"stats": {"failedSurahs": 3}, "items": {"k": item("failed", _counted=True, surahs=[1, 2],
+                                                               reason=E.STALE_DIAG_RC0 + " · أُعيد تجميدُ a: نعم")}}
+        E.revive_stale_diag(st)
+        it = st["items"]["k"]
+        self.assertEqual((it["stage"], it["diagWaits"], st["stats"]["failedSurahs"]), ("promoting", 0, 1))
+        it.update(stage="failed", reason=E.STALE_DIAG_RC0)
+        E.revive_stale_diag(st)
+        self.assertEqual(it["stage"], "failed")
 
     def test_promotion_deferred_while_another_promoter_runs(self):
         ops, it = Fake(), item("promoting")
