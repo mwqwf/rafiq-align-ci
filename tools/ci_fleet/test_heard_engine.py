@@ -96,6 +96,49 @@ class WeakSkip(unittest.TestCase):
         self.assertEqual(it["stage"], "failed")
 
 
+class ApprovedHold(unittest.TestCase):
+    OUT = ("  ⇒ الحكم: موقوف — قرارُ منتَجٍ مطلوب: سورٌ محذوفةٌ **بإعلانٍ وسبب**: [10, 56] (السبب: …)\n"
+           "⚠️ حدود الحكم (تُقرأ معه لا بعده)")
+
+    def test_hold_passes_only_with_row_for_this_candidate(self):
+        self.assertTrue(E.approved_struct_hold("c1", self.OUT, {"c1": frozenset({10, 56})}))
+        self.assertFalse(E.approved_struct_hold("c1", self.OUT, {"c1": frozenset({10})}))
+        self.assertFalse(E.approved_struct_hold("c1", self.OUT, {"c0": frozenset({10, 56})}))
+        self.assertFalse(E.approved_struct_hold("c1", "⇒ الحكم: مرفوض (خلل بنيوي)", {"c1": frozenset({10, 56})}))
+
+    def test_truncated_list_drops_partial_number(self):
+        out = "⇒ الحكم: موقوف — قرارُ منتَجٍ مطلوب: سورٌ محذوفةٌ **بإعلانٍ وسبب**: [2, 3, 2"
+        self.assertTrue(E.approved_struct_hold("c", out, {"c": frozenset({2, 3})}))
+
+    def test_struct_item_launches_gates_on_approved_hold_and_revives_old(self):
+        ops, it = Fake(), item("struct", cand="c1")
+        ops.tool_out["tools/index_qa/run.py"] = (0, self.OUT)
+        orig = E.approved_struct_hold
+        try:
+            E.approved_struct_hold = lambda c, o, a=None: orig(c, o, {"c1": frozenset({10, 56})})
+            E.struct_item(ops, it)
+            self.assertEqual(it["stage"], "gate_launch")
+        finally:
+            E.approved_struct_hold = orig
+        st = {"failStreak": 0, "stats": {"failedSurahs": 1},
+              "items": {"k": item("failed", cand="c1", _counted=True, surahs=[2],
+                                  reason="رُدّ بنيوياً: " + self.OUT.replace("\n", " | "))}}
+        E.revive_approved_holds(st, {"c1": frozenset({10, 56})})
+        self.assertEqual((st["items"]["k"]["stage"], st["stats"]["failedSurahs"]), ("struct", 0))
+        st["items"]["k"].update(stage="failed")
+        E.revive_approved_holds(st, {"c1": frozenset({10, 56})})
+        self.assertEqual(st["items"]["k"]["stage"], "failed")
+
+    def test_promote_row_refusal_revived_to_promoting_when_row_written(self):
+        tail = ("⛔ x: المرشّحُ يضيف إلى الصفّ الموروث قبل #103 سوراً أو رموزاً جديدة [91] بلا صفّ موافقةٍ في "
+                "OWNER_DROP_APPROVALS — الصفُّ الموروث لا يحمي إلا سورَه برموزها")
+        st = {"stats": {"failedSurahs": 0}, "items": {"k": item("failed", cand="g", promoteTail=tail, reason="rc=0")}}
+        E.revive_approved_holds(st, {})
+        self.assertEqual(st["items"]["k"]["stage"], "failed")
+        E.revive_approved_holds(st, {"g": frozenset({91})})
+        self.assertEqual(st["items"]["k"]["stage"], "promoting")
+
+
 class Fake:
     def __init__(self, fleet=0):
         self.fleet, self.calls, self.dispatched, self.tool_out, self.run_list = fleet, [], [], {}, {}

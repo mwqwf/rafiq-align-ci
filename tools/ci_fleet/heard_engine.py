@@ -362,9 +362,65 @@ def struct_item(ops, it):
         it["stage"] = "gate_launch"
         log(it, "الفحص البنيويّ سليم")
         return
+    if approved_struct_hold(it["cand"], out):
+        it["stage"] = "gate_launch"
+        log(it, "الفحص البنيويّ: موقوفٌ لإسقاطٍ معلَنٍ له صفُّ موافقة المالك لهذا المرشّح — تُطلق البوّابات كاملة")
+        return
     bad = [l.strip() for l in out.splitlines() if "⛔" in l or "حكم" in l][-3:]
     it.update(stage="failed", reason="رُدّ بنيوياً: " + " | ".join(bad)[:400])
     log(it, it["reason"])
+
+
+HOLD_RE = re.compile(r"الحكم: موقوف — قرارُ منتَجٍ مطلوب: سورٌ محذوفةٌ \*\*بإعلانٍ وسبب\*\*: \[([\d, ]+)(\]?)")
+
+
+def approved_struct_hold(cand, out, approvals=None):
+    """«موقوف» البنيويّ لسببٍ واحد: إسقاطٌ معلَنٌ سورُه كلُّها في صفّ موافقة المالك **لمفتاح هذا المرشّح**
+    (‏ops/OWNER_DROP_APPROVALS.json · `promote.load_drop_approvals`). لا يتخطّى شيئاً في الترقية: `approved_drop`
+    هناك يعيد الشرطَ نفسَه، وسائرُ الحرّاس بعده كما هي. ⛔ أيُّ «مرفوض» أو سببِ قرارٍ آخر ⇒ لا."""
+    m = HOLD_RE.search(out or "")
+    if not m or "مرفوض" in out or out.count("قرارُ منتَجٍ مطلوب") != 1:
+        return False
+    nums = [x for x in m.group(1).replace(" ", "").split(",") if x]
+    if not m.group(2) and nums:
+        nums = nums[:-1]          # الحكمُ يُقصّ عند 120 حرفاً: آخرُ رقمٍ قد يكون مبتوراً (‏والترقيةُ تعيد الفحصَ كاملاً بـdeclaredDrops)
+    drops = {int(x) for x in nums}
+    if approvals is None:
+        sys.path.insert(0, str(ROOT / "tools" / "index_qa"))
+        import promote                                                # noqa: E402
+        approvals = promote.load_drop_approvals()
+    ok = approvals.get(cand) or frozenset()
+    return bool(drops) and drops <= set(ok)
+
+
+def revive_approved_holds(st, approvals=None):
+    """ما رُدّ بنيوياً بـ«موقوف» لإسقاطٍ معلَن ثمّ كُتب له صفُّ موافقة المالك يُعاد إلى الفحص البنيويّ مرّةً واحدة."""
+    for it in st["items"].values():
+        if it.get("stage") != "failed" or "holdRevived" in it or not it.get("cand"):
+            continue
+        r = (it.get("reason") or "").replace(" | ", "\n")
+        tail = it.get("promoteTail") or ""
+        if approved_struct_hold(it["cand"], r, approvals):
+            to, why = "struct", "أُعيد إلى الفحص البنيويّ: كُتب صفُّ موافقة المالك لإسقاطه المعلَن (مطابقٌ للمنشور)"
+        elif "بلا صفّ موافقةٍ في OWNER_DROP_APPROVALS" in tail and not weak_skips(tail):
+            if approvals is None:
+                sys.path.insert(0, str(ROOT / "tools" / "index_qa"))
+                import promote                                            # noqa: E402
+                approvals = promote.load_drop_approvals()
+            m = re.search(r"سوراً أو رموزاً جديدة \[([\d, ]+)\]", tail)
+            need = {int(x) for x in m.group(1).replace(" ", "").split(",") if x} if m else set()
+            if not need or not need <= set(approvals.get(it["cand"]) or ()):
+                continue
+            to, why = "promoting", "أُعيد إلى الترقية: كُتب صفُّ موافقة المالك للسور التي طلبها الحارس"
+        else:
+            continue
+        if it.pop("_counted", None):
+            st["stats"]["failedSurahs"] -= len(it.get("surahs") or [])
+        it.pop("reason", None)
+        it.update(stage=to, holdRevived=True, noStreak=True)
+        if to == "promoting":
+            it["diagWaits"] = it.get("diagWaits", 0)
+        log(it, why)
 
 
 GATES = (("openers.yml", {"limit": "1"}),
@@ -657,6 +713,7 @@ def tick(ops, st, only=None):
     revive_stale_diag(st)
     revive_ascending(st)
     revive_weak(st)
+    revive_approved_holds(st)
     # مفتاحٌ صريحٌ وُسم منتهياً زوراً (‏لم يُجرَّ ولم يُرقَّ) يُعاد إلى الطابور بلا انتظار إعادة تخطيط
     o = items.get(only) if only else None
     if o and o["stage"] == "done" and not o.get("attempts") and not o.get("promotedAt"):
