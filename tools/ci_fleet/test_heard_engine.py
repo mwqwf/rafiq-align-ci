@@ -139,6 +139,30 @@ class ApprovedHold(unittest.TestCase):
         self.assertEqual(st["items"]["k"]["stage"], "promoting")
 
 
+class AllowTruncated(unittest.TestCase):
+    def test_allow_text_is_row_surahs_only(self):
+        self.assertEqual(E.approved_allow_truncated("c", {"c": frozenset({56, 10})}), "10,56")
+        self.assertEqual(E.approved_allow_truncated("c", {"d": frozenset({1})}), "")
+
+    def test_promoting_passes_allow_and_old_inherit_refusals_revived_once(self):
+        ops, it = Fake(), item("promoting")
+        orig = E.approved_allow_truncated
+        E.approved_allow_truncated = lambda c, a=None: "10,56"
+        try:
+            ops.tool_out["tools/ci_fleet/promote_atomic.py"] = (0, "✅ رُقّي")
+            E.promoting(ops, it)
+            self.assertEqual(ops.calls[-1][1][-1], "10,56")
+        finally:
+            E.approved_allow_truncated = orig
+        st = {"stats": {"failedSurahs": 0}, "items": {"k": item("failed", cand="c", reason="rc=0",
+              promoteTail="⛔ x: " + E.INHERIT_REFUSAL)}}
+        E.revive_approved_holds(st, {"c": frozenset({10})})
+        self.assertEqual(st["items"]["k"]["stage"], "promoting")
+        st["items"]["k"]["stage"] = "failed"
+        E.revive_approved_holds(st, {"c": frozenset({10})})
+        self.assertEqual(st["items"]["k"]["stage"], "failed")
+
+
 class Fake:
     def __init__(self, fleet=0):
         self.fleet, self.calls, self.dispatched, self.tool_out, self.run_list = fleet, [], [], {}, {}

@@ -393,16 +393,33 @@ def approved_struct_hold(cand, out, approvals=None):
     return bool(drops) and drops <= set(ok)
 
 
+def approved_allow_truncated(cand, approvals=None):
+    """نصُّ `--allow-truncated` لهذا المرشّح: سورُ صفّ موافقة المالك له وحدَها (‏`promote.py` يتقاطع معه بالصفّ نفسِه، فلا يُرخى
+    حارسٌ). بلا صفٍّ ⇒ لا وسيط. وبدونه يردّ حارسُ الوراثة الحجبَ المؤقّتَ (OTHER/TIMING_UNDER_REPAIR) بـ«بيان سبب الغياب مفقود»."""
+    if approvals is None:
+        sys.path.insert(0, str(ROOT / "tools" / "index_qa"))
+        import promote                                                # noqa: E402
+        approvals = promote.load_drop_approvals()
+    ok = sorted(approvals.get(cand) or ())
+    return ",".join(str(x) for x in ok)
+
+
+INHERIT_REFUSAL = "بيان سبب الغياب الموروث مفقود أو تبدل"
+
+
 def revive_approved_holds(st, approvals=None):
     """ما رُدّ بنيوياً بـ«موقوف» لإسقاطٍ معلَن ثمّ كُتب له صفُّ موافقة المالك يُعاد إلى الفحص البنيويّ مرّةً واحدة."""
     for it in st["items"].values():
-        if it.get("stage") != "failed" or "holdRevived" in it or not it.get("cand"):
+        if it.get("stage") != "failed" or not it.get("cand"):
             continue
         r = (it.get("reason") or "").replace(" | ", "\n")
         tail = it.get("promoteTail") or ""
-        if approved_struct_hold(it["cand"], r, approvals):
+        if "holdRevived" not in it and approved_struct_hold(it["cand"], r, approvals):
             to, why = "struct", "أُعيد إلى الفحص البنيويّ: كُتب صفُّ موافقة المالك لإسقاطه المعلَن (مطابقٌ للمنشور)"
-        elif "بلا صفّ موافقةٍ في OWNER_DROP_APPROVALS" in tail and not weak_skips(tail):
+        elif INHERIT_REFUSAL in tail and "heldAllow" not in it and approved_allow_truncated(it["cand"], approvals):
+            it["heldAllow"] = True
+            to, why = "promoting", "أُعيد إلى الترقية: حارسُ الوراثة يشترط --allow-truncated بسور صفّ الموافقة وقد صار يُمرَّر"
+        elif "holdRevived" not in it and "بلا صفّ موافقةٍ في OWNER_DROP_APPROVALS" in tail and not weak_skips(tail):
             if approvals is None:
                 sys.path.insert(0, str(ROOT / "tools" / "index_qa"))
                 import promote                                            # noqa: E402
@@ -527,7 +544,9 @@ def promoting(ops, it):
         return
     reason = (f"انحرافُ السماع في المنشور: تثبيتُ بدء الآيات المنحرفة في السور {it.get('fixedSurahs')} على مراسيها المقيسة "
               f"(محرّك heard_engine) بعد اجتياز البنية والمطالع والملوح الأربعة والإحصاء الشامل وبوّابة السماع.")
-    rc, out = ops.tool("tools/ci_fleet/promote_atomic.py", it["cand"], it["liveSha8"], reason, timeout=3400)
+    allow = approved_allow_truncated(it["cand"])
+    rc, out = ops.tool("tools/ci_fleet/promote_atomic.py", it["cand"], it["liveSha8"], reason, *([allow] if allow else []),
+                       timeout=3400)
     if rc == 0 and "✅ رُقّي" in out:
         it.update(stage="verify_launch", promotedAt=now_iso())
         log(it, "رُقّي")
