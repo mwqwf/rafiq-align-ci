@@ -191,6 +191,22 @@ class Stages(unittest.TestCase):
         E.revive_stale_diag(st)
         self.assertEqual(it["stage"], "failed")
 
+    def test_old_ascending_refusals_requeued_once_without_streak(self):
+        st = {"failStreak": 0, "stats": {"failedSurahs": 2, "promotedIndexes": 0, "fixedSurahs": 0},
+              "items": {"k": item("failed", _counted=True, surahs=[106],
+                                  reason="كلُّ السور ردّها pin_heard: س106: ⛔ 106:2: " + E.ASC_REFUSAL + " (31920→25403)")}}
+        E.revive_ascending(st)
+        it = st["items"]["k"]
+        self.assertEqual((it["stage"], st["stats"]["failedSurahs"]), ("queued", 1))
+        it.update(stage="failed", reason="كلُّ السور ردّها pin_heard: " + E.ASC_REFUSAL)
+        E.finish_stats(st, it)
+        self.assertEqual((st["failStreak"], st["stats"]["failedSurahs"]), (0, 2))
+        it.pop("_counted")
+        E.revive_ascending(st)
+        self.assertEqual(it["stage"], "failed")
+        E.finish_stats(st, it)
+        self.assertEqual(st["failStreak"], 1)
+
     def test_promotion_deferred_while_another_promoter_runs(self):
         ops, it = Fake(), item("promoting")
         ops.run_list = {"restore.yml": [{"id": 9, "status": "in_progress", "conclusion": None, "title": "r", "at": ago(10)}]}

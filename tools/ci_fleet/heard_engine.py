@@ -554,7 +554,8 @@ def finish_stats(st, it):
         st["stats"]["failedSurahs"] += it.get("pendingFailed", 0)
     elif it["stage"] == "failed" and not it.get("_counted"):
         it["_counted"] = True
-        st["failStreak"] += 1
+        if not it.pop("noStreak", None):
+            st["failStreak"] += 1
         st["stats"]["failedSurahs"] += len(it.get("surahs") or [])
 
 
@@ -573,6 +574,22 @@ def revive_stale_diag(st):
             log(it, "أُعيد إلى الترقية: ردُّ rc=0 كان تشخيصَ كتالوجٍ قديماً — يُجدَّد التشخيص وتُعاد المحاولة")
 
 
+ASC_REFUSAL = "حدودٌ غيرُ صاعدة"
+
+
+def revive_ascending(st):
+    """مرّةً واحدة لكلّ عنصر: ما ردّه pin_heard بـ«حدودٌ غيرُ صاعدة» قبل إصلاح plan_surah (‏2026-12-10، المرساةُ المتعارضة
+    تُسقَط وحدَها) يُعاد إلى الطابور فيُخطَّط من جديد بالخطّة المصحَّحة. وحارسُ الصعود في pin_heard كما هو حرفاً.
+    ⭐ وإخفاقُه الثاني يُحسب في الإحصاء لا في عدّاد التوقّف: هو إعادةُ ما رُدّ أصلاً، فلا يوقف المحرّكَ تتابعُ ردودٍ قديمة."""
+    for it in st["items"].values():
+        if it.get("stage") == "failed" and ASC_REFUSAL in (it.get("reason") or "") and "ascRevived" not in it:
+            if it.pop("_counted", None):
+                st["stats"]["failedSurahs"] -= len(it.get("surahs") or [])
+            it["prevReason"] = (it.pop("reason", "") or "")[:300]
+            it.update(stage="queued", ascRevived=True, noStreak=True)
+            log(it, "أُعيد إلى الطابور: ردُّ «حدودٌ غيرُ صاعدة» سبق إصلاحَ الخطّة — يُخطَّط من جديد")
+
+
 def tick(ops, st, only=None):
     if st.get("paused") or st.get("halted"):
         print("⏸️ المحرّك موقوف:", st.get("halted") or "paused")
@@ -583,6 +600,7 @@ def tick(ops, st, only=None):
         merge_plan(st, scan_live(ops))
     items = st["items"]
     revive_stale_diag(st)
+    revive_ascending(st)
     # مفتاحٌ صريحٌ وُسم منتهياً زوراً (‏لم يُجرَّ ولم يُرقَّ) يُعاد إلى الطابور بلا انتظار إعادة تخطيط
     o = items.get(only) if only else None
     if o and o["stage"] == "done" and not o.get("attempts") and not o.get("promotedAt"):
