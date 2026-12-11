@@ -295,6 +295,17 @@ class Tick(unittest.TestCase):
         E.tick(ops, st2)
         self.assertEqual(st2["failStreak"], 1)
 
+    def test_promotion_resets_fail_streak_once(self):
+        """الترقيةُ نجاحٌ ساعةَ وقوعها: ثماني ترقياتٍ لم تُصفّر العدّادَ (‏ينتظر «done» بعد التحقّق) فأوقفت
+        أربعةُ ردودٍ مشروعةٍ المحرّكَ كلَّه (‏2026-12-11). ويُصفَّر مرّةً واحدةً لا في كلّ نبضة."""
+        st = {"failStreak": E.MAX_FAILS - 1, "stats": {"promotedIndexes": 0, "fixedSurahs": 0, "failedSurahs": 0}}
+        it = item("verify_launch", promotedAt="2026-12-11T02:47:51Z")
+        E.finish_stats(st, it)
+        self.assertEqual(st["failStreak"], 0)
+        st["failStreak"] = 2
+        E.finish_stats(st, it)
+        self.assertEqual(st["failStreak"], 2)
+
 
 if __name__ == "__main__":
     unittest.main()

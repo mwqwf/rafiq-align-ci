@@ -542,6 +542,11 @@ STAGES = {"struct": struct_item, "gate_launch": gate_launch, "gating": gating, "
 
 
 def finish_stats(st, it):
+    # ⭐ 2026-12-11: الترقيةُ نجاحٌ ساعةَ وقوعها لا بعد التحقّق — وإلا أوقفت ردودٌ مشروعةٌ متفرّقةٌ المحرّكَ
+    #    وثماني ترقياتٍ تنتظر التحقّق (‏وقعت 03:00Z). ومرّةً واحدةً للعنصر، فلا تُخفي نبضاتُ التحقّق إخفاقاتٍ تالية.
+    if it.get("promotedAt") and not it.get("_promoCounted"):
+        it["_promoCounted"] = True
+        st["failStreak"] = 0
     if it["stage"] == "done" and it.get("promotedAt"):
         st["failStreak"] = 0
         st["stats"]["promotedIndexes"] += 1
