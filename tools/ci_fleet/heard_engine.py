@@ -100,7 +100,7 @@ def log(item, msg):
 
 
 # ───────────────────────────── التخطيط (دوالّ صرفة) ─────────────────────────────
-def plan_surah(starts, cmap, n_ayahs, min_worst_ms=MIN_WORST_MS):
+def plan_surah(starts, cmap, n_ayahs, min_worst_ms=MIN_WORST_MS, skip=()):
     """خطّةُ تثبيت سورةٍ: {surah.., pins:{آية: بدء}, lastEnd, worstMs, dev} أو None.
 
     `starts` {آية: بدءٌ منشور} · `cmap` خريطةٌ مضغوطة (‏heard_gate.compact_map). الآياتُ المنحرفة = status=dev
@@ -114,11 +114,16 @@ def plan_surah(starts, cmap, n_ayahs, min_worst_ms=MIN_WORST_MS):
     if worst < min_worst_ms:
         return None
     pins = {r["ayah"]: int(r["anchorMs"]) for r in dev}
+    # ⭐ 2026-12-11: `skip` آياتٌ لا تُثبَّت لأنّ تثبيتَها يمسّ نهايةَ سابقةٍ مرساتُها ضعيفةٌ ولم يشهد لها Whisper
+    #    (‏ردّته بوّابةُ السماع في الترقية). تبقى كالحيّ وتُسمّى، والحارسُ كما هو.
+    skipped = sorted(a for a in pins if a in set(skip))
+    for a in skipped:
+        del pins[a]
     # ⭐ 2026-12-10: مرساةٌ تتخطّى بدءَ جارتها غيرِ المثبَّتة (‏أو تسبقُ سابقتَها) لا يقبلها حارسُ الصعود في pin_heard،
     # فكان يردّ السورةَ كلَّها (‏~20 فهرساً). تُسقَط تلك المرساةُ وحدَها من الخطّة وتبقى آيتُها كالحيّ وتُسمّى،
     # ويُثبَّت الباقي. لا حارسَ يُرخى: كلُّ ما يُرسَل صاعدٌ أصلاً.
     eff = {r["ayah"]: pins.get(r["ayah"], int(r["startMs"])) for r in rows}
-    dropped = []
+    dropped = list(skipped)
     while True:
         order = sorted(eff)
         bad = next((a for i, a in enumerate(order) if a in pins and (
@@ -139,7 +144,7 @@ def plan_surah(starts, cmap, n_ayahs, min_worst_ms=MIN_WORST_MS):
             "lastEnd": last_end, "dropped": sorted(dropped)}
 
 
-def plan_index(key, idx, rep, live_sha):
+def plan_index(key, idx, rep, live_sha, skip=None):
     """خطّةُ فهرسٍ منشور: سورُه المنحرفة (‏خريطتُها مقيسةٌ على صوتها نفسِه). يُرجع None إن لم يكن منحرفاً."""
     import heard_gate as H
     import index_fields as I
@@ -159,7 +164,8 @@ def plan_index(key, idx, rep, live_sha):
         refs = {v[2] for v in cs[s].values()}
         if len(refs) != 1 or m.get("fileRef") not in refs:
             continue
-        pl = plan_surah({a: v[0] for a, v in cs[s].items()}, m, SURAH_AYAHS[s - 1])
+        pl = plan_surah({a: v[0] for a, v in cs[s].items()}, m, SURAH_AYAHS[s - 1],
+                        skip=[int(a) for a in (skip or {}).get(str(s), ())])
         if pl:
             out[str(s)] = pl
     if not out:
@@ -304,7 +310,12 @@ def pin_item(ops, it):
     key = it["key"]
     idx, live_sha = ops.live(key)
     rep = ops.state_report(key)
-    plan = plan_index(key, idx, rep, live_sha)
+    plan = plan_index(key, idx, rep, live_sha, skip=it.get("skipPins"))
+    if not plan and it.get("skipPins"):
+        it.update(stage="failed", reason="بعد استثناء ما ردّته بوّابةُ السماع (‏مرساةٌ ضعيفةٌ بلا شاهد) لم يبقَ ما يُثبَّت: "
+                  + json.dumps(it["skipPins"], ensure_ascii=False)[:200])
+        log(it, it["reason"])
+        return False
     if not plan:
         it["stage"] = "done"
         log(it, "لا انحرافَ ≥ الحدّ الآن — لا شيءَ يُثبَّت")
@@ -351,9 +362,65 @@ def struct_item(ops, it):
         it["stage"] = "gate_launch"
         log(it, "الفحص البنيويّ سليم")
         return
+    if approved_struct_hold(it["cand"], out):
+        it["stage"] = "gate_launch"
+        log(it, "الفحص البنيويّ: موقوفٌ لإسقاطٍ معلَنٍ له صفُّ موافقة المالك لهذا المرشّح — تُطلق البوّابات كاملة")
+        return
     bad = [l.strip() for l in out.splitlines() if "⛔" in l or "حكم" in l][-3:]
     it.update(stage="failed", reason="رُدّ بنيوياً: " + " | ".join(bad)[:400])
     log(it, it["reason"])
+
+
+HOLD_RE = re.compile(r"الحكم: موقوف — قرارُ منتَجٍ مطلوب: سورٌ محذوفةٌ \*\*بإعلانٍ وسبب\*\*: \[([\d, ]+)(\]?)")
+
+
+def approved_struct_hold(cand, out, approvals=None):
+    """«موقوف» البنيويّ لسببٍ واحد: إسقاطٌ معلَنٌ سورُه كلُّها في صفّ موافقة المالك **لمفتاح هذا المرشّح**
+    (‏ops/OWNER_DROP_APPROVALS.json · `promote.load_drop_approvals`). لا يتخطّى شيئاً في الترقية: `approved_drop`
+    هناك يعيد الشرطَ نفسَه، وسائرُ الحرّاس بعده كما هي. ⛔ أيُّ «مرفوض» أو سببِ قرارٍ آخر ⇒ لا."""
+    m = HOLD_RE.search(out or "")
+    if not m or "مرفوض" in out or out.count("قرارُ منتَجٍ مطلوب") != 1:
+        return False
+    nums = [x for x in m.group(1).replace(" ", "").split(",") if x]
+    if not m.group(2) and nums:
+        nums = nums[:-1]          # الحكمُ يُقصّ عند 120 حرفاً: آخرُ رقمٍ قد يكون مبتوراً (‏والترقيةُ تعيد الفحصَ كاملاً بـdeclaredDrops)
+    drops = {int(x) for x in nums}
+    if approvals is None:
+        sys.path.insert(0, str(ROOT / "tools" / "index_qa"))
+        import promote                                                # noqa: E402
+        approvals = promote.load_drop_approvals()
+    ok = approvals.get(cand) or frozenset()
+    return bool(drops) and drops <= set(ok)
+
+
+def revive_approved_holds(st, approvals=None):
+    """ما رُدّ بنيوياً بـ«موقوف» لإسقاطٍ معلَن ثمّ كُتب له صفُّ موافقة المالك يُعاد إلى الفحص البنيويّ مرّةً واحدة."""
+    for it in st["items"].values():
+        if it.get("stage") != "failed" or "holdRevived" in it or not it.get("cand"):
+            continue
+        r = (it.get("reason") or "").replace(" | ", "\n")
+        tail = it.get("promoteTail") or ""
+        if approved_struct_hold(it["cand"], r, approvals):
+            to, why = "struct", "أُعيد إلى الفحص البنيويّ: كُتب صفُّ موافقة المالك لإسقاطه المعلَن (مطابقٌ للمنشور)"
+        elif "بلا صفّ موافقةٍ في OWNER_DROP_APPROVALS" in tail and not weak_skips(tail):
+            if approvals is None:
+                sys.path.insert(0, str(ROOT / "tools" / "index_qa"))
+                import promote                                            # noqa: E402
+                approvals = promote.load_drop_approvals()
+            m = re.search(r"سوراً أو رموزاً جديدة \[([\d, ]+)\]", tail)
+            need = {int(x) for x in m.group(1).replace(" ", "").split(",") if x} if m else set()
+            if not need or not need <= set(approvals.get(it["cand"]) or ()):
+                continue
+            to, why = "promoting", "أُعيد إلى الترقية: كُتب صفُّ موافقة المالك للسور التي طلبها الحارس"
+        else:
+            continue
+        if it.pop("_counted", None):
+            st["stats"]["failedSurahs"] -= len(it.get("surahs") or [])
+        it.pop("reason", None)
+        it.update(stage=to, holdRevived=True, noStreak=True)
+        if to == "promoting":
+            it["diagWaits"] = it.get("diagWaits", 0)
+        log(it, why)
 
 
 GATES = (("openers.yml", {"limit": "1"}),
@@ -488,8 +555,52 @@ def promoting(ops, it):
             log(it, f"تُؤجَّل الترقية: تشخيص الكتالوج لم يُجدَّد بعد ({waits}/{DIAG_MAX_WAITS})")
             return
         why = f"⛔ {DIAG_STALE} بعد {waits} محاولات"
+    skips = weak_skips(out)
+    if skips and it.get("weakRetries", 0) < WEAK_MAX_RETRIES:
+        apply_weak_skips(it, skips)
+        log(it, f"ردّت بوّابةُ السماع آياتٍ ضعيفةَ المرساة بلا شاهد {skips} — يُعاد التثبيتُ بلا تثبيت تاليتها")
+        return
     it.update(stage="failed", reason="تعذّرت الترقية: " + why[:300])
     log(it, it["reason"])
+
+
+WEAK_RE = re.compile(r"س(\d+): \d+ آيةً مسّها التحويل ومرساتُها دون [\d.]+ بلا شاهد Whisper يشهد لنصّها في موضعها \(الآيات ([\d,]+)\)")
+WEAK_MAX_RETRIES = 2
+
+
+def weak_skips(out):
+    """{سورة: [آياتٌ ضعيفةُ المرساة مسّها التحويل بلا شاهد]} من مخرج الترقية المردودة (‏heard_gate.weak_verdict)."""
+    res = {}
+    for m in WEAK_RE.finditer(out or ""):
+        res.setdefault(m.group(1), set()).update(int(a) for a in m.group(2).split(",") if a)
+    return {k: sorted(v) for k, v in res.items()}
+
+
+def apply_weak_skips(it, skips):
+    """الآيةُ الضعيفةُ تُمَسّ نهايتُها بتثبيت تاليتها ⇒ لا تُثبَّت التاليةُ في المحاولة الجديدة (‏تبقى كالحيّ)."""
+    sp = {k: set(v) for k, v in (it.get("skipPins") or {}).items()}
+    for s, ayahs in skips.items():
+        sp.setdefault(s, set()).update(a + 1 for a in ayahs)
+    it["skipPins"] = {k: sorted(v) for k, v in sorted(sp.items(), key=lambda kv: int(kv[0]))}
+    it["weakRetries"] = it.get("weakRetries", 0) + 1
+    for f in ("cand", "candSha8", "candAt", "checks", "gatesAt", "gatesSent", "diagAt", "diagWaits", "reason"):
+        it.pop(f, None)
+    it["stage"] = "queued"
+
+
+def revive_weak(st):
+    """مرّةً واحدة: ما ردّته بوّابةُ السماع في الترقية لآياتٍ ضعيفة المرساة قبل 2026-12-11 يُعاد بالاستثناء نفسِه."""
+    for it in st["items"].values():
+        if it.get("stage") != "failed" or "weakRetries" in it:
+            continue
+        skips = weak_skips(it.get("promoteTail"))
+        if not skips:
+            continue
+        if it.pop("_counted", None):
+            st["stats"]["failedSurahs"] -= len(it.get("surahs") or [])
+        apply_weak_skips(it, skips)
+        it["noStreak"] = True
+        log(it, f"أُعيد إلى الطابور: ردُّ الترقية كان لآياتٍ ضعيفةِ المرساة {skips} — يُثبَّت الباقي بلا تاليتها")
 
 
 def verify_launch(ops, it):
@@ -554,7 +665,8 @@ def finish_stats(st, it):
         st["stats"]["failedSurahs"] += it.get("pendingFailed", 0)
     elif it["stage"] == "failed" and not it.get("_counted"):
         it["_counted"] = True
-        st["failStreak"] += 1
+        if not it.pop("noStreak", None):
+            st["failStreak"] += 1
         st["stats"]["failedSurahs"] += len(it.get("surahs") or [])
 
 
@@ -573,6 +685,22 @@ def revive_stale_diag(st):
             log(it, "أُعيد إلى الترقية: ردُّ rc=0 كان تشخيصَ كتالوجٍ قديماً — يُجدَّد التشخيص وتُعاد المحاولة")
 
 
+ASC_REFUSAL = "حدودٌ غيرُ صاعدة"
+
+
+def revive_ascending(st):
+    """مرّةً واحدة لكلّ عنصر: ما ردّه pin_heard بـ«حدودٌ غيرُ صاعدة» قبل إصلاح plan_surah (‏2026-12-10، المرساةُ المتعارضة
+    تُسقَط وحدَها) يُعاد إلى الطابور فيُخطَّط من جديد بالخطّة المصحَّحة. وحارسُ الصعود في pin_heard كما هو حرفاً.
+    ⭐ وإخفاقُه الثاني يُحسب في الإحصاء لا في عدّاد التوقّف: هو إعادةُ ما رُدّ أصلاً، فلا يوقف المحرّكَ تتابعُ ردودٍ قديمة."""
+    for it in st["items"].values():
+        if it.get("stage") == "failed" and ASC_REFUSAL in (it.get("reason") or "") and "ascRevived" not in it:
+            if it.pop("_counted", None):
+                st["stats"]["failedSurahs"] -= len(it.get("surahs") or [])
+            it["prevReason"] = (it.pop("reason", "") or "")[:300]
+            it.update(stage="queued", ascRevived=True, noStreak=True)
+            log(it, "أُعيد إلى الطابور: ردُّ «حدودٌ غيرُ صاعدة» سبق إصلاحَ الخطّة — يُخطَّط من جديد")
+
+
 def tick(ops, st, only=None):
     if st.get("paused") or st.get("halted"):
         print("⏸️ المحرّك موقوف:", st.get("halted") or "paused")
@@ -583,6 +711,9 @@ def tick(ops, st, only=None):
         merge_plan(st, scan_live(ops))
     items = st["items"]
     revive_stale_diag(st)
+    revive_ascending(st)
+    revive_weak(st)
+    revive_approved_holds(st)
     # مفتاحٌ صريحٌ وُسم منتهياً زوراً (‏لم يُجرَّ ولم يُرقَّ) يُعاد إلى الطابور بلا انتظار إعادة تخطيط
     o = items.get(only) if only else None
     if o and o["stage"] == "done" and not o.get("attempts") and not o.get("promotedAt"):

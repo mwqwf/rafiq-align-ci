@@ -54,6 +54,91 @@ class Plan(unittest.TestCase):
         st2 = starts({2: 12000}); st2[3] = 15000
         self.assertIsNone(E.plan_surah(st2, m, 6))
 
+class WeakSkip(unittest.TestCase):
+    OUT = ("⛔ timings-staging/hafs/x.e1.jz: بوّابةُ السماع: س7: 2 آيةً مسّها التحويل ومرساتُها دون 0.5 بلا شاهد Whisper "
+           "يشهد لنصّها في موضعها (الآيات 97,189) · س11: 1 آيةً مسّها التحويل ومرساتُها دون 0.5 بلا شاهد Whisper "
+           "يشهد لنصّها في موضعها (الآيات 9)\nلا ترقية — ولا شيء كُتب.\n⛔ لم يُرقَّ (rc=0)")
+
+    def test_parse_weak_refusal(self):
+        self.assertEqual(E.weak_skips(self.OUT), {"7": [97, 189], "11": [9]})
+        self.assertEqual(E.weak_skips("⛔ عطبٌ جسيم"), {})
+
+    def test_plan_skips_pin_and_keeps_rest(self):
+        pl = E.plan_surah(starts({2: 15000, 4: 15000, 6: 30000}), cmap(None), 6, skip=[4])
+        self.assertEqual(pl["pins"], {"2": 20000, "6": 60000})
+        self.assertIn(4, pl["dropped"])
+        self.assertIsNone(E.plan_surah(starts({5: 20000}), cmap(None), 6, skip=[5]))
+
+    def test_promote_weak_refusal_requeues_with_next_ayah_skipped_twice_then_fails(self):
+        ops, it = Fake(), item("promoting")
+        ops.tool_out["tools/ci_fleet/promote_atomic.py"] = (0, self.OUT)
+        E.promoting(ops, it)
+        self.assertEqual((it["stage"], it["skipPins"], it["weakRetries"]), ("queued", {"7": [98, 190], "11": [10]}, 1))
+        self.assertNotIn("cand", it)
+        it["stage"] = "promoting"; it["cand"] = "c"
+        E.promoting(ops, it)
+        self.assertEqual(it["weakRetries"], 2)
+        it["stage"] = "promoting"; it["cand"] = "c"
+        E.promoting(ops, it)
+        self.assertEqual(it["stage"], "failed")
+
+    def test_old_weak_failures_revived_once_without_streak(self):
+        st = {"failStreak": 0, "stats": {"failedSurahs": 1, "promotedIndexes": 0, "fixedSurahs": 0},
+              "items": {"k": item("failed", _counted=True, surahs=[7], reason="تعذّرت الترقية: ⛔ لم يُرقَّ (rc=0)",
+                                  promoteTail=self.OUT)}}
+        E.revive_weak(st)
+        it = st["items"]["k"]
+        self.assertEqual((it["stage"], st["stats"]["failedSurahs"]), ("queued", 0))
+        it.update(stage="failed")
+        E.finish_stats(st, it)
+        self.assertEqual(st["failStreak"], 0)
+        E.revive_weak(st)
+        self.assertEqual(it["stage"], "failed")
+
+
+class ApprovedHold(unittest.TestCase):
+    OUT = ("  ⇒ الحكم: موقوف — قرارُ منتَجٍ مطلوب: سورٌ محذوفةٌ **بإعلانٍ وسبب**: [10, 56] (السبب: …)\n"
+           "⚠️ حدود الحكم (تُقرأ معه لا بعده)")
+
+    def test_hold_passes_only_with_row_for_this_candidate(self):
+        self.assertTrue(E.approved_struct_hold("c1", self.OUT, {"c1": frozenset({10, 56})}))
+        self.assertFalse(E.approved_struct_hold("c1", self.OUT, {"c1": frozenset({10})}))
+        self.assertFalse(E.approved_struct_hold("c1", self.OUT, {"c0": frozenset({10, 56})}))
+        self.assertFalse(E.approved_struct_hold("c1", "⇒ الحكم: مرفوض (خلل بنيوي)", {"c1": frozenset({10, 56})}))
+
+    def test_truncated_list_drops_partial_number(self):
+        out = "⇒ الحكم: موقوف — قرارُ منتَجٍ مطلوب: سورٌ محذوفةٌ **بإعلانٍ وسبب**: [2, 3, 2"
+        self.assertTrue(E.approved_struct_hold("c", out, {"c": frozenset({2, 3})}))
+
+    def test_struct_item_launches_gates_on_approved_hold_and_revives_old(self):
+        ops, it = Fake(), item("struct", cand="c1")
+        ops.tool_out["tools/index_qa/run.py"] = (0, self.OUT)
+        orig = E.approved_struct_hold
+        try:
+            E.approved_struct_hold = lambda c, o, a=None: orig(c, o, {"c1": frozenset({10, 56})})
+            E.struct_item(ops, it)
+            self.assertEqual(it["stage"], "gate_launch")
+        finally:
+            E.approved_struct_hold = orig
+        st = {"failStreak": 0, "stats": {"failedSurahs": 1},
+              "items": {"k": item("failed", cand="c1", _counted=True, surahs=[2],
+                                  reason="رُدّ بنيوياً: " + self.OUT.replace("\n", " | "))}}
+        E.revive_approved_holds(st, {"c1": frozenset({10, 56})})
+        self.assertEqual((st["items"]["k"]["stage"], st["stats"]["failedSurahs"]), ("struct", 0))
+        st["items"]["k"].update(stage="failed")
+        E.revive_approved_holds(st, {"c1": frozenset({10, 56})})
+        self.assertEqual(st["items"]["k"]["stage"], "failed")
+
+    def test_promote_row_refusal_revived_to_promoting_when_row_written(self):
+        tail = ("⛔ x: المرشّحُ يضيف إلى الصفّ الموروث قبل #103 سوراً أو رموزاً جديدة [91] بلا صفّ موافقةٍ في "
+                "OWNER_DROP_APPROVALS — الصفُّ الموروث لا يحمي إلا سورَه برموزها")
+        st = {"stats": {"failedSurahs": 0}, "items": {"k": item("failed", cand="g", promoteTail=tail, reason="rc=0")}}
+        E.revive_approved_holds(st, {})
+        self.assertEqual(st["items"]["k"]["stage"], "failed")
+        E.revive_approved_holds(st, {"g": frozenset({91})})
+        self.assertEqual(st["items"]["k"]["stage"], "promoting")
+
+
 class Fake:
     def __init__(self, fleet=0):
         self.fleet, self.calls, self.dispatched, self.tool_out, self.run_list = fleet, [], [], {}, {}
@@ -190,6 +275,22 @@ class Stages(unittest.TestCase):
         it.update(stage="failed", reason=E.STALE_DIAG_RC0)
         E.revive_stale_diag(st)
         self.assertEqual(it["stage"], "failed")
+
+    def test_old_ascending_refusals_requeued_once_without_streak(self):
+        st = {"failStreak": 0, "stats": {"failedSurahs": 2, "promotedIndexes": 0, "fixedSurahs": 0},
+              "items": {"k": item("failed", _counted=True, surahs=[106],
+                                  reason="كلُّ السور ردّها pin_heard: س106: ⛔ 106:2: " + E.ASC_REFUSAL + " (31920→25403)")}}
+        E.revive_ascending(st)
+        it = st["items"]["k"]
+        self.assertEqual((it["stage"], st["stats"]["failedSurahs"]), ("queued", 1))
+        it.update(stage="failed", reason="كلُّ السور ردّها pin_heard: " + E.ASC_REFUSAL)
+        E.finish_stats(st, it)
+        self.assertEqual((st["failStreak"], st["stats"]["failedSurahs"]), (0, 2))
+        it.pop("_counted")
+        E.revive_ascending(st)
+        self.assertEqual(it["stage"], "failed")
+        E.finish_stats(st, it)
+        self.assertEqual(st["failStreak"], 1)
 
     def test_promotion_deferred_while_another_promoter_runs(self):
         ops, it = Fake(), item("promoting")
