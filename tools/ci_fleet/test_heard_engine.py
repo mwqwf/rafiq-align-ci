@@ -54,6 +54,48 @@ class Plan(unittest.TestCase):
         st2 = starts({2: 12000}); st2[3] = 15000
         self.assertIsNone(E.plan_surah(st2, m, 6))
 
+class WeakSkip(unittest.TestCase):
+    OUT = ("⛔ timings-staging/hafs/x.e1.jz: بوّابةُ السماع: س7: 2 آيةً مسّها التحويل ومرساتُها دون 0.5 بلا شاهد Whisper "
+           "يشهد لنصّها في موضعها (الآيات 97,189) · س11: 1 آيةً مسّها التحويل ومرساتُها دون 0.5 بلا شاهد Whisper "
+           "يشهد لنصّها في موضعها (الآيات 9)\nلا ترقية — ولا شيء كُتب.\n⛔ لم يُرقَّ (rc=0)")
+
+    def test_parse_weak_refusal(self):
+        self.assertEqual(E.weak_skips(self.OUT), {"7": [97, 189], "11": [9]})
+        self.assertEqual(E.weak_skips("⛔ عطبٌ جسيم"), {})
+
+    def test_plan_skips_pin_and_keeps_rest(self):
+        pl = E.plan_surah(starts({2: 15000, 4: 15000, 6: 30000}), cmap(None), 6, skip=[4])
+        self.assertEqual(pl["pins"], {"2": 20000, "6": 60000})
+        self.assertIn(4, pl["dropped"])
+        self.assertIsNone(E.plan_surah(starts({5: 20000}), cmap(None), 6, skip=[5]))
+
+    def test_promote_weak_refusal_requeues_with_next_ayah_skipped_twice_then_fails(self):
+        ops, it = Fake(), item("promoting")
+        ops.tool_out["tools/ci_fleet/promote_atomic.py"] = (0, self.OUT)
+        E.promoting(ops, it)
+        self.assertEqual((it["stage"], it["skipPins"], it["weakRetries"]), ("queued", {"7": [98, 190], "11": [10]}, 1))
+        self.assertNotIn("cand", it)
+        it["stage"] = "promoting"; it["cand"] = "c"
+        E.promoting(ops, it)
+        self.assertEqual(it["weakRetries"], 2)
+        it["stage"] = "promoting"; it["cand"] = "c"
+        E.promoting(ops, it)
+        self.assertEqual(it["stage"], "failed")
+
+    def test_old_weak_failures_revived_once_without_streak(self):
+        st = {"failStreak": 0, "stats": {"failedSurahs": 1, "promotedIndexes": 0, "fixedSurahs": 0},
+              "items": {"k": item("failed", _counted=True, surahs=[7], reason="تعذّرت الترقية: ⛔ لم يُرقَّ (rc=0)",
+                                  promoteTail=self.OUT)}}
+        E.revive_weak(st)
+        it = st["items"]["k"]
+        self.assertEqual((it["stage"], st["stats"]["failedSurahs"]), ("queued", 0))
+        it.update(stage="failed")
+        E.finish_stats(st, it)
+        self.assertEqual(st["failStreak"], 0)
+        E.revive_weak(st)
+        self.assertEqual(it["stage"], "failed")
+
+
 class Fake:
     def __init__(self, fleet=0):
         self.fleet, self.calls, self.dispatched, self.tool_out, self.run_list = fleet, [], [], {}, {}
