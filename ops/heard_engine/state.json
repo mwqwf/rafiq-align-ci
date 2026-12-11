@@ -2206,7 +2206,8 @@
     "2026-12-11T18:23:01Z تُؤجَّل الترقية: في الأسطول سيرٌ جارٍ قد يُرقّي ['keepalive.yml']",
     "2026-12-11T18:45:33Z أُطلق diagnosis.yml لـhafs/jaleel",
     "2026-12-11T18:45:33Z تُؤجَّل الترقية: تشخيص الكتالوج لم يُجدَّد بعد (1/8)",
-    "2026-12-11T19:09:35Z رُقّي"
+    "2026-12-11T19:09:35Z رُقّي",
+    "2026-12-11T19:28:59Z أُطلق قياسُ سماعٍ جديدٌ للسور 9,10,11,12,15,16,18,19,25,38,56,75"
    ],
    "fixedSurahs": [
     9,
@@ -2239,7 +2240,7 @@
    "pendingFailed": 0,
    "promoteTail": "✅ timings/hafs/jaleel.jz مجمَّدٌ أصلاً على 748b67dd\n🔓 رُفع التجميد عن timings/hafs/jaleel.jz — انحرافُ السماع في المنشور: تثبيتُ بدء الآيات المنحرفة في السور [9, 10, 11, 12, 15, 16, 18, 19, 25, 38, 56, 75] على مراسيها المقيسة (محرّك heard_engine) بعد اجتياز البنية والمطالع والملوح الأربعة والإحصاء الشامل وبوّابة السماع.\n  ⚡ أحكامٌ من الذاكرة المحليّة: 22505 · نُزّل 0\nأحكامٌ مقروءة: 1 · مرشّحون: 1 · مرفوضون: 0\n  🔇 timings-staging/douri/nourin_siddig.3c694b42.jz: أحكامٌ صوتيّةٌ موجودة (4: k1+k2+k3+k4) **ولا ممثِّلَ للتجميع** — يُفحص بـ`pooled_samples` (‏ملحٌ مجهول أو محرّكان أو رافضان)، ولا يُعَدّ مرفوضاً بهذا السطر\n  🔇 timings-staging/hafs/en.81e7fa6c.jz: أحكامٌ صوتيّةٌ موجودة (15: ci+ci3+ci4+ci5+ci6+ci7+ci8+en1+en2+en3+en4+k1+k2+k3+k4) **ولا ممثِّلَ للتجميع** — يُفحص بـ`pooled_samples` (‏ملحٌ مجهول أو محرّكان أو رافضان)، ولا يُعَدّ مرفوضاً بهذا السطر\n  ⏳ timings-staging/hafs/jaleel.066b1320.jz: تشخيص الكتالوج يصف فهرساً آخر (بصمةٌ مخالفة) — يُنتظر ولا يُرقّى\nلا ترقية — ولا شيء كُتب.\nPROMOTION_RESULT_V1={\"verified\": []}\n⛔ بصمةُ المنشور 748b67dd لا تطابق 066b1320 — لا تجميد\n🧊 timings/hafs/jaleel.jz\t748b67dd87691343391334ba12157f1411615ec8b07ee1f2b4d46ea431f0355f\t# إعادةُ تجميد · إعادةُ تجميد 748b67dd بعد ترقيةٍ مردودة — لا هدفَ مفتوح\n⛔ لم يُرقَّ (rc=0) · أُعيد تجميدُ 748b67dd: نعم\n",
    "promotedAt": "2026-12-11T19:09:35Z",
-   "stage": "verify_launch",
+   "stage": "verifying",
    "surahResults": {
     "10": "pinned",
     "11": "pinned",
@@ -2269,7 +2270,8 @@
     75
    ],
    "totalDev": 53,
-   "updatedAt": "2026-12-11T19:09:35Z",
+   "updatedAt": "2026-12-11T19:28:59Z",
+   "verifyAt": "2026-12-11T19:28:59Z",
    "worstMs": 26407
   },
   "timings/hafs/jamal.jz": {
@@ -2447,7 +2449,8 @@
     "2026-12-11T18:03:37Z الحكمُ: جاهزٌ للترقية",
     "2026-12-11T18:23:05Z تُؤجَّل الترقية: في الأسطول سيرٌ جارٍ قد يُرقّي ['keepalive.yml']",
     "2026-12-11T18:46:47Z رُقّي",
-    "2026-12-11T19:09:38Z أُطلق قياسُ سماعٍ جديدٌ للسور 26,37,45,82"
+    "2026-12-11T19:09:38Z أُطلق قياسُ سماعٍ جديدٌ للسور 26,37,45,82",
+    "2026-12-11T19:29:02Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد"
    ],
    "fixedSurahs": [
     26,
@@ -2468,10 +2471,13 @@
    "holdRevived": true,
    "key": "timings/hafs/kurdi.jz",
    "liveSha8": "cd85eecc",
+   "newSha8": "95d1cfc6",
    "noStreak": true,
    "pendingFailed": 0,
    "promotedAt": "2026-12-11T18:46:47Z",
-   "stage": "verifying",
+   "residual": {},
+   "runRef": "48855169564",
+   "stage": "done",
    "surahResults": {
     "26": "pinned",
     "37": "pinned",
@@ -2485,7 +2491,8 @@
     82
    ],
    "totalDev": 21,
-   "updatedAt": "2026-12-11T19:09:38Z",
+   "updatedAt": "2026-12-11T19:29:02Z",
+   "verified": true,
    "verifyAt": "2026-12-11T19:09:38Z",
    "worstMs": 13883
   },
@@ -4267,7 +4274,8 @@
     "2026-12-11T18:03:47Z اكتملت البوّابات",
     "2026-12-11T18:24:45Z الحكمُ: جاهزٌ للترقية",
     "2026-12-11T18:49:12Z رُقّي",
-    "2026-12-11T19:09:44Z أُطلق قياسُ سماعٍ جديدٌ للسور 74,76"
+    "2026-12-11T19:09:44Z أُطلق قياسُ سماعٍ جديدٌ للسور 74,76",
+    "2026-12-11T19:29:06Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد"
    ],
    "fixedSurahs": [
     74,
@@ -4286,10 +4294,13 @@
    "holdRevived": true,
    "key": "timings/hafs/trabulsi.jz",
    "liveSha8": "06859847",
+   "newSha8": "a0b06564",
    "noStreak": true,
    "pendingFailed": 0,
    "promotedAt": "2026-12-11T18:49:12Z",
-   "stage": "verifying",
+   "residual": {},
+   "runRef": "48855187095",
+   "stage": "done",
    "surahResults": {
     "74": "pinned",
     "76": "pinned"
@@ -4299,7 +4310,8 @@
     76
    ],
    "totalDev": 21,
-   "updatedAt": "2026-12-11T19:09:44Z",
+   "updatedAt": "2026-12-11T19:29:06Z",
+   "verified": true,
    "verifyAt": "2026-12-11T19:09:44Z",
    "worstMs": 46384
   },
@@ -5145,7 +5157,7 @@
    "cand": "timings-staging/qalun/maroush_qalun.21f3132b.jz",
    "candAt": "2026-12-04T14:57:33Z",
    "candSha8": "21f3132b",
-   "checks": 4,
+   "checks": 5,
    "events": [
     "2026-12-04T05:17:40Z لا انحرافَ ≥ الحدّ في الحيّ الآن",
     "2026-12-04T14:57:24Z س24: ثُبّتت 2 آيةً → maroush_qalun.3141ae33.jz",
@@ -5167,7 +5179,8 @@
     "2026-12-11T18:04:36Z لم يمرّ بعدُ (1/8): PROMOTION_RESULT_V1={\"verified\": []}",
     "2026-12-11T18:25:36Z لم يمرّ بعدُ (2/8): PROMOTION_RESULT_V1={\"verified\": []}",
     "2026-12-11T18:50:04Z لم يمرّ بعدُ (3/8): PROMOTION_RESULT_V1={\"verified\": []}",
-    "2026-12-11T19:10:33Z لم يمرّ بعدُ (4/8): PROMOTION_RESULT_V1={\"verified\": []}"
+    "2026-12-11T19:10:33Z لم يمرّ بعدُ (4/8): PROMOTION_RESULT_V1={\"verified\": []}",
+    "2026-12-11T19:29:50Z لم يمرّ بعدُ (5/8): PROMOTION_RESULT_V1={\"verified\": []}"
    ],
    "fixedSurahs": [
     24,
@@ -5210,7 +5223,7 @@
     111
    ],
    "totalDev": 13,
-   "updatedAt": "2026-12-11T19:10:33Z",
+   "updatedAt": "2026-12-11T19:29:50Z",
    "worstMs": 18616
   },
   "timings/qalun/rakbawi_qalun.jz": {
@@ -5296,7 +5309,8 @@
     "2026-12-11T18:04:42Z اكتملت البوّابات",
     "2026-12-11T18:26:24Z الحكمُ: جاهزٌ للترقية",
     "2026-12-11T18:51:17Z رُقّي",
-    "2026-12-11T19:10:35Z أُطلق قياسُ سماعٍ جديدٌ للسور 7,24,57"
+    "2026-12-11T19:10:35Z أُطلق قياسُ سماعٍ جديدٌ للسور 7,24,57",
+    "2026-12-11T19:29:52Z تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد"
    ],
    "fixedSurahs": [
     7,
@@ -5316,10 +5330,13 @@
    "holdRevived": true,
    "key": "timings/qalun/shaykhna_qalun.jz",
    "liveSha8": "6bfd74fe",
+   "newSha8": "78b99b03",
    "noStreak": true,
    "pendingFailed": 0,
    "promotedAt": "2026-12-11T18:51:17Z",
-   "stage": "verifying",
+   "residual": {},
+   "runRef": "48855347779",
+   "stage": "done",
    "surahResults": {
     "24": "pinned",
     "57": "pinned",
@@ -5331,7 +5348,8 @@
     57
    ],
    "totalDev": 6,
-   "updatedAt": "2026-12-11T19:10:35Z",
+   "updatedAt": "2026-12-11T19:29:52Z",
+   "verified": true,
    "verifyAt": "2026-12-11T19:10:35Z",
    "worstMs": 23321
   },
@@ -5714,6 +5732,7 @@
    "worstMs": 23886
   },
   "timings/warsh/gharbi_warsh.jz": {
+   "_promoCounted": true,
    "attempts": 1,
    "cand": "timings-staging/warsh/gharbi_warsh.ae4f75c6.jz",
    "candAt": "2026-12-04T20:19:37Z",
@@ -5737,7 +5756,8 @@
     "2026-12-11T17:41:39Z الأسطول ≥ 20: لا إطلاق في هذه الجولة",
     "2026-12-11T18:04:59Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-11T18:52:33Z اكتملت البوّابات",
-    "2026-12-11T19:12:32Z الحكمُ: جاهزٌ للترقية"
+    "2026-12-11T19:12:32Z الحكمُ: جاهزٌ للترقية",
+    "2026-12-11T19:30:50Z رُقّي"
    ],
    "fixedSurahs": [
     2,
@@ -5760,7 +5780,8 @@
    "liveSha8": "d774e631",
    "noStreak": true,
    "pendingFailed": 0,
-   "stage": "promoting",
+   "promotedAt": "2026-12-11T19:30:50Z",
+   "stage": "verify_launch",
    "surahResults": {
     "2": "pinned",
     "4": "pinned",
@@ -5774,7 +5795,7 @@
     58
    ],
    "totalDev": 26,
-   "updatedAt": "2026-12-11T19:12:32Z",
+   "updatedAt": "2026-12-11T19:30:50Z",
    "worstMs": 14768
   },
   "timings/warsh/harraz_warsh.jz": {
@@ -6001,6 +6022,7 @@
    "worstMs": 17753
   },
   "timings/warsh/laghdaf_shinqiti.jz": {
+   "_promoCounted": true,
    "attempts": 1,
    "cand": "timings-staging/warsh/laghdaf_shinqiti.1ba019cd.jz",
    "candAt": "2026-12-04T12:28:45Z",
@@ -6023,7 +6045,8 @@
     "2026-12-11T17:41:40Z الأسطول ≥ 20: لا إطلاق في هذه الجولة",
     "2026-12-11T18:05:12Z أُطلقت 7 تشغيلات بوّابات",
     "2026-12-11T18:52:39Z اكتملت البوّابات",
-    "2026-12-11T19:13:20Z الحكمُ: جاهزٌ للترقية"
+    "2026-12-11T19:13:20Z الحكمُ: جاهزٌ للترقية",
+    "2026-12-11T19:31:46Z رُقّي"
    ],
    "fixedSurahs": [
     8,
@@ -6045,7 +6068,8 @@
    "liveSha8": "5ad78aaa",
    "noStreak": true,
    "pendingFailed": 0,
-   "stage": "promoting",
+   "promotedAt": "2026-12-11T19:31:46Z",
+   "stage": "verify_launch",
    "surahResults": {
     "31": "pinned",
     "54": "pinned",
@@ -6057,7 +6081,7 @@
     54
    ],
    "totalDev": 6,
-   "updatedAt": "2026-12-11T19:13:20Z",
+   "updatedAt": "2026-12-11T19:31:46Z",
    "worstMs": 32231
   },
   "timings/warsh/m_abdulkareem_warsh.jz": {
@@ -6377,8 +6401,8 @@
  "scope": null,
  "stats": {
   "failedSurahs": 64,
-  "fixedSurahs": 229,
-  "promotedIndexes": 82
+  "fixedSurahs": 238,
+  "promotedIndexes": 85
  },
  "version": 1
 }
