@@ -41,6 +41,12 @@ def page_text(h):
     t = re.sub(r"<br\s*/?>", "\n", m.group(1)); t = re.sub(r"</p>", "\n", t); t = html.unescape(re.sub(r"<[^>]+>", "", t))
     return "\n".join(x.strip() for x in t.splitlines() if x.strip())
 
+def fold(t):
+    """تطبيع بلا تشكيل: يزيل التشكيل والتطويل وعلامات المصحف، ويوحّد الألف والياء والتاء المربوطة (للمطابقة فقط، لا للتخزين)."""
+    t = re.sub(r"[\u064B-\u065F\u0670\u0640\u06D6-\u06ED]", "", t or "")
+    t = re.sub("[أإآٱ]", "ا", t).replace("ى", "ي").replace("ة", "ه")
+    return re.sub(r"\s+", " ", t)
+
 def title(h):
     m = re.search(r"<title>(.*?)</title>", h, re.S)
     return html.unescape(m.group(1)).strip() if m else ""
@@ -83,9 +89,10 @@ def run(req, outname):
             if time.time() - T0 > BUDGET: res.setdefault("truncated", []).append(f"scan{sc['book']}:{pg}"); break
             st, h = get(f"https://shamela.ws/book/{sc['book']}/{pg}")
             tx = page_text(h) if st == 200 else ""
-            nt = re.sub(r"[\u064B-\u065F\u0670\u0640\u06D6-\u06ED]", "", tx or ""); nt = re.sub("[أإآٱ]", "ا", nt).replace("ى", "ي")
-            hits = [k for k in sc.get("kw", []) if k in nt]
-            snip = {k: nt[max(0, nt.index(k) - 80): nt.index(k) + 260] for k in hits[:2]} if sc.get("snip") else {}
+            nt = fold(tx)
+            kws = {k: fold(k) for k in sc.get("kw", [])}  # الكلمات المفتاحية تُطبَّع كالنص فتُطابق المشكول
+            hits = [k for k, fk in kws.items() if fk in nt]
+            snip = {k: nt[max(0, nt.index(kws[k]) - 80): nt.index(kws[k]) + 260] for k in hits[:2]} if sc.get("snip") else {}
             rows.append([pg, st, title(h), hits, snip])
             time.sleep(0.6)
         res["scan"][f"{sc['book']}:{sc['start']}-{sc['end']}"] = rows
