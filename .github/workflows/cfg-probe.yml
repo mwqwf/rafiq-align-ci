@@ -1,0 +1,15 @@
+name: cfg-probe
+on:
+  push:
+    branches: [claude/project-thread-0ozqxu]
+    paths: [".github/workflows/cfg-probe.yml"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: قراءة إعداد الإعلانات الحيّ
+        run: |
+          curl -fsS -m 30 https://mushafak-api.mushafak.workers.dev/v1/config | python3 -c "import sys,json;d=json.load(sys.stdin);a=d.get('ads',{});print('enabled',a.get('enabled'));print('rewarded_unit_id_set',bool(a.get('rewarded_unit_id')));print('native_unit_id_set',bool(a.get('native_unit_id')));print('REWARDS_ENTRY',d.get('flags',{}).get('REWARDS_ENTRY'))"
