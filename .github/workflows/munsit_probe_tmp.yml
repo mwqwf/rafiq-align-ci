@@ -1,0 +1,18 @@
+name: munsit-probe-tmp
+on:
+  push:
+    branches: ['claude/project-thread-qh7u59']
+    paths: ['.github/workflows/munsit_probe_tmp.yml']
+permissions: {contents: read}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          B=pub-2c2e1dcd92e84a2898820dd38d3e09e6.r2.dev/models/mushafak1/release/munsit-1.0
+          for h in https://$B https://cdn.menbar.app/models/mushafak1/release/munsit-1.0; do
+            for f in tokens.txt model.int8.onnx; do echo "== $h/$f"; curl -sI -m 30 "$h/$f" | head -6; done
+          done
+          curl -s -m 30 https://$B/tokens.txt | sha256sum
+          echo expected 6b44bdd3db4105ec37e03fe0da3b86f0d71701c8181952877f008f81f7e76c11
