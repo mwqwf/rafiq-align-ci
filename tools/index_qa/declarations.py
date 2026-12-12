@@ -103,6 +103,14 @@ def inherit_declaration(idx, key, live_sha):
     if not drops:
         return out
     out["dropSurah"] = drops
+    # ⭐ 2026-12-12: سجلُّ دليلِ الحجب المؤقّت `timingRepair[س]` (‏شاهدا Whisper) يُورَّث حرفاً للسور المعلَنة وحدَها؛ فبدونه يردّ
+    #    الفحصُ البنيويّ كلَّ مرشّحٍ ثُبّتت فيه سورةٌ أخرى بـ«لا سجلَّ دليلٍ للسورة» رغم أنّ الأصلَ يحمله (‏asim · kyat · jelmam…).
+    #    لا يُنشأ دليلٌ ولا يُعدَّل: نسخٌ حرفيٌّ لما في الأصل، ويُعيد `timing_repair.evidence_error` فحصَه من مضمونه كما هو.
+    tr_rec = tr.get("timingRepair")
+    if isinstance(tr_rec, dict):
+        kept = {k: v for k, v in tr_rec.items() if str(k).isdigit() and int(k) in set(drops)}
+        if kept:
+            out["timingRepair"] = kept
     if key.startswith("timings-staging/"):
         origin, origin_sha = str(tr.get("fromKey") or ""), str(tr.get("fromSha256") or "")
         want = f"timings/{idx.get('riwaya')}/{idx.get('reciterId')}.jz"

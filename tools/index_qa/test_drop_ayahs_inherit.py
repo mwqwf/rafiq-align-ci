@@ -307,5 +307,20 @@ class SharedModuleUsers(unittest.TestCase):
         self.assertEqual(drop_surah.merged_op(drop_surah.prior_declarations(out)), f"drop_surah:{DROP}|declare_gap:{S}")
 
 
+class InheritTimingRepair(unittest.TestCase):
+    """سجلُّ دليل الحجب المؤقّت يُورَّث حرفاً للسور المعلَنة وحدَها (‏2026-12-12)."""
+
+    def test_timing_repair_copied_only_for_declared_surahs(self):
+        idx = staged()
+        idx["transform"] = dict(idx.get("transform") or {})
+        rec = {"probes": [1, 3, 5], "witnesses": {"111": {}, "222": {}}}
+        idx["transform"]["timingRepair"] = {str(DROP): rec, "99": rec}
+        inh = pin_heard.inherit_declaration(idx, STAGE, STAGE_SHA)
+        self.assertEqual(inh.get("timingRepair"), {str(DROP): rec})
+
+    def test_no_timing_repair_no_field(self):
+        self.assertNotIn("timingRepair", pin_heard.inherit_declaration(staged(), STAGE, STAGE_SHA))
+
+
 if __name__ == "__main__":
     unittest.main()
