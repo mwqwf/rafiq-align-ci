@@ -83,7 +83,10 @@ def run(req, outname):
             if time.time() - T0 > BUDGET: res.setdefault("truncated", []).append(f"scan{sc['book']}:{pg}"); break
             st, h = get(f"https://shamela.ws/book/{sc['book']}/{pg}")
             tx = page_text(h) if st == 200 else ""
-            rows.append([pg, st, title(h), [k for k in sc.get("kw", []) if k in (tx or "")]])
+            nt = re.sub(r"[\u064B-\u065F\u0670\u0640\u06D6-\u06ED]", "", tx or ""); nt = re.sub("[أإآٱ]", "ا", nt).replace("ى", "ي")
+            hits = [k for k in sc.get("kw", []) if k in nt]
+            snip = {k: nt[max(0, nt.index(k) - 80): nt.index(k) + 260] for k in hits[:2]} if sc.get("snip") else {}
+            rows.append([pg, st, title(h), hits, snip])
             time.sleep(0.6)
         res["scan"][f"{sc['book']}:{sc['start']}-{sc['end']}"] = rows
         print("scan", sc["book"], len(rows))
