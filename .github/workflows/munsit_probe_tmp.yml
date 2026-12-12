@@ -10,9 +10,6 @@ jobs:
     timeout-minutes: 5
     steps:
       - run: |
-          B=pub-2c2e1dcd92e84a2898820dd38d3e09e6.r2.dev/models/mushafak1/release/munsit-1.0
-          for h in https://$B https://cdn.menbar.app/models/mushafak1/release/munsit-1.0; do
-            for f in tokens.txt model.int8.onnx; do echo "== $h/$f"; curl -sI -m 30 "$h/$f" | head -6; done
-          done
-          curl -s -m 30 https://$B/tokens.txt | sha256sum
-          echo expected 6b44bdd3db4105ec37e03fe0da3b86f0d71701c8181952877f008f81f7e76c11
+          curl -s -m 120 https://pub-2c2e1dcd92e84a2898820dd38d3e09e6.r2.dev/models/mushafak1/release/munsit-1.0/model.int8.onnx | sha256sum
+          echo expected 456960fceab268e5d5ab56ed59550eaf5515dd952b8cb3db5fced9b5956df362
+          # مقارنة
