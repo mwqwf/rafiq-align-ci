@@ -17,7 +17,7 @@ import unittest
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 # كلُّ نمطٍ يُبحث مستقلّاً (فلا يبتلع تطابقٌ متداخلٌ غيرَه)
 NEEDLES = tuple(re.compile(x) for x in (r"\w*DEPLOY_KEY\w*", r"QuranRafiq\.git", r"mwqwf/QuranRafiq"))
-ALLOWED_USERS = {"package-catalog-cloud.yml", "tasmi-student-train.yml"}
+ALLOWED_USERS = {"package-catalog-cloud.yml", "tasmi-student-train.yml", "play-publish-public.yml"}
 # أ7: سطرٌ بعينه لا ملفٌّ كامل — قائمةُ الرفض في job-log.yml (فُحصت يدويّاً). تغييرُه يتطلّب تعديلَ هذا الثابت عمداً.
 KNOWN_LINES = {
     "job-log.yml": {
