@@ -23,17 +23,13 @@ import run as R                         # noqa: E402
 import empty_window_witness as X        # noqa: E402
 
 def _download(url, expected_sha, cache):
-    import urllib.request                                                # noqa: PLC0415
-    cache.parent.mkdir(parents=True, exist_ok=True)
-    if cache.exists() and hashlib.sha256(cache.read_bytes()).hexdigest() == expected_sha:
-        return cache
-    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-    with urllib.request.urlopen(req, timeout=300) as audio:
-        raw = audio.read()
-    if hashlib.sha256(raw).hexdigest() != expected_sha:
-        raise ValueError('Indexed source audio changed (sha256 differs from audioSha256)')
-    cache.write_bytes(raw)
-    return cache
+    """يُنزَّل بآليّة الإحصاء نفسِها (‏`run._local_audio`: مرآةُ الدلو إن طابق حجمُها المصدرَ وإلا المصدر)،
+    ثمّ تُطابَق البصمةُ بـ`audioSha256` — وما خالف يُردّ مع البصمتين في الرسالة."""
+    path = pathlib.Path(R._local_audio(url))
+    got = hashlib.sha256(path.read_bytes()).hexdigest()
+    if got != expected_sha:
+        raise ValueError(f'Indexed source audio changed (sha256 {got[:12]} != audioSha256 {expected_sha[:12]})')
+    return path
 
 
 ACCEPTED_GATE_PREFIXES = ('في الإحصاء', 'الإحصاءُ لم يحكم')
@@ -68,6 +64,7 @@ def main():
     gate = P.census_gate(cl, bucket, a.key, sha, idx)
     if gate and not gate.startswith(ACCEPTED_GATE_PREFIXES):
         raise ValueError('Census is rejected for a reason other than empty windows: ' + gate)
+    R.MIRROR.update({'riwaya': idx.get('riwaya'), 'reciter': idx.get('reciterId'), 'used': {}})
     todo = [r for r in report['sample']['rows'] if X.empties(r) and X.FIELD not in r]
     out = ROOT / (a.out or f'ops/out/empty-window-whisper-{sha[:8]}.json')
     out.parent.mkdir(parents=True, exist_ok=True)
