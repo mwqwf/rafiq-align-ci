@@ -200,6 +200,12 @@ def census_gate(cl, bucket, src, live_sha, idx):
     window_error = window_report_error(rep, idx)
     if window_error:
         return window_error
+    # ⭐ 2026-12-13: شاهدُ Whisper medium للنوافذ الفارغة — يُسقط عدَّ «تعذّر تفريغها» لصفٍّ حملَه صحيحاً
+    #    فقط (‏نصُّ الآية بمطابقةٍ صارمة ولا يشبه غيرَها)؛ لا يغيّر حكمَ صفٍّ ولا عتبةً.
+    from empty_window_witness import report_error as empty_report_error, residual_errors
+    empty_error = empty_report_error(rep, idx)
+    if empty_error:
+        return empty_error
     got = {str(s) for s in (rep.get("census") or {}).get("surahs") or []}
     if got != ebs:
         return f"الإحصاءُ غطّى {sorted(got, key=int)} والمدموجُ {sorted(ebs, key=int)}"
@@ -217,7 +223,7 @@ def census_gate(cl, bucket, src, live_sha, idx):
     if rep.get("fatal"):
         return "الإحصاءُ وجد خللاً: " + str(rep["fatal"][0])[:80]
     bad = sum(1 for r in rows if r.get("verdict") == "تعذّر")
-    nerr = (rep.get("sample") or {}).get("errors") or 0
+    nerr = residual_errors(rep)
     if bad or nerr:
         # ⛔ نافذةٌ واحدةٌ تعذّر تفريغُها تكفي للردّ ولو سُمعت آيتُها من نافذةٍ أخرى —
         #    والعلاجُ إعادةُ الإحصاء (‏splice_census.yml ‎force=true) لا تليينُ الشرط.

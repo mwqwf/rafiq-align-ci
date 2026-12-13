@@ -1,0 +1,67 @@
+name: rafiq-empty-window-whisper
+run-name: empty-window-whisper ${{ inputs.key }}
+# شاهدُ Whisper medium (float32) لنوافذ الإحصاء التي تعذّر تفريغها: يقيس نافذةَ كلّ آيةٍ فارغةٍ على الصوت الأصليّ
+# ببصمته، ولا يقبلها إلا بمطابقةٍ صارمةٍ لنصّ الآية ولا تشبه غيرَها (‏tools/alignment_v3/empty_window_witness.py).
+# لا يغيّر حكمَ صفٍّ ولا يرقّي ولا يمسّ عتبةً؛ يكتب التقريرَ بشرط ETag ويؤرشف الأصل.
+# 💰 مستودعٌ عامّ + عدّاد ubuntu-latest القياسيّ.
+on:
+  workflow_dispatch:
+    inputs:
+      key:
+        description: مفتاحُ المرشّح في timings-staging
+        required: true
+      dry_run:
+        description: قياسٌ وتشخيصٌ بلا كتابةٍ في الدلو
+        type: boolean
+        default: false
+      reason:
+        description: السببُ المقيس
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: rafiq-empty-window-whisper-${{ inputs.key }}
+  cancel-in-progress: false
+jobs:
+  witness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      HF_HOME: ${{ github.workspace }}/.hf
+      CTC_THREADS: '2'
+      CTC_INT8: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install bounded dependencies
+        timeout-minutes: 10
+        run: |
+          python tools/ci_fleet/install_qa_ffmpeg.py
+          python -m pip install --quiet 'numpy==1.26.4' faster-whisper==1.1.1 boto3==1.43.123 soundfile==0.14.0 "requests==2.32.3"
+      - name: Unit tests of the witness
+        run: python -m unittest tools/alignment_v3/test_empty_window_witness.py -v
+      - name: Model cache
+        uses: actions/cache@v4
+        with:
+          path: .hf
+          key: whisper-witness-medium-fw111-v1
+      - name: Measure empty windows with Whisper medium
+        env:
+          R2_CREDENTIALS_JSON: ${{ secrets.R2_CREDENTIALS_JSON }}
+          KEY: ${{ inputs.key }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          mkdir -p secure
+          printf '%s' "$R2_CREDENTIALS_JSON" > secure/r2_credentials.json
+          EXTRA=""
+          if [ "$DRY" = "true" ]; then EXTRA="--dry-run"; fi
+          python tools/index_qa/ci_empty_window_whisper.py --key "$KEY" $EXTRA
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: empty-window-whisper-${{ github.run_id }}
+          path: ops/out/empty-window-whisper-*.json
+          retention-days: 7
+          if-no-files-found: ignore
