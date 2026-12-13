@@ -1,0 +1,230 @@
+# 🚀 نشر «مصحفك» على Google Play من المستودع العامّ — بلا دقائق QuranRafiq الخاص ولا مشغّل ذاتي.
+#
+# 💰 مستودعٌ عامّ + `ubuntu-latest` ⇒ دقائقٌ مجّانية بلا حدّ، ولا رمزَ تسجيلٍ يُجدَّد.
+# 🔒 الأمان (السجلّات والمخرجات هنا علنية):
+#   • الشيفرة الخاصة تُجلب بمفتاح القراءة المقيّد `QR_READ_DEPLOY_KEY_B64` وتبقى في مجلد مؤقّت.
+#   • يعمل من `main` وحده، وبـ`workflow_dispatch` فقط (لا pull_request ولا push ولا fork).
+#   • الأسرار في environment اسمه `mushafak-play-publish` مقيَّدٍ بـmain، لا في أسرار المستودع كلّها.
+#   • ⛔ لا upload-artifact ولا GITHUB_STEP_SUMMARY بمحتوى من المصدر الخاص؛ وسجلُّ Gradle يُحجب كلُّه ويُطبع منه اسمُ المهمّة الفاشلة فقط.
+name: play-publish-public
+
+on:
+  workflow_dispatch:
+    inputs:
+      validate_only:
+        description: "تحقق Play بلا التزام إصدار"
+        required: true
+        default: false
+        type: boolean
+      run_tests:
+        description: "شغّل اختبارات الوحدة قبل البناء"
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mushafak-play-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment: mushafak-play-publish
+    env:
+      QR_KEY_B64: ${{ secrets.QR_READ_DEPLOY_KEY_B64 }}
+      KEYSTORE_B64: ${{ secrets.MUSHAFAK_UPLOAD_KEYSTORE_B64 }}
+      PROPERTIES_B64: ${{ secrets.MUSHAFAK_KEYSTORE_PROPERTIES_B64 }}
+      PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.MUSHAFAK_PLAY_SERVICE_ACCOUNT_JSON }}
+      ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      VALIDATE_ONLY_IN: ${{ inputs.validate_only }}
+      RUN_TESTS: ${{ inputs.run_tests }}
+    steps:
+      - name: تحقق من الاعتمادات (بلا طباعة قيم)
+        shell: bash
+        run: |
+          set -euo pipefail
+          for v in QR_KEY_B64 KEYSTORE_B64 PROPERTIES_B64 PLAY_SERVICE_ACCOUNT_JSON ADMOB_APP_ID; do
+            [ -n "${!v}" ] || { echo "⛔ ينقص السرّ: $v (أضِفه في environment: mushafak-play-publish)"; exit 1; }
+          done
+          echo "::add-mask::$ADMOB_APP_ID"
+
+      - name: اجلب الشيفرة الخاصة بمفتاح القراءة
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          KEY="$RUNNER_TEMP/qr-read-key"
+          printf '%s' "$QR_KEY_B64" | base64 -d > "$KEY"
+          chmod 600 "$KEY"
+          GIT_SSH_COMMAND="ssh -i $KEY -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
+            git clone --quiet --depth 2 git@github.com:mwqwf/QuranRafiq.git "$RUNNER_TEMP/qr"
+          rm -f "$KEY"
+          echo "QR=$RUNNER_TEMP/qr" >> "$GITHUB_ENV"
+          echo "جُلب المصدر: $(git -C "$RUNNER_TEMP/qr" rev-parse --short HEAD)"
+
+      - name: بوابة طلب النشر (store/release-request.json)
+        id: gate
+        shell: bash
+        working-directory: ${{ env.QR }}
+        run: |
+          set -euo pipefail
+          CODE="$(grep -m1 -oE 'versionCode[[:space:]]*=[[:space:]]*[0-9]+' app/build.gradle.kts | grep -oE '[0-9]+')"
+          python3 tools/store/release_request.py store/release-request.json --version-code "$CODE" >> "$GITHUB_OUTPUT"
+          echo "versionCode=$CODE" >> "$GITHUB_OUTPUT"
+
+      - name: الحارس الإلزامي وبوابة الإقرار
+        if: inputs.validate_only != true
+        shell: bash
+        working-directory: ${{ env.QR }}
+        run: |
+          set -euo pipefail
+          python3 tools/store/release_guard.py
+          python3 tools/store/data_safety_2_0_gate.py
+
+      - name: اختبارات عقد المتجر
+        shell: bash
+        working-directory: ${{ env.QR }}
+        run: |
+          set -euo pipefail
+          python3 tools/store/test_data_safety.py
+          python3 tools/store/test_play_api_submission.py
+          python3 tools/store/test_release_data_safety_gate.py
+          python3 tools/store/test_release_manifest.py
+          (cd tools/store && python3 test_release_request.py)
+          python3 tools/store/test_release_guard.py
+          (cd tools/store && python3 test_announce_production_version.py)
+
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a
+        with:
+          cache-disabled: true   # ⛔ لا كاش علنيّ لمشتقّات المصدر الخاص
+
+      - name: أسرار التوقيع مؤقتاً
+        shell: bash
+        working-directory: ${{ env.QR }}
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir secure
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > secure/mushafak-upload.jks
+          printf '%s' "$PROPERTIES_B64" | base64 --decode > secure/keystore.properties
+          test -s secure/mushafak-upload.jks && test -s secure/keystore.properties
+
+      - name: مصدر whisper.cpp المثبت
+        shell: bash
+        working-directory: ${{ env.QR }}
+        env:
+          WHISPER_CPP_REF: c4ac0012a8f5a2082dfca6aad4ddfd8b2c02b337
+        run: |
+          set -euo pipefail
+          mkdir -p third_party
+          git clone --quiet --filter=blob:none --no-checkout https://github.com/ggml-org/whisper.cpp third_party/whisper.cpp
+          git -C third_party/whisper.cpp fetch --quiet --depth 1 origin "$WHISPER_CPP_REF"
+          git -C third_party/whisper.cpp checkout --quiet --detach FETCH_HEAD
+
+      - name: الاختبارات والبناء (سجلٌّ محجوب)
+        shell: bash
+        working-directory: ${{ env.QR }}
+        run: |
+          set -uo pipefail
+          chmod +x gradlew
+          run_g() {
+            ./gradlew "$@" --no-daemon --console=plain > "$RUNNER_TEMP/g.log" 2>&1 && return 0
+            echo "⛔ فشل Gradle. السجلّ محجوب لأن المستودع عامّ. المهامّ الفاشلة:"
+            grep -E "^> Task .* FAILED|^BUILD FAILED" "$RUNNER_TEMP/g.log" | sed -E 's#/[^ ]*##g' | head -5
+            return 1
+          }
+          if [ "$RUN_TESTS" = "true" ]; then
+            run_g :app:compileDebugKotlin :app:testDebugUnitTest :core:quran:testDebugUnitTest :core:learning:test || exit 1
+            echo "✓ الاختبارات نجحت"
+          fi
+          run_g :app:bundleRelease || exit 1
+          echo "✓ بُنيت AAB"
+
+      - name: تحقق من المانيفست وAAB والحجم
+        shell: bash
+        working-directory: ${{ env.QR }}
+        run: |
+          set -euo pipefail
+          python3 tools/store/verify_release_manifest.py > /dev/null
+          AAB="$(find app/build/outputs/bundle/release -name '*.aab' -print -quit)"
+          [ -n "$AAB" ] || { echo "لم ينتج AAB"; exit 1; }
+          jarsigner -verify "$AAB" 2>&1 | grep -q 'jar verified' || { echo "⛔ توقيع AAB غير صالح"; exit 1; }
+          S=app/build/outputs/size
+          [ -s "$S/arm64.apks" ] && [ -s "$S/arm64-size.csv" ] || { echo "غاب قياس الحجم"; exit 1; }
+          DEV="$RUNNER_TEMP/devapks"; mkdir -p "$DEV" out/size
+          curl -fsSL -o "$RUNNER_TEMP/bt.jar" https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar
+          java -jar "$RUNNER_TEMP/bt.jar" extract-apks --apks="$S/arm64.apks" --output-dir="$DEV" --device-spec=tools/size/device-arm64.json > /dev/null
+          python3 -I tools/size/size_guard.py report --download-csv "$S/arm64-size.csv" --apks-dir "$DEV" -o out/size/size-report.json > /dev/null
+          python3 -I tools/size/size_guard.py check out/size/size-report.json
+          echo "✓ AAB موقّعة ($(du -h "$AAB" | cut -f1)) والحجم ضمن الحدّ"
+
+      - name: تحقق العامل الحيّ (علامات 2.0)
+        if: inputs.validate_only != true && env.CLOUDFLARE_API_TOKEN != ''
+        shell: bash
+        working-directory: ${{ env.QR }}
+        run: cd tools/cloud && python3 verify_worker_deployment.py --require-2-0
+
+      - name: اعتماد Play المؤقت
+        shell: bash
+        working-directory: ${{ env.QR }}
+        run: |
+          set -euo pipefail
+          PYTHONPATH=tools/store python3 -c "from play_api import write_service_account; write_service_account('secure/play-service-account.json')"
+
+      - name: تحقق Play بلا التزام
+        if: inputs.validate_only == true
+        shell: bash
+        working-directory: ${{ env.QR }}
+        run: python3 tools/store/play_upload_local.py "$(find app/build/outputs/bundle/release -name '*.aab' -print -quit)" --validate-only
+
+      - name: ما الجديد بكل اللغات
+        shell: bash
+        working-directory: ${{ env.QR }}
+        run: python3 tools/store/assemble_whatsnew.py out/whatsnew > /dev/null
+
+      - name: بوابة الخصوصية وأمان البيانات
+        if: inputs.validate_only != true
+        shell: bash
+        working-directory: ${{ env.QR }}
+        run: python3 tools/store/submit_data_safety.py
+
+      - name: انشر إلى Google Play (100٪)
+        if: inputs.validate_only != true
+        uses: r0adkll/upload-google-play@935ef9c68bb393a8e6116b1575626a7f5be3a7fb
+        with:
+          serviceAccountJson: ${{ env.QR }}/secure/play-service-account.json
+          packageName: com.mushafak.app
+          releaseFiles: ${{ env.QR }}/app/build/outputs/bundle/release/*.aab
+          track: ${{ steps.gate.outputs.track }}
+          status: completed
+          whatsNewDirectory: ${{ env.QR }}/out/whatsnew
+
+      - name: تحقق الإصدار المنشور لدى Google
+        if: inputs.validate_only != true
+        shell: bash
+        working-directory: ${{ env.QR }}
+        run: python3 tools/store/verify_play_track.py --track "${{ steps.gate.outputs.track }}" --status completed
+
+      - name: سقف الإنتاج ومسارات الاختبار
+        if: inputs.validate_only != true && steps.gate.outputs.track == 'production'
+        shell: bash
+        working-directory: ${{ env.QR }}
+        run: |
+          set -euo pipefail
+          [ -z "$CLOUDFLARE_API_TOKEN" ] || python3 tools/store/announce_production_version.py
+          python3 tools/store/sync_testing_tracks.py > /dev/null && echo "✓ مسارات الاختبار رُفعت"
+
+      - name: محو الأسرار
+        if: always()
+        shell: bash
+        run: rm -rf "$QR/secure" "$RUNNER_TEMP/qr-read-key" 2>/dev/null || true
