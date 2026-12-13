@@ -8,15 +8,15 @@
 |---|---|
 | `"ops/` | 2 |
 | `.agents/` | 18 |
-| `.github/` | 110 |
+| `.github/` | 112 |
 | `core/` | 17 |
 | `docs/` | 209 |
 | `jobs/` | 7 |
-| `ops/` | 90972 |
+| `ops/` | 90975 |
 | `results/` | 146 |
-| `tools/` | 5465 |
+| `tools/` | 5466 |
 
-## سير العمل (107)
+## سير العمل (109)
 | الملف | الاسم | المحفّزات | الجدول (cron UTC) | المشغّل |
 |---|---|---|---|---|
 | `agent-job.yml` | agent-job | push, workflow_dispatch, issues | — | ubuntu |
@@ -61,6 +61,7 @@
 | `free_candidate_probe.yml` | rafiq-free-candidate-probe | workflow_dispatch | — | ubuntu |
 | `gate-anatomy.yml` | gate-anatomy | push, workflow_dispatch | — | ubuntu |
 | `gcp_train.yml` | gcp-train | schedule, workflow_dispatch | */30 * * * * | ubuntu |
+| `gen-upload-key.yml` | gen-upload-key | workflow_dispatch | — | ubuntu |
 | `heard_anchor_provenance_probe.yml` | rafiq-heard-anchor-provenance-probe | workflow_dispatch | — | ubuntu |
 | `heard_batch.yml` | rafiq-heard-batch | workflow_dispatch | — | ubuntu |
 | `heard_dual_shadow.yml` | rafiq-heard-dual-shadow | push, workflow_dispatch | — | ubuntu |
@@ -84,6 +85,7 @@
 | `peshawa_tail_dual_probe.yml` | rafiq-peshawa-tail-dual-probe | workflow_dispatch | — | ubuntu |
 | `peshawa_tail_free_decode.yml` | rafiq-peshawa-tail-free-decode | workflow_dispatch | — | ubuntu |
 | `plan-riwaya.yml` | plan-riwaya | push, workflow_dispatch | — | ubuntu |
+| `play-publish-public.yml` | play-publish-public | workflow_dispatch | — | ubuntu |
 | `probe_ayah.yml` | rafiq-probe-ayah | workflow_dispatch | — | ubuntu |
 | `project-index.yml` | project-index | push, workflow_dispatch | — | ubuntu |
 | `promote-source-remediation-contract.yml` | promote-source-remediation-contract | push, pull_request, workflow_dispatch | — | ubuntu |
