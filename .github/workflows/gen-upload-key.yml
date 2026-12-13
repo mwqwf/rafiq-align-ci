@@ -1,0 +1,44 @@
+# 🔑 توليد مفتاح رفع جديد لمصحفك مرة واحدة، آلياً وبلا مفتاح يمرّ على أي محادثة (بموافقة المالك 2026-12-13).
+# المفتاح الخاص يُشفَّر (AES-256 + PBKDF2 بـ600 ألف دورة) بعبارةٍ سرّية واحدة `SIGNING_PASSPHRASE`
+# من environment `mushafak-play-publish`، ويُودَع مشفَّراً في signing/upload.enc. والسجلّ يطبع الشهادة العامّة (PEM) فقط.
+# ⛔ لا يعمل إن وُجد signing/upload.enc (لا استبدال) ولا من غير main.
+name: gen-upload-key
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: gen-upload-key
+jobs:
+  gen:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: mushafak-play-publish
+    env:
+      SIGNING_PASSPHRASE: ${{ secrets.SIGNING_PASSPHRASE }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: ولّد وشفّر وأودِع
+        shell: bash
+        run: |
+          set -euo pipefail
+          [ "${#SIGNING_PASSPHRASE}" -ge 24 ] || { echo "⛔ العبارة السرّية أقصر من 24 حرفاً"; exit 1; }
+          [ ! -e signing/upload.enc ] || { echo "⛔ المفتاح موجود، لا استبدال"; exit 1; }
+          umask 077
+          W="$RUNNER_TEMP/k"; mkdir -p "$W" signing
+          SP="$(openssl rand -hex 16)"
+          keytool -genkeypair -keystore "$W/mushafak-upload.jks" -alias upload -keyalg RSA -keysize 4096 \
+            -validity 10000 -storepass "$SP" -keypass "$SP" -dname "CN=Mushafak Upload, O=Mushafak" 2>/dev/null
+          printf 'storeFile=mushafak-upload.jks\nstorePassword=%s\nkeyAlias=upload\nkeyPassword=%s\n' "$SP" "$SP" > "$W/keystore.properties"
+          keytool -exportcert -rfc -keystore "$W/mushafak-upload.jks" -alias upload -storepass "$SP" > "$W/upload_cert.pem" 2>/dev/null
+          tar -c -C "$W" mushafak-upload.jks keystore.properties \
+            | openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -pass env:SIGNING_PASSPHRASE -out signing/upload.enc
+          cp "$W/upload_cert.pem" signing/upload_cert.pem
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add signing/upload.enc signing/upload_cert.pem
+          git commit -q -m "مفتاح رفع مصحفك الجديد (مشفَّر) وشهادته العامّة"
+          git push -q origin HEAD:main
+          echo "الشهادة العامّة (PEM) لطلب إعادة ضبط مفتاح الرفع في Play Console:"
+          cat signing/upload_cert.pem
+          rm -rf "$W"

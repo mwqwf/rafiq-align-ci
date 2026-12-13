@@ -37,22 +37,24 @@ jobs:
     environment: mushafak-play-publish
     env:
       QR_KEY_B64: ${{ secrets.QR_READ_DEPLOY_KEY_B64 }}
-      KEYSTORE_B64: ${{ secrets.MUSHAFAK_UPLOAD_KEYSTORE_B64 }}
-      PROPERTIES_B64: ${{ secrets.MUSHAFAK_KEYSTORE_PROPERTIES_B64 }}
+      SIGNING_PASSPHRASE: ${{ secrets.SIGNING_PASSPHRASE }}
       PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.MUSHAFAK_PLAY_SERVICE_ACCOUNT_JSON }}
-      ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID }}
+      # معرّف تطبيق AdMob ليس سرّاً (يظهر في مانيفست كل حزمة منشورة)
+      ADMOB_APP_ID: ca-app-pub-1917755367438516~7132091923
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       VALIDATE_ONLY_IN: ${{ inputs.validate_only }}
       RUN_TESTS: ${{ inputs.run_tests }}
     steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: signing
       - name: تحقق من الاعتمادات (بلا طباعة قيم)
         shell: bash
         run: |
           set -euo pipefail
-          for v in QR_KEY_B64 KEYSTORE_B64 PROPERTIES_B64 PLAY_SERVICE_ACCOUNT_JSON ADMOB_APP_ID; do
+          for v in QR_KEY_B64 SIGNING_PASSPHRASE PLAY_SERVICE_ACCOUNT_JSON; do
             [ -n "${!v}" ] || { echo "⛔ ينقص السرّ: $v (أضِفه في environment: mushafak-play-publish)"; exit 1; }
           done
-          echo "::add-mask::$ADMOB_APP_ID"
 
       - name: اجلب الشيفرة الخاصة بمفتاح القراءة
         shell: bash
@@ -115,8 +117,8 @@ jobs:
           set -euo pipefail
           umask 077
           mkdir secure
-          printf '%s' "$KEYSTORE_B64" | base64 --decode > secure/mushafak-upload.jks
-          printf '%s' "$PROPERTIES_B64" | base64 --decode > secure/keystore.properties
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:SIGNING_PASSPHRASE \
+            -in "$GITHUB_WORKSPACE/signing/upload.enc" | tar -x -C secure
           test -s secure/mushafak-upload.jks && test -s secure/keystore.properties
 
       - name: مصدر whisper.cpp المثبت
