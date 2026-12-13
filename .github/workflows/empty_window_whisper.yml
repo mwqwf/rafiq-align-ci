@@ -39,7 +39,7 @@ jobs:
         timeout-minutes: 10
         run: |
           python tools/ci_fleet/install_qa_ffmpeg.py
-          python -m pip install --quiet 'numpy==1.26.4' faster-whisper==1.1.1 boto3==1.43.123 soundfile==0.14.0
+          python -m pip install --quiet 'numpy==1.26.4' faster-whisper==1.1.1 boto3==1.43.123 soundfile==0.14.0 "requests==2.32.3"
       - name: Unit tests of the witness
         run: python -m unittest tools/alignment_v3/test_empty_window_witness.py -v
       - name: Model cache
