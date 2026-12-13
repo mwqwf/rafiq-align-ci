@@ -120,7 +120,8 @@ ALLOWED_WF = {"play-publish-public.yml", "silence_probe.yml", "heard_anchor_prov
 #    استرجاع الـ310 آية لم تصل إلى المستخدم أصلاً، **لأنّ لا بابَ سحابيّاً
 #    كان يفتحه**. وهو محكومٌ بحُرّاسه (يُسقط التوليد كلَّه إن شُهد لمن لا حكمَ
 #    لبصمته، ولا يمسّ غير الحقلين)، فإدخالُه لا يُضعف حارساً.
-ALLOWED_TOOLS = {"ci_fleet/r2_tmp_purge.py",  # 🧹 2026-11-06: تنظيف tmp/ui_walk/ وحدها من الدلو (APK تصحيحي كان مكشوفاً عبر r2.dev)؛ حارسُ البادئة داخل الأداة
+ALLOWED_TOOLS = {"index_qa/undeclare_present_run.py",  # 2026-12-13: إزالةُ إعلانِ سورةٍ حاضرةٍ تامّة (akri_qalun س10) — تنزيل الحيّ بالبصمة ورفعٌ للمرحلة وحدَها
+                 "ci_fleet/r2_tmp_purge.py",  # 🧹 2026-11-06: تنظيف tmp/ui_walk/ وحدها من الدلو (APK تصحيحي كان مكشوفاً عبر r2.dev)؛ حارسُ البادئة داخل الأداة
                  "index_qa/set_reciter_missing.py",  # تدقيق 2026-11-30: missingSurahs لمدخلٍ واحد محسوباً بـHEAD 114 مع اتّفاق الفهرس ونسخةٍ احتياطية
                  "index_qa/set_reciter_files.py",  # يضع files في مدخلٍ واحدٍ من catalog/reciters.json بحُرّاس (اتّفاق الفهرس · HEAD 114 · نسخة احتياطية · لا تغيّر غير الحقل) — 2026-10-23
                  "index_qa/heard_sweep_table.py", "index_qa/source_inventory.py", "ci_fleet/promote_atomic.py",  # رفعٌ وترقيةٌ وإعادةُ تجميدٍ في عمليّةٍ واحدة (2026-10-17)
