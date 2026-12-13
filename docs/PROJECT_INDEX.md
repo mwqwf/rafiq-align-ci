@@ -8,15 +8,15 @@
 |---|---|
 | `"ops/` | 2 |
 | `.agents/` | 18 |
-| `.github/` | 112 |
+| `.github/` | 113 |
 | `core/` | 17 |
 | `docs/` | 209 |
 | `jobs/` | 7 |
-| `ops/` | 91082 |
+| `ops/` | 91085 |
 | `results/` | 146 |
-| `tools/` | 5467 |
+| `tools/` | 5470 |
 
-## سير العمل (109)
+## سير العمل (110)
 | الملف | الاسم | المحفّزات | الجدول (cron UTC) | المشغّل |
 |---|---|---|---|---|
 | `agent-job.yml` | agent-job | push, workflow_dispatch, issues | — | ubuntu |
@@ -45,6 +45,7 @@
 | `diagnosis.yml` | rafiq-diagnosis | push, pull_request, workflow_dispatch | — | ubuntu |
 | `duration_context_followup.yml` | rafiq-duration-context-followup | workflow_dispatch | — | ubuntu |
 | `duration_defect_diagnostic.yml` | rafiq-duration-defect-diagnostic | workflow_dispatch | — | ubuntu |
+| `empty_window_whisper.yml` | rafiq-empty-window-whisper | workflow_dispatch | — | ubuntu |
 | `emu-gate.yml` | emu-gate | workflow_dispatch, issues | — | ubuntu |
 | `emu-request.yml` | emu-request | push, issues | — | ubuntu |
 | `entry_window_census.yml` | rafiq-entry-window-census | workflow_dispatch | — | ubuntu |
