@@ -395,6 +395,47 @@ def inherit_truncated_gaps(pidx, out, realigned):
     print(f"  ✔ حجبٌ وسطيٌّ موروثٌ معلَن: {sorted(gaps, key=int)}")
 
 
+def inherit_truncated_tail(pidx, out, realigned):
+    """يُورِّث إعلانَ **الذيل المبتور** (‏`declare_gap:س` مع `truncatedTail[س]`) من الأصل إلى المخرَج، أو يردّ.
+
+    ⛔ العطبُ المقيس (‏akri_qalun.6c348488 · 2026-12-13): إعادةُ محاذاة س106–108 تستبدل `op` بـ`realign_surah:…`،
+    و`inherit_truncated_gaps` لا يحمل إلا الحجبَ الوسطيّ، فضاع `declare_gap:24` من `op` وبقي `truncatedTail["24"]`
+    وسجلُّه في `declarations`؛ فردّ حارسُ البتر في الترقية سورةً معلَنةَ الذيل في المنشور نفسه.
+    فيُحمل المقطعُ لكلّ سورةٍ **يجتاز فيها الأصلُ** `promote.declared_truncated_tail` ولم يُعِدها هذا التحويل،
+    وسجلُّ إعلانها حرفاً، ثم يُشترط أن يجتاز المخرَجُ الحارسَ نفسَه. ولا يُرخي شيئاً: سورةٌ لم يعلنها الأصلُ لا تُحمل،
+    ومخرَجٌ لا تطابق مداخلُه البادئةَ المعلنة يُردّ."""
+    ptr = pidx.get("transform") if isinstance(pidx.get("transform"), dict) else {}
+    tails = [k for k in ((ptr or {}).get("truncatedTail") or {})
+             if str(k).isdigit() and int(k) not in set(realigned)
+             and promote.declared_truncated_tail(pidx, k)[0]]
+    if not tails:
+        return []
+    tr = out["transform"]
+    op = str(tr.get("op") or "")
+    have = set()
+    for m in re.findall(r"declare_gap:([\d,\s]+)", op):
+        have |= {int(x) for x in re.findall(r"\d+", m)}
+    add = sorted(int(k) for k in tails if int(k) not in have)
+    tr["truncatedTail"] = {**{k: ptr["truncatedTail"][k] for k in tails}, **(tr.get("truncatedTail") or {})}
+    if isinstance(ptr.get("declarations"), dict):
+        tr["declarations"] = {**{k: ptr["declarations"][k] for k in tails if k in ptr["declarations"]},
+                              **(tr.get("declarations") or {})}
+    for f in ("reasonCode", "reasonUser"):
+        if not tr.get(f) and ptr.get(f):
+            tr[f] = ptr[f]
+    if add:
+        parts = [p for p in op.split("|") if p and not p.startswith("declare_gap:")]
+        parts.append("declare_gap:" + ",".join(str(n) for n in sorted(have | set(add))))
+        tr["op"] = "|".join(parts)
+    for k in sorted(tails, key=int):
+        good, why = promote.declared_truncated_tail(out, k)
+        if not good:
+            raise SystemExit(f"⛔ س{k}: الذيلُ المبتور الموروث لا يصحّ في المخرَج: {why}")
+    if add:
+        print(f"  ✔ إعلانُ ذيلٍ مبتورٍ موروثٌ معلَن: {add}")
+    return add
+
+
 def inherit_drop_surah(pidx, out):
     """يُورِّث معه إعلانَ **إسقاط السور الكاملة** في الأصل (‏أمر القائد 2026-11-10 · توريث drop_ayahs).
 
@@ -763,6 +804,7 @@ def main():
     _marked = [int(x) for x in ((restoration or {}).get("markedLive") or [])]
     inherit_truncated_gaps(pidx, out, list(realigned) + _marked if _marked else realigned)
     prune_recovered_gaps(out)
+    inherit_truncated_tail(pidx, out, list(realigned) + _marked if _marked else realigned)
     if restoration:
         # ⭐ (تدقيق 2026-11-30 · harraz_warsh b253e545) op يُعاد بناؤه مسبوقاً بـ--op فلا يبدأ بـdrop_surah:،
         #    فكان إسقاطُ السور الكاملة المعلنُ في الحيّ يضيع فيردّه index_gate «سورٌ غائبةٌ كلّياً». يُحمل هنا بـdropSurah
