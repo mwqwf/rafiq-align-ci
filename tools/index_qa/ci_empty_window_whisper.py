@@ -22,11 +22,25 @@ import promote as P                     # noqa: E402
 import run as R                         # noqa: E402
 import empty_window_witness as X        # noqa: E402
 
-def _download(url, expected_sha, cache):
+def _download(url, expected_sha, cache, mirror_url=None):
     """يُنزَّل بآليّة الإحصاء نفسِها (‏`run._local_audio`: مرآةُ الدلو إن طابق حجمُها المصدرَ وإلا المصدر)،
     ثمّ تُطابَق البصمةُ بـ`audioSha256` — وما خالف يُردّ مع البصمتين في الرسالة."""
     path = pathlib.Path(R._local_audio(url))
     got = hashlib.sha256(path.read_bytes()).hexdigest()
+    if got != expected_sha and mirror_url:
+        # ⭐ مرآةُ الدلو قد تحفظ بايتات الأصل التي حوذي عليها الفهرس بعد أن تغيّر الملفّ عند الناشر؛
+        #    تُقبل **فقط** إن طابقت بصمتُها audioSha256 كاملةً (الشرطُ الصارمُ نفسُه لا مُرخًى).
+        import urllib.request                                            # noqa: PLC0415
+        try:
+            rq = urllib.request.Request(mirror_url, headers={'User-Agent': 'Mozilla/5.0 (rafiq-ewh)'})
+            data = urllib.request.urlopen(rq, timeout=180).read()
+            if hashlib.sha256(data).hexdigest() == expected_sha:
+                cache.parent.mkdir(parents=True, exist_ok=True)
+                cache.write_bytes(data)
+                print('بايتاتُ الأصل من مرآة الدلو بالبصمة المحاذى عليها', mirror_url, flush=True)
+                return cache
+        except Exception as exc:                                         # noqa: BLE001
+            print('مرآة الدلو لم تُجدِ:', str(exc)[:120], flush=True)
     if got != expected_sha:
         raise ValueError(f'Indexed source audio changed (sha256 {got[:12]} != audioSha256 {expected_sha[:12]})')
     return path
@@ -82,7 +96,9 @@ def main():
             e = X._entry(idx, aid)
             source, source_sha = e['fileRef'], idx['audioSha256'][s - 1]
             if s not in pcm_cache:
-                path = _download(source, source_sha, ROOT / 'scratch' / 'empty-window' / (source_sha + pathlib.Path(source).suffix))
+                riw, rid = pathlib.Path(a.key).parent.name, pathlib.Path(a.key).name.split('.')[0]
+                mirror = os.environ.get('R2_PUBLIC', 'https://pub-2c2e1dcd92e84a2898820dd38d3e09e6.r2.dev') + f'/audio/{riw}/{rid}/{s:03d}.mp3'
+                path = _download(source, source_sha, ROOT / 'scratch' / 'empty-window' / (source_sha + pathlib.Path(source).suffix), mirror)
                 pcm_cache = {s: R._full_decode_pcm(path)}
             pcm = pcm_cache[s]; total = len(pcm) // 16
             window = X.plan(idx, aid, total)
