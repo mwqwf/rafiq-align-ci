@@ -89,6 +89,7 @@ def main():
                  for sg in segs for w in (sg.words or [])]
         res["ayahs"][str(ay)] = {"windowMs": [s, e], "words": words}
         print(f"{a.surah}:{ay} نافذة {s}-{e} ⇒ {len(words)} كلمة", flush=True)
+        print("   نصّ التفريغ (للتشخيص فقط، لا يُكتب في فهرس):", " ".join(w["w"] for w in words), flush=True)
     out = os.path.join(a.out, f"whisper_s{a.surah:03d}.json")
     with open(out + ".part", "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False)
