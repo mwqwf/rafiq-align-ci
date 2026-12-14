@@ -12,9 +12,9 @@
 | `core/` | 17 |
 | `docs/` | 209 |
 | `jobs/` | 7 |
-| `ops/` | 91431 |
+| `ops/` | 91451 |
 | `results/` | 146 |
-| `tools/` | 5479 |
+| `tools/` | 5480 |
 
 ## سير العمل (112)
 | الملف | الاسم | المحفّزات | الجدول (cron UTC) | المشغّل |
@@ -80,7 +80,7 @@
 | `model-id.yml` | model-id | push, workflow_dispatch | — | ubuntu |
 | `model-probe.yml` | model-probe | workflow_dispatch | — | ubuntu |
 | `mueen-canary.yml` | mueen-canary | schedule, workflow_dispatch | 30 8 * * * | ubuntu |
-| `mueen_m5_bench.yml` | mueen-m5-bench | workflow_dispatch | — | ubuntu |
+| `mueen_m5_bench.yml` | mueen-m5-bench | schedule, workflow_dispatch | 40 4 * * * | ubuntu |
 | `mushaf_assets.yml` | mushaf_assets | workflow_dispatch | — | ubuntu |
 | `openers.yml` | rafiq-openers | workflow_dispatch | — | ubuntu |
 | `package-catalog-cloud.yml` | package-catalog-cloud | push, workflow_dispatch | — | ubuntu |
