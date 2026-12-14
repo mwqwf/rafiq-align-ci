@@ -1,0 +1,30 @@
+# rc=0
+══ timings-staging/warsh/benkirane_warsh.7c8c2278.jz 7c8c2278
+  schema = 1
+  riwaya = "warsh"
+  reciterId = "benkirane_warsh"
+  sourceKind = "SURAH_FILES"
+  ayahCounting = "KUFI"
+  ayahCount = 6236
+  method = "ASR_ALIGN"
+  engineVersion = "ctc-seg-1"
+  refineVersion = "none"
+  refinedCount = 0
+  medTargeted = 0
+  refineStats = {}
+  lowCount = 1290
+  vad = {"versions": {"adaptive-2": 114}, "rel": {"min": 0.04, "median": 0.1, "max": 0.15, "surahs": 114}}
+  writerHostVadVersion = "adaptive-2"
+  noSilenceShare = null
+  noSilenceToAnchor = null
+  sparsePauses = null
+  missing = {"count": 44, "byReason": {"no-align": 2, "timing_under_repair": 1, "source_truncated": 43}, "medianLen": 5, "medianLenAll": 10, "biasedShort": false, "ids": ["13:1", "13:2", "13:3", "13:4", "13:5", "13:6", "13:7", "13:8", "13:9", "13:10", "13:11", "13:12", "13:13", "13:14", "13:15", "13:16", "13:17", "13:18", "13:19", "13:20", "13:21", "13:22", "13:23", "13:24", "13:25", "13:26", "13:27", "13:28", "13:29", "13:30", "13:31", "13:32", "13:33", "13:34", "13:35", "13:36", "13:37", "13:38", "13:39", "13:40", "13:41", "13:42", "13:43", "23:25"]}
+  exactEnds = true
+  generatedAt = 1790150310416
+  audioSha256 = "<list len=114>"
+  notes = ""
+  entries = "<list len=6192>"
+  engineBySurah = "<dict len=65>"
+  transform = {"op": "heard_pin:84|declare_gap:23", "fromSha256": "3844c1b595d3ed5bc37a0d4c1ecfa5cc804c16d6b6b896f44e966fcc1cb9bbb5", "fromKey": "timings/warsh/benkirane_warsh.jz", "reasonCode": "TIMING_UNDER_REPAIR", "reasonUser": "توقيت هذه السورة لهذا القارئ قيد الإصلاح، فحُجبت مؤقّتاً حتى لا تُعرض على صوت غيرها.", "dropSurah": [13], "stagedFromKey": "timings-staging/warsh/benkirane_warsh.3a16113d.jz", "stagedFromSha256": "3a16113dd99be0ee63ebca8b03bd153a7b6710c83d7d4cddcf8bbfa04cccb119", "evidenceRun": "state-heard:45348757052", "evidenceAudioSha256": "9f9139acc9231aee179297d2a239e26c17559da80a04884a4a61512aab78d81a", "pins": ["84:1 ⇐ 5243 (مرساة 0.923)", "84:2 ⇐ 8846 (مرساة 0.929)", "84:3 ⇐ 11608 (مرساة 1.0)", "84:4 ⇐ 14290 (مرساة 1.0)", "84:5 ⇐ 18994 (مرساة 1.0)", "84:6 ⇐ 22697 (مرساة 0.912)", "84:7 ⇐ 34565 (مرساة 0.8)", "84:9 ⇐ 45374 (مرساة 0.842)"], "changedAyahs": [1, 2, 3, 4, 5, 6, 7, 8, 9], "reason": "انحرافُ السماع في المنشور (محرّك heard_engine): س84 8 آيةً أقصاها 20ث؛ تثبيتُ بدء كلٍّ منها على مرساتها المقيسة في خريطة السماع (state-heard) بشروط pin_heard كما هي، بلا إرخاء حارسٍ ولا عتبة.", "at": 1796388283512, "by": "pin_heard", "note": "بدءُ كلّ آيةٍ مثبَّتةٍ أداءٌ مسموعٌ مقيس؛ ما تكرّر قبله بلا مدخل؛ يلزمه الإحصاءُ الشامل.", "truncatedGaps": {"23": {"absent": [25], "reason": "timing_under_repair", "evidence": {"23:25": {"method": "whisper", "detail": "بوّابة السماع (heard_gate) ردّت المرشّح: بدء المدخل 277705 ونهايته 290490، ومرساة خريطة السماع 280787 بجودة 0.933 فالانحراف 3082م.ث فوق 1.5ث. شاهدا Whisper float32 (small وmedium) على نافذة الآية: إن@277525 هو@278005 إلا@278245 رجل@278985 (small). الشاهدان لا يحسمان الحدّ بشرط أداة التثبيت، فتُحجب الآية مؤقّتاً إلى أن يُضبط توقيتها، وتُستعاد سائر السورة.", "heard": {"witness": "whisper_witness.yml float32", "runId": 43498493055, "text": "إن هو إلا رجل"}}}}}, "declarations": {"23": {"op": "declare_gap", "reasonCode": "TIMING_UNDER_REPAIR", "reasonUser": "توقيت هذه الآية قيد الضبط، فتُعرض بلا صوتٍ مؤقّتاً.", "reason": "استعادة سورٍ كانت محجوبةً كاملة بعد محاذاة وضع السماع؛ بوّابة السماع ردّت 23:25 فتُحجب وحدها بدليل شاهدَي Whisper"}, "13": {"op": "drop_surah", "reasonCode": "SOURCE_TRUNCATED", "reasonUser": "تسجيل سورة الرعد عند هذا القارئ ناقصٌ من مصدره: ينتقل من الآية 13 إلى الآية 25 مباشرةً، فهي غير متاحة بصوته حالياً.", "reason": "ملفّ المصدر نفسُه ناقص: شاهدا Whisper (small 43775192310 وmedium 43775192404) يسمعان «وهم يجادلون في الله» (13:13) ثمّ «أولئك لهم اللعنة» (13:25) مباشرةً، ثمّ صمتٌ رقميّ ≈290ث في آخر الملفّ؛ فلا آيات 14–24 في الملفّ ولا إصلاح بإعادة المحاذاة، وحجبُها وحدها (11 من 43) يتجاوز الربع."}}}
+  alignmentModelBySurah = {"51": {"id": "rabah2026/wav2vec2-large-xlsr-53-arabic-quran-v_final", "revision": "b03a268c6ba1a693752307325ab376c86c3b12da", "weightsSha256": "bf65674a26eb4ef7042cedade96c3c8f8cbd04f3a7d1a68eadceec8ed0f99ecb", "license": "Apache-2.0", "canonicalTextChanged": false}}
+  dualFixEvidenceBySurah = "<dict len=20>"
