@@ -1,0 +1,31 @@
+# 🪶 المحرّك المصغّر للمُنصِت والهدهد (ONNX Runtime بعمليات النموذجين وحدها) — مستودعٌ عامّ ودقائقه مجّانية.
+# المرحلة ١ (ops): تنزيل النموذجين العامّين من R2 واستخراج قائمة العمليات (الأصل + المحسَّن) ⇒ ops/ort/required_operators.config
+# المرحلة ٢ (build): بناء ORT 1.22.0 لأندرويد arm64-v8a وx86_64 بالقائمة وفحص محاذاة 16 ك.ب وقياس الحجم.
+name: ort-minimal
+on:
+  push:
+    branches: [claude/project-thread-nmo9o4]
+    paths: [".github/workflows/ort-minimal.yml", "ops/ort/**"]
+  workflow_dispatch:
+env:
+  PUB: https://pub-2c2e1dcd92e84a2898820dd38d3e09e6.r2.dev
+  ORT_TAG: v1.22.0
+jobs:
+  ops:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: استخراج قائمة العمليات
+        run: |
+          python3 -m venv v && . v/bin/activate
+          pip -q install onnxruntime==1.22.0 onnx numpy
+          mkdir m && cd m
+          curl -sSfL --retry 4 -o munsit.onnx "$PUB/models/mushafak1/release/munsit-1.0/model.int8.onnx"
+          curl -sSfL --retry 4 -o hudhud.onnx "$PUB/models/hudhud/1.0/hudhud-1.0-int8.onnx"
+          sha256sum *.onnx
+          cd ..
+          python3 ops/ort/extract_ops.py m out
+          cat out/required_operators.config
+      - uses: actions/upload-artifact@v4
+        with: { name: ort-ops, path: out, retention-days: 3 }
