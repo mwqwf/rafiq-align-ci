@@ -17,6 +17,7 @@ def main():
     ap.add_argument("--runs", default="")
     ap.add_argument("--ayahs", default="1,2,3")
     ap.add_argument("--until-ms", type=int, default=40000)
+    ap.add_argument("--timing-run", default="", help="تشغيلةُ timing_witness.yml للسورة (‏قراءةٌ فقط)")
     a = ap.parse_args()
     import promote
     cl, bucket = promote.s3()
@@ -34,9 +35,20 @@ def main():
     hm = PH.map_from_state_report(rep, a.surah)
     print("map", hm.get("fileRef"), str(hm.get("sha256"))[:12], "run", rep.get("run"))
     for ay in sorted(ays):
-        print("anchor", ay, (hm.get("anchors") or {}).get(str(ay)))
+        print("anchor", ay, (hm.get("anchors") or {}).get(str(ay)), (hm.get("heardMap") or {}).get(str(ay)))
     print("ref2", heard_gate.disputed_ref_words(idx.get("riwaya") or "hafs", a.surah, 2))
     print("letters_opener_surahs", a.surah in PH.letters_opener_surahs(idx.get("riwaya") or "hafs"))
+    if a.timing_run:
+        tw = PH.load_timing_witness(a.timing_run, a.surah)
+        print("timing", a.timing_run, tw.get("tool"), tw.get("riwaya"), tw.get("fileRef"), str(tw.get("sha256"))[:12])
+        for k, rec in sorted((tw.get("ayahs") or {}).items(), key=lambda kv: int(kv[0])):
+            if int(k) in ays:
+                print(" tw", k, json.dumps(rec, ensure_ascii=False)[:600])
+        for ay in sorted(ays):
+            try:
+                print(" B", ay, PH.opener_timing_b({**tw, "riwaya": "hafs"}, "hafs", a.surah, ay) if ay == 2 else None)
+            except SystemExit as e:
+                print(" B", ay, "مردود:", e)
     for r in [x for x in a.runs.split(",") if x]:
         w = PH.load_witness(r, a.surah)
         print("witness", r, w.get("model"), w.get("computeType"), w.get("fileRef"), str(w.get("sha256"))[:12])
