@@ -11,14 +11,17 @@ import pin_heard as PH  # noqa: E402
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--key", required=True)
-    ap.add_argument("--surah", type=int, required=True)
+    ap.add_argument("--key", default="")
+    ap.add_argument("--surah", type=int, default=0)
+    ap.add_argument("--scan-riwaya", default="", help="مسحُ مدّة الآية الأولى في سور الحروف لكلّ فهرسٍ منشورٍ للرواية")
     ap.add_argument("--runs", default="")
     ap.add_argument("--ayahs", default="1,2,3")
     ap.add_argument("--until-ms", type=int, default=40000)
     a = ap.parse_args()
     import promote
     cl, bucket = promote.s3()
+    if a.scan_riwaya:
+        return scan(cl, bucket, a.scan_riwaya)
     body = cl.get_object(Bucket=bucket, Key=a.key)["Body"].read()
     idx = json.loads(gzip.decompress(body).decode("utf-8"))
     ays = {int(x) for x in a.ayahs.split(",") if x}
@@ -42,6 +45,37 @@ def main():
                      if int(x["s"]) <= a.until_ms]
             if words:
                 print(" win", k, rec.get("windowMs"), words[:40])
+
+
+def scan(cl, bucket, riw):
+    letters = set(PH.letters_opener_surahs(riw))
+    keys, tok = [], None
+    while True:
+        kw = {"Bucket": bucket, "Prefix": f"timings/{riw}/"}
+        if tok:
+            kw["ContinuationToken"] = tok
+        r = cl.list_objects_v2(**kw)
+        keys += [o["Key"] for o in r.get("Contents", []) if o["Key"].endswith(".jz")]
+        if not r.get("IsTruncated"):
+            break
+        tok = r["NextContinuationToken"]
+    durs = []
+    for k in sorted(keys):
+        idx = json.loads(gzip.decompress(cl.get_object(Bucket=bucket, Key=k)["Body"].read()).decode("utf-8"))
+        row = []
+        for e in idx["entries"]:
+            s, ay = PH._key(e["ayahId"])
+            if ay == 1 and s in letters and e.get("endMs") is not None:
+                d = int(e["endMs"]) - int(e["startMs"])
+                row.append((s, d))
+                durs.append(d)
+        print(k, sorted(row))
+    durs.sort()
+    n = len(durs)
+    if n:
+        q = lambda f: durs[min(n - 1, int(f * n))]  # noqa: E731
+        print("N", n, "min", durs[0], "p05", q(.05), "p50", q(.5), "p95", q(.95), "max", durs[-1])
+        print("over8000", sum(1 for d in durs if d > 8000), "over10000", sum(1 for d in durs if d > 10000))
 
 
 if __name__ == "__main__":
