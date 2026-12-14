@@ -1,13 +1,12 @@
 name: mueen-m5-bench
-run-name: قياس م٥ — ${{ inputs.models }}
+run-name: جلب نتيجة قياس م٥
 
-# قياس «محدِّد الوحدات» لنماذج Workers AI المجانية (PLAN_V4 م٥) على خوادم GitHub لا على بيئة الوكيل.
-# المستودع عامّ: العدّاد القياسيّ مجّاني. المفتاح سرٌّ MUEEN_BENCH_KEY (يُكتب ولا يُقرأ). الحصة اليومية 5000 نيورون؛ 429 ⇒ توقّف.
+# قياس م٥ يجري داخل العامل نفسه (مهمة 03:17 UTC عبر ربط AI، ضمن الحصة المجانية، بلا سرّ).
+# هذا السير يجلب الأرقام المجمَّعة من المسار العلني فقط ويودعها في المستودع ليقرأها الوكلاء. مستودع عامّ ⇒ العدّاد مجاني.
 on:
+  schedule:
+    - cron: "40 4 * * *"
   workflow_dispatch:
-    inputs:
-      models: {description: "نماذج مفصولة بفواصل", default: "@cf/qwen/qwen3-30b-a3b-fp8,@cf/google/gemma-4-26b-a4b-it,@cf/zai-org/glm-4.7-flash,@cf/ibm-granite/granite-4.0-h-micro"}
-      limit: {description: "عدد الأسئلة", default: "50"}
 
 permissions:
   contents: write
@@ -17,18 +16,27 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  bench:
+  fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: القياس
-        env:
-          MUEEN_BENCH_KEY: ${{ secrets.MUEEN_BENCH_KEY }}
-        run: python3 -I tools/mueen_m5/bench.py "${{ inputs.models }}" "${{ inputs.limit }}"
+      - name: جلب النتيجة
+        run: |
+          mkdir -p ops/mueen_m5/out
+          curl -fsS --max-time 30 https://mushafak-api.mushafak.workers.dev/v1/mueen/bench/result -o /tmp/r.json
+          python3 -I - <<'PY'
+          import json, shutil
+          d = json.load(open("/tmp/r.json"))
+          if d.get("day"):
+              shutil.copy("/tmp/r.json", f"ops/mueen_m5/out/result_{d['day']}.json")
+              print(json.dumps(d, ensure_ascii=False))
+          else:
+              print("لا نتيجة بعد:", d)
+          PY
       - name: إيداع النتيجة
         run: |
           git config user.name "mueen-bench"; git config user.email "bench@users.noreply.github.com"
           git add ops/mueen_m5/out
-          git commit -m "معين م٥: نتيجة قياس النماذج" || exit 0
+          git commit -m "معين م٥: نتيجة قياس النماذج (من العامل)" || exit 0
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break || sleep 3; done
