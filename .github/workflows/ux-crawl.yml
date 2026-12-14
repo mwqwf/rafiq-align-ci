@@ -30,6 +30,8 @@ jobs:
           set -euo pipefail
           pip install -q boto3==1.43.123
           umask 077
+          # حذفُ ملفّ الطلب (تنظيف الفرع) يُشعل السيرَ أيضاً: لا طلبَ ⇒ لا شيء.
+          [ -f ops/ux_crawl/request.txt ] || { echo "go=0" >> "$GITHUB_OUTPUT"; exit 0; }
           if [ ! -s ops/ux_crawl/pubkey.pem ]; then
             openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out "$RUNNER_TEMP/k.pem" 2>/dev/null
             openssl pkey -in "$RUNNER_TEMP/k.pem" -pubout -out ops/ux_crawl/pubkey.pem
