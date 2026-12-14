@@ -112,7 +112,7 @@ jobs:
             B=$(find "$PWD/../parts/ort-aar-$abi" -name "*.aar" | head -1); mkdir -p t_$abi && (cd t_$abi && unzip -q "$B")
             mkdir -p jni/$abi && cp t_$abi/jni/$abi/*.so jni/$abi/
           done
-          rm -rf t_*
+          rm -rf t_* libs  # ⛔ libs/R.jar يكرّر ai/onnxruntime/R في classes.jar فيفشل AarToClassTransform
           ls -l jni/*/ | tee ../before.txt
           for f in jni/*/*.so; do "$STRIP" --strip-unneeded "$f"; done
           ls -l jni/*/ | tee ../after.txt
