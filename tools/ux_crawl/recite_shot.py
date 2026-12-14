@@ -45,8 +45,12 @@ NOTES.write(f"مقاطع الحقنة: {len(parts)}\n")
 if parts:
     lst = "/tmp/inj.txt"
     open(lst, "w").write("".join(f"file '{m}'\n" for m in parts))
-    NOTES.write("ffmpeg: " + (sh("command -v ffmpeg").strip() or "غائب") + "\n")
-    sh(f"ffmpeg -loglevel error -y -f concat -safe 0 -i {lst} -ac 1 -ar 16000 -c:a pcm_s16le {wav}", 120)
+    ff = sh("command -v ffmpeg").strip()
+    if not ff:  # المشغّل بلا ffmpeg: نسخةٌ ثابتة من حزمة imageio-ffmpeg
+        sh("python3 -m pip install -q imageio-ffmpeg", 300)
+        ff = sh("python3 -c 'import imageio_ffmpeg as m;print(m.get_ffmpeg_exe())'").strip()
+    NOTES.write("ffmpeg: " + (ff or "غائب") + "\n")
+    sh(f"{ff or 'ffmpeg'} -loglevel error -y -f concat -safe 0 -i {lst} -ac 1 -ar 16000 -c:a pcm_s16le {wav}", 120)
     NOTES.write("ملف الحقنة محلياً: " + str(os.path.getsize(wav) if os.path.exists(wav) else "غائب") + "\n")
     r = subprocess.run(f"adb shell run-as {PKG} sh -c \"'cat > files/tasmi_inject.wav'\" < {wav}",
                        shell=True, capture_output=True, text=True, timeout=120)
