@@ -168,16 +168,31 @@ def main():
     sh("adb shell cmd media_session dispatch play"); time.sleep(3)
     watch("⑤ بعد زرّ الوسائط «تشغيل»", 8)
 
-    # ⑥ زرُّ الإشعار
-    sh("adb shell cmd statusbar expand-notifications"); time.sleep(3)
-    t = tap_desc(r"^\s*(إيقاف مؤقت|Pause)\b|إيقاف مؤقت|Pause", pkg="com.android.systemui")
+    # ⑥ زرُّ الإشعار (لوحة الإشعارات ثمّ الإعدادات السريعة حيث مشغّل الوسائط في أندرويد 13)
+    sh("adb shell cmd media_session dispatch play"); time.sleep(3)
+    nt = sh("adb shell dumpsys notification --noredact")
+    say("⑥ إشعارُ التشغيل موجود: " + ("نعم" if (f"pkg={PKG}" in nt and ("MediaStyle" in nt or "media" in nt.lower())) else "غير مؤكَّد"))
+    t = None
+    for cmd in ("expand-notifications", "expand-settings"):
+        sh(f"adb shell cmd statusbar {cmd}"); time.sleep(4)
+        for _ in range(2):
+            t = tap_desc(r"^\s*(إيقاف مؤقت|Pause)\s*$", pkg="com.android.systemui")
+            if t:
+                break
+            time.sleep(2)
+        if t:
+            break
     say(f"⑥ زرّ الإشعار: {t or 'لم يوجد'}")
     time.sleep(2)
     if t:
         watch("⑥ بعد إيقاف الإشعار", 10, expect_playing=False)
     else:
         FAILS.append("⑥ لا زرّ إيقاف في الإشعار")
+        with open(os.path.join(OUT, "notif_ui.xml"), "w", encoding="utf-8") as f:
+            f.write(dump_xml()[-20000:])
     sh("adb shell cmd statusbar collapse")
+    if os.environ.get("NOTIF_ONLY"):
+        say(f"CRASH: {'yes' if crashed() else 'none'}"); return
 
     # ⑦ زرُّ التطبيق نفسه
     sh(f"adb shell am start -n {ACT}"); time.sleep(4)
