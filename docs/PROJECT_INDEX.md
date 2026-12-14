@@ -8,15 +8,15 @@
 |---|---|
 | `"ops/` | 2 |
 | `.agents/` | 18 |
-| `.github/` | 113 |
+| `.github/` | 114 |
 | `core/` | 17 |
 | `docs/` | 209 |
 | `jobs/` | 7 |
-| `ops/` | 91374 |
+| `ops/` | 91381 |
 | `results/` | 146 |
-| `tools/` | 5476 |
+| `tools/` | 5478 |
 
-## سير العمل (110)
+## سير العمل (111)
 | الملف | الاسم | المحفّزات | الجدول (cron UTC) | المشغّل |
 |---|---|---|---|---|
 | `agent-job.yml` | agent-job | push, workflow_dispatch, issues | — | ubuntu |
@@ -124,6 +124,7 @@
 | `tasmi-student-train.yml` | tasmi-student-train | workflow_dispatch | — | ubuntu |
 | `timing_ingest.yml` | rafiq-timing-ingest | workflow_dispatch | — | ubuntu |
 | `timing_witness.yml` | rafiq-timing-witness | workflow_dispatch | — | ubuntu |
+| `ux-crawl.yml` | ux-crawl | push | — | ubuntu |
 | `verified_kurdi_source.yml` | verified-original-kurdi-source | workflow_dispatch | — | ubuntu |
 | `whisper_recovery_diagnostic.yml` | rafiq-whisper-recovery-diagnostic | workflow_dispatch | — | ubuntu |
 | `whisper_splice.yml` | rafiq-whisper-splice | workflow_dispatch | — | ubuntu |
