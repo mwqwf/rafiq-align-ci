@@ -46,6 +46,8 @@ jobs:
         with: { python-version: '3.12' }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
+      - name: تبعيات بناء ORT
+        run: pip -q install flatbuffers numpy onnx packaging setuptools wheel
       - name: مصدر ORT
         run: git clone -q --depth 1 --branch "$ORT_TAG" https://github.com/microsoft/onnxruntime ort
       - name: إعداد البناء
