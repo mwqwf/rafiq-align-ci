@@ -105,6 +105,17 @@ def preserve_gap_declarations(idx, out):
 
 
 
+def preserve_tail_declarations(idx, out):
+    """يُورِّث إعلانَ **الذيل المبتور** المعلَن في الأصل (‏`declare_gap:س` مع `truncatedTail[س]` وسجلّه) إلى المخرَج، أو يردّ.
+
+    ⛔ العطبُ المقيس (‏akri_qalun.d40230b1 · 2026-12-14): `op` يُبنى هنا `heard_pin:س` فيُحمل الحجبُ الوسطيّ وحده
+    (‏`preserve_gap_declarations`)، فضاع `declare_gap:24` وبقي `truncatedTail["24"]`، فردّ حارسُ البتر الترقيةَ لسورةٍ معلَنةِ
+    الذيل في المنشور نفسِه. فيُستدعى `stage_transform.inherit_truncated_tail` نفسُه (‏التثبيتُ لا يعيد محاذاة سورة):
+    لا يُحمل إلا ما يجتاز فيه الأصلُ `promote.declared_truncated_tail`، ويُشترط أن يجتازه المخرَجُ وإلا رُدّ — لا يُرخي شيئاً."""
+    from stage_transform import inherit_truncated_tail
+    return inherit_truncated_tail(idx, out, [])
+
+
 def usable_map(hmap):
     """(خريطةٌ صالحةٌ للتثبيت، حدُّها الأدنى أو None). الخريطةُ الكاملةُ كما هي حرفاً. والجزئيّة (‏`windowStartMs`)
     تُبقي من كلّ آيةٍ مِرساتَها وأداءاتِها التي تبدأ عند (‏البدء + PARTIAL_MARGIN_MS) أو بعده وحدها، ويُحذف الحقلُ من
@@ -1291,6 +1302,7 @@ def main():
     # ⭐ (تدقيق 2026-11-30) ادّعاءاتُ السماع لسورٍ أخرى لم تُمسّ تُورَّث (‏heard_gate.carry_heard_claims)؛ والحكمُ للبوّابة.
     heard_gate.carry_heard_claims(idx, out, {a.surah})
     preserve_gap_declarations(idx, out)
+    preserve_tail_declarations(idx, out)
     blob = gzip.compress(json.dumps(out, ensure_ascii=False, separators=(",", ":")).encode("utf-8"), 9)
     new_sha = hashlib.sha256(blob).hexdigest()
     target = f"timings-staging/{idx.get('riwaya')}/{idx.get('reciterId')}.{new_sha[:8]}.jz"
