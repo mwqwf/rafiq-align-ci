@@ -17,7 +17,7 @@ FAIL = "failed: ⛔ س42: الآيات 5 لا تزال منحرفة"
 class Targets(unittest.TestCase):
     def test_skip_and_named_ayahs_with_predecessors(self):
         it = item("failed", skipPins={"9": [83]}, surahResults={"42": FAIL, "2": "ok"})
-        self.assertEqual(E.witness_targets(it), {"9": [82, 83], "42": [4, 5]})
+        self.assertEqual(E.witness_targets(it), {"9": [82, 83, 84], "42": [4, 5, 6]})
 
     def test_nothing_named_means_no_witness(self):
         it = item("failed", reason="كلُّ السور ردّها pin_heard: س42: غامض", surahResults={"42": "failed: غامض"})
@@ -27,9 +27,14 @@ class Targets(unittest.TestCase):
     def test_only_once_per_item(self):
         it = item("failed", surahResults={"42": FAIL})
         self.assertTrue(E.to_witness(it))
-        self.assertEqual((it["stage"], it["witnessAyahs"]), ("witness_launch", {"42": [4, 5]}))
-        it["stage"] = "failed"
-        self.assertFalse(E.to_witness(it))
+        self.assertEqual((it["stage"], it["witnessAyahs"]), ("witness_launch", {"42": [4, 5, 6]}))
+        it.update(stage="failed", witnessRuns={"42": "7"})
+        self.assertFalse(E.to_witness(it))                          # لا آيةَ جديدة
+        it["surahResults"] = {"42": "failed: ⛔ الآيات 9"}
+        self.assertTrue(E.to_witness(it))                           # جولةٌ ثانية بآياتٍ جديدة
+        self.assertEqual(it["witnessAyahs"], {"42": [4, 5, 6, 8, 9, 10]})
+        it.update(stage="failed", surahResults={"42": "failed: ⛔ الآيات 20"})
+        self.assertFalse(E.to_witness(it))                          # بلغ حدَّ الجولات
 
 
 class Windows(unittest.TestCase):
@@ -42,6 +47,13 @@ class Windows(unittest.TestCase):
         m = cmap(None)
         w = E.witness_windows({5: (400000, 410000, URL)}, m, [5])
         self.assertEqual(w, ["5:47000-62000"])
+
+    def test_never_over_120s(self):
+        m = cmap(None)
+        m["anchors"]["5"][0] = [50000, 168000]                      # 118ث: تُقبل بلا حشو
+        self.assertEqual(E.witness_windows({5: (40000, 170000, URL)}, m, [5]), ["5:50000-168000"])
+        m["anchors"]["5"][0] = [50000, 200000]
+        self.assertEqual(E.witness_windows({5: (40000, 210000, URL)}, m, [5]), [])
 
 
 class Plan(unittest.TestCase):
@@ -116,9 +128,9 @@ class Revive(unittest.TestCase):
         E.revive_witness(st)
         self.assertEqual((it["stage"], st["stats"]["failedSurahs"]), ("witness_launch", 4))
         self.assertTrue(it["noStreak"])
-        it["stage"] = "failed"
+        it.update(stage="failed", witnessRuns={"42": "7"})
         E.revive_witness(st)
-        self.assertEqual(it["stage"], "failed")
+        self.assertEqual(it["stage"], "failed")                     # لا آيةَ جديدة
 
 
 if __name__ == "__main__":

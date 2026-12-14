@@ -59,7 +59,8 @@ DIAG_MAX_WAITS = 8
 KEY_RE = re.compile(r"timings/[a-z]+/[A-Za-z0-9_]+\.jz")
 WITNESS_WF = "whisper_witness.yml"
 WITNESS_PAD_MS = 3000
-WITNESS_MAX_SPAN_MS = 180000
+WITNESS_MAX_SPAN_MS = 120000                                     # حدُّ نافذة whisper_witness (‏120ث)
+WITNESS_MAX_ROUNDS = 2
 WITNESS_TIMEOUT_S = 2 * 3600
 WITNESS_STAGES = ("witness_launch", "witnessing")
 AYAHS_RE = re.compile(r"الآيات ([0-9,]+)")
@@ -692,28 +693,37 @@ def verifying(ops, it):
 # الآية)، ولم يكن المحرّكُ يطلقه. هذه المرحلةُ تطلقه مرّةً واحدةً لكلّ عنصر على الآيات المسمّاة وسابقاتها، ثمّ يُخطَّط
 # من جديد بها. ⛔ لا حارسَ يُرخى ولا عتبة: الشاهدُ يُقبل أو يُردّ داخل pin_heard بشروطه كما هي، وبعده البوّاباتُ كلُّها.
 def witness_targets(it):
-    """{سورة: [آيات]} تحتاج شاهداً: المستثناةُ لضعف مرساتها، والباقيةُ منحرفةً بعد التثبيت — وسابقةُ كلٍّ منها."""
+    """{سورة: [آيات]} تحتاج شاهداً: المستثناةُ لضعف مرساتها، والباقيةُ منحرفةً بعد التثبيت — وجارتاها.
+
+    ‏2026-12-14: الجارةُ التالية أيضاً، لأنّ مرساةَ المنحرفة كثيراً ما تتخطّى بدءَ تاليتها غيرِ المقيسة فتُسقَط من
+    الخطّة (‏habdan 76:11 · nathier 20:18 · zahrani 29:58)؛ والآيةُ التي لا وجود لها لا نافذةَ لها فتُترك."""
     out = {}
     for s, ayahs in (it.get("skipPins") or {}).items():
         for a in ayahs:
-            out.setdefault(str(s), set()).update({int(a) - 1, int(a)})
+            out.setdefault(str(s), set()).update({int(a) - 1, int(a), int(a) + 1})
     for s, v in (it.get("surahResults") or {}).items():
         if not str(v).startswith("failed"):
             continue
         m = AYAHS_RE.search(str(v))
         for a in (int(x) for x in (m.group(1).split(",") if m else ()) if x):
-            out.setdefault(str(s), set()).update({a - 1, a})
+            out.setdefault(str(s), set()).update({a - 1, a, a + 1})
     return {s: sorted(a for a in v if a >= 1) for s, v in sorted(out.items(), key=lambda kv: int(kv[0])) if v}
 
 
 def to_witness(it):
-    """إخفاقُ تثبيتٍ أوّلُ بآياتٍ مسمّاة ⇒ مرحلةُ الشاهد (‏مرّةً للعنصر). يُرجع True إن حُوّل."""
-    if it.get("witnessTried"):
+    """إخفاقُ تثبيتٍ بآياتٍ مسمّاة ⇒ مرحلةُ الشاهد، ما دامت فيها آيةٌ لم يُشهد لها وعددُ الجولات < WITNESS_MAX_ROUNDS.
+    يُرجع True إن حُوّل."""
+    rounds = int(it.get("witnessRounds") or (1 if it.get("witnessTried") else 0))
+    if rounds >= WITNESS_MAX_ROUNDS:
         return False
+    prev = {str(k): set(v) for k, v in (it.get("witnessAyahs") or {}).items()} if it.get("witnessRuns") else {}
     tg = witness_targets(it)
-    if not tg:
+    if not tg or not any(set(v) - prev.get(s, set()) for s, v in tg.items()):
         return False
-    it.update(stage="witness_launch", witnessAyahs=tg, witnessTried=True)
+    for s, v in prev.items():
+        tg[s] = sorted(set(tg.get(s, ())) | v)
+    tg = dict(sorted(tg.items(), key=lambda kv: int(kv[0])))
+    it.update(stage="witness_launch", witnessAyahs=tg, witnessTried=True, witnessRounds=rounds + 1)
     it.pop("witnessRuns", None)
     log(it, f"يُطلَب شاهدُ Whisper للآيات {tg} قبل الحكم بالإخفاق")
     return True
@@ -722,7 +732,7 @@ def to_witness(it):
 def revive_witness(st):
     """ما أخفق بردّ pin_heard قبل وجود مرحلة الشاهد يُعاد إليها مرّةً واحدة."""
     for it in st["items"].values():
-        if it.get("stage") != "failed" or it.get("witnessTried"):
+        if it.get("stage") != "failed":
             continue
         if not str(it.get("reason", "")).startswith("كلُّ السور ردّها pin_heard"):
             continue
@@ -745,17 +755,23 @@ def witness_windows(entries_s, cmap, ayahs, total_ms=None):
         if not e and not am:
             continue
         pub = [int(e[0]), int(e[1] if e and e[1] is not None else e[0])] if e else None
-        if am and pub and max(pub[1], am[1]) - min(pub[0], am[0]) <= WITNESS_MAX_SPAN_MS:
-            lo, hi = min(pub[0], am[0]), max(pub[1], am[1])
-        elif am:
-            lo, hi = am[0], am[1]
-        else:
-            lo, hi = pub
-        lo, hi = max(0, int(lo) - WITNESS_PAD_MS), int(hi) + WITNESS_PAD_MS
-        if total_ms:
-            hi = min(hi, int(total_ms))
-        if hi > lo:
-            wins.append(f"{a}:{lo}-{hi}")
+        cands = []
+        if am and pub:
+            cands.append((min(pub[0], am[0]), max(pub[1], am[1])))
+        cands.append(tuple(am[:2]) if am else tuple(pub))
+        win = None
+        for lo, hi in cands:                                        # الأوسعُ أوّلاً، بحشوٍ ثمّ بلا حشو، ضمن 120ث
+            for pad in (WITNESS_PAD_MS, 0):
+                l2, h2 = max(0, int(lo) - pad), int(hi) + pad
+                if total_ms:
+                    h2 = min(h2, int(total_ms))
+                if 0 < h2 - l2 <= WITNESS_MAX_SPAN_MS:
+                    win = (l2, h2)
+                    break
+            if win:
+                break
+        if win:
+            wins.append(f"{a}:{win[0]}-{win[1]}")
     return wins
 
 
