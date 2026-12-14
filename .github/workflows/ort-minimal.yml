@@ -31,3 +31,63 @@ jobs:
           cat out/required_operators.config
       - uses: actions/upload-artifact@v4
         with: { name: ort-ops, path: out, retention-days: 3 }
+
+  build:
+    needs: ops
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        abi: [arm64-v8a, x86_64, armeabi-v7a]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - name: مصدر ORT
+        run: git clone -q --depth 1 --branch "$ORT_TAG" https://github.com/microsoft/onnxruntime ort
+      - name: إعداد البناء
+        run: |
+          sudo rm -rf /usr/local/lib/android/sdk/ndk/2[0-5].* 2>/dev/null || true
+          df -h / | tail -1; echo "NDK=$ANDROID_NDK_LATEST_HOME"
+          cat > bs.json <<EOF2
+          {"build_abis":["${{ matrix.abi }}"],"android_min_sdk_version":24,"android_target_sdk_version":35,
+           "build_params":["--enable_lto","--android","--parallel","--cmake_generator=Ninja","--build_java","--build_shared_lib",
+             "--disable_rtti","--disable_ml_ops","--skip_tests","--allow_running_as_root",
+             "--cmake_extra_defines","CMAKE_SHARED_LINKER_FLAGS=-Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384"]}
+          EOF2
+          cat bs.json
+      - name: البناء
+        run: |
+          python3 ort/tools/ci_build/github/android/build_aar_package.py \
+            --build_dir "$PWD/bld" --config MinSizeRel \
+            --android_sdk_path "$ANDROID_SDK_ROOT" --android_ndk_path "$ANDROID_NDK_LATEST_HOME" \
+            --include_ops_by_config "$PWD/ops/ort/required_operators.config" \
+            bs.json
+      - name: حجم ومحاذاة
+        run: |
+          mkdir x && cd x && unzip -q "$(find ../bld -name '*.aar' | head -1)"
+          ls -l jni/*/ | tee ../sizes.txt
+          python3 ../tools/ci/check_16kb_alignment.py --help >/dev/null 2>&1 || true
+          for f in jni/*/*.so; do python3 - "$f" <<'PY'
+          import struct,sys
+          d=open(sys.argv[1],'rb').read(); is64=d[4]==2
+          if is64:
+              phoff,=struct.unpack_from('<Q',d,32); es,n=struct.unpack_from('<HH',d,54)
+              al=[struct.unpack_from('<Q',d,phoff+i*es+48)[0] for i in range(n) if struct.unpack_from('<I',d,phoff+i*es)[0]==1]
+          else:
+              phoff,=struct.unpack_from('<I',d,28); es,n=struct.unpack_from('<HH',d,42)
+              al=[struct.unpack_from('<I',d,phoff+i*es+28)[0] for i in range(n) if struct.unpack_from('<I',d,phoff+i*es)[0]==1]
+          print(sys.argv[1],'LOAD align',[hex(a) for a in al])
+          PY
+          done | tee ../align.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ort-aar-${{ matrix.abi }}
+          path: |
+            bld/**/*.aar
+            sizes.txt
+            align.txt
+          retention-days: 7
