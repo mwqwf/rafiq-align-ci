@@ -1,0 +1,89 @@
+# 🔎 زحفُ واجهة «مصحفك» على المحاكي بحثاً عمّا يبدو معطّلاً للمستخدم (طلب المالك 2026-12-14).
+#
+# 🔒 الحزمةُ لا تُودَع هنا مكشوفة: تُبنى خارج هذا المستودع وتُشفَّر بمفتاحٍ عامٍّ يولّده هذا السير
+#    نفسُه (RSA-4096)، ومفتاحُه الخاصّ في الدلو تحت tmp/ux/ وحده. فالمودَعُ هنا كتلةٌ لا تُقرأ.
+#    • إن غاب ops/ux_crawl/pubkey.pem ⇒ يولّد الزوجَ ويودع العامَّ فقط.
+#    • إن وُجد ops/ux_crawl/app.apk.enc ⇒ يفكّه ويزحف ويودع التقريرَ ولقطاتٍ مصغّرة في ops/out/ux_crawl/.
+# 💰 مستودعٌ عامّ + ubuntu-latest ⇒ مجّاني. لا Artifacts ولا Cache.
+name: ux-crawl
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["ops/ux_crawl/request.txt"]
+concurrency:
+  group: ux-crawl-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      R2_CREDENTIALS_JSON: ${{ secrets.R2_CREDENTIALS_JSON }}
+      KEYNAME: tmp/ux/${{ github.ref_name }}.pem
+    steps:
+      - uses: actions/checkout@v4
+      - name: المفتاح (توليدٌ أو جلب)
+        id: k
+        run: |
+          set -euo pipefail
+          pip install -q boto3==1.43.123
+          umask 077
+          if [ ! -s ops/ux_crawl/pubkey.pem ]; then
+            openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out "$RUNNER_TEMP/k.pem" 2>/dev/null
+            openssl pkey -in "$RUNNER_TEMP/k.pem" -pubout -out ops/ux_crawl/pubkey.pem
+            python3 - <<'PY'
+          import json, os, boto3
+          c = json.loads(os.environ["R2_CREDENTIALS_JSON"])
+          s = boto3.client("s3", endpoint_url=c["endpoint"], aws_access_key_id=c["accessKeyId"], aws_secret_access_key=c["secretAccessKey"])
+          s.upload_file(os.path.join(os.environ["RUNNER_TEMP"], "k.pem"), c["bucket"], os.environ["KEYNAME"])
+          PY
+            rm -f "$RUNNER_TEMP/k.pem"
+            git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add ops/ux_crawl/pubkey.pem && git commit -q -m "ux-crawl: المفتاح العامّ" -- ops/ux_crawl/pubkey.pem
+            git push -q origin HEAD:${{ github.ref_name }}
+            echo "go=0" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          [ -s ops/ux_crawl/app.apk.enc ] && [ -s ops/ux_crawl/key.bin.enc ] || { echo "go=0" >> "$GITHUB_OUTPUT"; exit 0; }
+          python3 - <<'PY'
+          import json, os, boto3
+          c = json.loads(os.environ["R2_CREDENTIALS_JSON"])
+          s = boto3.client("s3", endpoint_url=c["endpoint"], aws_access_key_id=c["accessKeyId"], aws_secret_access_key=c["secretAccessKey"])
+          s.download_file(c["bucket"], os.environ["KEYNAME"], os.path.join(os.environ["RUNNER_TEMP"], "k.pem"))
+          PY
+          openssl pkeyutl -decrypt -inkey "$RUNNER_TEMP/k.pem" -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 \
+            -in ops/ux_crawl/key.bin.enc -out "$RUNNER_TEMP/aes.key"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 100000 -pass file:"$RUNNER_TEMP/aes.key" -in ops/ux_crawl/app.apk.enc -out app.apk
+          rm -f "$RUNNER_TEMP/k.pem" "$RUNNER_TEMP/aes.key"
+          ls -l app.apk
+          echo "go=1" >> "$GITHUB_OUTPUT"
+      - name: KVM
+        if: steps.k.outputs.go == '1'
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          pip install -q pillow
+      - name: المحاكي + الزحف
+        if: steps.k.outputs.go == '1'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: adb install -r -t -g app.apk && python3 tools/ux_crawl/crawl.py ux || true
+      - name: إيداعُ التقرير
+        if: always() && steps.k.outputs.go == '1'
+        run: |
+          rm -f app.apk
+          mkdir -p ops/out/ux_crawl
+          rm -rf ops/out/ux_crawl/*
+          cp -r ux/* ops/out/ux_crawl/ 2>/dev/null || echo "no output" > ops/out/ux_crawl/report.txt
+          echo "run ${{ github.run_id }} $(date -u +%FT%TZ)" >> ops/out/ux_crawl/report.txt
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ops/out/ux_crawl && git commit -q -m "ux-crawl: التقرير" -- ops/out/ux_crawl
+          for i in 1 2 3; do git pull -q --no-rebase --no-edit origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && break; sleep 5; done
