@@ -23,7 +23,7 @@ jobs:
         run: |
           python3 ort/tools/ci_build/build.py --build_dir "$PWD/bld" --config MinSizeRel --parallel --skip_tests \
             --build_wheel --disable_ml_ops --compile_no_warning_as_error --allow_running_as_root \
-            --cmake_extra_defines onnxruntime_BUILD_UNIT_TESTS=OFF FETCHCONTENT_SOURCE_DIR_EIGEN3=$PWD/eigen \
+            --cmake_extra_defines onnxruntime_BUILD_UNIT_TESTS=OFF FETCHCONTENT_SOURCE_DIR_EIGEN3=$PWD/eigen CMAKE_POLICY_VERSION_MINIMUM=3.5 \
             --include_ops_by_config "$PWD/ops/ort/required_operators.config"
       - name: تشغيل النموذجين
         run: |
