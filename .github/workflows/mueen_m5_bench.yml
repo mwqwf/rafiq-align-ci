@@ -1,0 +1,34 @@
+name: mueen-m5-bench
+run-name: قياس م٥ — ${{ inputs.models }}
+
+# قياس «محدِّد الوحدات» لنماذج Workers AI المجانية (PLAN_V4 م٥) على خوادم GitHub لا على بيئة الوكيل.
+# المستودع عامّ: العدّاد القياسيّ مجّاني. المفتاح سرٌّ MUEEN_BENCH_KEY (يُكتب ولا يُقرأ). الحصة اليومية 5000 نيورون؛ 429 ⇒ توقّف.
+on:
+  workflow_dispatch:
+    inputs:
+      models: {description: "نماذج مفصولة بفواصل", default: "@cf/qwen/qwen3-30b-a3b-fp8,@cf/google/gemma-4-26b-a4b-it,@cf/zai-org/glm-4.7-flash,@cf/ibm-granite/granite-4.0-h-micro"}
+      limit: {description: "عدد الأسئلة", default: "50"}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mueen-m5-bench
+  cancel-in-progress: false
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: القياس
+        env:
+          MUEEN_BENCH_KEY: ${{ secrets.MUEEN_BENCH_KEY }}
+        run: python3 -I tools/mueen_m5/bench.py "${{ inputs.models }}" "${{ inputs.limit }}"
+      - name: إيداع النتيجة
+        run: |
+          git config user.name "mueen-bench"; git config user.email "bench@users.noreply.github.com"
+          git add ops/mueen_m5/out
+          git commit -m "معين م٥: نتيجة قياس النماذج" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break || sleep 3; done
