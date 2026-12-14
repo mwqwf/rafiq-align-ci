@@ -18,11 +18,12 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip -q install flatbuffers numpy onnx packaging setuptools wheel
       - run: git clone -q --depth 1 --branch v1.22.0 https://github.com/microsoft/onnxruntime ort
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libeigen3-dev ninja-build
       - name: بناء العجلة المصغّرة
         run: |
           python3 ort/tools/ci_build/build.py --build_dir "$PWD/bld" --config MinSizeRel --parallel --skip_tests \
-            --build_wheel --use_vcpkg --disable_ml_ops --compile_no_warning_as_error --allow_running_as_root \
-            --cmake_extra_defines onnxruntime_BUILD_UNIT_TESTS=OFF \
+            --build_wheel --disable_ml_ops --compile_no_warning_as_error --allow_running_as_root \
+            --cmake_extra_defines onnxruntime_BUILD_UNIT_TESTS=OFF onnxruntime_USE_PREINSTALLED_EIGEN=ON eigen_SOURCE_PATH=/usr/include/eigen3 \
             --include_ops_by_config "$PWD/ops/ort/required_operators.config"
       - name: تشغيل النموذجين
         run: |
