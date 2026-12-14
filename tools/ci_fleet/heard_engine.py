@@ -958,6 +958,26 @@ def main(argv=None):
             st["riwayat"] = [x for x in arg[8:].split(",") if x] or None
         else:
             st["scope"] = None if arg == "none" else [x for x in arg.split(",") if x]
+    elif cmd == "probe":          # probe <مفتاح>@<سورة>@<من>-<إلى> — تشخيصٌ للقراءة فقط، لا يحفظ الحالة
+        import heard_gate as H
+        from drop_surah import SURAH_AYAHS
+        key, sur, rng = argv[1].split("@")
+        lo, hi = (int(x) for x in rng.split("-"))
+        idx, _ = ops.live(key)
+        m = (ops.state_report(key).get("maps") or {})[sur]
+        cs = H.by_surah(idx["entries"]).get(int(sur), {})
+        rows = H.surah_rows({a: v[0] for a, v in cs.items()}, m)
+        for r in rows:
+            if lo <= r["ayah"] <= hi:
+                e = cs.get(r["ayah"])
+                print(json.dumps({"r": r, "pub": [e[0], e[1]] if e else None,
+                                  "anchor": (m.get("anchors") or {}).get(str(r["ayah"]))}, ensure_ascii=False))
+        it = st["items"].get(key) or {}
+        pl = plan_surah({a: v[0] for a, v in cs.items()}, m, SURAH_AYAHS[int(sur) - 1],
+                        skip=[int(a) for a in (it.get("skipPins") or {}).get(sur, ())],
+                        wit_ayahs=[int(a) for a in (it.get("witnessAyahs") or {}).get(sur, ())])
+        print("الخطّة:", json.dumps(pl, ensure_ascii=False))
+        return 0
     elif cmd == "unhalt":
         st["halted"] = None
         st["failStreak"] = 0
