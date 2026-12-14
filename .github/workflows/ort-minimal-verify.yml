@@ -21,7 +21,7 @@ jobs:
       - name: بناء العجلة المصغّرة
         run: |
           python3 ort/tools/ci_build/build.py --build_dir "$PWD/bld" --config MinSizeRel --parallel --skip_tests \
-            --build_wheel --disable_ml_ops --compile_no_warning_as_error --allow_running_as_root \
+            --build_wheel --use_vcpkg --disable_ml_ops --compile_no_warning_as_error --allow_running_as_root \
             --cmake_extra_defines onnxruntime_BUILD_UNIT_TESTS=OFF \
             --include_ops_by_config "$PWD/ops/ort/required_operators.config"
       - name: تشغيل النموذجين
