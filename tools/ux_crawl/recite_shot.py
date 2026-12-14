@@ -45,10 +45,13 @@ NOTES.write(f"مقاطع الحقنة: {len(parts)}\n")
 if parts:
     lst = "/tmp/inj.txt"
     open(lst, "w").write("".join(f"file '{m}'\n" for m in parts))
+    NOTES.write("ffmpeg: " + (sh("command -v ffmpeg").strip() or "غائب") + "\n")
     sh(f"ffmpeg -loglevel error -y -f concat -safe 0 -i {lst} -ac 1 -ar 16000 -c:a pcm_s16le {wav}", 120)
-    sh(f"adb push {wav} /data/local/tmp/inj.wav")
-    sh(f"adb shell run-as {PKG} cp /data/local/tmp/inj.wav files/tasmi_inject.wav")
-    NOTES.write("حجم الحقنة على الجهاز: " + sh(f"adb shell run-as {PKG} stat -c %s files/tasmi_inject.wav").strip() + "\n")
+    NOTES.write("ملف الحقنة محلياً: " + str(os.path.getsize(wav) if os.path.exists(wav) else "غائب") + "\n")
+    r = subprocess.run(f"adb shell run-as {PKG} sh -c \"'cat > files/tasmi_inject.wav'\" < {wav}",
+                       shell=True, capture_output=True, text=True, timeout=120)
+    NOTES.write("نسخ الحقنة: " + (r.stderr.strip()[:200] or "بلا خطأ") + "\n")
+    NOTES.write("حجم الحقنة على الجهاز: " + sh(f"adb shell run-as {PKG} stat -c %s files/tasmi_inject.wav 2>&1").strip() + "\n")
 sh(f"adb shell am start -W -n {ACT} --es setRiwaya hafs --es tasmiCloud off --ez openReciteWithMe true --ez autoRecite true")
 for i, t in enumerate((20, 15, 15)):
     time.sleep(t)
