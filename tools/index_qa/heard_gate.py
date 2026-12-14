@@ -198,7 +198,7 @@ def weak_plan(cand_ends: dict, pub_ends, cmap: dict) -> list[int]:
 
 
 def weak_verdict(s: int, cand_s: dict, pub_s, rows: list[dict], g_map: dict, wit, want: str, riwaya,
-                 ref_words=None, cand_idx=None, sources=None, wit_l=None, lv3_text=None):
+                 ref_words=None, cand_idx=None, sources=None, wit_l=None, lv3_text=None, timing_s=None):
     """(سببُ الردّ أو None، دليل) لقاعدة المِرساة الضعيفة في سورةٍ معدّلة. الشاهدُ يُعاد حكمُه هنا ولا يُقرأ حكمٌ مكتوب.
     `cand_idx`/`sources` اختياريّان: بهما يُعرض مطلعُ الحروف المقطّعة على `opener_letters_verdict` للآية الأولى وحدها،
     وبدونهما (‏أو بلا `transform.openerLetters` للسورة) يبقى السلوكُ القديمُ حرفاً.
@@ -224,7 +224,16 @@ def weak_verdict(s: int, cand_s: dict, pub_s, rows: list[dict], g_map: dict, wit
         miss = [a for a in miss if a not in acc]
         ev["missing"] = miss
     opener_why = None
-    if 1 in miss and cand_idx is not None and opener_claim(cand_idx, s) is not None:
+    if 1 in miss and cand_idx is not None and (opener_claim(cand_idx, s) or {}).get("version") == OPENER_QALUN_VERSION:
+        # ⭐ مسارُ قالون بالشاهد الزمنيّ (‏heard-opener-qalun-timing-1) — لا يُستدعى إلا لادّعاءٍ بنسخته، فمسارُ حفص كما هو حرفاً.
+        good, info = opener_qalun_verdict(s, 1, cand_s, pub_s, rows, g_map, want, cand_idx, timing_s, riwaya)
+        if good:
+            miss = [a for a in miss if a != 1]
+            ev.update({"missing": miss, "openerAccepted": [1], "openerLetters": {"1": info}})
+        else:
+            opener_why = info
+            ev["openerRefused"] = {"1": info}
+    elif 1 in miss and cand_idx is not None and opener_claim(cand_idx, s) is not None:
         good, info = opener_letters_verdict(s, 1, cand_s, pub_s, rows, g_map, want, cand_idx, sources, riwaya)
         if good:
             miss = [a for a in miss if a != 1]
@@ -525,6 +534,161 @@ def opener_letters_verdict(s, ayah, cand_s, pub_s, rows, g_map, want, cand_idx, 
                   "runs": sorted(got), "witnesses": got}
 
 
+# ───────────── مطلعُ الحروف لقالون بالشاهد الزمنيّ (‏heard-opener-qalun-timing-1 · أمر المالك 2026-12-14) ─────────────
+# ⭐ مسارٌ **جديدٌ مستقلّ** لا يمسّ مسار حفص (‏`OPENER_RIWAYAT` باقٍ {"hafs"}، وعتباتُه كلُّها كما هي). سببُه: Whisper بنماذجه الأربعة
+#    لا يقرأ «الم» عند قالون (‏العكري س31: small وmedium وlarge-v3 وtarteel سمعوا «تلك» على بُعد 483–1131م.ث من مطلعها المقيس،
+#    لأنّ طابعَ الكلمة عندهم يبتلع السكتةَ قبلها) فلا يمرّ مطلعٌ قالونيٌّ بشاهدَي Whisper أبداً ولو كان صحيحاً.
+#    فيُستعاض عن Whisper في **حدّي الآية الأولى** بثلاثة محاذين مستقلّين يتّفقون:
+#    ١) الروايةُ قالون وحدها (‏`OPENER_QALUN_RIWAYAT`)، والسورةُ في `OPENER_LETTER_SURAHS` وفي `pin_heard.letters_opener_surahs("qalun")`،
+#       والآيةُ الأولى وحدها، ومطلعُها من مجموعةٍ لها نطاقُ مدّةٍ مشتقٌّ من المنشور (‏`OPENER_QALUN_DUR`)؛ وما سواها يُردّ.
+#    ٢) الشاهدُ الزمنيّ (‏`timing_witness.yml` · MMS_FA وQWA) يُحمَّل من مخرَج تشغيلته (‏`transform.timingWitnessRun`) لا من المكتوب،
+#       لصوت المرشّح نفسِه (‏البصمة = بصمةُ الخريطة = بصمةُ الفهرس · المصدرُ نفسُه · السورة · الرواية) وبالأداة `mms_fa+qwa`.
+#    ٣) لكلٍّ من الآيتين 1 و2: MMS وQWA يتّفقان ضمن `TW_CONS_MS` (‏150م.ث)، وكلٌّ بثقةٍ ≥ MIN_Q.
+#    ٤) بدءُ الثانية في المرشّح صفٌّ «ok» مقيسٌ بـCTC وانحرافُه عن مرساته ≤ W_AGREE_MS، ويبعد عن بدء MMS∧QWA ≤ W_AGREE_MS (‏300م.ث):
+#       ثلاثةُ محاذين مستقلّين (‏CTC · MMS · QWA) على موضعٍ واحد.
+#    ٥) بدءُ الأولى **لا يتحرّك**: يساوي المنشورَ حرفاً، ويبعد عن بدء MMS∧QWA للحروف ≤ W_AGREE_MS، وتسبقه سكتةٌ مقيسةٌ (‏بعد البسملة)
+#       تنتهي ضمن W_AGREE_MS منه ولا يقع البدءُ قبل أوّلها؛ ونهايتُها = بدءُ الثانية في الملفّ نفسِه.
+#    ٦) مدّتُها ضمن نطاق مجموعتها، **وضمن ±OPENER_QALUN_PEER_TOL من وسيط مدّات القارئ نفسِه** لمطالع المجموعة نفسِها في سورٍ أخرى
+#       (‏≥ OPENER_QALUN_PEER_MIN منها)؛ ولا وسيطَ ⇒ يُردّ.
+#    ٧) الدليلُ المكتوب (‏`transform.openerLetters[س]` بالنسخة `OPENER_QALUN_VERSION`) يطابق المحسوبَ حرفاً.
+#    ⛔ لا يخفّض عتبةً ولا يغيّر مساراً قائماً، ولا يمسّ غيرَ الآية الأولى؛ وبقيّةُ السورة تُحكم كلُّها كما هي (‏1.5ث · 0.5 · الذيل).
+# ⭐ نطاقُ «الم» من المنشور لا من الذوق: مُسحت مدّاتُ الآية الأولى في 26 فهرساً منشوراً لقالون (‏timings/qalun/*.jz · 2026-12-14 ·
+#    السور 2 و3 و29 و30 و31 و32 · 149 آيةً): الأدنى 490 · المئينُ العاشر 5170 · الوسيط 7770 · التسعون 10018 · الخامس والتسعون 10478
+#    · الأقصى 14601. فالنطاقُ [المئين العاشر، الخامس والتسعين] — يُسقط البتورَ تحته والمتّصلَ بما بعده فوقه. وسائرُ المجموعات بلا نطاق
+#    بعدُ فتُردّ حتى تُشتقّ بدليل.
+OPENER_QALUN_VERSION = "opener-letters-qalun-timing-1"
+OPENER_QALUN_GATE_VERSION = "heard-opener-qalun-timing-1"
+OPENER_QALUN_RIWAYAT = frozenset({"qalun"})
+OPENER_QALUN_DUR = {"الم": (5170, 10478)}
+OPENER_QALUN_PEER_TOL = 0.35
+OPENER_QALUN_PEER_MIN = 3
+
+
+def _opener_group(riwaya, s):
+    import pin_heard as PH  # noqa: PLC0415
+    return "".join(PH.ref_words_for(riwaya, s, 1))
+
+
+def opener_qalun_peer_durations(entries, riwaya, s):
+    """{سورة: مدّةُ آيتها الأولى} لسور الحروف الأخرى من المجموعة نفسِها في فهرس القارئ (‏النهايةُ = بدءُ الثانية في الملفّ نفسِه)."""
+    import pin_heard as PH  # noqa: PLC0415
+    grp = _opener_group(riwaya, s)
+    bs = by_surah(entries)
+    out = {}
+    for t in sorted(PH.letters_opener_surahs(riwaya)):
+        if t == s or t not in bs or t not in OPENER_LETTER_SURAHS:
+            continue
+        a1, a2 = bs[t].get(1), bs[t].get(2)
+        if not a1 or not a2 or a1[2] != a2[2] or a1[1] is None or int(a1[1]) != int(a2[0]):
+            continue
+        if _opener_group(riwaya, t) != grp:
+            continue
+        out[t] = int(a2[0]) - int(a1[0])
+    return out
+
+
+def opener_qalun_evidence(s, riwaya, st1, st2, pub_start, tw, g_map, want, peers):
+    """(True، دليل) أو (False، سبب) — الشروط ١ و٢ و٣ و٥ و٦ أعلاه بلا ما يخصّ المرشّحَ وحده (‏يشترك فيه الباني والحارس)."""
+    import pin_heard as PH  # noqa: PLC0415
+    if (riwaya or "hafs") not in OPENER_QALUN_RIWAYAT:
+        return False, f"الرواية {riwaya} ليست في OPENER_QALUN_RIWAYAT {sorted(OPENER_QALUN_RIWAYAT)}"
+    if s not in OPENER_LETTER_SURAHS:
+        return False, f"س{s} ليست في قائمة سور الحروف المقطّعة"
+    try:
+        letters = PH.letters_opener_surahs(riwaya)
+        grp = _opener_group(riwaya, s)
+    except (SystemExit, Exception) as e:                      # noqa: BLE001
+        return False, f"نصُّ الرواية {riwaya}: {e}"
+    if s not in letters:
+        return False, f"الآية {s}:1 في نصّ {riwaya} ليست حروفاً مقطّعةً وحدها"
+    band = OPENER_QALUN_DUR.get(grp)
+    if not band:
+        return False, f"لا نطاقَ مدّةٍ مشتقّاً لمطلع «{grp}» في قالون (‏OPENER_QALUN_DUR)"
+    if not isinstance(tw, dict) or tw.get("error"):
+        return False, "لا شاهدَ زمنيَّ صالح" + (f": {tw.get('error')}" if isinstance(tw, dict) and tw.get("error") else "")
+    if tw.get("tool") != PH.TW_TOOL:
+        return False, f"الشاهدُ الزمنيّ يلزمه {PH.TW_TOOL} (‏وجد {tw.get('tool')})"
+    if not want or tw.get("sha256") != want or g_map.get("sha256") != want:
+        return False, "الشاهدُ الزمنيّ أو الخريطةُ لصوتٍ غير صوت المرشّح"
+    if not tw.get("fileRef") or tw.get("fileRef") != g_map.get("fileRef"):
+        return False, f"الشاهدُ الزمنيّ من {tw.get('fileRef')} والخريطةُ من {g_map.get('fileRef')}"
+    if int(tw.get("surah") or -1) != s or tw.get("riwaya") != riwaya:
+        return False, "الشاهدُ الزمنيّ لسورةٍ أو روايةٍ أخرى"
+    tim = {}
+    for ay in (1, 2):
+        rec = ((tw.get("ayahs") or {}).get(str(ay))) or {}
+        m, q, ms, qc = rec.get("mms"), rec.get("qwa"), rec.get("mmsScore"), rec.get("qwaConf")
+        if m is None or q is None or abs(int(m) - int(q)) > PH.TW_CONS_MS:
+            return False, f"{s}:{ay}: MMS {m} وQWA {q} لا يتّفقان ضمن {PH.TW_CONS_MS}م.ث"
+        if ms is None or qc is None or float(ms) < MIN_Q or float(qc) < MIN_Q:
+            return False, f"{s}:{ay}: ثقةُ MMS {ms} أو QWA {qc} دون {MIN_Q}"
+        tim[str(ay)] = {"mms": int(m), "qwa": int(q), "mmsScore": float(ms), "qwaConf": float(qc),
+                        "onsetMs": (int(m) + int(q)) // 2}
+    on1, on2 = tim["1"]["onsetMs"], tim["2"]["onsetMs"]
+    if abs(on2 - int(st2)) > PH.W_AGREE_MS:
+        return False, f"بدءُ الثانية {st2} يبعد عن MMS∧QWA {on2} أكثر من {PH.W_AGREE_MS}م.ث"
+    if pub_start is None:
+        return False, "لا بدءَ منشورَ للآية الأولى — المسارُ لا يحرّك بدأها ولا يعمل بلا خطّ أساس"
+    if int(st1) != int(pub_start):
+        return False, f"بدءُ الأولى {st1} غيرُ المنشور {pub_start} — المسارُ لا يحرّك بدأها"
+    if abs(on1 - int(st1)) > PH.W_AGREE_MS:
+        return False, f"بدءُ الأولى {st1} يبعد عن MMS∧QWA للحروف {on1} أكثر من {PH.W_AGREE_MS}م.ث"
+    p = ((tw.get("ayahs") or {}).get("1") or {}).get("pauseMms")
+    if not p or len(p) != 2:
+        return False, f"{s}:1: لا سكتةَ مقيسةً قبل الحروف (‏بعد البسملة)"
+    if abs(int(p[1]) - int(st1)) > PH.W_AGREE_MS or int(st1) < int(p[0]):
+        return False, f"{s}:1: السكتةُ قبل الحروف {p} لا توافق بدأها {st1}"
+    tim["1"]["pause"] = [int(p[0]), int(p[1])]
+    dur = int(st2) - int(st1)
+    if not band[0] <= dur <= band[1]:
+        return False, f"مدّةُ الأولى {dur}م.ث خارج نطاق «{grp}» [{band[0]}، {band[1]}]"
+    vals = sorted(int(v) for v in (peers or {}).values())
+    if len(vals) < OPENER_QALUN_PEER_MIN:
+        return False, f"مطالعُ «{grp}» الأخرى عند القارئ {len(vals)} (<{OPENER_QALUN_PEER_MIN}) — لا وسيطَ يُقاس به"
+    med = vals[len(vals) // 2] if len(vals) % 2 else (vals[len(vals) // 2 - 1] + vals[len(vals) // 2]) / 2
+    if abs(dur - med) > OPENER_QALUN_PEER_TOL * med:
+        return False, f"مدّةُ الأولى {dur}م.ث تبعد عن وسيط القارئ {med} أكثر من {int(OPENER_QALUN_PEER_TOL * 100)}٪"
+    return True, {"version": OPENER_QALUN_VERSION, "surah": s, "ayah": 1, "group": grp, "band": list(band),
+                  "startMs": int(st1), "ayah2PinMs": int(st2), "publishedStartMs": int(pub_start), "durationMs": dur,
+                  "peerMedianMs": med, "peerSurahs": sorted(int(k) for k in (peers or {})),
+                  "consMs": PH.TW_CONS_MS, "agreeMs": PH.W_AGREE_MS, "timing": tim}
+
+
+def opener_qalun_verdict(s, ayah, cand_s, pub_s, rows, g_map, want, cand_idx, tsrc, riwaya):
+    """(True، دليل) أو (False، سبب) — الشروطُ كلُّها أعلاه، والشاهدُ الزمنيّ من مصدره (‏`tsrc` من `timing_sources`)."""
+    if ayah != 1:
+        return False, f"الآية {ayah} ليست الأولى"
+    oev = opener_claim(cand_idx, s)
+    if oev is None or oev.get("version") != OPENER_QALUN_VERSION:
+        return False, f"لا ادّعاءَ {OPENER_QALUN_VERSION} للسورة {s}"
+    tr = cand_idx.get("transform") if isinstance(cand_idx.get("transform"), dict) else {}
+    if not isinstance(tsrc, dict) or not tsrc.get("run") or str(tsrc.get("run")) != str(tr.get(TIMING_KEY)):
+        return False, "الشاهدُ الزمنيّ لم يُحمَّل من تشغيلة المرشّح (‏transform.timingWitnessRun)"
+    c1, c2 = (cand_s or {}).get(1), (cand_s or {}).get(2)
+    if not c1 or not c2:
+        return False, "الآيتان الأولى والثانية غيرُ حاضرتين في المرشّح"
+    if c1[2] != c2[2]:
+        return False, "الآيتان في ملفّين مختلفين"
+    st1, end1, st2 = int(c1[0]), c1[1], int(c2[0])
+    if end1 is None or int(end1) != st2:
+        return False, f"نهايةُ الآية الأولى {end1} ليست بدءَ الثانية {st2}"
+    row2 = next((r for r in rows if r["ayah"] == 2), None)
+    if not row2 or row2["status"] != "ok" or row2.get("devMs") is None:
+        return False, "بدءُ الآية الثانية غيرُ مقيسٍ بـCTC (‏ليس صفّاً سليماً)"
+    import pin_heard as PH  # noqa: PLC0415
+    if abs(int(row2["devMs"])) > PH.W_AGREE_MS:
+        return False, f"بدءُ الثانية يبعد عن مرساة CTC {row2['devMs']}م.ث (>{PH.W_AGREE_MS})"
+    pub1 = (pub_s or {}).get(1)
+    peers = opener_qalun_peer_durations(cand_idx.get("entries") or [], riwaya, s)
+    ok, ev = opener_qalun_evidence(s, riwaya, st1, st2, int(pub1[0]) if pub1 else None, tsrc.get("tw"), g_map, want,
+                                   peers)
+    if not ok:
+        return False, ev
+    if _canon(ev) != _canon(oev):
+        return False, "الدليلُ المكتوب في transform.openerLetters لا يطابق المحسوبَ من الشاهد الزمنيّ"
+    return True, {**ev, "gate": OPENER_QALUN_GATE_VERSION, "ctcDevMs": int(row2["devMs"]), "run": str(tsrc["run"])}
+
+
 # ───────────── م3ب: مرساةُ الآية 2 في سورةٍ مفتتحةٍ بالحروف المقطّعة من الشاهد الزمنيّ (‏قرار المالك 2026-11-26) ─────────────
 # القاعدة المسجَّلة قبل أي نتيجة: في سورةٍ **حفصيّةٍ** مفتتحةٍ بالحروف (‏`pin_heard.letters_opener_surahs`) إذا اجتاز م3 بشروطه كلِّها
 # (‏`pin_heard.opener_timing_b`: ثقةُ QWA ≥ 0.9 · سكتةٌ موجودة · |MMS−B| ≤ 150م.ث) وكان بدءٌ مقيسٌ بـCTC للآية 2 (‏مرساةٌ بجودة ≥ MIN_Q
@@ -534,7 +698,7 @@ def opener_letters_verdict(s, ayah, cand_s, pub_s, rows, g_map, want, cand_idx, 
 TIMING_ANCHOR_VERSION = "heard-timing-anchor-1"
 TIMING_KEY = "timingWitnessRun"
 TIMING_CTC_MS = 300
-TIMING_SRC_KEYS = ("surah", "riwaya", "sha256", "tool")
+TIMING_SRC_KEYS = ("surah", "riwaya", "sha256", "tool", "fileRef")
 
 
 def timing_src_rec(tw):
@@ -542,8 +706,8 @@ def timing_src_rec(tw):
     if not isinstance(tw, dict):
         return None
     out = {k: tw.get(k) for k in TIMING_SRC_KEYS}
-    a2 = ((tw.get("ayahs") or {}).get("2"))
-    out["ayahs"] = {"2": a2} if isinstance(a2, dict) else {}
+    out["ayahs"] = {k: v for k in ("1", "2")
+                    if isinstance(v := ((tw.get("ayahs") or {}).get(k)), dict)}   # ‏1 لمسار قالون، 2 لـم3ب
     return out
 
 
@@ -1835,7 +1999,7 @@ def judge(cand_idx: dict, pub_idx: dict | None, cand_sha: str, maps: dict,
             wl = (witness_l or {}).get(s) or (witness_l or {}).get(str(s))
             why_w, ev_w = weak_verdict(s, cs[s], ps.get(s), rows, m, wt, want, cand_idx.get("riwaya"), ref_words,
                                        cand_idx=cand_idx, sources=(disputed_src or {}).get(str(s)),
-                                       wit_l=wl, lv3_text=lv3_text)
+                                       wit_l=wl, lv3_text=lv3_text, timing_s=(timing_src or {}).get(str(s)))
             out["weak"][str(s)] = ev_w
             why = " · ".join(x for x in (why, why_w) if x) or None
         out["surahs"][str(s)] = {"reason": why, "rows": rows}

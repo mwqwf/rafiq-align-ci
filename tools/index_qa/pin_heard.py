@@ -1141,6 +1141,26 @@ def parse_ayahs(txt):
     return sorted({int(x) for x in re.split(r"[,،]", txt or "") if x.strip()})
 
 
+def opener_qalun_claim(out, idx, surah, hmap, tw):
+    """دليلُ مطلع الحروف لقالون بالشاهد الزمنيّ (‏`heard_gate.opener_qalun_evidence`) على المرشّح الناتج — أو SystemExit بالسبب.
+    الدالّةُ نفسُها التي يحكم بها الحارس، فيتّسق الباني والحارس حرفاً."""
+    riw = out.get("riwaya") or "hafs"
+    present = sorted({_key(e["ayahId"])[0] for e in out["entries"]})
+    want = index_fields.sha_by_surah(out, present).get(surah)
+    check_timing_witness(tw, surah, hmap, want)
+    cs = heard_gate.by_surah(out["entries"])[surah]
+    ps = heard_gate.by_surah(idx["entries"]).get(surah) or {}
+    c1, c2 = cs.get(1), cs.get(2)
+    if not c1 or not c2 or c1[1] is None or int(c1[1]) != int(c2[0]) or c1[2] != c2[2]:
+        raise SystemExit(f"⛔ مطلعُ قالون {surah}:1: نهايةُ الأولى ليست بدءَ الثانية في الملفّ نفسِه")
+    peers = heard_gate.opener_qalun_peer_durations(out["entries"], riw, surah)
+    ok, ev = heard_gate.opener_qalun_evidence(surah, riw, int(c1[0]), int(c2[0]),
+                                              int(ps[1][0]) if ps.get(1) else None, tw, hmap, want, peers)
+    if not ok:
+        raise SystemExit(f"⛔ مطلعُ قالون {surah}:1: {ev}")
+    return ev
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--key", required=True)
@@ -1173,6 +1193,9 @@ def main():
                          f"({OPENER_VERSION})")
     ap.add_argument("--opener-timing", action="store_true",
                     help="م3: مطلعُ الحروف بالشاهد الزمنيّ (‏--timing-witness-run) بدل شاهدَي Whisper — حفص وحده")
+    ap.add_argument("--opener-qalun-timing", action="store_true",
+                    help="مطلعُ الحروف لقالون بالشاهد الزمنيّ (‏heard_gate.OPENER_QALUN_VERSION): الأولى لا يتحرّك بدؤها، "
+                         "ونهايتُها تثبيتُ الثانية المقيس، ويُكتب الدليلُ المحسوب — مع --timing-witness-run وحده")
     ap.add_argument("--opener-no-baseline", action="store_true",
                     help="مع --opener-runs وحدها: سورةٌ غائبةٌ من الحيّ كلِّها فلا بدءَ منشورَ للأولى — يُطبَّق شرطٌ أشدّ "
                          "(‏كلُّ شاهدٍ يسمع كلمةً قبل مطلع الثانية · اتّفاقٌ ≤300م.ث · مدّةٌ 1–8ث) ويردّه الحارسُ إن كانت السورةُ منشورة")
@@ -1187,7 +1210,9 @@ def main():
         raise SystemExit("⛔ --witness-fuzzy لا يعمل إلا مع --witness-run")
     if a.opener_timing and (not a.timing_witness_run or a.opener_runs or a.witness_run):
         raise SystemExit("⛔ --opener-timing يلزمه --timing-witness-run وحده (‏بلا --opener-runs ولا --witness-run)")
-    if a.timing_witness_run and not a.witness_run and not a.opener_timing:
+    if a.opener_qalun_timing and (not a.timing_witness_run or a.opener_runs or a.witness_run or a.opener_timing):
+        raise SystemExit("⛔ --opener-qalun-timing يلزمه --timing-witness-run وحده (‏بلا --opener-runs ولا --witness-run ولا --opener-timing)")
+    if a.timing_witness_run and not a.witness_run and not a.opener_timing and not a.opener_qalun_timing:
         raise SystemExit("⛔ --timing-witness-run لا يعمل إلا مع --witness-run (‏السماعُ لـWhisper وحده) أو --opener-timing")
     import promote
     cl, bucket = promote.s3()
@@ -1265,13 +1290,14 @@ def main():
     if twits is not None:
         _riw = (idx.get("riwaya") or "hafs")
         tref = (lambda s, ay, _r=_riw: heard_gate.disputed_ref_words(_r, s, ay))
+    tw_loaded = load_timing_witness(a.timing_witness_run, a.surah) if a.timing_witness_run else None
     out, report, changed = pin(idx, a.surah, hmap, parse_pairs(a.pin), parse_pairs(a.trim),
                                a.last_end, witness=wit, ref_words=ref, expected=expected,
                                evidence=evidence, witness_fuzzy=a.witness_fuzzy,
                                trim_witnesses=twits, trim_evidence=tev,
                                opener_witnesses=owits, opener_evidence=oev, disputed=dcheck, own_text=xcheck,
                                opener_no_baseline=a.opener_no_baseline, trim_ref_words=tref,
-                               timing=load_timing_witness(a.timing_witness_run, a.surah) if a.timing_witness_run else None)
+                               timing=tw_loaded if not a.opener_qalun_timing else None)
     out["transform"] = {
         **({"truncatedTail": idx["transform"]["truncatedTail"]}
            if isinstance(idx.get("transform"), dict) and idx["transform"].get("truncatedTail") else {}),
@@ -1283,6 +1309,10 @@ def main():
         "at": int(time.time() * 1000), "by": "pin_heard",
         "note": "بدءُ كلّ آيةٍ مثبَّتةٍ أداءٌ مسموعٌ مقيس؛ ما تكرّر قبله بلا مدخل؛ يلزمه الإحصاءُ الشامل.",
     }
+    if a.opener_qalun_timing:
+        oev = opener_qalun_claim(out, idx, a.surah, hmap, tw_loaded)
+        report.append(f"{a.surah}:1 ⇐ بدؤها المنشور {oev['startMs']} ونهايتُها {oev['ayah2PinMs']} "
+                      f"(‏{oev['version']}: MMS∧QWA∧CTC · مدّةُ «{oev['group']}» {oev['durationMs']}م.ث)")
     if oev:
         out["transform"]["openerLetters"] = {str(a.surah): oev}
     if tev:
