@@ -144,7 +144,7 @@ ALLOWED_TOOLS = {"index_qa/print_header.py", "index_qa/print_audio_sha.py", "ind
                  "index_qa/recheck_published.py", "index_qa/recheck_pool.py",  # 🔎 pR 2026-10-09: إعادةُ فحص المنشور بالحرّاس المشدَّدة (عرضٌ فقط، قارئ محض)
                  "index_qa/low_coverage_scan.py", "index_qa/dup_sha_sweep.py",
                  "index_qa/duration_profile.py", "index_qa/reciter_evidence.py",
-                 "index_qa/dump_state.py", "index_qa/census_empty_rows.py", "index_qa/show_entries.py", "index_qa/witness_live_probe.py", "index_qa/peek_opener.py",  # 🔎 2026-11-10: سبرُ شاهد Whisper حيّاً (قارئ محض: لا يكتب في الدلو ولا المستودع)
+                 "index_qa/dump_state.py", "index_qa/census_empty_rows.py", "index_qa/show_entries.py", "index_qa/witness_live_probe.py", "index_qa/peek_opener.py", "ci_fleet/page_audio_probe.py",  # 🔎 2026-11-10: سبرُ شاهد Whisper حيّاً (قارئ محض: لا يكتب في الدلو ولا المستودع)
                  "index_qa/census_parts_recount.py",  # إعادة عدّ الإحصاء المتوازي من state-census-parts (قراءة فقط، 2026-11-25)
                  "index_qa/source_drift_sweep.py",  # 🔎 2026-12-03: مسحُ تبدّل المصدر وتوقيتٍ بعد نهاية الملفّ (قارئٌ محض: HEAD ومدى 64ك.ب من العنوان العامّ)
                  "index_qa/heard_pub_rows.py", "index_qa/compressed_repair_status.py",  # جرد بصمات الـ55 مقابل مسح pV (قراءة فقط، 2026-11-22)
