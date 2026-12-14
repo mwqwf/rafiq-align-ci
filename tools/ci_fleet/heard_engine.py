@@ -57,6 +57,12 @@ SALTS = ("rs1", "rs2", "rs3", "rs4")
 DIAG_STALE = "تشخيص الكتالوج يصف فهرساً آخر"
 DIAG_MAX_WAITS = 8
 KEY_RE = re.compile(r"timings/[a-z]+/[A-Za-z0-9_]+\.jz")
+WITNESS_WF = "whisper_witness.yml"
+WITNESS_PAD_MS = 3000
+WITNESS_MAX_SPAN_MS = 180000
+WITNESS_TIMEOUT_S = 2 * 3600
+WITNESS_STAGES = ("witness_launch", "witnessing")
+AYAHS_RE = re.compile(r"الآيات ([0-9,]+)")
 PIN_OUT_RE = re.compile(r"إلى (timings-staging/\S+?\.jz) \((\d+) بايت · بصمة ([0-9a-f]{12})\)")
 
 
@@ -100,7 +106,7 @@ def log(item, msg):
 
 
 # ───────────────────────────── التخطيط (دوالّ صرفة) ─────────────────────────────
-def plan_surah(starts, cmap, n_ayahs, min_worst_ms=MIN_WORST_MS, skip=()):
+def plan_surah(starts, cmap, n_ayahs, min_worst_ms=MIN_WORST_MS, skip=(), wit_ayahs=()):
     """خطّةُ تثبيت سورةٍ: {surah.., pins:{آية: بدء}, lastEnd, worstMs, dev} أو None.
 
     `starts` {آية: بدءٌ منشور} · `cmap` خريطةٌ مضغوطة (‏heard_gate.compact_map). الآياتُ المنحرفة = status=dev
@@ -108,12 +114,19 @@ def plan_surah(starts, cmap, n_ayahs, min_worst_ms=MIN_WORST_MS, skip=()):
     import heard_gate as H
     rows = H.surah_rows(starts, cmap)
     dev = [r for r in rows if r["status"] == "dev"]
-    if not dev:
+    # ⭐ 2026-12-14: آياتٌ شهد لها Whisper (‏`wit_ayahs` · مرحلة الشاهد): تُضاف إلى الخطّة على مرساتها وإن كانت
+    #    دون شرط الجودة، إن خالف بدؤها المنشورُ مرساتَها > TOL_MS. ⛔ لا يُرخى شيء: pin_heard يقبلها بمسار
+    #    `--witness-run` بشروطه كما هي (‏تطابقُ الكلمات · اتّفاقُ الشاهدين ≤300م.ث · المدّة) أو يردّها.
+    wset = set(wit_ayahs)
+    weak = [r for r in rows if r["ayah"] in wset and r["status"] == "unmeasured" and r["anchorMs"] is not None
+            and abs(int(r["startMs"]) - int(r["anchorMs"])) > H.TOL_MS]
+    if not dev and not weak:
         return None
-    worst = max(abs(r["devMs"]) for r in dev)
-    if worst < min_worst_ms:
+    worst = max([abs(r["devMs"]) for r in dev] + [abs(int(r["startMs"]) - int(r["anchorMs"])) for r in weak])
+    if worst < min_worst_ms and not weak:
         return None
-    pins = {r["ayah"]: int(r["anchorMs"]) for r in dev}
+    pins = {r["ayah"]: int(r["anchorMs"]) for r in dev + weak}
+    skip = [a for a in skip if a not in wset]
     # ⭐ 2026-12-11: `skip` آياتٌ لا تُثبَّت لأنّ تثبيتَها يمسّ نهايةَ سابقةٍ مرساتُها ضعيفةٌ ولم يشهد لها Whisper
     #    (‏ردّته بوّابةُ السماع في الترقية). تبقى كالحيّ وتُسمّى، والحارسُ كما هو.
     skipped = sorted(a for a in pins if a in set(skip))
@@ -140,11 +153,11 @@ def plan_surah(starts, cmap, n_ayahs, min_worst_ms=MIN_WORST_MS, skip=()):
         rec = (cmap.get("anchors") or {}).get(str(n_ayahs))
         if rec and rec[0]:
             last_end = int(rec[0][1])
-    return {"dev": len(dev), "worstMs": worst, "pins": {str(a): v for a, v in sorted(pins.items())},
+    return {"dev": len(dev) + len(weak), "worstMs": worst, "pins": {str(a): v for a, v in sorted(pins.items())},
             "lastEnd": last_end, "dropped": sorted(dropped)}
 
 
-def plan_index(key, idx, rep, live_sha, skip=None):
+def plan_index(key, idx, rep, live_sha, skip=None, wit=None):
     """خطّةُ فهرسٍ منشور: سورُه المنحرفة (‏خريطتُها مقيسةٌ على صوتها نفسِه). يُرجع None إن لم يكن منحرفاً."""
     import heard_gate as H
     import index_fields as I
@@ -165,7 +178,8 @@ def plan_index(key, idx, rep, live_sha, skip=None):
         if len(refs) != 1 or m.get("fileRef") not in refs:
             continue
         pl = plan_surah({a: v[0] for a, v in cs[s].items()}, m, SURAH_AYAHS[s - 1],
-                        skip=[int(a) for a in (skip or {}).get(str(s), ())])
+                        skip=[int(a) for a in (skip or {}).get(str(s), ())],
+                        wit_ayahs=[int(a) for a in (wit or {}).get(str(s), ())] if str(s) in (wit or {}).get("_runs", {}) else ())
         if pl:
             out[str(s)] = pl
     if not out:
@@ -310,7 +324,9 @@ def pin_item(ops, it):
     key = it["key"]
     idx, live_sha = ops.live(key)
     rep = ops.state_report(key)
-    plan = plan_index(key, idx, rep, live_sha, skip=it.get("skipPins"))
+    wruns = it.get("witnessRuns") or {}
+    wit = dict(it.get("witnessAyahs") or {}, _runs=wruns)
+    plan = plan_index(key, idx, rep, live_sha, skip=it.get("skipPins"), wit=wit)
     if not plan and it.get("skipPins"):
         it.update(stage="failed", reason="بعد استثناء ما ردّته بوّابةُ السماع (‏مرساةٌ ضعيفةٌ بلا شاهد) لم يبقَ ما يُثبَّت: "
                   + json.dumps(it["skipPins"], ensure_ascii=False)[:200])
@@ -334,6 +350,8 @@ def pin_item(ops, it):
                 "--pin", pins, "--reason", reason, "--yes"]
         if pl.get("lastEnd"):
             args[8:8] = ["--last-end", str(pl["lastEnd"])]
+        if wruns.get(str(s)):
+            args[8:8] = ["--witness-run", str(wruns[str(s)])]
         rc, out = ops.tool("tools/index_qa/pin_heard.py", *args)
         m = PIN_OUT_RE.search(out)
         if rc == 0 and m and "✅" in out:
@@ -351,6 +369,7 @@ def pin_item(ops, it):
     if not ok:
         it["stage"] = "failed"
         it["reason"] = "كلُّ السور ردّها pin_heard: " + "; ".join(f"س{k}: {v[8:120]}" for k, v in results.items())
+        to_witness(it)
         return False
     it.update(stage="struct", cand=cur_key, candSha8=cur_sha8, fixedSurahs=ok, liveSha8=live_sha[:8], candAt=now_iso())
     return True
@@ -667,7 +686,142 @@ def verifying(ops, it):
     log(it, "تحقّق: لا انحرافَ في السور المرقّاة بقياسٍ جديد" if not residual else f"بقايا بعد القياس الجديد: {residual}")
 
 
-STAGES = {"struct": struct_item, "gate_launch": gate_launch, "gating": gating, "promote_check": promote_check,
+# ───────────────────────────── شاهدُ Whisper للمتبقّي (‏2026-12-14) ─────────────────────────────
+# ما ردّه pin_heard لآيةٍ ضعيفةِ المرساة (‏استُثنيت فبقيت تاليتُها منحرفةً أو غيرَ صاعدة) كان يقف «مُخفقاً» نهائياً
+# (‏24 فهرساً في 2026-12-14). المسارُ المبنيُّ لذلك في pin_heard هو `--witness-run` (‏شاهدُ Whisper float32 على نافذة
+# الآية)، ولم يكن المحرّكُ يطلقه. هذه المرحلةُ تطلقه مرّةً واحدةً لكلّ عنصر على الآيات المسمّاة وسابقاتها، ثمّ يُخطَّط
+# من جديد بها. ⛔ لا حارسَ يُرخى ولا عتبة: الشاهدُ يُقبل أو يُردّ داخل pin_heard بشروطه كما هي، وبعده البوّاباتُ كلُّها.
+def witness_targets(it):
+    """{سورة: [آيات]} تحتاج شاهداً: المستثناةُ لضعف مرساتها، والباقيةُ منحرفةً بعد التثبيت — وسابقةُ كلٍّ منها."""
+    out = {}
+    for s, ayahs in (it.get("skipPins") or {}).items():
+        for a in ayahs:
+            out.setdefault(str(s), set()).update({int(a) - 1, int(a)})
+    for s, v in (it.get("surahResults") or {}).items():
+        if not str(v).startswith("failed"):
+            continue
+        m = AYAHS_RE.search(str(v))
+        for a in (int(x) for x in (m.group(1).split(",") if m else ()) if x):
+            out.setdefault(str(s), set()).update({a - 1, a})
+    return {s: sorted(a for a in v if a >= 1) for s, v in sorted(out.items(), key=lambda kv: int(kv[0])) if v}
+
+
+def to_witness(it):
+    """إخفاقُ تثبيتٍ أوّلُ بآياتٍ مسمّاة ⇒ مرحلةُ الشاهد (‏مرّةً للعنصر). يُرجع True إن حُوّل."""
+    if it.get("witnessTried"):
+        return False
+    tg = witness_targets(it)
+    if not tg:
+        return False
+    it.update(stage="witness_launch", witnessAyahs=tg, witnessTried=True)
+    it.pop("witnessRuns", None)
+    log(it, f"يُطلَب شاهدُ Whisper للآيات {tg} قبل الحكم بالإخفاق")
+    return True
+
+
+def revive_witness(st):
+    """ما أخفق بردّ pin_heard قبل وجود مرحلة الشاهد يُعاد إليها مرّةً واحدة."""
+    for it in st["items"].values():
+        if it.get("stage") != "failed" or it.get("witnessTried"):
+            continue
+        if not str(it.get("reason", "")).startswith("كلُّ السور ردّها pin_heard"):
+            continue
+        counted = it.get("_counted")
+        if to_witness(it):
+            if counted:
+                it.pop("_counted", None)
+                st["stats"]["failedSurahs"] -= len(it.get("surahs") or [])
+            it["noStreak"] = True
+
+
+def witness_windows(entries_s, cmap, ayahs, total_ms=None):
+    """نوافذُ «آية:بدء-نهاية» تضمّ البدءَ المنشورَ ومرساةَ الخريطة (‏±WITNESS_PAD_MS)؛ وإن تباعدا جدّاً فنافذةُ المرساة وحدها."""
+    wins = []
+    anc = cmap.get("anchors") or {}
+    for a in ayahs:
+        e = entries_s.get(a)
+        rec = anc.get(str(a))
+        am = rec[0] if isinstance(rec, list) and rec and rec[0] else None
+        if not e and not am:
+            continue
+        pub = [int(e[0]), int(e[1] if e and e[1] is not None else e[0])] if e else None
+        if am and pub and max(pub[1], am[1]) - min(pub[0], am[0]) <= WITNESS_MAX_SPAN_MS:
+            lo, hi = min(pub[0], am[0]), max(pub[1], am[1])
+        elif am:
+            lo, hi = am[0], am[1]
+        else:
+            lo, hi = pub
+        lo, hi = max(0, int(lo) - WITNESS_PAD_MS), int(hi) + WITNESS_PAD_MS
+        if total_ms:
+            hi = min(hi, int(total_ms))
+        if hi > lo:
+            wins.append(f"{a}:{lo}-{hi}")
+    return wins
+
+
+def witness_launch(ops, it):
+    import heard_gate as H
+    if ops.fleet_count() >= FLEET_MAX:
+        log(it, f"الأسطول ≥ {FLEET_MAX}: لا إطلاقَ للشاهد في هذه الجولة")
+        return
+    idx, _ = ops.live(it["key"])
+    maps = (ops.state_report(it["key"]).get("maps") or {})
+    cs = H.by_surah(idx["entries"])
+    riw = it["key"].split("/")[1]
+    sent = dict(it.get("witnessSent") or {})
+    stamp = it.get("witnessStamp") or now_iso().replace(":", "").replace("-", "")
+    it["witnessStamp"] = stamp
+    for s, ayahs in (it.get("witnessAyahs") or {}).items():
+        if s in sent:
+            continue
+        m = maps.get(str(s)) or {}
+        if not m.get("fileRef"):
+            continue
+        wins = witness_windows(cs.get(int(s), {}), m, ayahs, m.get("totalMs"))
+        if not wins:
+            continue
+        tag = f"heard-engine {it['key']} {stamp}"
+        ok, err = ops.dispatch(WITNESS_WF, url=m["fileRef"], surah=str(s), ayahs=",".join(wins), riwaya=riw,
+                               model="small", reason=tag)
+        if not ok:
+            it["witnessSent"] = sent
+            log(it, f"تعذّر إطلاقُ الشاهد س{s}: {err}")
+            return
+        sent[s] = tag
+    if not sent:
+        it.update(stage="failed", reason=it.get("reason", "") + " · ولا نافذةَ لشاهد Whisper")
+        return
+    it.update(stage="witnessing", witnessSent=sent, witnessAt=now_iso())
+    log(it, f"أُطلق شاهدُ Whisper للسور {sorted(sent, key=int)}")
+
+
+def witnessing(ops, it):
+    t0 = epoch(it["witnessAt"]) - 120
+    runs = ops.runs(WITNESS_WF)
+    got, pending = {}, False
+    for s, tag in it["witnessSent"].items():
+        mine = [r for r in runs if str(r.get("title") or "").endswith(tag) and epoch(r["at"]) >= t0
+                and f"س{s} " in str(r.get("title") or "")]
+        ok = [r for r in mine if r["status"] == "completed" and r["conclusion"] == "success"]
+        if ok:
+            got[s] = str(ok[0]["id"])
+        elif not mine or any(r["status"] != "completed" for r in mine):
+            pending = True
+    if pending and time.time() - epoch(it["witnessAt"]) <= WITNESS_TIMEOUT_S:
+        return
+    if not got:
+        it.update(stage="failed", reason=it.get("reason", "") + " · ولم ينجح شاهدُ Whisper")
+        log(it, "لم ينجح شاهدُ Whisper — يبقى الإخفاق")
+        return
+    it["witnessRuns"] = got
+    for f in ("cand", "candSha8", "candAt", "checks", "gatesAt", "gatesSent", "diagAt", "diagWaits", "witnessSent",
+              "witnessAt", "witnessStamp"):
+        it.pop(f, None)
+    it["stage"] = "queued"
+    log(it, f"وصل شاهدُ Whisper {got} — يُخطَّط من جديد بالآيات المشهودة")
+
+
+STAGES = {"witness_launch": witness_launch, "witnessing": witnessing, "struct": struct_item, "gate_launch": gate_launch, "gating": gating, "promote_check": promote_check,
           "promoting": promoting, "verify_launch": verify_launch, "verifying": verifying}
 
 
@@ -733,12 +887,14 @@ def tick(ops, st, only=None):
     revive_ascending(st)
     revive_weak(st)
     revive_approved_holds(st)
+    revive_witness(st)
     # مفتاحٌ صريحٌ وُسم منتهياً زوراً (‏لم يُجرَّ ولم يُرقَّ) يُعاد إلى الطابور بلا انتظار إعادة تخطيط
     o = items.get(only) if only else None
     if o and o["stage"] == "done" and not o.get("attempts") and not o.get("promotedAt"):
         o["stage"] = "queued"
         log(o, "أُعيد إلى الطابور: وُسم منتهياً زوراً قبل أن يُجرَّ")
     active = [i for i in items.values() if i["stage"] not in ("queued", "done", "failed")]
+    # شاهدُ Whisper لا يشغل مقعداً من MAX_ACTIVE (‏قارئٌ رخيص · حارسُ الأسطول يكفيه)
     for it in active:
         try:
             STAGES[it["stage"]](ops, it)
@@ -751,7 +907,7 @@ def tick(ops, st, only=None):
     if st["failStreak"] >= MAX_FAILS:
         st["halted"] = f"{MAX_FAILS} إخفاقاتٍ متتالية بلا نجاح — راجِع events قبل الاستئناف ({now_iso()})"
         return st
-    n_active = sum(1 for i in items.values() if i["stage"] not in ("queued", "done", "failed"))
+    n_active = sum(1 for i in items.values() if i["stage"] not in ("queued", "done", "failed") + WITNESS_STAGES)
     scope = st.get("scope")           # قائمةُ مفاتيح مأذونة (‏تجريبٌ محكوم) أو None = الطابورُ كلُّه
     queue = sorted((i for i in items.values() if i["stage"] == "queued" and (i["key"] == only if only else ((not scope or i["key"] in scope) and riwaya_ok(st, i["key"])))),
                    key=lambda i: (-i["worstMs"], -i["totalDev"]))
