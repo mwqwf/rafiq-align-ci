@@ -124,7 +124,8 @@ ALLOWED_TOOLS = {"index_qa/print_header.py", "index_qa/print_audio_sha.py", "ind
                  "ci_fleet/r2_tmp_purge.py",  # 🧹 2026-11-06: تنظيف tmp/ui_walk/ وحدها من الدلو (APK تصحيحي كان مكشوفاً عبر r2.dev)؛ حارسُ البادئة داخل الأداة
                  "index_qa/set_reciter_missing.py",  # تدقيق 2026-11-30: missingSurahs لمدخلٍ واحد محسوباً بـHEAD 114 مع اتّفاق الفهرس ونسخةٍ احتياطية
                  "index_qa/set_reciter_files.py",  # يضع files في مدخلٍ واحدٍ من catalog/reciters.json بحُرّاس (اتّفاق الفهرس · HEAD 114 · نسخة احتياطية · لا تغيّر غير الحقل) — 2026-10-23
-                 "index_qa/heard_sweep_table.py", "index_qa/source_inventory.py", "ci_fleet/promote_atomic.py",  # رفعٌ وترقيةٌ وإعادةُ تجميدٍ في عمليّةٍ واحدة (2026-10-17)
+                 "index_qa/heard_sweep_table.py", "ci_fleet/heard_probe.py",  # 2026-12-14: تشخيصُ خطّة محرّك السماع قراءةً فقط
+                 "index_qa/source_inventory.py", "ci_fleet/promote_atomic.py",  # رفعٌ وترقيةٌ وإعادةُ تجميدٍ في عمليّةٍ واحدة (2026-10-17)
                  "index_qa/adopt_noah_source_gap.py",  # اعتماد مقيد بالبصمة بعد نجاح كامل الفحص 37405972254
                  "ci_fleet/cancel_superseded_tail_qa.py", "ci_fleet/cancel_superseded_ctc_qa.py", "ci_fleet/rerun_stale_review.py",  # retry only pinned read-only review after stale diagnosis
                  "index_qa/export_index_bytes.py",  # SHA-pinned raw read only
