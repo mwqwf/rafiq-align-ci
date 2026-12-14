@@ -32,10 +32,27 @@ sh(f"adb shell cmd locale set-app-locales {PKG} --locales ar")
 sh(f"adb shell am start -W -n {ACT}"); time.sleep(30)
 shot("1_mushaf")
 sh(f"adb shell am force-stop {PKG}")
-sh(f"adb shell am start -W -n {ACT} --ez openReciteWithMe true --ez autoRecite true"); time.sleep(35)
-shot("2_recite_follow")
-sh("adb shell input swipe 360 1100 360 600 400"); time.sleep(2)
-shot("3_recite_scrolled")
+# 🎧 حقنةُ تلاوةٍ عامّة (الحصري، البقرة 1–5 من everyayah) بدل الميكروفون: بناءُ debug يقرأ files/tasmi_inject.wav،
+#    والمُنصت على الجهاز (tasmiCloud off) فلا يُحسب شيءٌ على سقف الخادم العامّ.
+wav = "/tmp/inj.wav"
+parts = []
+for a in range(1, 6):
+    mp3 = f"/tmp/002{a:03d}.mp3"
+    sh(f"curl -fsSL -A 'Mozilla/5.0' -o {mp3} https://everyayah.com/data/Husary_64kbps/002{a:03d}.mp3", 120)
+    if os.path.exists(mp3) and os.path.getsize(mp3) > 1000:
+        parts.append(mp3)
+NOTES.write(f"مقاطع الحقنة: {len(parts)}\n")
+if parts:
+    lst = "/tmp/inj.txt"
+    open(lst, "w").write("".join(f"file '{m}'\n" for m in parts))
+    sh(f"ffmpeg -loglevel error -y -f concat -safe 0 -i {lst} -ac 1 -ar 16000 -c:a pcm_s16le {wav}", 120)
+    sh(f"adb push {wav} /data/local/tmp/inj.wav")
+    sh(f"adb shell run-as {PKG} cp /data/local/tmp/inj.wav files/tasmi_inject.wav")
+    NOTES.write("حجم الحقنة على الجهاز: " + sh(f"adb shell run-as {PKG} stat -c %s files/tasmi_inject.wav").strip() + "\n")
+sh(f"adb shell am start -W -n {ACT} --es setRiwaya hafs --es tasmiCloud off --ez openReciteWithMe true --ez autoRecite true")
+for i, t in enumerate((20, 15, 15)):
+    time.sleep(t)
+    shot(f"{2 + i}_recite_follow_{20 + 15 * i}s")
 crash = [l for l in sh("adb logcat -d -b crash").splitlines() if PKG in l or "FATAL" in l]
 NOTES.write("انهيار: " + ("\n".join(crash[-5:]) if crash else "لا") + "\n")
 NOTES.close()
