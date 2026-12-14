@@ -57,7 +57,7 @@ jobs:
           cat > bs.json <<EOF2
           {"build_abis":["${{ matrix.abi }}"],"android_min_sdk_version":24,"android_target_sdk_version":35,
            "build_params":["--enable_lto","--android","--parallel","--cmake_generator=Ninja","--build_java","--build_shared_lib",
-             "--disable_rtti","--disable_ml_ops","--skip_tests","--allow_running_as_root",
+             "--disable_rtti","--compile_no_warning_as_error","--disable_ml_ops","--skip_tests","--allow_running_as_root",
              "--cmake_extra_defines","onnxruntime_BUILD_UNIT_TESTS=OFF","CMAKE_SHARED_LINKER_FLAGS=-Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384"]}
           EOF2
           cat bs.json
@@ -93,3 +93,37 @@ jobs:
             sizes.txt
             align.txt
           retention-days: 7
+
+  package:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'ort-aar-*', path: parts }
+      - name: تجميع AAR واحد وتجريد الرموز
+        run: |
+          set -e
+          NDK="$ANDROID_NDK_LATEST_HOME"; STRIP="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip"
+          mkdir -p w && cd w
+          A=$(find ../parts/ort-aar-arm64-v8a -name '*.aar' | head -1); unzip -q "$A"
+          for abi in x86_64 armeabi-v7a; do
+            B=$(find ../parts/ort-aar-$abi -name '*.aar' | head -1); mkdir -p t_$abi && (cd t_$abi && unzip -q "$B")
+            mkdir -p jni/$abi && cp t_$abi/jni/$abi/*.so jni/$abi/
+          done
+          rm -rf t_*
+          ls -l jni/*/ | tee ../before.txt
+          for f in jni/*/*.so; do "$STRIP" --strip-unneeded "$f"; done
+          ls -l jni/*/ | tee ../after.txt
+          zip -q -r ../onnxruntime-android-1.22.0-reduced.aar .
+          cd .. && ls -l *.aar && sha256sum *.aar | tee aar.sha256
+      - uses: actions/upload-artifact@v4
+        with: { name: ort-aar-final, path: "*.aar\nbefore.txt\nafter.txt\naar.sha256", retention-days: 7 }
+      - name: إصدار عامّ (مصدر الحزمة لـQuranRafiq)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release delete ort-reduced-1.22.0 --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag 2>/dev/null || true
+          gh release create ort-reduced-1.22.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "ORT 1.22.0 المصغّر (المُنصِت والهدهد)" --notes "ops/ort/required_operators.config · بلا اختبارات · محاذاة 16 ك.ب للمعماريات 64 بت" \
+            onnxruntime-android-1.22.0-reduced.aar aar.sha256
