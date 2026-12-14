@@ -234,5 +234,19 @@ class Builder(unittest.TestCase):
             P.opener_qalun_claim(cidx, pidx, 31, m, tw(a2_qwa=18100))
 
 
+class TimingSources(unittest.TestCase):
+    def test_op_with_inherited_declarations(self):
+        load = lambda r, s: tw()                                        # noqa: E731
+        for op in ("heard_pin:31", "heard_pin:31|declare_gap:24", "heard_pin:31|declare_gap:4|declare_gap:24"):
+            got = H.timing_sources({"transform": {"op": op, "timingWitnessRun": RUN}}, loader=load)
+            self.assertEqual(sorted(got), ["31"], op)
+            self.assertEqual(got["31"]["run"], RUN)
+
+    def test_op_without_single_pin_ignored(self):
+        load = lambda r, s: tw()                                        # noqa: E731
+        for op in ("declare_gap:24", "heard_pin:31|heard_pin:2", "heard_pin:31x", ""):
+            self.assertEqual(H.timing_sources({"transform": {"op": op, "timingWitnessRun": RUN}}, loader=load), {}, op)
+
+
 if __name__ == "__main__":
     unittest.main()

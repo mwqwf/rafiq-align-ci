@@ -716,10 +716,13 @@ def timing_sources(cand_idx, loader=None):
     المرشّحُ `transform.timingWitnessRun`. `loader(run, surah)` للاختبار؛ وإلا `pin_heard.load_timing_witness` (‏GitHub)."""
     tr = cand_idx.get("transform") if isinstance(cand_idx.get("transform"), dict) else {}
     run = tr.get(TIMING_KEY)
-    m = re.fullmatch(r"heard_pin:(\d+)", str(tr.get("op") or ""))
-    if not run or not m:
+    # ⛔ (‏akri_qalun.e491726f · 2026-12-14) التثبيتُ يرث إعلاناتِ الأصل فيصير `op` مثل `heard_pin:31|declare_gap:24`؛
+    #    فكانت المطابقةُ التامّة تُسقط الشاهدَ الزمنيّ كلَّه. يُقبل جزءٌ واحدٌ `heard_pin:س` بالضبط، وغيرُه من الأجزاء إعلانٌ.
+    pins = [m for part in str(tr.get("op") or "").split("|")
+            if (m := re.fullmatch(r"heard_pin:(\d+)", part))]
+    if not run or len(pins) != 1:
         return {}
-    s = int(m.group(1))
+    s = int(pins[0].group(1))
     if loader is None:
         import pin_heard as PH  # noqa: PLC0415
         loader = PH.load_timing_witness
