@@ -1,0 +1,48 @@
+# ✅ تحقّق تغطية العمليات: بناء ORT على المضيف (x86_64) بقائمة العمليات نفسها ثمّ فتح النموذجين الحقيقيّين وتشغيلهما.
+# نقصُ نواةٍ في القائمة يفشل عند إنشاء الجلسة، فيظهر هنا لا على هاتف المستخدم.
+name: ort-minimal-verify
+on:
+  push:
+    branches: [claude/project-thread-nmo9o4]
+    paths: [".github/workflows/ort-minimal-verify.yml", "ops/ort/**"]
+  workflow_dispatch:
+env:
+  PUB: https://pub-2c2e1dcd92e84a2898820dd38d3e09e6.r2.dev
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip -q install flatbuffers numpy onnx packaging setuptools wheel
+      - run: git clone -q --depth 1 --branch v1.22.0 https://github.com/microsoft/onnxruntime ort
+      - name: بناء العجلة المصغّرة
+        run: |
+          python3 ort/tools/ci_build/build.py --build_dir "$PWD/bld" --config MinSizeRel --parallel --skip_tests \
+            --build_wheel --disable_rtti --disable_ml_ops --compile_no_warning_as_error --allow_running_as_root \
+            --cmake_extra_defines onnxruntime_BUILD_UNIT_TESTS=OFF \
+            --include_ops_by_config "$PWD/ops/ort/required_operators.config"
+      - name: تشغيل النموذجين
+        run: |
+          python3 -m venv v && . v/bin/activate
+          pip -q install numpy "$(ls bld/MinSizeRel/dist/*.whl | head -1)"
+          mkdir m
+          curl -sSfL --retry 4 -o m/munsit.onnx "$PUB/models/mushafak1/release/munsit-1.0/model.int8.onnx"
+          curl -sSfL --retry 4 -o m/hudhud.onnx "$PUB/models/hudhud/1.0/hudhud-1.0-int8.onnx"
+          python3 - <<'PY'
+          import numpy as np, onnxruntime as ort
+          print("ort", ort.__version__)
+          for name in ("munsit", "hudhud"):
+              for lvl in (ort.GraphOptimizationLevel.ORT_DISABLE_ALL, ort.GraphOptimizationLevel.ORT_ENABLE_ALL):
+                  so = ort.SessionOptions(); so.graph_optimization_level = lvl
+                  s = ort.InferenceSession(f"m/{name}.onnx", so, providers=["CPUExecutionProvider"])
+                  feeds = {}
+                  for i in s.get_inputs():
+                      shp = [d if isinstance(d, int) and d > 0 else (45 if name == "munsit" and i.name == "x" else 16000) for d in i.shape]
+                      dt = np.float32 if "float" in i.type and "16" not in i.type else (np.int64 if "int64" in i.type else np.float32)
+                      feeds[i.name] = np.zeros(shp, dt) if name == "munsit" else (np.random.randn(*shp).astype(dt))
+                  out = s.run(None, feeds)
+                  print(name, lvl, "OK", [o.shape for o in out][:2])
+          PY
