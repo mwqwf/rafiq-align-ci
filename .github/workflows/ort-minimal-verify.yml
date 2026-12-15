@@ -18,7 +18,11 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip -q install flatbuffers numpy onnx packaging setuptools wheel
       - run: git clone -q --depth 1 --branch v1.22.0 https://github.com/microsoft/onnxruntime ort
-      - run: git clone -q --depth 1 --branch 3.4.0 https://gitlab.com/libeigen/eigen.git eigen || git clone -q --depth 1 --branch 3.4.0 https://github.com/eigen-mirror/eigen.git eigen
+      - name: Eigen بالإيداع الذي يثبّته ORT
+        run: |
+          git clone -q --filter=blob:none --no-checkout https://github.com/eigen-mirror/eigen.git eigen
+          git -C eigen fetch -q --depth 1 origin 1d8b82b0740839c0de7f1242a3585e3390ff5f33
+          git -C eigen checkout -q --detach FETCH_HEAD
       - name: بناء العجلة المصغّرة
         env: { CXXFLAGS: "-include cstdint", CFLAGS: "-include stdint.h" }
         run: |
