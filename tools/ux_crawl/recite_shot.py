@@ -42,6 +42,7 @@ for a in range(1, 6):
     if os.path.exists(mp3) and os.path.getsize(mp3) > 1000:
         parts.append(mp3)
 NOTES.write(f"مقاطع الحقنة: {len(parts)}\n")
+ff = ""
 if parts:
     lst = "/tmp/inj.txt"
     open(lst, "w").write("".join(f"file '{m}'\n" for m in parts))
@@ -60,6 +61,34 @@ sh(f"adb shell am start -W -n {ACT} --es setRiwaya hafs --es tasmiCloud off --ez
 for i, t in enumerate((20, 15, 15)):
     time.sleep(t)
     shot(f"{2 + i}_recite_follow_{20 + 15 * i}s")
+# 🛑 «أبدِل ثم صحّح» (صحّح الكلمة): الكهف 22 حتى «بعدتهم» ثم «يومئذ» من الحاقّة 16 بصوت القارئ نفسه، سكتةٌ 1.5ث،
+#    ثم الصحيحة وتتمّة الآية ثم 23. الحدود (ث) مقيسةٌ لـHusary_128kbps. بالسحابة (يُحسب على الحصّة العامّة بإذن المالك 2026-12-15).
+def pcm(name, a=None, b=None):
+    mp3 = f"/tmp/{name}.mp3"
+    if not os.path.exists(mp3):
+        sh(f"curl -fsSL -A 'Mozilla/5.0' -o {mp3} https://everyayah.com/data/Husary_128kbps/{name}.mp3", 120)
+    tr = (f"-ss {a} " if a is not None else "") + (f"-to {b} " if b is not None else "")
+    r = subprocess.run(f"{ff or 'ffmpeg'} -loglevel error -i {mp3} {tr}-ac 1 -ar 16000 -f s16le -", shell=True, capture_output=True, timeout=120)
+    return r.stdout
+try:
+    raw = pcm("018022", None, 38.73) + pcm("069016", 5.05, 6.23) + b"\0\0" * 24000 + pcm("018022", 38.73) + pcm("018023")
+    import wave
+    with wave.open("/tmp/sc.wav", "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000); w.writeframes(raw)
+    NOTES.write(f"حقنة الإبدال: {len(raw) // 32000} ث\n")
+    sh(f"adb shell am force-stop {PKG}")
+    subprocess.run(f"adb shell run-as {PKG} sh -c \"'cat > files/tasmi_inject.wav'\" < /tmp/sc.wav", shell=True, timeout=120)
+    sh("adb logcat -c")
+    sh(f"adb shell am start -W -n {ACT} --es setRiwaya hafs --ez openReciteWithMe true --ez autoRecite true")
+    t0 = time.time()
+    for t in (42, 46, 50, 56, 70, 90):
+        time.sleep(max(0, t - (time.time() - t0)))
+        shot(f"5_subst_{t}s")
+    lines = [l for l in sh("adb logcat -d").splitlines() if "com.mushafak" in l or "Recite" in l or "Tasmi" in l]
+    keep = [l for l in lines if any(k in l.lower() for k in ("stop", "error", "mismatch", "subst", "verdict", "correct"))]
+    open(os.path.join(OUT, "subst_log.txt"), "w", encoding="utf-8").write("\n".join(keep[-80:]))
+except Exception as e:  # لا يُسقط الزحف
+    NOTES.write(f"تعذّرت حقنة الإبدال: {e}\n")
 crash = [l for l in sh("adb logcat -d -b crash").splitlines() if PKG in l or "FATAL" in l]
 NOTES.write("انهيار: " + ("\n".join(crash[-5:]) if crash else "لا") + "\n")
 NOTES.close()
