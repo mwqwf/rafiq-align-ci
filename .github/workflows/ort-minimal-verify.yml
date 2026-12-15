@@ -46,7 +46,7 @@ jobs:
                   s = ort.InferenceSession(f"m/{name}.onnx", so, providers=["CPUExecutionProvider"])
                   feeds = {}
                   for i in s.get_inputs():
-                      shp = [d if isinstance(d, int) and d > 0 else (45 if name == "munsit" and i.name == "x" else 16000) for d in i.shape]
+                      shp = [d if isinstance(d, int) and d > 0 else (1 if k == 0 else (45 if name == 'munsit' else 16000)) for k, d in enumerate(i.shape)]
                       dt = np.float32 if "float" in i.type and "16" not in i.type else (np.int64 if "int64" in i.type else np.float32)
                       feeds[i.name] = np.zeros(shp, dt) if name == "munsit" else (np.random.randn(*shp).astype(dt))
                   out = s.run(None, feeds)
