@@ -88,7 +88,7 @@ def main():
         time.sleep(2)
     crash = c.crash_lines()
     lines.append(f"crash_lines={len(crash)} anr={c.anr()}")
-    ads_log = [l for l in c.adb("logcat -d -s MushafakAds:* Ads:* ").splitlines()][-40:]
+    ads_log = [l for l in c.adb("logcat -d -s MushafakAds:* Ads:* ").splitlines()][-60:]
     lines.append("--- logcat MushafakAds/Ads ---")
     lines.extend(ads_log)
 
