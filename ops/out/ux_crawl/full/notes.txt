@@ -12,8 +12,16 @@ Override density: 320
 Override size: 720x1612 · Physical density: 420
 Override density: 320
 لم يوجد زر ادعُ صديق
-زرّ التجربة ظاهر: False
+زرّ التجربة ظاهر: True
+10_trial_dialog: Physical size: 1080x2400
+Override size: 720x1612 · Physical density: 420
+Override density: 320
+10_trial_after_start: Physical size: 1080x2400
+Override size: 720x1612 · Physical density: 420
+Override density: 320
    read code=200 record=Available
+   op=READ code=200 record=Available
+   op=EXPLICIT_ACTIVATE code=400 record=none
 ffmpeg: /home/runner/.local/lib/python3.14/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2
 ملف الحقنة محلياً: 2552138
 نسخ الحقنة: بلا خطأ
@@ -43,72 +51,44 @@ Override density: 450
 Override size: 1080x2340 · Physical density: 420
 Override density: 450
    clean · stop-gate cloud=false noise=false outs=0 refusals={}
-   clean · pass LOCAL ms=1297 dur=3600 heard=ئِكَهُمُ الْمُفْلِحُونَ
+   clean · pass LOCAL ms=1644 dur=4145 heard=ودًا مِنْ رَبِّهِمْ
+   clean · stop-gate cloud=false noise=false outs=0 refusals={}
+   clean · pass LOCAL ms=1574 dur=3600 heard=فِيهِمْ وَأُولَى
+   clean · stop-gate cloud=false noise=false outs=0 refusals={}
+   clean · pass LOCAL ms=1411 dur=3734 heard=وَأُولَى
+   clean · stop-gate cloud=false noise=false outs=0 refusals={}
+   clean · pass LOCAL ms=1508 dur=3600 heard=أُولَئِكَ هُمُ الْمُلْمُ
    clean · stop-gate cloud=false noise=false outs=0 refusals={}
    clean · HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_
-   clean · HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_
-   clean · pass LOCAL ms=1401 dur=3600 heard=قُلْ مُفْلِحُونَ
-   clean · stop-gate cloud=false noise=false outs=0 refusals={}
-   clean · pass LOCAL ms=1216 dur=2600 heard=حم
-   clean · stop-gate cloud=false noise=false outs=0 refusals={}
-   clean · HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_
-التقاط clean: آخر تقدّم 11:8 -> 11:9 · تقدّمات 46 · أخطاء مؤكّدة 0
+التقاط clean: آخر تقدّم audioMs=71798 flat=11 word=6 after ms=73380 · تقدّمات 39 · أخطاء مؤكّدة 0
 9_capture_combo: Physical size: 1080x2400
 Override size: 1080x2340 · Physical density: 420
 Override density: 450
-   combo · COMMITTED Extra package name: com.google.android.location [CONTEXT service_id=340 ]
-   combo · locate local ms=1337 dur=12000 heard=فِيهِ وَأُولَئِكَ هُمْ لِيَهْلِ
-   combo · locate reject=threshold src=LOCAL took=0
-   combo · locate local ms=1309 dur=12000 heard=فِيهِ وَأُولَئِكَ هُمْ لِيَهْلِ
-   combo · locate reject=threshold src=LOCAL took=0
-   combo · locate local ms=1315 dur=12000 heard=فِيهِ وَأُولَئِكَ هُمْ لِيَهْلِ
-   combo · locate reject=threshold src=LOCAL took=0
+   combo · locate reject=threshold src=LOCAL took=2
+   combo · locate local ms=1628 dur=12000 heard=فِيهِمْ وَاللَّائِكَةَ وُجُلٌّ
+   combo · locate reject=threshold src=LOCAL took=2
+   combo · locate local ms=1680 dur=12000 heard=فِيهِمْ وَاللَّائِكَةَ وُجُلٌّ
+   combo · locate reject=threshold src=LOCAL took=2
+   combo · locate local ms=1616 dur=12000 heard=فِيهِمْ وَاللَّائِكَةَ وُجُلٌّ
+   combo · locate reject=threshold src=LOCAL took=2
+   combo · locate local ms=1635 dur=12000 heard=فِيهِمْ وَاللَّائِكَةَ وُجُلٌّ
+   combo · locate reject=threshold src=LOCAL took=2
    combo · HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_
-   combo · locate local ms=1575 dur=12000 heard=فِيهِ وَأُولَئِكَ هُمْ لِيَهْلِ
-   combo · locate reject=threshold src=LOCAL took=0
 التقاط combo: آخر تقدّم لا شيء · تقدّمات 0 · أخطاء مؤكّدة 0
-9_capture_combo_gateoff: Physical size: 1080x2400
+9_capture_combo_snr10: Physical size: 1080x2400
 Override size: 1080x2340 · Physical density: 420
 Override density: 450
-   combo_gateoff · locate reject=threshold src=LOCAL took=0
-   combo_gateoff · locate local ms=1185 dur=12000 heard=وَاللَّائِبَةُ
-   combo_gateoff · locate reject=threshold src=LOCAL took=0
-   combo_gateoff · locate local ms=1168 dur=12000 heard=وَاللَّائِبَةُ
-   combo_gateoff · locate reject=threshold src=LOCAL took=0
-   combo_gateoff · locate local ms=1159 dur=12000 heard=وَاللَّائِبَةُ
-   combo_gateoff · locate reject=threshold src=LOCAL took=0
-   combo_gateoff · locate local ms=1167 dur=12000 heard=وَاللَّائِبَةُ
-   combo_gateoff · locate reject=threshold src=LOCAL took=0
-   combo_gateoff · HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_
-التقاط combo_gateoff: آخر تقدّم لا شيء · تقدّمات 0 · أخطاء مؤكّدة 0
-9_capture_combo_beam: Physical size: 1080x2400
-Override size: 1080x2340 · Physical density: 420
-Override density: 450
-   combo_beam · locate reject=fragment src=LOCAL took=4
-   combo_beam · locate local ms=1502 dur=12000 heard=فِيهِ وَهُمَ آلِكَةٌ
-   combo_beam · locate reject=fragment src=LOCAL took=0
-   combo_beam · locate local ms=1492 dur=12000 heard=فِيهِ وَهُمَ آلِكَةٌ
-   combo_beam · locate reject=fragment src=LOCAL took=0
-   combo_beam · locate local ms=1407 dur=12000 heard=فِيهِ وَهُمَ آلِكَةٌ
-   combo_beam · locate reject=fragment src=LOCAL took=0
-   combo_beam · HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_
-   combo_beam · locate local ms=1653 dur=12000 heard=فِيهِ وَأُولَئِكَ هُمْ
-   combo_beam · locate reject=fragment src=LOCAL took=0
-التقاط combo_beam: آخر تقدّم لا شيء · تقدّمات 0 · أخطاء مؤكّدة 0
-9_capture_combo_hearall: Physical size: 1080x2400
-Override size: 1080x2340 · Physical density: 420
-Override density: 450
-   combo_hearall · locate reject=threshold src=LOCAL took=0
-   combo_hearall · locate local ms=1320 dur=12000 heard=فِيهِ وَأُولَئِكَ هُمْ رِيَ الصِّحِينَ
-   combo_hearall · locate reject=threshold src=LOCAL took=0
-   combo_hearall · locate local ms=1313 dur=12000 heard=فِيهِ وَأُولَئِكَ هُمْ رِيَ الصِّحِينَ
-   combo_hearall · locate reject=threshold src=LOCAL took=0
-   combo_hearall · locate local ms=1323 dur=12000 heard=فِيهِ وَأُولَئِكَ هُمْ رِيَ الصِّحِينَ
-   combo_hearall · locate reject=threshold src=LOCAL took=0
-   combo_hearall · locate local ms=1329 dur=12000 heard=فِيهِ وَأُولَئِكَ هُمْ رِيَ الصِّحِينَ
-   combo_hearall · locate reject=threshold src=LOCAL took=0
-   combo_hearall · HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_
-التقاط combo_hearall: آخر تقدّم لا شيء · تقدّمات 0 · أخطاء مؤكّدة 0
+   combo_snr10 · stop-gate cloud=false noise=false outs=0 refusals={}
+   combo_snr10 · pass LOCAL ms=1562 dur=3683 heard=وَأُولَى
+   combo_snr10 · stop-gate cloud=false noise=false outs=0 refusals={}
+   combo_snr10 · pass LOCAL ms=1483 dur=3722 heard=وَأُولَئِكَ
+   combo_snr10 · stop-gate cloud=false noise=false outs=0 refusals={}
+   combo_snr10 · pass LOCAL ms=1697 dur=3644 heard=لِلَّائِكَ هُمُ الْمُفْلِمُ
+   combo_snr10 · stop-gate cloud=false noise=false outs=0 refusals={}
+   combo_snr10 · pass LOCAL ms=1532 dur=2000 heard=وَهُمُ الْمُفْلِحُ
+   combo_snr10 · stop-gate cloud=false noise=false outs=0 refusals={}
+   combo_snr10 · HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_
+التقاط combo_snr10: آخر تقدّم audioMs=75912 flat=10 word=11 after ms=77621 · تقدّمات 12 · أخطاء مؤكّدة 0
 8_print_mushaf: Physical size: 1080x2400
 Override size: 720x1612 · Physical density: 420
 Override density: 320
@@ -118,7 +98,7 @@ Override density: 320
 8_print_recite_45s: Physical size: 1080x2400
 Override size: 720x1612 · Physical density: 420
 Override density: 320
-زمن quiz cold: 4.8 ث
+زمن quiz cold: 5.6 ث
 7_quiz_cold: Physical size: 1080x2400
 Override size: 720x1612 · Physical density: 420
 Override density: 320
@@ -126,7 +106,7 @@ Override density: 320
 7_quiz_warm: Physical size: 1080x2400
 Override size: 720x1612 · Physical density: 420
 Override density: 320
-زمن adhkar cold: 3.6 ث
+زمن adhkar cold: 5.8 ث
 7_adhkar_cold: Physical size: 1080x2400
 Override size: 720x1612 · Physical density: 420
 Override density: 320
