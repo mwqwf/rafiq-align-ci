@@ -90,6 +90,17 @@ for tag, cloud in (("local", "off"),):
         open(os.path.join(OUT, f"subst_log_{tag}.txt"), "w", encoding="utf-8").write("\n".join(lines[-600:]))
     except Exception as e:  # لا يُسقط الزحف
         NOTES.write(f"تعذّرت حقنة الإبدال {tag}: {e}\n")
+# 📖 المصحف المصوّر: الفاتحة وأوّل البقرة (الصفحتان الافتتاحيّتان) بمقاس Infinix ثم بمقاس هاتفٍ كبير (1080x2340 · 450 كهاتف المالك)
+for size, dens, tag in (("720x1612", 320, "small"), ("1080x2340", 450, "big")):
+    try:
+        sh(f"adb shell wm size {size}"); sh(f"adb shell wm density {dens}")
+        for s_ in (1, 2):
+            sh(f"adb shell am force-stop {PKG}")
+            sh(f"adb shell am start -W -n {ACT} --es openMushaf {s_},images")
+            time.sleep(12)
+            shot(f"6_mushaf_s{s_}_{tag}")
+    except Exception as e:
+        NOTES.write(f"تعذّرت لقطة المصحف {tag}: {e}\n")
 crash = [l for l in sh("adb logcat -d -b crash").splitlines() if PKG in l or "FATAL" in l]
 NOTES.write("انهيار: " + ("\n".join(crash[-5:]) if crash else "لا") + "\n")
 NOTES.close()
