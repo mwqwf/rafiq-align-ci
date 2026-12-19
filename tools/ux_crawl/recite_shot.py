@@ -71,7 +71,7 @@ def pcm(name, a=None, b=None):
     r = subprocess.run(f"{ff or 'ffmpeg'} -loglevel error -i {mp3} {tr}-ac 1 -ar 16000 -f s16le -", shell=True, capture_output=True, timeout=120)
     return r.stdout
 # جولة ثانية: إبدالٌ بلا تصحيح ثم يواصل القارئ («يومئذ» مكان «بعدتهم» ثم «ما يعلمهم…» والآية 23)، على الجهاز فقط (السحابة موقوفة: كلفة مدفوعة).
-for tag, cloud in ():
+for tag, cloud in (("local", "off"), ("clean", "off")):
     try:
         raw = (pcm("018022") if tag == "clean" else pcm("018022", None, 38.73) + pcm("069016", 5.05, 6.23) + pcm("018022", 41.13)) + pcm("018023")
         import wave
@@ -107,11 +107,9 @@ for size, dens, tag in (("720x1612", 320, "small"), ("1080x2340", 450, "big")):
 # الذراعُ «auto»: بصمةُ ضجيج الجلسة حين تهبط SNR دون 16.5 (‏NoiseGate.liveSessionProfileAuto) — تجربةُ الحلّ للظروف الأربعة مجتمعة.
 CONDS = (
     ("clean", "", ""),
-    ("clean_auto", "", "--ez liveNoiseAuto true"),
-    ("noise_auto", "NOISE", "--ez liveNoiseAuto true"),
+    ("noise", "NOISE", ""),
     ("combo", "COMBO", ""),
-    ("combo_auto", "COMBO", "--ez liveNoiseAuto true"),
-    ("combo_auto_hold", "COMBO", "--ez liveNoiseAuto true --ez noiseHold true"),
+    ("combo2", "COMBO", ""),
 )
 try:
     base = b"".join(pcm(f"0020{a:02d}") for a in range(1, 6))
