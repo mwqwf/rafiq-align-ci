@@ -71,7 +71,7 @@ def pcm(name, a=None, b=None):
     r = subprocess.run(f"{ff or 'ffmpeg'} -loglevel error -i {mp3} {tr}-ac 1 -ar 16000 -f s16le -", shell=True, capture_output=True, timeout=120)
     return r.stdout
 # جولة ثانية: إبدالٌ بلا تصحيح ثم يواصل القارئ («يومئذ» مكان «بعدتهم» ثم «ما يعلمهم…» والآية 23)، على الجهاز فقط (السحابة موقوفة: كلفة مدفوعة).
-for tag, cloud in (("local", "off"), ("local2", "off"), ("local3", "off"), ("clean", "off")):
+for tag, cloud in (("local", "off"), ("clean", "off")):
     try:
         raw = (pcm("018022") if tag == "clean" else pcm("018022", None, 38.73) + pcm("069016", 5.05, 6.23) + pcm("018022", 41.13)) + pcm("018023")
         import wave
@@ -102,6 +102,81 @@ for size, dens, tag in (("720x1612", 320, "small"), ("1080x2340", 450, "big")):
             shot(f"6_mushaf_s{s_}_{tag}")
     except Exception as e:
         NOTES.write(f"تعذّرت لقطة المصحف {tag}: {e}\n")
+# 📉 الالتقاطُ الضعيف (أمر المالك 2026-12-19): البقرة 1–5 بصوت الحصري بظروف هاتفٍ محاكاة، على المحرّك المحلّيّ.
+#    يُسجَّل آخرُ موضعٍ بلغه المتابِع وعددُ الأخطاء المؤكّدة (والتلاوةُ صحيحةٌ كلُّها ⇒ كلُّ خطأٍ اتّهامٌ كاذب).
+CONDS = (
+    ("clean", ""),
+    ("quiet", "volume=-26dB"),
+    ("noise", "NOISE"),
+    ("reverb", "aecho=0.8:0.6:45|90|140:0.45|0.3|0.2"),
+    ("phone", "highpass=f=300,lowpass=f=3400,volume=-12dB,acompressor=threshold=-30dB:ratio=4"),
+    ("combo", "COMBO"),
+)
+try:
+    base = b"".join(pcm(f"0020{a:02d}") for a in range(1, 6))
+    import wave
+    with wave.open("/tmp/b_clean.wav", "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000); w.writeframes(base)
+    dur = len(base) // 32000
+    for tag, af in CONDS:
+        out = f"/tmp/b_{tag}.wav"
+        if tag == "clean":
+            out = "/tmp/b_clean.wav"
+        elif af == "NOISE":
+            sh(f"{ff or 'ffmpeg'} -y -loglevel error -i /tmp/b_clean.wav -f lavfi -i anoisesrc=c=pink:a=0.06:r=16000 -filter_complex '[0][1]amix=inputs=2:duration=first:normalize=0' -ar 16000 -ac 1 -c:a pcm_s16le {out}", 120)
+        elif af == "COMBO":
+            sh(f"{ff or 'ffmpeg'} -y -loglevel error -i /tmp/b_clean.wav -f lavfi -i anoisesrc=c=pink:a=0.03:r=16000 -filter_complex '[0]aecho=0.8:0.6:45|90:0.4|0.25,highpass=f=300,lowpass=f=3400,volume=-18dB[s];[s][1]amix=inputs=2:duration=first:normalize=0' -ar 16000 -ac 1 -c:a pcm_s16le {out}", 120)
+        else:
+            sh(f"{ff or 'ffmpeg'} -y -loglevel error -i /tmp/b_clean.wav -af '{af}' -ar 16000 -ac 1 -c:a pcm_s16le {out}", 120)
+        sh(f"adb shell am force-stop {PKG}")
+        subprocess.run(f"adb shell run-as {PKG} sh -c \"'cat > files/tasmi_inject.wav'\" < {out}", shell=True, timeout=120)
+        sh("adb logcat -c")
+        sh(f"adb shell am start -W -n {ACT} --es setRiwaya hafs --es tasmiCloud off --ez openReciteWithMe true --ez autoRecite true")
+        time.sleep(dur + 15)
+        shot(f"9_capture_{tag}")
+        lines = [l for l in sh("adb logcat -d").splitlines() if " recite" in l]
+        adv = [l.split("advance", 1)[1].split("hits")[0].strip() for l in lines if " advance " in l]
+        errs = sum(1 for l in lines if "wordError" in l)
+        NOTES.write(f"التقاط {tag}: آخر تقدّم {adv[-1] if adv else 'لا شيء'} · تقدّمات {len(adv)} · أخطاء مؤكّدة {errs}\n")
+except Exception as e:
+    NOTES.write(f"تعذّر قياس الالتقاط: {e}\n")
+# 🖨️ المطبوعة في «سمّع» (أمر المالك 2026-12-19): تُختار المطبوعة من المصحف ثم تُسمَّع الحقنةُ الأخيرة (الكهف 22) على الجهاز
+try:
+    sh("adb shell wm size 720x1612"); sh("adb shell wm density 320")
+    sh(f"adb shell am force-stop {PKG}")
+    sh(f"adb shell am start -W -n {ACT} --es openMushaf 18,print"); time.sleep(8)
+    shot("8_print_mushaf")
+    sh(f"adb shell am force-stop {PKG}")
+    sh(f"adb shell am start -W -n {ACT} --es setRiwaya hafs --es tasmiCloud off --ez openReciteWithMe true --ez autoRecite true")
+    t0 = time.time()
+    for t in (30, 45):
+        time.sleep(max(0, t - (time.time() - t0)))
+        shot(f"8_print_recite_{t}s")
+    sh(f"adb shell am start -W -n {ACT} --es openMushaf 18,images"); time.sleep(4)
+except Exception as e:
+    NOTES.write(f"تعذّرت تجربة المطبوعة: {e}\n")
+# ⏱️ زمنُ ظهور المحتوى في «اختبرني» و«الأذكار» (بارداً بعد إيقاف التطبيق، ثم دافئاً): يُستطلع شجرُ الواجهة حتى تظهر علامةُ المحتوى
+def until_text(marks, limit=25):
+    t0 = time.time()
+    while time.time() - t0 < limit:
+        sh("adb shell uiautomator dump /sdcard/u.xml")
+        x = sh("adb shell cat /sdcard/u.xml")
+        if any(m in x for m in marks):
+            return round(time.time() - t0, 1)
+        time.sleep(0.3)
+    return None
+sh("adb shell wm size 720x1612"); sh("adb shell wm density 320")
+for name, ex, marks in (("quiz", "--ez openQuiz true", ("السؤال",)), ("adhkar", "--es openAdhkar morning", ("أصبحنا", "أمسينا", "اللهم"))):
+    for mode in ("cold", "warm"):
+        try:
+            if mode == "cold":
+                sh(f"adb shell am force-stop {PKG}")
+            sh(f"adb shell am start -n {ACT} {ex}")
+            t = until_text(marks)
+            NOTES.write(f"زمن {name} {mode}: {t} ث\n")
+            shot(f"7_{name}_{mode}")
+        except Exception as e:
+            NOTES.write(f"تعذّر قياس {name} {mode}: {e}\n")
 crash = [l for l in sh("adb logcat -d -b crash").splitlines() if PKG in l or "FATAL" in l]
 NOTES.write("انهيار: " + ("\n".join(crash[-5:]) if crash else "لا") + "\n")
 NOTES.close()
