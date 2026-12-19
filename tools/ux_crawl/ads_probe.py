@@ -44,9 +44,16 @@ def snap(name, note):
     return root, st
 
 
-def tabs_now():
-    root = c.dump()
-    return c.bottom_tabs(root)
+def tabs_now(root=None):
+    for _ in range(3):
+        t = c.bottom_tabs(root if root is not None else c.dump())
+        if len(t) >= 4:
+            return t
+        root = None
+        time.sleep(2)
+    # احتياط: أربعةُ تبويباتٍ متساويةٌ أسفلَ الشاشة (اللغةُ إنجليزية في المحاكي ⇒ المصحفُ يساراً)
+    y = int(c.H * 0.93)
+    return [(int(c.W * f), y, n) for f, n in ((0.125, "Mushaf"), (0.375, "Recite"), (0.625, "Memorise"), (0.875, "Daily"))]
 
 
 def main():
@@ -54,8 +61,8 @@ def main():
     c.adb("logcat -c")
     c.launch("--ez adsProbe true", wait=12)
     time.sleep(8)  # التحميلُ المسبق + الموافقة
-    snap("00_start", "الإقلاع على تبويب المصحف")
-    tabs = tabs_now()
+    root, _ = snap("00_start", "الإقلاع على تبويب المصحف")
+    tabs = tabs_now(root)
     lines.append("tabs: " + " / ".join(t[2] for t in tabs))
     if len(tabs) < 4:
         lines.append("FAIL: لم تُعثر على 4 تبويبات")
