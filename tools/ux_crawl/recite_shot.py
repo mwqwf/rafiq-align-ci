@@ -57,8 +57,13 @@ try:
         NOTES.write(f"الخادم {u}: {r.stdout[:1500]}\n")
     sh(f"adb shell am force-stop {PKG}"); sh("adb logcat -c")
     sh(f"adb shell am start -W -n {ACT}"); time.sleep(10)
+    sh("adb shell wm size 720x1612"); sh("adb shell wm density 320")
     NOTES.write(f"تبويب يومي: {tap_text('يومي')}\n"); time.sleep(8)
-    sh("adb shell input swipe 540 1700 540 1100 400"); time.sleep(2)
+    tap_text("ليس الآن"); time.sleep(1)
+    for _ in range(6):
+        x = sh("adb shell uiautomator dump /sdcard/u.xml && adb shell cat /sdcard/u.xml")
+        if "دقائق مقابل إعلان" in x: break
+        sh("adb shell input swipe 360 1150 360 650 500"); time.sleep(1.5)
     shot("10_daily_trial")
     for lab, nm in (("دقائق مقابل إعلان", "10_hub_ads"), ("ادعُ صديق", "10_hub_invite")):
         if tap_text(lab):
@@ -141,9 +146,7 @@ for size, dens, tag in (("720x1612", 320, "small"), ("1080x2340", 450, "big")):
 CONDS = (
     ("clean", "", ""),
     ("combo", "COMBO", ""),
-    ("combo_gateoff", "COMBO", "--ez noiseGate false"),
-    ("combo_beam", "COMBO", "--ez decodeGuard true --ei decodeBeam 5"),
-    ("combo_hearall", "COMBO", "--ez hearAll true"),
+        ("combo_snr10", "COMBO10", ""),
 )
 try:
     base = b"".join(pcm(f"0020{a:02d}") for a in range(1, 6))
@@ -157,6 +160,8 @@ try:
             out = "/tmp/b_clean.wav"
         elif af == "NOISE":
             sh(f"{ff or 'ffmpeg'} -y -loglevel error -i /tmp/b_clean.wav -f lavfi -i anoisesrc=c=pink:a=0.06:r=16000 -filter_complex '[0][1]amix=inputs=2:duration=first:normalize=0' -ar 16000 -ac 1 -c:a pcm_s16le {out}", 120)
+        elif af == "COMBO10":
+            sh(f"{ff or 'ffmpeg'} -y -loglevel error -i /tmp/b_clean.wav -f lavfi -i anoisesrc=c=pink:a=0.006:r=16000 -filter_complex '[0]aecho=0.8:0.6:45|90:0.4|0.25,highpass=f=300,lowpass=f=3400,volume=-18dB[s];[s][1]amix=inputs=2:duration=first:normalize=0' -ar 16000 -ac 1 -c:a pcm_s16le {out}", 120)
         elif af == "COMBO":
             sh(f"{ff or 'ffmpeg'} -y -loglevel error -i /tmp/b_clean.wav -f lavfi -i anoisesrc=c=pink:a=0.03:r=16000 -filter_complex '[0]aecho=0.8:0.6:45|90:0.4|0.25,highpass=f=300,lowpass=f=3400,volume=-18dB[s];[s][1]amix=inputs=2:duration=first:normalize=0' -ar 16000 -ac 1 -c:a pcm_s16le {out}", 120)
         else:
