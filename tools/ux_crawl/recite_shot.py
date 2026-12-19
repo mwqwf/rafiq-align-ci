@@ -70,25 +70,26 @@ def pcm(name, a=None, b=None):
     tr = (f"-ss {a} " if a is not None else "") + (f"-to {b} " if b is not None else "")
     r = subprocess.run(f"{ff or 'ffmpeg'} -loglevel error -i {mp3} {tr}-ac 1 -ar 16000 -f s16le -", shell=True, capture_output=True, timeout=120)
     return r.stdout
-try:
-    raw = pcm("018022", None, 38.73) + pcm("069016", 5.05, 6.23) + b"\0\0" * 24000 + pcm("018022", 38.73) + pcm("018023")
-    import wave
-    with wave.open("/tmp/sc.wav", "wb") as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000); w.writeframes(raw)
-    NOTES.write(f"حقنة الإبدال: {len(raw) // 32000} ث\n")
-    sh(f"adb shell am force-stop {PKG}")
-    subprocess.run(f"adb shell run-as {PKG} sh -c \"'cat > files/tasmi_inject.wav'\" < /tmp/sc.wav", shell=True, timeout=120)
-    sh("adb logcat -c")
-    sh(f"adb shell am start -W -n {ACT} --es setRiwaya hafs --ez openReciteWithMe true --ez autoRecite true")
-    t0 = time.time()
-    for t in (42, 46, 50, 56, 70, 90):
-        time.sleep(max(0, t - (time.time() - t0)))
-        shot(f"5_subst_{t}s")
-    lines = [l for l in sh("adb logcat -d").splitlines() if "com.mushafak" in l or "Recite" in l or "Tasmi" in l]
-    keep = [l for l in lines if any(k in l.lower() for k in ("stop", "error", "mismatch", "subst", "verdict", "correct"))]
-    open(os.path.join(OUT, "subst_log.txt"), "w", encoding="utf-8").write("\n".join(keep[-80:]))
-except Exception as e:  # لا يُسقط الزحف
-    NOTES.write(f"تعذّرت حقنة الإبدال: {e}\n")
+# جولة ثانية: إبدالٌ بلا تصحيح (تقف الحقنة بعد «يومئذ» بسكتة 4ث)، مرّةً على الجهاز ومرّةً بالسحابة.
+for tag, cloud in (("local", "off"), ("cloud", "on")):
+    try:
+        raw = pcm("018022", None, 38.73) + pcm("069016", 5.05, 6.23) + b"\0\0" * 64000
+        import wave
+        with wave.open("/tmp/sc.wav", "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000); w.writeframes(raw)
+        NOTES.write(f"حقنة الإبدال {tag}: {len(raw) // 32000} ث\n")
+        sh(f"adb shell am force-stop {PKG}")
+        subprocess.run(f"adb shell run-as {PKG} sh -c \"'cat > files/tasmi_inject.wav'\" < /tmp/sc.wav", shell=True, timeout=120)
+        sh("adb logcat -c")
+        sh(f"adb shell am start -W -n {ACT} --es setRiwaya hafs --es tasmiCloud {cloud} --ez openReciteWithMe true --ez autoRecite true")
+        t0 = time.time()
+        for t in (41, 45, 52, 62):
+            time.sleep(max(0, t - (time.time() - t0)))
+            shot(f"5_subst_{tag}_{t}s")
+        lines = [l for l in sh("adb logcat -d").splitlines() if "com.mushafak" in l or "Recite" in l or "Tasmi" in l or "Stop" in l]
+        open(os.path.join(OUT, f"subst_log_{tag}.txt"), "w", encoding="utf-8").write("\n".join(lines[-120:]))
+    except Exception as e:  # لا يُسقط الزحف
+        NOTES.write(f"تعذّرت حقنة الإبدال {tag}: {e}\n")
 crash = [l for l in sh("adb logcat -d -b crash").splitlines() if PKG in l or "FATAL" in l]
 NOTES.write("انهيار: " + ("\n".join(crash[-5:]) if crash else "لا") + "\n")
 NOTES.close()
