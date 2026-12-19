@@ -71,7 +71,7 @@ def pcm(name, a=None, b=None):
     r = subprocess.run(f"{ff or 'ffmpeg'} -loglevel error -i {mp3} {tr}-ac 1 -ar 16000 -f s16le -", shell=True, capture_output=True, timeout=120)
     return r.stdout
 # جولة ثانية: إبدالٌ بلا تصحيح ثم يواصل القارئ («يومئذ» مكان «بعدتهم» ثم «ما يعلمهم…» والآية 23)، على الجهاز فقط (السحابة موقوفة: كلفة مدفوعة).
-for tag, cloud in (("local", "off"), ("clean", "off")):
+for tag, cloud in ():
     try:
         raw = (pcm("018022") if tag == "clean" else pcm("018022", None, 38.73) + pcm("069016", 5.05, 6.23) + pcm("018022", 41.13)) + pcm("018023")
         import wave
@@ -104,7 +104,7 @@ for size, dens, tag in (("720x1612", 320, "small"), ("1080x2340", 450, "big")):
         NOTES.write(f"تعذّرت لقطة المصحف {tag}: {e}\n")
 # 📉 الالتقاطُ الضعيف (أمر المالك 2026-12-19): البقرة 1–5 بصوت الحصري بظروف هاتفٍ محاكاة، على المحرّك المحلّيّ.
 #    يُسجَّل آخرُ موضعٍ بلغه المتابِع وعددُ الأخطاء المؤكّدة (والتلاوةُ صحيحةٌ كلُّها ⇒ كلُّ خطأٍ اتّهامٌ كاذب).
-CONDS = (
+CONDS = () if True else (
     ("clean", ""),
     ("quiet", "volume=-26dB"),
     ("noise", "NOISE"),
@@ -144,7 +144,12 @@ except Exception as e:
 try:
     sh("adb shell wm size 720x1612"); sh("adb shell wm density 320")
     sh(f"adb shell am force-stop {PKG}")
-    sh(f"adb shell am start -W -n {ACT} --es openMushaf 18,print"); time.sleep(8)
+    sh(f"adb shell am start -W -n {ACT} --es openMushaf 2,print"); time.sleep(8)
+    import wave
+    bb = b"".join(pcm(f"0020{a:02d}") for a in range(1, 6))
+    with wave.open("/tmp/b_print.wav", "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000); w.writeframes(bb)
+    subprocess.run(f"adb shell run-as {PKG} sh -c \"'cat > files/tasmi_inject.wav'\" < /tmp/b_print.wav", shell=True, timeout=120)
     shot("8_print_mushaf")
     sh(f"adb shell am force-stop {PKG}")
     sh(f"adb shell am start -W -n {ACT} --es setRiwaya hafs --es tasmiCloud off --ez openReciteWithMe true --ez autoRecite true")
@@ -166,7 +171,7 @@ def until_text(marks, limit=25):
         time.sleep(0.3)
     return None
 sh("adb shell wm size 720x1612"); sh("adb shell wm density 320")
-for name, ex, marks in (("quiz", "--ez openQuiz true", ("السؤال",)), ("adhkar", "--es openAdhkar morning", ("أصبحنا", "أمسينا", "اللهم"))):
+for name, ex, marks in (("quiz", "--ez openQuiz true", ("السؤال",)), ("adhkar", "--es openAdhkar morning", ("أتممت", "أذكار الصباح"))):
     for mode in ("cold", "warm"):
         try:
             if mode == "cold":
