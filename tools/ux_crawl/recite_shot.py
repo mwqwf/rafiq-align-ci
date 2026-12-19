@@ -70,10 +70,10 @@ def pcm(name, a=None, b=None):
     tr = (f"-ss {a} " if a is not None else "") + (f"-to {b} " if b is not None else "")
     r = subprocess.run(f"{ff or 'ffmpeg'} -loglevel error -i {mp3} {tr}-ac 1 -ar 16000 -f s16le -", shell=True, capture_output=True, timeout=120)
     return r.stdout
-# جولة ثانية: إبدالٌ بلا تصحيح (تقف الحقنة بعد «يومئذ» بسكتة 4ث)، على الجهاز فقط (السحابة موقوفة: كلفة مدفوعة).
+# جولة ثانية: إبدالٌ بلا تصحيح ثم يواصل القارئ («يومئذ» مكان «بعدتهم» ثم «ما يعلمهم…» والآية 23)، على الجهاز فقط (السحابة موقوفة: كلفة مدفوعة).
 for tag, cloud in (("local", "off"),):
     try:
-        raw = pcm("018022", None, 38.73) + pcm("069016", 5.05, 6.23) + b"\0\0" * 64000
+        raw = pcm("018022", None, 38.73) + pcm("069016", 5.05, 6.23) + pcm("018022", 41.13) + pcm("018023")
         import wave
         with wave.open("/tmp/sc.wav", "wb") as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000); w.writeframes(raw)
@@ -83,7 +83,7 @@ for tag, cloud in (("local", "off"),):
         sh("adb logcat -c")
         sh(f"adb shell am start -W -n {ACT} --es setRiwaya hafs --es tasmiCloud {cloud} --ez openReciteWithMe true --ez autoRecite true")
         t0 = time.time()
-        for t in (41, 45, 52, 62):
+        for t in (41, 44, 48, 55, 70):
             time.sleep(max(0, t - (time.time() - t0)))
             shot(f"5_subst_{tag}_{t}s")
         lines = [l for l in sh("adb logcat -d").splitlines() if "com.mushafak" in l or "Recite" in l or "Tasmi" in l or "Stop" in l]
