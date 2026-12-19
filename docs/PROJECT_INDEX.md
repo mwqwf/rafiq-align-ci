@@ -8,15 +8,15 @@
 |---|---|
 | `"ops/` | 2 |
 | `.agents/` | 18 |
-| `.github/` | 115 |
+| `.github/` | 116 |
 | `core/` | 17 |
 | `docs/` | 209 |
 | `jobs/` | 7 |
-| `ops/` | 91473 |
+| `ops/` | 91503 |
 | `results/` | 146 |
 | `tools/` | 5481 |
 
-## سير العمل (112)
+## سير العمل (113)
 | الملف | الاسم | المحفّزات | الجدول (cron UTC) | المشغّل |
 |---|---|---|---|---|
 | `agent-job.yml` | agent-job | push, workflow_dispatch, issues | — | ubuntu |
@@ -24,6 +24,7 @@
 | `agent_tool.yml` | rafiq-agent-tool | workflow_dispatch | — | ubuntu |
 | `align.yml` | rafiq-align | workflow_dispatch | — | ubuntu |
 | `align_split.yml` | rafiq-align-split | workflow_dispatch | — | ubuntu |
+| `app-build-enc.yml` | app-build-enc | push | — | ubuntu |
 | `app-e2e.yml` | app-e2e | push | — | ubuntu |
 | `arm-request.yml` | arm-request | push | — | ubuntu |
 | `arm-threads.yml` | arm-threads | push, workflow_dispatch | — | ubuntu |
