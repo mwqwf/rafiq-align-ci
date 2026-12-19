@@ -61,8 +61,28 @@ jobs:
           { echo "tests_exit=$T apk_exit=$A"; grep -E "^e: |FAILED|tests completed|BUILD (SUCCESSFUL|FAILED)|What went wrong" "$O/test.log" "$O/apk.log" | head -150
             for f in app/build/test-results/testDebugUnitTest/*.xml core/learning/build/test-results/test/*.xml; do [ -f "$f" ] && grep -o '<testsuite name="[^"]*" tests="[0-9]*" skipped="[0-9]*" failures="[0-9]*" errors="[0-9]*"' "$f"; done; } > "$O/summary.txt" 2>/dev/null
           grep -h -B2 -A14 "<failure" app/build/test-results/testDebugUnitTest/*.xml core/learning/build/test-results/test/*.xml > "$O/failures.txt" 2>/dev/null
-          APK=$(ls app/build/outputs/apk/debug/*.apk 2>/dev/null | head -1); [ -n "$APK" ] && cp "$APK" "$O/app.apk"
+          # ⚠️ مع android.injected.build.abi يضع AGP الحزمةَ في intermediates لا outputs.
+          APK="$(find app/build -name '*debug*.apk' ! -path '*androidTest*' -printf '%T@ %p\n' | sort -nr | head -1 | cut -d' ' -f2-)"
+          if [ -n "$APK" ]; then cp "$APK" "$O/app.apk"; cp "$APK" "$RUNNER_TEMP/app.apk"; fi
           echo "tests_exit=$T apk_exit=$A"
+      - name: KVM
+        if: hashFiles('ops/app_build/request.txt') != ''
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          pip install -q pillow
+      - name: المحاكي + فحصُ الإعلان
+        if: hashFiles('ops/app_build/request.txt') != ''
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: test -f "$RUNNER_TEMP/app.apk" && adb shell wm size 720x1612 && adb shell wm density 320 && adb install -r -t -g "$RUNNER_TEMP/app.apk" && python3 tools/ux_crawl/ads_probe.py ux || true
       - name: تشفيرُ المخرجات وإيداعُها
         if: always()
         run: |
@@ -71,8 +91,9 @@ jobs:
           tar -czf "$RUNNER_TEMP/logs.tgz" -C "$O" summary.txt failures.txt test.log apk.log 2>/dev/null || tar -czf "$RUNNER_TEMP/logs.tgz" -C "$O" .
           openssl enc -aes-256-cbc -pbkdf2 -iter 100000 -pass file:"$RUNNER_TEMP/aes.key" -in "$RUNNER_TEMP/logs.tgz" -out ops/app_build/out/logs.tgz.enc
           if [ -f "$O/app.apk" ]; then openssl enc -aes-256-cbc -pbkdf2 -iter 100000 -pass file:"$RUNNER_TEMP/aes.key" -in "$O/app.apk" -out ops/ux_crawl/app.apk.enc; fi
-          rm -f "$RUNNER_TEMP/aes.key"; rm -rf "$RUNNER_TEMP/src" "$O"
+          rm -f "$RUNNER_TEMP/aes.key" "$RUNNER_TEMP/app.apk"; rm -rf "$RUNNER_TEMP/src" "$O"
+          mkdir -p ops/out/ads_probe; cp -r ux/* ops/out/ads_probe/ 2>/dev/null || echo "no output" > ops/out/ads_probe/report.txt
           git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ops/app_build/out ops/ux_crawl/app.apk.enc 2>/dev/null || git add ops/app_build/out
+          git add ops/app_build/out ops/out/ads_probe; [ -f ops/ux_crawl/app.apk.enc ] && git add ops/ux_crawl/app.apk.enc || true
           git commit -q -m "app-build-enc: مخرجاتٌ مشفّرة" || true
           for i in 1 2 3; do git pull -q --no-rebase --no-edit origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && break; sleep 5; done
