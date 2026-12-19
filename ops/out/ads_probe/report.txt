@@ -14,11 +14,63 @@ tabs: Mushaf / Recite / Memorise / Daily
 06b_to_1: APP — بعد لمس Recite بـ4 ث — act=com.mushafak.app/com.ali.rafiq.MainActivity
 crash_lines=0 anr=False
 --- logcat MushafakAds/Ads ---
---------- beginning of main
-12-19 12:32:29.826  1266  3073 I Ads     : Parental control value is stale. Refreshing.
-12-19 12:32:29.826  1266  3073 W Ads     : Play store is not installed or the service for parental controls is not available.
-12-19 12:32:29.827  1266  3073 I Ads     : Initialized AdMob in container 23.18.18 (190800-535401451)
-12-19 12:32:44.201  1266  3068 I Ads     : Initialized AdMob in container 23.18.18 (190800-535401451)
-12-19 12:32:55.632  5919  6081 I Ads     : Parental control value is stale. Refreshing.
-12-19 12:32:55.632  5919  6081 W Ads     : Play store is not installed or the service for parental controls is not available.
-12-19 12:32:55.632  5919  6081 I Ads     : Initialized AdMob in container 23.18.18 (190800-535401451)
+12-19 12:49:28.567  2389  3365 W Ads     : 	at com.google.android.gms.ads.internal.client.zzl.zza(com.google.android.gms:play-services-ads-api@@24.9.0:2)
+12-19 12:49:28.567  2389  3365 W Ads     : 	at com.google.android.gms.ads.internal.client.zzas.zzb(com.google.android.gms:play-services-ads-api@@24.9.0:12)
+12-19 12:49:28.567  2389  3365 W Ads     : 	at com.google.android.gms.ads.internal.client.zzba.zzf(com.google.android.gms:play-services-ads-api@@24.9.0:1)
+12-19 12:49:28.567  2389  3365 W Ads     : 	at com.google.android.gms.ads.internal.client.zzba.zzd(com.google.android.gms:play-services-ads-api@@24.9.0:11)
+12-19 12:49:28.567  2389  3365 W Ads     : 	at com.google.android.gms.ads.internal.client.zzaz.zzd(com.google.android.gms:play-services-ads-api@@24.9.0:2)
+12-19 12:49:28.567  2389  3365 W Ads     : 	at com.google.android.gms.ads.zzb.zza(com.google.android.gms:play-services-ads-api@@24.9.0:1)
+12-19 12:49:28.567  2389  3365 W Ads     : 	at com.google.android.gms.ads.preload.zzb.<init>(com.google.android.gms:play-services-ads-api@@24.9.0:1)
+12-19 12:49:28.567  2389  3365 W Ads     : 	at com.google.android.gms.ads.internal.client.zzfb.<init>(com.google.android.gms:play-services-ads-api@@24.9.0:1)
+12-19 12:49:28.567  2389  3365 W Ads     : 	at com.google.android.gms.ads.internal.client.zzex.zzc(com.google.android.gms:play-services-ads-api@@24.9.0:28)
+12-19 12:49:28.567  2389  3365 W Ads     : 	at com.google.android.gms.ads.MobileAds.initialize(com.google.android.gms:play-services-ads-api@@24.9.0:3)
+12-19 12:49:28.567  2389  3365 W Ads     : 	at com.ali.rafiq.monetization.AdSdk.startSdkUnsafe$lambda$0(AdSdk.kt:110)
+12-19 12:49:28.567  2389  3365 W Ads     : 	at com.ali.rafiq.monetization.AdSdk$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-19 12:49:28.567  2389  3365 W Ads     : 	at java.lang.Thread.run(Thread.java:1012)
+12-19 12:49:28.567  2389  3365 W Ads     : Caused by: java.lang.ClassNotFoundException: Didn't find class "com.google.android.gms.ads.AdPreloaderRemoteCreatorImpl" on path: DexPathList[[zip file "/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk"],nativeLibraryDirectories=[/product/priv-app/PrebuiltGmsCore/lib/x86_64, /product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64, /system/lib64, /system_ext/lib64]]
+12-19 12:49:28.567  2389  3365 W Ads     : 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:259)
+12-19 12:49:28.567  2389  3365 W Ads     : 	at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
+12-19 12:49:28.567  2389  3365 W Ads     : 	at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
+12-19 12:49:28.567  2389  3365 W Ads     : 	at com.google.android.gms.dynamic.RemoteCreator.getRemoteCreatorInstance(com.google.android.gms:play-services-basement@@18.9.0:5)
+12-19 12:49:28.567  2389  3365 W Ads     : 	... 13 more
+12-19 12:49:28.567  2389  3365 W Ads     : ClientApi class cannot be loaded.
+12-19 12:49:28.580  2389  3365 W Ads     : Could not get remote AdPreloaderCreator.
+12-19 12:49:28.580  2389  3365 W Ads     : com.google.android.gms.dynamic.RemoteCreator$RemoteCreatorException: Could not load creator class.
+12-19 12:49:28.580  2389  3365 W Ads     : 	at com.google.android.gms.dynamic.RemoteCreator.getRemoteCreatorInstance(com.google.android.gms:play-services-basement@@18.9.0:10)
+12-19 12:49:28.580  2389  3365 W Ads     : 	at com.google.android.gms.ads.internal.client.zzl.zza(com.google.android.gms:play-services-ads-api@@24.9.0:2)
+12-19 12:49:28.580  2389  3365 W Ads     : 	at com.google.android.gms.ads.internal.client.zzas.zzb(com.google.android.gms:play-services-ads-api@@24.9.0:12)
+12-19 12:49:28.580  2389  3365 W Ads     : 	at com.google.android.gms.ads.internal.client.zzba.zzf(com.google.android.gms:play-services-ads-api@@24.9.0:1)
+12-19 12:49:28.580  2389  3365 W Ads     : 	at com.google.android.gms.ads.internal.client.zzba.zzd(com.google.android.gms:play-services-ads-api@@24.9.0:11)
+12-19 12:49:28.580  2389  3365 W Ads     : 	at com.google.android.gms.ads.internal.client.zzaz.zzd(com.google.android.gms:play-services-ads-api@@24.9.0:2)
+12-19 12:49:28.580  2389  3365 W Ads     : 	at com.google.android.gms.ads.zzb.zza(com.google.android.gms:play-services-ads-api@@24.9.0:1)
+12-19 12:49:28.580  2389  3365 W Ads     : 	at com.google.android.gms.ads.preload.zzb.<init>(com.google.android.gms:play-services-ads-api@@24.9.0:1)
+12-19 12:49:28.580  2389  3365 W Ads     : 	at com.google.android.gms.ads.internal.client.zzeo.<init>(com.google.android.gms:play-services-ads-api@@24.9.0:1)
+12-19 12:49:28.580  2389  3365 W Ads     : 	at com.google.android.gms.ads.internal.client.zzex.zzc(com.google.android.gms:play-services-ads-api@@24.9.0:29)
+12-19 12:49:28.580  2389  3365 W Ads     : 	at com.google.android.gms.ads.MobileAds.initialize(com.google.android.gms:play-services-ads-api@@24.9.0:3)
+12-19 12:49:28.580  2389  3365 W Ads     : 	at com.ali.rafiq.monetization.AdSdk.startSdkUnsafe$lambda$0(AdSdk.kt:110)
+12-19 12:49:28.580  2389  3365 W Ads     : 	at com.ali.rafiq.monetization.AdSdk$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-19 12:49:28.580  2389  3365 W Ads     : 	at java.lang.Thread.run(Thread.java:1012)
+12-19 12:49:28.580  2389  3365 W Ads     : Caused by: java.lang.ClassNotFoundException: Didn't find class "com.google.android.gms.ads.AdPreloaderRemoteCreatorImpl" on path: DexPathList[[zip file "/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk"],nativeLibraryDirectories=[/product/priv-app/PrebuiltGmsCore/lib/x86_64, /product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64, /system/lib64, /system_ext/lib64]]
+12-19 12:49:28.580  2389  3365 W Ads     : 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:259)
+12-19 12:49:28.580  2389  3365 W Ads     : 	at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
+12-19 12:49:28.580  2389  3365 W Ads     : 	at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
+12-19 12:49:28.580  2389  3365 W Ads     : 	at com.google.android.gms.dynamic.RemoteCreator.getRemoteCreatorInstance(com.google.android.gms:play-services-basement@@18.9.0:5)
+12-19 12:49:28.580  2389  3365 W Ads     : 	... 13 more
+12-19 12:49:28.580  2389  3365 W Ads     : ClientApi class cannot be loaded.
+12-19 12:49:28.816  2389  3555 W Ads     : Invoke Firebase method getInstance error.
+12-19 12:49:28.816  2389  3555 W Ads     : The Google Mobile Ads SDK will not integrate with Firebase. Admob/Firebase integration requires the latest Firebase SDK jar, but Firebase SDK is either missing or out of date
+12-19 12:49:29.895  2389  2389 I Ads     : JS: The jsLoaded GMSG has been sent (https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/production/sdk-core-v40-impl.html:1120)
+12-19 12:49:30.731  2389  3557 W Ads     : Not retrying to fetch app settings
+12-19 12:49:30.870  1285  3096 I Ads     : Parental control value is stale. Refreshing.
+12-19 12:49:30.871  1285  3096 W Ads     : Play store is not installed or the service for parental controls is not available.
+12-19 12:49:30.871  1285  3096 I Ads     : Initialized AdMob in container 23.18.18 (190800-535401451)
+12-19 12:49:34.416  1285  1285 I Ads     : JS: The jsLoaded GMSG has been sent (https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/production/sdk-core-v40-impl.js?n=true&lv=sdk_20190107_RC02:1116)
+12-19 12:49:34.467  1285  1285 I Ads     : Received log message: <Google:HTML> You are currently using version 231004999.254715000.1 of the SDK, which is out of date. Please consider updating your SDK to the most recent SDK version to get the latest features and bug fixes. The latest SDK can be installed from https://goo.gle/android-install-instructions. More information about the SDK deprecation schedule is available at https://developers.google.com/admob/android/deprecation.
+12-19 12:49:34.627  1285  3326 I Ads     : SDK version: afma-sdk-a-v231004999.254715000.1
+12-19 12:49:34.628  1285  3326 I Ads     : HTTP timeout: 60000 milliseconds.
+12-19 12:49:43.367  2389  2389 I Ads     : JS: The jsLoaded GMSG has been sent (https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/production/sdk-core-v40-impl.html:1120)
+12-19 12:49:43.834  2389  2389 I MushafakAds: interstitial: loaded
+12-19 12:50:02.523  1285  5563 I Ads     : Initialized AdMob in container 23.18.18 (190800-535401451)
+12-19 12:50:41.002  6898  6968 I Ads     : Parental control value is stale. Refreshing.
+12-19 12:50:41.002  6898  6968 W Ads     : Play store is not installed or the service for parental controls is not available.
+12-19 12:50:41.008  6898  6968 I Ads     : Initialized AdMob in container 23.18.18 (190800-535401451)
