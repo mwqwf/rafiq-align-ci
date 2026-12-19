@@ -1,4 +1,6 @@
-# 🔐 (نسخة فرع المراجعة: اختبارات المحرّك والبناء، والمحاكي بسير ux-crawl بعده؛ خطّ المصحف مستبدَلٌ بأميري في المصدر المشفّر) بناءٌ واختبارٌ مشفَّر لشيفرة «مصحفي» الخاصّة في هذا المستودع العامّ (دقائقُه مجّانية) — 2026-12-19.
+# 🔐 الطريقةُ الدائمة لتجربة «مصحفي» مجاناً (قاعدةُ المالك 2026-12-19)، ويرفعها tools/ci/public_enc_build.sh في QuranRafiq.
+# المهامُّ من ops/app_build/tests.txt (افتراضاً اختباراتُ المحرّك وترجمةُ التطبيق)، والمحاكي بسير ux-crawl بعده؛ وخطُّ المصحف مستبدَلٌ بأميري قبل التشفير.
+# بناءٌ واختبارٌ مشفَّر لشيفرة «مصحفي» الخاصّة في هذا المستودع العامّ (دقائقُه مجّانية) — 2026-12-19.
 # الزناد: دفعٌ إلى فرع claude/** يمسّ ops/app_build/request.txt. المدخل: ops/app_build/src.tgz.enc + ops/ux_crawl/key.bin.enc
 # (مفتاحُ AES مشفَّرٌ بالمفتاح العامّ لهذا الفرع، والخاصُّ في R2 كما في ux-crawl).
 # ⛔ لا يُطبع شيءٌ من الشيفرة: مخرجاتُ Gradle كلُّها في ملفّاتٍ تُشفَّر بالمفتاح نفسه قبل الإيداع؛ والسجلُّ العامّ يُظهر رموزَ الخروج وحدها.
@@ -56,11 +58,12 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/src"; chmod +x gradlew
           O="$RUNNER_TEMP/out"; mkdir -p "$O"
-          ./gradlew :engine:recitation:testDebugUnitTest --tests '*StopAtError*' --tests '*LocalIntruder*' --tests '*Recognizer*' :app:compileDebugKotlin --continue --no-daemon --console=plain > "$O/test.log" 2>&1; T=$?
+          read -ra ARGS < <(cat "$GITHUB_WORKSPACE/ops/app_build/tests.txt" 2>/dev/null || echo ":engine:recitation:testDebugUnitTest :app:compileDebugKotlin")
+          ./gradlew "${ARGS[@]}" --continue --no-daemon --console=plain > "$O/test.log" 2>&1; T=$?
           ./gradlew :app:assembleDebug -Pandroid.injected.build.abi=x86_64 --no-daemon --console=plain > "$O/apk.log" 2>&1; A=$?
           { echo "tests_exit=$T apk_exit=$A"; grep -E "^e: |FAILED|tests completed|BUILD (SUCCESSFUL|FAILED)|What went wrong" "$O/test.log" "$O/apk.log" | head -150
-            for f in engine/recitation/build/test-results/testDebugUnitTest/*.xml; do [ -f "$f" ] && grep -o '<testsuite name="[^"]*" tests="[0-9]*" skipped="[0-9]*" failures="[0-9]*" errors="[0-9]*"' "$f"; done; } > "$O/summary.txt" 2>/dev/null
-          grep -h -B2 -A14 "<failure" engine/recitation/build/test-results/testDebugUnitTest/*.xml > "$O/failures.txt" 2>/dev/null
+            for f in $(find . -path "*/build/test-results/*" -name "*.xml"); do [ -f "$f" ] && grep -o '<testsuite name="[^"]*" tests="[0-9]*" skipped="[0-9]*" failures="[0-9]*" errors="[0-9]*"' "$f"; done; } > "$O/summary.txt" 2>/dev/null
+          find . -path "*/build/test-results/*" -name "*.xml" -exec grep -h -B2 -A14 "<failure" {} + > "$O/failures.txt" 2>/dev/null
           # ⚠️ مع android.injected.build.abi يضع AGP الحزمةَ في intermediates لا outputs.
           APK="$(find app/build -name '*debug*.apk' ! -path '*androidTest*' -printf '%T@ %p\n' | sort -nr | head -1 | cut -d' ' -f2-)"
           if [ -n "$APK" ]; then cp "$APK" "$O/app.apk"; cp "$APK" "$RUNNER_TEMP/app.apk"; fi
