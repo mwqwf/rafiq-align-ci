@@ -86,8 +86,8 @@ for tag, cloud in (("local", "off"),):
         for t in (41, 44, 48, 55, 70):
             time.sleep(max(0, t - (time.time() - t0)))
             shot(f"5_subst_{tag}_{t}s")
-        lines = [l for l in sh("adb logcat -d").splitlines() if "com.mushafak" in l or "Recite" in l or "Tasmi" in l or "Stop" in l]
-        open(os.path.join(OUT, f"subst_log_{tag}.txt"), "w", encoding="utf-8").write("\n".join(lines[-120:]))
+        lines = [l for l in sh("adb logcat -d").splitlines() if " recite" in l or "stop-gate" in l]
+        open(os.path.join(OUT, f"subst_log_{tag}.txt"), "w", encoding="utf-8").write("\n".join(lines[-600:]))
     except Exception as e:  # لا يُسقط الزحف
         NOTES.write(f"تعذّرت حقنة الإبدال {tag}: {e}\n")
 crash = [l for l in sh("adb logcat -d -b crash").splitlines() if PKG in l or "FATAL" in l]
