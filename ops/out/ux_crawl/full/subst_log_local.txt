@@ -1,311 +1,120 @@
-12-19 08:33:33.986  7045  7045 D recite  : audio inject samples=1327563
-12-19 08:33:33.986  7045  7045 D recite  : prior surah=1
-12-19 08:33:34.620  7045  7123 D recite  : locator warmed indexBuildMs=827 heapDeltaKb=10076 from=loaded
-12-19 08:33:35.218  7045  7123 D recite  : engine mode=LOCAL_BY_SETTING after ms=1232
-12-19 08:33:38.732  7045  7093 D recite  : locate local ms=3507 dur=1222 heard=
-12-19 08:33:42.044  7045  7123 D recite  : locate local ms=2764 dur=5290 heard=سَيَقُولُونَ سَلَاثَةٌ
-12-19 08:33:42.341  7045  7123 D recite  : locate reject=threshold src=LOCAL took=296
-12-19 08:33:46.489  7045  7092 D recite  : locate local ms=3587 dur=8907 heard=سَيَقُولُونَ سَلَاثَةٌ رَابِعُهُمْ كَالْبُهُمْ
-12-19 08:33:46.541  7045  7092 D recite  : locate reject=threshold src=LOCAL took=52
-12-19 08:33:51.836  7045  7123 D recite  : locate local ms=4094 dur=12000 heard=وَأُولُونَ ثَلَاثَةُ الرَّابِعُ هُمْ كَالْبُهُمْ وَيَقُولُونَ خَمْسَةٌ سَاقِيلٌ
-12-19 08:33:51.919  7045  7123 D recite  : locate reject=threshold src=LOCAL took=82
-12-19 08:33:55.382  7045  7092 D recite  : locate local ms=2795 dur=12000 heard=وَهُمْ كَلْبُهُمْ وَيَقُولُونَ خَمْسَةٌ سَادِثُهُمْ كَالْبُهُمْ رَجْمًا
-12-19 08:33:55.409  7045  7092 D recite  : locate reject=fragment src=LOCAL took=26
-12-19 08:33:58.131  7045  7123 D recite  : locate local ms=1918 dur=12000 heard=كُلُونَ خَمْسَةٌ سَادِثُهُمْ كَالْبُهُمْ رَجْمًا بِالْغَيْبِ
-12-19 08:33:58.151  7045  7123 D recite  : locate reject=fragment src=LOCAL took=20
-12-19 08:34:00.437  7045  7123 D recite  : locate local ms=1816 dur=12000 heard=وَانْسَادِسُهُمْ كَالْبُهُمْ رَجْمًا بِالْغَيْبِ
-12-19 08:34:00.440  7045  7123 D recite  : locate reject=fragment src=LOCAL took=3
-12-19 08:34:04.007  7045  7123 D recite  : locate local ms=2977 dur=12000 heard=تَلْبُهُمْ رَجْمًا بِالْغَيْبِ وَيَقُولُونَ سَبْرٌ
-12-19 08:34:04.017  7045  7123 D recite  : wordstates flat=2161 cur=12 PPPCCCPPCC_CPPP_PPPPPPPP_PPPPPPPPPPP
-12-19 08:34:04.020  7045  7123 D recite  : locked LOCAL flat=2161 after ms=30034 took=12 segMin=6 at=2161
-12-19 08:34:06.554  7045  7092 D recite  : pass LOCAL ms=1912 dur=5612 heard=يَقُولُونَ سَبْعَةٌ وَثَامِلُهُ
-12-19 08:34:06.557  7045  7092 D recite  : score collapsed=true win=52 cor=2161:11=UNC/يقولون 2161:12=COR/سبعه 2163:17=UNC/وثامله
-12-19 08:34:06.557  7045  7092 D recite  : eval cur=2161:12 collapsed=true hyp=يَقُولُونَ سَبْعَةٌ وَثَامِلُهُ slots=2161:9/بالغيب=UNC← 2161:11/ويقولون=UNC← 2161:12/سبعه=COR/سبعه✓ 2161:13/وثامنهم=UNC 2161:14/كلبهم=UNC
-12-19 08:34:06.557  7045  7092 D recite  : advance 2161:12 -> 2161:13 hits=[2161:12=CORRECT/سبعه]
-12-19 08:34:06.558  7045  7092 D recite  : stop-gate cloud=false noise=false outs=0 refusals={}
-12-19 08:34:06.558  7045  7092 D recite  : wordstates flat=2161 cur=13 UUUCCCPPCC_CCPP_PPPPPPPP_PPPPPPPPPPP
-12-19 08:34:06.559  7045  7092 D recite  : advance audioMs=30652 flat=2161 word=12 after ms=32573
-12-19 08:34:10.093  7045  7092 D recite  : pass LOCAL ms=3085 dur=4330 heard=وَثَامِلُهُمْ كَالْبُهُمْ
-12-19 08:34:10.094  7045  7092 D recite  : score collapsed=true win=51 cor=2161:13=COR/وثاملهم 2161:14=COR/كالبهم
-12-19 08:34:10.095  7045  7092 D recite  : score collapsed=true win=52 cor=2161:13=COR/وثاملهم 2161:14=COR/كالبهم
-12-19 08:34:10.095  7045  7092 D recite  : rewindTry 2161:12 now=2 ahead=[2161:13, 2161:14]
-12-19 08:34:10.096  7045  7092 D recite  : score collapsed=true win=51 cor=2161:13=COR/وثاملهم 2161:14=COR/كالبهم
-12-19 08:34:10.096  7045  7092 D recite  : eval cur=2161:13 collapsed=true hyp=وَثَامِلُهُمْ كَالْبُهُمْ slots=2161:11/ويقولون=UNC← 2161:12/سبعه=UNC← 2161:13/وثامنهم=COR/وثاملهم✓ 2161:14/كلبهم=COR/كالبهم✓ 2161:16/قل=UNC 2161:17/ربي=UNC
-12-19 08:34:10.097  7045  7092 D recite  : advance 2161:13 -> 2161:15 hits=[2161:13=CORRECT/وثاملهم, 2161:14=CORRECT/كالبهم]
-12-19 08:34:10.097  7045  7092 D recite  : stop-gate cloud=false noise=false outs=0 refusals={}
-12-19 08:34:10.098  7045  7092 D recite  : wordstates flat=2161 cur=16 UUUCCCUUCC_CCCC_PPPPPPPP_PPPPPPPPPPP
-12-19 08:34:10.098  7045  7123 D recite  : advance audioMs=32982 flat=2161 word=14 after ms=36112
-12-19 08:34:11.878  7045  7092 D recite  : pass LOCAL ms=1607 dur=4239 heard=قُلْ رَبِّي
-12-19 08:34:11.879  7045  7092 D recite  : score collapsed=true win=49 cor=2161:16=COR/قل 2163:13=COR/ربي
-12-19 08:34:11.880  7045  7092 D recite  : collapseRelocate lo=6 hi=44 -> 7
-12-19 08:34:11.881  7045  7092 D recite  : score collapsed=true win=51 cor=2161:16=COR/قل 2163:13=COR/ربي
-12-19 08:34:11.881  7045  7092 D recite  : collapseRelocate lo=8 hi=46 -> 9
-12-19 08:34:11.882  7045  7092 D recite  : rewindTry 2161:13 now=2 ahead=[2161:16, 2161:17]
-12-19 08:34:11.883  7045  7092 D recite  : score collapsed=true win=52 cor=2161:16=COR/قل 2163:13=COR/ربي
-12-19 08:34:11.883  7045  7092 D recite  : collapseRelocate lo=9 hi=47 -> 10
-12-19 08:34:11.883  7045  7092 D recite  : rewindTry 2161:12 now=2 ahead=[2161:16, 2161:17]
-12-19 08:34:11.884  7045  7092 D recite  : score collapsed=true win=49 cor=2161:16=COR/قل 2163:13=COR/ربي
-12-19 08:34:11.884  7045  7092 D recite  : collapseRelocate lo=6 hi=44 -> 7
-12-19 08:34:11.885  7045  7092 D recite  : eval cur=2161:16 collapsed=true hyp=قُلْ رَبِّي slots=2161:13/وثامنهم=UNC← 2161:14/كلبهم=UNC← 2161:16/قل=COR/قل✓ 2161:17/ربي=COR/ربي✓ 2161:18/اعلم=UNC 2161:19/بعدتهم=UNC
-12-19 08:34:11.885  7045  7092 D recite  : advance 2161:16 -> 2161:18 hits=[2161:16=CORRECT/قل, 2161:17=CORRECT/ربي]
-12-19 08:34:11.885  7045  7092 D recite  : stop-gate cloud=false noise=false outs=0 refusals={}
-12-19 08:34:11.886  7045  7092 D recite  : wordstates flat=2161 cur=18 UUUCCCUUCC_CCCC_CCPPPPPP_PPPPPPPPPPP
-12-19 08:34:11.887  7045  7095 D recite  : advance audioMs=36271 flat=2161 word=17 after ms=37901
-12-19 08:34:13.913  7045  7092 D recite  : pass LOCAL ms=1832 dur=3819 heard=قُلْ رَبِّي أَعْرَى
-12-19 08:34:13.914  7045  7092 D recite  : score collapsed=true win=47 cor=2161:16=COR/قل 2163:13=COR/ربي 2163:17=UNC/اعري
-12-19 08:34:13.915  7045  7092 D recite  : collapseRelocate lo=4 hi=42 -> 5
-12-19 08:34:13.915  7045  7092 D recite  : score collapsed=true win=49 cor=2161:16=COR/قل 2163:13=COR/ربي 2163:17=UNC/اعري
-12-19 08:34:13.916  7045  7092 D recite  : collapseRelocate lo=6 hi=44 -> 7
-12-19 08:34:13.916  7045  7092 D recite  : rewindTry 2161:16 now=0 ahead=[2161:16, 2161:17]
-12-19 08:34:13.917  7045  7092 D recite  : score collapsed=true win=51 cor=2161:16=COR/قل 2163:13=COR/ربي 2163:17=UNC/اعري
-12-19 08:34:13.917  7045  7092 D recite  : collapseRelocate lo=8 hi=46 -> 9
-12-19 08:34:13.917  7045  7092 D recite  : rewindTry 2161:13 now=0 ahead=[2161:16, 2161:17]
-12-19 08:34:13.918  7045  7092 D recite  : score collapsed=true win=52 cor=2161:16=COR/قل 2163:13=COR/ربي 2163:17=UNC/اعري
-12-19 08:34:13.919  7045  7092 D recite  : collapseRelocate lo=9 hi=47 -> 10
-12-19 08:34:13.919  7045  7092 D recite  : rewindTry 2161:12 now=0 ahead=[2161:16, 2161:17]
-12-19 08:34:13.920  7045  7092 D recite  : score collapsed=true win=47 cor=2161:16=COR/قل 2163:13=COR/ربي 2163:17=UNC/اعري
-12-19 08:34:13.920  7045  7092 D recite  : collapseRelocate lo=4 hi=42 -> 5
-12-19 08:34:13.921  7045  7092 D recite  : eval cur=2161:18 collapsed=true hyp=قُلْ رَبِّي أَعْرَى slots=2161:16/قل=COR/قل✓← 2161:17/ربي=COR/ربي✓← 2161:18/اعلم=UNC 2161:19/بعدتهم=UNC 2161:20/ما=UNC
-12-19 08:34:13.921  7045  7092 D recite  : stray loc=null alts=0 words=3 feed=4 prevFeed=-1 prevNoHits=false
-12-19 08:34:13.922  7045  7092 D recite  : stop-gate cloud=false noise=false outs=0 refusals={}
-12-19 08:34:15.659  7045  7123 D recite  : pass LOCAL ms=1575 dur=4002 heard=فِي أَعْلَمَ يَوْمَئِذٍ
-12-19 08:34:15.660  7045  7123 D recite  : score collapsed=true win=47 cor=2161:17=UNC/في 2161:18=COR/اعلم 2163:17=UNC/يوميذ
-12-19 08:34:15.661  7045  7123 D recite  : score collapsed=true win=49 cor=2161:17=UNC/في 2161:18=COR/اعلم 2163:17=UNC/يوميذ
-12-19 08:34:15.661  7045  7123 D recite  : rewindTry 2161:16 now=1 ahead=[2161:18]
-12-19 08:34:15.662  7045  7123 D recite  : score collapsed=true win=51 cor=2161:17=UNC/في 2161:18=COR/اعلم 2163:17=UNC/يوميذ
-12-19 08:34:15.662  7045  7123 D recite  : rewindTry 2161:13 now=1 ahead=[]
-12-19 08:34:15.663  7045  7123 D recite  : score collapsed=true win=52 cor=2161:17=UNC/في 2161:18=COR/اعلم 2163:17=UNC/يوميذ
-12-19 08:34:15.663  7045  7123 D recite  : rewindTry 2161:12 now=1 ahead=[]
-12-19 08:34:15.664  7045  7123 D recite  : score collapsed=true win=47 cor=2161:17=UNC/في 2161:18=COR/اعلم 2163:17=UNC/يوميذ
-12-19 08:34:15.664  7045  7123 D recite  : eval cur=2161:18 collapsed=true hyp=فِي أَعْلَمَ يَوْمَئِذٍ slots=2161:16/قل=UNC← 2161:17/ربي=UNC← 2161:18/اعلم=COR/اعلم✓ 2161:19/بعدتهم=UNC 2161:20/ما=UNC
-12-19 08:34:15.665  7045  7123 D recite  : advance 2161:18 -> 2161:19 hits=[2161:18=CORRECT/اعلم]
-12-19 08:34:15.665  7045  7123 D recite  : stop-gate cloud=false noise=false outs=0 refusals={}
-12-19 08:34:15.665  7045  7123 D recite  : wordstates flat=2161 cur=19 UUUCCCUUCC_CCCC_CCCPPPPP_PPPPPPPPPPP
-12-19 08:34:15.666  7045  7123 D recite  : advance audioMs=40092 flat=2161 word=18 after ms=41680
-12-19 08:34:17.618  7045  7123 D recite  : pass LOCAL ms=1791 dur=3741 heard=وَكَلَّمَ يَوْمَئِذٍ مَا يَعْلَمُ
-12-19 08:34:17.620  7045  7123 D recite  : score collapsed=true win=46 cor=2161:18=UNC/وكلم 2161:19=UNC/يوميذ 2161:20=COR/ما 2163:17=UNC/يعلم
-12-19 08:34:17.621  7045  7123 D recite  : score collapsed=true win=47 cor=2161:18=UNC/وكلم 2161:19=UNC/يوميذ 2161:20=COR/ما 2163:17=UNC/يعلم
-12-19 08:34:17.621  7045  7123 D recite  : rewindTry 2161:18 now=1 ahead=[2161:20]
-12-19 08:34:17.622  7045  7123 D recite  : score collapsed=true win=49 cor=2161:18=UNC/وكلم 2161:19=UNC/يوميذ 2161:20=COR/ما 2163:17=UNC/يعلم
-12-19 08:34:17.622  7045  7123 D recite  : rewindTry 2161:16 now=1 ahead=[]
-12-19 08:34:17.623  7045  7123 D recite  : score collapsed=true win=51 cor=2161:18=UNC/وكلم 2161:19=UNC/يوميذ 2161:20=COR/ما 2163:17=UNC/يعلم
-12-19 08:34:17.624  7045  7123 D recite  : rewindTry 2161:13 now=1 ahead=[]
-12-19 08:34:17.624  7045  7123 D recite  : score collapsed=true win=46 cor=2161:18=UNC/وكلم 2161:19=UNC/يوميذ 2161:20=COR/ما 2163:17=UNC/يعلم
-12-19 08:34:17.625  7045  7123 D recite  : eval cur=2161:19 collapsed=true hyp=وَكَلَّمَ يَوْمَئِذٍ مَا يَعْلَمُ slots=2161:17/ربي=UNC← 2161:18/اعلم=UNC← 2161:19/بعدتهم=UNC 2161:20/ما=COR/ما✓ 2161:21/يعلمهم=UNC 2161:22/الا=UNC
-12-19 08:34:17.625  7045  7123 D recite  : headQuiet newMs=1741 2161:19..2161:20
-12-19 08:34:17.625  7045  7123 D recite  : advance 2161:19 -> 2161:21 hits=[2161:20=CORRECT/ما]
-12-19 08:34:17.626  7045  7123 D recite  : stop-gate cloud=false noise=false outs=0 refusals={}
-12-19 08:34:17.626  7045  7123 D recite  : wordstates flat=2161 cur=21 UUUCCCUUCC_CCCC_CCCPCPPP_PPPPPPPPPPP
-12-19 08:34:17.627  7045  7123 D recite  : advance audioMs=41833 flat=2161 word=20 after ms=43641
-12-19 08:34:19.835  7045  7095 D recite  : pass LOCAL ms=2050 dur=3962 heard=إِمَّا يَعْلَمُهُمْ إِنَّ
-12-19 08:34:19.836  7045  7095 D recite  : score collapsed=true win=44 cor=2161:20=UNC/اما 2161:21=COR/يعلمهم 2163:11=COR/ان
-12-19 08:34:19.837  7045  7095 D recite  : tieMove 7->20
-12-19 08:34:19.837  7045  7095 D recite  : tieMove 10->21
-12-19 08:34:19.837  7045  7095 D recite  : tieMove 11->1
-12-19 08:34:19.838  7045  7095 D recite  : score collapsed=true win=46 cor=2161:20=UNC/اما 2161:21=COR/يعلمهم 2163:11=COR/ان
-12-19 08:34:19.839  7045  7095 D recite  : tieMove 7->20
-12-19 08:34:19.839  7045  7095 D recite  : tieMove 10->21
-12-19 08:34:19.839  7045  7095 D recite  : tieMove 11->1
-12-19 08:34:19.839  7045  7095 D recite  : rewindTry 2161:19 now=1 ahead=[2161:20, 2161:21]
-12-19 08:34:19.840  7045  7095 D recite  : score collapsed=true win=47 cor=2161:20=UNC/اما 2161:21=COR/يعلمهم 2163:11=COR/ان
-12-19 08:34:19.841  7045  7095 D recite  : tieMove 7->20
-12-19 08:34:19.841  7045  7095 D recite  : tieMove 10->21
-12-19 08:34:19.842  7045  7095 D recite  : tieMove 11->1
-12-19 08:34:19.842  7045  7095 D recite  : rewindTry 2161:18 now=1 ahead=[2161:20, 2161:21]
-12-19 08:34:19.843  7045  7095 D recite  : score collapsed=true win=49 cor=2161:20=UNC/اما 2161:21=COR/يعلمهم 2163:11=COR/ان
-12-19 08:34:19.848  7045  7095 D recite  : tieMove 7->20
-12-19 08:34:19.848  7045  7095 D recite  : tieMove 10->21
-12-19 08:34:19.848  7045  7095 D recite  : tieMove 11->1
-12-19 08:34:19.849  7045  7095 D recite  : rewindTry 2161:16 now=1 ahead=[2161:20, 2161:21]
-12-19 08:34:19.849  7045  7095 D recite  : score collapsed=true win=44 cor=2161:20=UNC/اما 2161:21=COR/يعلمهم 2163:11=COR/ان
-12-19 08:34:19.850  7045  7095 D recite  : tieMove 7->20
-12-19 08:34:19.850  7045  7095 D recite  : tieMove 10->21
-12-19 08:34:19.850  7045  7095 D recite  : tieMove 11->1
-12-19 08:34:19.851  7045  7095 D recite  : eval cur=2161:21 collapsed=true hyp=إِمَّا يَعْلَمُهُمْ إِنَّ slots=2161:19/بعدتهم=UNC← 2161:20/ما=UNC/اما✓← 2161:21/يعلمهم=UNC/يعلمهم✓ 2161:22/الا=UNC 2161:23/قليل=UNC 2161:25/فلا=UNC 2161:26/تمار=UNC 2161:27/فيهم=UNC 2161:28/الا=UNC 2161:29/مرا=UNC 2161:30/ظاهرا=UNC 2161:31/ولا=UNC 2161:32/تستفت=UNC 2161:33/فيهم=UNC 2161:34/منهم=UNC 2161:35/احدا=UNC 2162:0/ولا=UNC 2162:1/تقولن=UNC 2162:2/لشاي=UNC 2162:3/اني=UNC 2162:4/فاعل=UNC 2162:5/ذالك=UNC 2162:6/غدا=UNC 2163:0/الا=UNC 2163:1/ان=COR/ان 2163:2/يشا=UNC 2163:3/الله=UNC
-12-19 08:34:19.851  7045  7095 D recite  : advance 2161:21 -> 2161:22 hits=[2161:21=UNCERTAIN/يعلمهم]
-12-19 08:34:19.851  7045  7095 D recite  : stop-gate cloud=false noise=false outs=0 refusals={}
-12-19 08:34:19.852  7045  7095 D recite  : wordstates flat=2161 cur=22 UUUCCCUUCC_CCCC_CCCPCUPP_PPPPPPPPPPP
-12-19 08:34:19.852  7045  7095 D recite  : advance audioMs=43795 flat=2161 word=21 after ms=45866
-12-19 08:34:22.027  7045  7095 D recite  : pass LOCAL ms=1991 dur=4250 heard=وَلَمُهُمْ إِلَّا قَلِيلٌ
-12-19 08:34:22.029  7045  7095 D recite  : score collapsed=true win=43 cor=2161:21=UNC/ولمهم 2161:22=COR/الا 2161:23=COR/قليل
-12-19 08:34:22.030  7045  7095 D recite  : score collapsed=true win=44 cor=2161:21=UNC/ولمهم 2161:22=COR/الا 2161:23=COR/قليل
-12-19 08:34:22.030  7045  7095 D recite  : rewindTry 2161:21 now=2 ahead=[2161:22, 2161:23]
-12-19 08:34:22.031  7045  7095 D recite  : score collapsed=true win=46 cor=2161:21=UNC/ولمهم 2161:22=COR/الا 2161:23=COR/قليل
-12-19 08:34:22.031  7045  7095 D recite  : rewindTry 2161:19 now=2 ahead=[2161:22, 2161:23]
-12-19 08:34:22.032  7045  7095 D recite  : score collapsed=true win=47 cor=2161:21=UNC/ولمهم 2161:22=COR/الا 2161:23=COR/قليل
-12-19 08:34:22.032  7045  7095 D recite  : rewindTry 2161:18 now=2 ahead=[2161:22, 2161:23]
-12-19 08:34:22.033  7045  7095 D recite  : score collapsed=true win=43 cor=2161:21=UNC/ولمهم 2161:22=COR/الا 2161:23=COR/قليل
-12-19 08:34:22.033  7045  7095 D recite  : eval cur=2161:22 collapsed=true hyp=وَلَمُهُمْ إِلَّا قَلِيلٌ slots=2161:20/ما=UNC← 2161:21/يعلمهم=UNC← 2161:22/الا=COR/الا✓ 2161:23/قليل=COR/قليل✓ 2161:25/فلا=UNC 2161:26/تمار=UNC
-12-19 08:34:22.034  7045  7095 D recite  : advance 2161:22 -> 2161:24 hits=[2161:22=CORRECT/الا, 2161:23=CORRECT/قليل]
-12-19 08:34:22.034  7045  7095 D recite  : stop-gate cloud=false noise=false outs=0 refusals={}
-12-19 08:34:22.035  7045  7095 D recite  : wordstates flat=2161 cur=25 UUUCCCUUCC_CCCC_CCCPCUCC_PPPPPPPPPPP
-12-19 08:34:22.035  7045  7095 D recite  : advance audioMs=46045 flat=2161 word=23 after ms=48049
-12-19 08:34:23.685  7045  7095 D recite  : pass LOCAL ms=1491 dur=3158 heard=نَاقَلِينَ
-12-19 08:34:23.686  7045  7095 D recite  : score collapsed=true win=41 cor=2163:17=UNC/ناقلين
-12-19 08:34:23.686  7045  7095 D recite  : score collapsed=true win=43 cor=2163:17=UNC/ناقلين
-12-19 08:34:23.686  7045  7095 D recite  : rewindTry 2161:22 now=0 ahead=[]
-12-19 08:34:23.687  7045  7095 D recite  : score collapsed=true win=44 cor=2163:17=UNC/ناقلين
-12-19 08:34:23.687  7045  7095 D recite  : rewindTry 2161:21 now=0 ahead=[]
-12-19 08:34:23.687  7045  7095 D recite  : score collapsed=true win=46 cor=2163:17=UNC/ناقلين
-12-19 08:34:23.687  7045  7095 D recite  : rewindTry 2161:19 now=0 ahead=[]
-12-19 08:34:23.688  7045  7095 D recite  : score collapsed=true win=41 cor=2163:17=UNC/ناقلين
-12-19 08:34:23.688  7045  7095 D recite  : eval cur=2161:25 collapsed=true hyp=نَاقَلِينَ slots=2161:22/الا=UNC← 2161:23/قليل=UNC← 2161:25/فلا=UNC 2161:26/تمار=UNC 2161:27/فيهم=UNC
-12-19 08:34:23.688  7045  7095 D recite  : stray loc=null alts=0 words=1 feed=9 prevFeed=-1 prevNoHits=false
-12-19 08:34:23.689  7045  7095 D recite  : stop-gate cloud=false noise=false outs=0 refusals={}
-12-19 08:34:25.382  7045  7095 D recite  : pass LOCAL ms=1499 dur=3600 heard=فَلَا تُرِيُّ
-12-19 08:34:25.383  7045  7095 D recite  : score collapsed=true win=41 cor=2161:25=COR/فلا 2163:17=UNC/تري
-12-19 08:34:25.384  7045  7095 D recite  : score collapsed=true win=43 cor=2161:25=COR/فلا 2163:17=UNC/تري
-12-19 08:34:25.384  7045  7095 D recite  : rewindTry 2161:22 now=1 ahead=[2161:25]
-12-19 08:34:25.384  7045  7095 D recite  : score collapsed=true win=44 cor=2161:25=COR/فلا 2163:17=UNC/تري
-12-19 08:34:25.385  7045  7095 D recite  : rewindTry 2161:21 now=1 ahead=[]
-12-19 08:34:25.385  7045  7095 D recite  : score collapsed=true win=46 cor=2161:25=COR/فلا 2163:17=UNC/تري
-12-19 08:34:25.385  7045  7095 D recite  : rewindTry 2161:19 now=1 ahead=[]
-12-19 08:34:25.386  7045  7095 D recite  : score collapsed=true win=41 cor=2161:25=COR/فلا 2163:17=UNC/تري
-12-19 08:34:25.386  7045  7095 D recite  : eval cur=2161:25 collapsed=true hyp=فَلَا تُرِيُّ slots=2161:22/الا=UNC← 2161:23/قليل=UNC← 2161:25/فلا=COR/فلا✓ 2161:26/تمار=UNC 2161:27/فيهم=UNC
-12-19 08:34:25.386  7045  7095 D recite  : loneShort hold 2161:25/فلا cur=2161:25
-12-19 08:34:25.387  7045  7095 D recite  : stray loc=null alts=0 words=2 feed=10 prevFeed=-1 prevNoHits=true
-12-19 08:34:25.387  7045  7095 D recite  : stop-gate cloud=false noise=false outs=0 refusals={}
-12-19 08:34:27.031  7045  7092 D recite  : pass LOCAL ms=1487 dur=3698 heard=فَلَا تُمَارِكِينَ
-12-19 08:34:27.032  7045  7092 D recite  : score collapsed=true win=41 cor=2161:25=COR/فلا 2163:17=UNC/تماركين
-12-19 08:34:27.033  7045  7092 D recite  : score collapsed=true win=43 cor=2161:25=COR/فلا 2163:17=UNC/تماركين
-12-19 08:34:27.033  7045  7092 D recite  : rewindTry 2161:22 now=1 ahead=[2161:25]
-12-19 08:34:27.034  7045  7092 D recite  : score collapsed=true win=44 cor=2161:25=COR/فلا 2163:17=UNC/تماركين
-12-19 08:34:27.034  7045  7092 D recite  : rewindTry 2161:21 now=1 ahead=[]
-12-19 08:34:27.034  7045  7092 D recite  : score collapsed=true win=46 cor=2161:25=COR/فلا 2163:17=UNC/تماركين
-12-19 08:34:27.034  7045  7092 D recite  : rewindTry 2161:19 now=1 ahead=[]
-12-19 08:34:27.035  7045  7092 D recite  : score collapsed=true win=41 cor=2161:25=COR/فلا 2163:17=UNC/تماركين
-12-19 08:34:27.035  7045  7092 D recite  : eval cur=2161:25 collapsed=true hyp=فَلَا تُمَارِكِينَ slots=2161:22/الا=UNC← 2161:23/قليل=UNC← 2161:25/فلا=COR/فلا✓ 2161:26/تمار=UNC 2161:27/فيهم=UNC
-12-19 08:34:27.035  7045  7092 D recite  : loneShort hold 2161:25/فلا cur=2161:25
-12-19 08:34:27.035  7045  7092 D recite  : stray loc=null alts=0 words=2 feed=11 prevFeed=-1 prevNoHits=true
-12-19 08:34:27.036  7045  7092 D recite  : stop-gate cloud=false noise=false outs=0 refusals={}
-12-19 08:34:28.805  7045  7123 D recite  : pass LOCAL ms=1611 dur=3649 heard=تُمَارِكِيهِمْ
-12-19 08:34:28.806  7045  7123 D recite  : score collapsed=true win=41 cor=2161:26=COR/تماركيهم 2161:27=COR/تماركيهم
-12-19 08:34:28.807  7045  7123 D recite  : score collapsed=true win=43 cor=2161:26=COR/تماركيهم 2161:27=COR/تماركيهم
-12-19 08:34:28.807  7045  7123 D recite  : rewindTry 2161:22 now=2 ahead=[2161:26, 2161:27]
-12-19 08:34:28.807  7045  7123 D recite  : score collapsed=true win=44 cor=2161:26=COR/تماركيهم 2161:27=COR/تماركيهم
-12-19 08:34:28.807  7045  7123 D recite  : rewindTry 2161:21 now=2 ahead=[2161:26, 2161:27]
-12-19 08:34:28.808  7045  7123 D recite  : score collapsed=true win=46 cor=2161:26=COR/تماركيهم 2161:27=COR/تماركيهم
-12-19 08:34:28.808  7045  7123 D recite  : rewindTry 2161:19 now=2 ahead=[2161:26, 2161:27]
-12-19 08:34:28.808  7045  7123 D recite  : score collapsed=true win=41 cor=2161:26=COR/تماركيهم 2161:27=COR/تماركيهم
-12-19 08:34:28.808  7045  7123 D recite  : eval cur=2161:25 collapsed=true hyp=تُمَارِكِيهِمْ slots=2161:22/الا=UNC← 2161:23/قليل=UNC← 2161:25/فلا=UNC 2161:26/تمار=COR/تماركيهم✓ 2161:27/فيهم=COR/تماركيهم✓ 2161:28/الا=UNC 2161:29/مرا=UNC
-12-19 08:34:28.809  7045  7123 D recite  : headQuiet newMs=1649 2161:25..2161:26
-12-19 08:34:28.809  7045  7123 D recite  : advance 2161:25 -> 2161:28 hits=[2161:26=CORRECT/تماركيهم, 2161:27=CORRECT/تماركيهم]
-12-19 08:34:28.809  7045  7123 D recite  : stop-gate cloud=false noise=false outs=0 refusals={}
-12-19 08:34:28.810  7045  7123 D recite  : wordstates flat=2161 cur=28 UUUCCCUUCC_CCCC_CCCUCUCC_PCCPPPPPPPP
-12-19 08:34:28.810  7045  7123 D recite  : advance audioMs=53203 flat=2161 word=27 after ms=54824
-12-19 08:34:30.470  7045  7092 D recite  : pass LOCAL ms=1483 dur=3791 heard=فِيهِمْ إِلَّا مِرَاءِ
-12-19 08:34:30.471  7045  7092 D recite  : score collapsed=true win=38 cor=2161:27=COR/فيهم 2161:28=COR/الا 2161:29=COR/مرا
-12-19 08:34:30.471  7045  7092 D recite  : score collapsed=true win=41 cor=2161:27=COR/فيهم 2161:28=COR/الا 2161:29=COR/مرا
-12-19 08:34:30.472  7045  7092 D recite  : rewindTry 2161:25 now=2 ahead=[2161:27, 2161:28, 2161:29]
-12-19 08:34:30.472  7045  7092 D recite  : score collapsed=true win=43 cor=2161:27=COR/فيهم 2161:28=COR/الا 2161:29=COR/مرا
-12-19 08:34:30.472  7045  7092 D recite  : rewindTry 2161:22 now=2 ahead=[2161:27, 2161:28, 2161:29]
-12-19 08:34:30.473  7045  7092 D recite  : score collapsed=true win=44 cor=2161:27=COR/فيهم 2161:28=COR/الا 2161:29=COR/مرا
-12-19 08:34:30.473  7045  7092 D recite  : rewindTry 2161:21 now=2 ahead=[2161:27, 2161:28, 2161:29]
-12-19 08:34:30.474  7045  7092 D recite  : score collapsed=true win=38 cor=2161:27=COR/فيهم 2161:28=COR/الا 2161:29=COR/مرا
-12-19 08:34:30.474  7045  7092 D recite  : eval cur=2161:28 collapsed=true hyp=فِيهِمْ إِلَّا مِرَاءِ slots=2161:26/تمار=UNC← 2161:27/فيهم=COR/فيهم✓← 2161:28/الا=COR/الا✓ 2161:29/مرا=COR/مرا✓ 2161:30/ظاهرا=UNC 2161:31/ولا=UNC
-12-19 08:34:30.474  7045  7092 D recite  : advance 2161:28 -> 2161:30 hits=[2161:28=CORRECT/الا, 2161:29=CORRECT/مرا]
-12-19 08:34:30.475  7045  7092 D recite  : stop-gate cloud=false noise=false outs=0 refusals={}
-12-19 08:34:30.475  7045  7092 D recite  : wordstates flat=2161 cur=30 UUUCCCUUCC_CCCC_CCCUCUCC_PCCCCPPPPPP
-12-19 08:34:30.476  7045  7092 D recite  : advance audioMs=54994 flat=2161 word=29 after ms=56490
-12-19 08:34:32.249  7045  7123 D recite  : pass LOCAL ms=1617 dur=3648 heard=إِلَّا مِرَاءً
-12-19 08:34:32.250  7045  7123 D recite  : score collapsed=true win=36 cor=2161:28=COR/الا 2161:29=COR/مرا
-12-19 08:34:32.251  7045  7123 D recite  : score collapsed=true win=38 cor=2161:28=COR/الا 2161:29=COR/مرا
-12-19 08:34:32.251  7045  7123 D recite  : tieMove 28->22
-12-19 08:34:32.251  7045  7123 D recite  : leapHold 2161:22 -> 2161:29
-12-19 08:34:32.251  7045  7123 D recite  : rewindTry 2161:28 now=0 ahead=[]
-12-19 08:34:32.252  7045  7123 D recite  : score collapsed=true win=41 cor=2161:28=COR/الا 2161:29=COR/مرا
-12-19 08:34:32.252  7045  7123 D recite  : tieMove 28->22
-12-19 08:34:32.252  7045  7123 D recite  : leapHold 2161:22 -> 2161:29
-12-19 08:34:32.252  7045  7123 D recite  : rewindTry 2161:25 now=0 ahead=[]
-12-19 08:34:32.253  7045  7123 D recite  : score collapsed=true win=43 cor=2161:28=COR/الا 2161:29=COR/مرا
-12-19 08:34:32.253  7045  7123 D recite  : tieMove 28->22
-12-19 08:34:32.253  7045  7123 D recite  : leapHold 2161:22 -> 2161:29
-12-19 08:34:32.253  7045  7123 D recite  : rewindTry 2161:22 now=0 ahead=[2161:22]
-12-19 08:34:32.254  7045  7123 D recite  : score collapsed=true win=36 cor=2161:28=COR/الا 2161:29=COR/مرا
-12-19 08:34:32.254  7045  7123 D recite  : eval cur=2161:30 collapsed=true hyp=إِلَّا مِرَاءً slots=2161:28/الا=COR/الا✓← 2161:29/مرا=COR/مرا✓← 2161:30/ظاهرا=UNC 2161:31/ولا=UNC 2161:32/تستفت=UNC
-12-19 08:34:32.254  7045  7123 D recite  : stray loc=null alts=0 words=2 feed=14 prevFeed=-1 prevNoHits=false
-12-19 08:34:32.255  7045  7123 D recite  : stop-gate cloud=false noise=false outs=0 refusals={}
-12-19 08:34:33.807  7045  7123 D recite  : pass LOCAL ms=1395 dur=3780 heard=ق
-12-19 08:34:33.808  7045  7123 D recite  : score collapsed=true win=36 cor=2163:17=UNC/ق
-12-19 08:34:33.809  7045  7123 D recite  : score collapsed=true win=38 cor=2163:17=UNC/ق
-12-19 08:34:33.809  7045  7123 D recite  : rewindTry 2161:28 now=0 ahead=[]
-12-19 08:34:33.809  7045  7123 D recite  : score collapsed=true win=41 cor=2163:17=UNC/ق
-12-19 08:34:33.809  7045  7123 D recite  : rewindTry 2161:25 now=0 ahead=[]
-12-19 08:34:33.810  7045  7123 D recite  : score collapsed=true win=43 cor=2161:16=UNC/ق
-12-19 08:34:33.810  7045  7123 D recite  : rewindTry 2161:22 now=0 ahead=[]
-12-19 08:34:33.810  7045  7123 D recite  : score collapsed=true win=36 cor=2163:17=UNC/ق
-12-19 08:34:33.810  7045  7123 D recite  : eval cur=2161:30 collapsed=true hyp=ق slots=2161:28/الا=UNC← 2161:29/مرا=UNC← 2161:30/ظاهرا=UNC 2161:31/ولا=UNC 2161:32/تستفت=UNC
-12-19 08:34:33.811  7045  7123 D recite  : stray loc=null alts=0 words=1 feed=15 prevFeed=-1 prevNoHits=true
-12-19 08:34:33.811  7045  7123 D recite  : stop-gate cloud=false noise=false outs=0 refusals={}
-12-19 08:34:35.405  7045  7123 D recite  : pass LOCAL ms=1438 dur=3600 heard=انْظَاهِرَاهُ هُوَ
-12-19 08:34:35.406  7045  7123 D recite  : score collapsed=true win=36 cor=2163:16=UNC/انظاهراه 2163:17=UNC/هو
-12-19 08:34:35.407  7045  7123 D recite  : score collapsed=true win=38 cor=2163:16=UNC/انظاهراه 2163:17=UNC/هو
-12-19 08:34:35.407  7045  7123 D recite  : rewindTry 2161:28 now=0 ahead=[]
-12-19 08:34:35.408  7045  7123 D recite  : score collapsed=true win=41 cor=2163:16=UNC/انظاهراه 2163:17=UNC/هو
-12-19 08:34:35.408  7045  7123 D recite  : rewindTry 2161:25 now=0 ahead=[]
-12-19 08:34:35.408  7045  7123 D recite  : score collapsed=true win=43 cor=2163:16=UNC/انظاهراه 2163:17=UNC/هو
-12-19 08:34:35.408  7045  7123 D recite  : rewindTry 2161:22 now=0 ahead=[]
-12-19 08:34:35.409  7045  7123 D recite  : score collapsed=true win=36 cor=2163:16=UNC/انظاهراه 2163:17=UNC/هو
-12-19 08:34:35.409  7045  7123 D recite  : eval cur=2161:30 collapsed=true hyp=انْظَاهِرَاهُ هُوَ slots=2161:28/الا=UNC← 2161:29/مرا=UNC← 2161:30/ظاهرا=UNC 2161:31/ولا=UNC 2161:32/تستفت=UNC
-12-19 08:34:35.409  7045  7123 D recite  : stray loc=null alts=0 words=2 feed=16 prevFeed=-1 prevNoHits=true
-12-19 08:34:35.410  7045  7123 D recite  : stop-gate cloud=false noise=false outs=0 refusals={}
-12-19 08:34:37.081  7045  7123 D recite  : pass LOCAL ms=1515 dur=3600 heard=غَيْرًا وَلَا تَسْتَفْتَفْ
-12-19 08:34:37.082  7045  7123 D recite  : score collapsed=true win=36 cor=2161:30=UNC/غيرا 2161:31=COR/ولا 2161:32=COR/تستفتف
-12-19 08:34:37.083  7045  7123 D recite  : score collapsed=true win=38 cor=2161:30=UNC/غيرا 2161:31=COR/ولا 2161:32=COR/تستفتف
-12-19 08:34:37.083  7045  7123 D recite  : rewindTry 2161:28 now=2 ahead=[2161:31, 2161:32]
-12-19 08:34:37.084  7045  7123 D recite  : score collapsed=true win=41 cor=2161:30=UNC/غيرا 2161:31=COR/ولا 2161:32=COR/تستفتف
-12-19 08:34:37.084  7045  7123 D recite  : rewindTry 2161:25 now=2 ahead=[2161:31, 2161:32]
-12-19 08:34:37.085  7045  7123 D recite  : score collapsed=true win=43 cor=2161:30=UNC/غيرا 2161:31=COR/ولا 2161:32=COR/تستفتف
-12-19 08:34:37.085  7045  7123 D recite  : rewindTry 2161:22 now=2 ahead=[2161:31, 2161:32]
-12-19 08:34:37.085  7045  7123 D recite  : score collapsed=true win=36 cor=2161:30=UNC/غيرا 2161:31=COR/ولا 2161:32=COR/تستفتف
-12-19 08:34:37.086  7045  7123 D recite  : eval cur=2161:30 collapsed=true hyp=غَيْرًا وَلَا تَسْتَفْتَفْ slots=2161:28/الا=UNC← 2161:29/مرا=UNC← 2161:30/ظاهرا=UNC 2161:31/ولا=COR/ولا✓ 2161:32/تستفت=COR/تستفتف✓ 2161:33/فيهم=UNC 2161:34/منهم=UNC
-12-19 08:34:37.086  7045  7123 D recite  : headQuiet newMs=1599 2161:30..2161:31
-12-19 08:34:37.086  7045  7123 D recite  : advance 2161:30 -> 2161:33 hits=[2161:31=CORRECT/ولا, 2161:32=CORRECT/تستفتف]
-12-19 08:34:37.086  7045  7123 D recite  : stop-gate cloud=false noise=false outs=0 refusals={}
-12-19 08:34:37.087  7045  7123 D recite  : wordstates flat=2161 cur=33 UUUCCCUUCC_CCCC_CCCUCUCC_UCCCCPCCPPP
-12-19 08:34:37.087  7045  7123 D recite  : advance audioMs=61577 flat=2161 word=32 after ms=63101
-12-19 08:34:38.765  7045  7123 D recite  : pass LOCAL ms=1521 dur=3677 heard=وَلَا تَسْتَفْتِفِيهِ
-12-19 08:34:38.766  7045  7123 D recite  : score collapsed=true win=33 cor=2161:31=COR/ولا 2161:32=COR/تستفتفيه 2161:33=COR/تستفتفيه
-12-19 08:34:38.767  7045  7123 D recite  : score collapsed=true win=36 cor=2161:31=COR/ولا 2161:32=COR/تستفتفيه 2161:33=COR/تستفتفيه
-12-19 08:34:38.767  7045  7123 D recite  : rewindTry 2161:30 now=1 ahead=[2161:31, 2161:32, 2161:33]
-12-19 08:34:38.767  7045  7123 D recite  : score collapsed=true win=38 cor=2161:31=COR/ولا 2161:32=COR/تستفتفيه 2161:33=COR/تستفتفيه
-12-19 08:34:38.768  7045  7123 D recite  : rewindTry 2161:28 now=1 ahead=[2161:31, 2161:32, 2161:33]
-12-19 08:34:38.768  7045  7123 D recite  : rewindSkip far=3 (re-hear of accepted tail)
-12-19 08:34:38.768  7045  7123 D recite  : score collapsed=true win=41 cor=2161:31=COR/ولا 2161:32=COR/تستفتفيه 2161:33=COR/تستفتفيه
-12-19 08:34:38.768  7045  7123 D recite  : rewindTry 2161:25 now=1 ahead=[2161:31, 2161:32, 2161:33]
-12-19 08:34:38.769  7045  7123 D recite  : rewindSkip far=6 (re-hear of accepted tail)
-12-19 08:34:38.769  7045  7123 D recite  : score collapsed=true win=33 cor=2161:31=COR/ولا 2161:32=COR/تستفتفيه 2161:33=COR/تستفتفيه
-12-19 08:34:38.770  7045  7123 D recite  : eval cur=2161:33 collapsed=true hyp=وَلَا تَسْتَفْتِفِيهِ slots=2161:31/ولا=COR/ولا✓← 2161:32/تستفت=COR/تستفتفيه✓← 2161:33/فيهم=COR/تستفتفيه✓ 2161:34/منهم=UNC 2161:35/احدا=UNC
-12-19 08:34:38.770  7045  7123 D recite  : advance 2161:33 -> 2161:34 hits=[2161:33=CORRECT/تستفتفيه]
-12-19 08:34:38.770  7045  7123 D recite  : stop-gate cloud=false noise=false outs=0 refusals={}
-12-19 08:34:38.771  7045  7123 D recite  : wordstates flat=2161 cur=34 UUUCCCUUCC_CCCC_CCCUCUCC_UCCCCPCCCPP
-12-19 08:34:38.771  7045  7123 D recite  : advance audioMs=63254 flat=2161 word=33 after ms=64785
-12-19 08:34:40.424  7045  7123 D recite  : pass LOCAL ms=1497 dur=3684 heard=تَفْتِفِيهِمْ مِنْهُ
-12-19 08:34:40.425  7045  7123 D recite  : score collapsed=true win=32 cor=2163:14=UNC/تفتفيهم 2163:15=UNC/منه
-12-19 08:34:40.426  7045  7123 D recite  : score collapsed=true win=33 cor=2163:14=UNC/تفتفيهم 2163:15=UNC/منه
-12-19 08:34:40.426  7045  7123 D recite  : rewindTry 2161:33 now=0 ahead=[]
-12-19 08:34:40.426  7045  7123 D recite  : score collapsed=true win=36 cor=2163:14=UNC/تفتفيهم 2163:15=UNC/منه
-12-19 08:34:40.427  7045  7123 D recite  : rewindTry 2161:30 now=0 ahead=[]
-12-19 08:34:40.427  7045  7123 D recite  : score collapsed=true win=38 cor=2163:14=UNC/تفتفيهم 2163:15=UNC/منه
-12-19 08:34:40.427  7045  7123 D recite  : rewindTry 2161:28 now=0 ahead=[]
-12-19 08:34:40.428  7045  7123 D recite  : score collapsed=true win=32 cor=2163:14=UNC/تفتفيهم 2163:15=UNC/منه
-12-19 08:34:40.428  7045  7123 D recite  : eval cur=2161:34 collapsed=true hyp=تَفْتِفِيهِمْ مِنْهُ slots=2161:32/تستفت=UNC← 2161:33/فيهم=UNC← 2161:34/منهم=UNC 2161:35/احدا=UNC 2162:0/ولا=UNC
-12-19 08:34:40.428  7045  7123 D recite  : stray loc=null alts=0 words=2 feed=19 prevFeed=-1 prevNoHits=false
-12-19 08:34:40.428  7045  7123 D recite  : stop-gate cloud=false noise=false outs=0 refusals={}
-12-19 08:34:42.113  7045  7092 D recite  : pass LOCAL ms=1528 dur=3657 heard=فِيهِمْ مِنْهُمْ أَحَدًا
-12-19 08:34:42.114  7045  7092 D recite  : score collapsed=true win=32 cor=2161:33=COR/فيهم 2161:34=COR/منهم 2161:35=COR/احدا
-12-19 08:34:42.115  7045  7092 D recite  : score collapsed=true win=33 cor=2161:33=COR/فيهم 2161:34=COR/منهم 2161:35=COR/احدا
-12-19 08:34:42.115  7045  7092 D recite  : tieMove 33->27
-12-19 08:34:42.115  7045  7092 D recite  : rewindTry 2161:33 now=2 ahead=[2161:34, 2161:35]
-12-19 08:34:42.116  7045  7092 D recite  : score collapsed=true win=36 cor=2161:33=COR/فيهم 2161:34=COR/منهم 2161:35=COR/احدا
-12-19 08:34:42.116  7045  7092 D recite  : tieMove 33->27
-12-19 08:34:42.116  7045  7092 D recite  : rewindTry 2161:30 now=2 ahead=[2161:34, 2161:35]
-12-19 08:34:42.116  7045  7092 D recite  : score collapsed=true win=38 cor=2161:33=COR/فيهم 2161:34=COR/منهم 2161:35=COR/احدا
-12-19 08:34:42.116  7045  7092 D recite  : tieMove 33->27
-12-19 08:34:42.117  7045  7092 D recite  : rewindTry 2161:28 now=2 ahead=[2161:34, 2161:35]
-12-19 08:34:42.117  7045  7092 D recite  : score collapsed=true win=32 cor=2161:33=COR/فيهم 2161:34=COR/منهم 2161:35=COR/احدا
-12-19 08:34:42.117  7045  7092 D recite  : eval cur=2161:34 collapsed=true hyp=فِيهِمْ مِنْهُمْ أَحَدًا slots=2161:32/تستفت=UNC← 2161:33/فيهم=COR/فيهم✓← 2161:34/منهم=COR/منهم✓ 2161:35/احدا=COR/احدا✓ 2162:0/ولا=UNC 2162:1/تقولن=UNC
-12-19 08:34:42.117  7045  7092 D recite  : advance 2161:34 -> 2161:36 hits=[2161:34=CORRECT/منهم, 2161:35=CORRECT/احدا]
-12-19 08:34:42.118  7045  7092 D recite  : stop-gate cloud=false noise=false outs=0 refusals={}
-12-19 08:34:42.118  7045  7092 D recite  : wordstates flat=2162 cur=0 PPPPPPP
-12-19 08:34:42.118  7045  7092 D recite  : advance audioMs=66595 flat=2161 word=35 after ms=68132
+12-19 07:45:32.231  7123  7123 D WhisperCpuConfig: 	at com.ali.rafiq.ui.tasmi.LongTasmiViewModel$Companion.modelForInstalledFiles$app$default(LongTasmiViewModel.kt:1933)
+12-19 07:45:32.231  7123  7123 D WhisperCpuConfig: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.modelStore(ReciteWithMeViewModel.kt:3150)
+12-19 07:45:32.231  7123  7123 D WhisperCpuConfig: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.modelStore$default(ReciteWithMeViewModel.kt:3147)
+12-19 07:45:32.231  7123  7123 D WhisperCpuConfig: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$start$1.invokeSuspend(ReciteWithMeViewModel.kt:658)
+12-19 07:45:32.231  7123  7123 D WhisperCpuConfig: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.start$app(ReciteWithMeViewModel.kt:643)
+12-19 07:45:32.231  7123  7123 D WhisperCpuConfig: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.start(ReciteWithMeViewModel.kt:623)
+12-19 07:45:32.231  7123  7123 D WhisperCpuConfig: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.start$default(ReciteWithMeViewModel.kt:622)
+12-19 07:45:32.231  7123  7123 D WhisperCpuConfig: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeScreenKt$ReciteWithMeScreen$11$1.invokeSuspend(ReciteWithMeScreen.kt:255)
+12-19 07:45:32.286  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.LongTasmiViewModel$Companion.liveDeviceFits$app(LongTasmiViewModel.kt:1908)
+12-19 07:45:32.286  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.LongTasmiViewModel$Companion.modelForInstalledFiles$app$default(LongTasmiViewModel.kt:1933)
+12-19 07:45:32.286  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.modelStore(ReciteWithMeViewModel.kt:3150)
+12-19 07:45:32.286  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.modelStore$default(ReciteWithMeViewModel.kt:3147)
+12-19 07:45:32.286  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$start$1.invokeSuspend(ReciteWithMeViewModel.kt:658)
+12-19 07:45:32.286  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.start$app(ReciteWithMeViewModel.kt:643)
+12-19 07:45:32.286  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.start(ReciteWithMeViewModel.kt:623)
+12-19 07:45:32.286  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.start$default(ReciteWithMeViewModel.kt:622)
+12-19 07:45:32.286  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeScreenKt$ReciteWithMeScreen$11$1.invokeSuspend(ReciteWithMeScreen.kt:255)
+12-19 07:45:32.287  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.LongTasmiViewModel$Companion.liveDeviceFits$app(LongTasmiViewModel.kt:1908)
+12-19 07:45:32.287  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.LongTasmiViewModel$Companion.modelForInstalledFiles$app$default(LongTasmiViewModel.kt:1933)
+12-19 07:45:32.287  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.modelStore(ReciteWithMeViewModel.kt:3150)
+12-19 07:45:32.287  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.modelStore$default(ReciteWithMeViewModel.kt:3147)
+12-19 07:45:32.287  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$start$1.invokeSuspend(ReciteWithMeViewModel.kt:658)
+12-19 07:45:32.287  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.start$app(ReciteWithMeViewModel.kt:643)
+12-19 07:45:32.287  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.start(ReciteWithMeViewModel.kt:623)
+12-19 07:45:32.287  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.start$default(ReciteWithMeViewModel.kt:622)
+12-19 07:45:32.287  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeScreenKt$ReciteWithMeScreen$11$1.invokeSuspend(ReciteWithMeScreen.kt:255)
+12-19 07:45:32.288  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.LongTasmiViewModel$Companion.liveDeviceFits$app(LongTasmiViewModel.kt:1908)
+12-19 07:45:32.288  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.LongTasmiViewModel$Companion.modelForInstalledFiles$app$default(LongTasmiViewModel.kt:1933)
+12-19 07:45:32.288  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.modelStore(ReciteWithMeViewModel.kt:3150)
+12-19 07:45:32.288  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.modelStore$default(ReciteWithMeViewModel.kt:3147)
+12-19 07:45:32.288  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$start$1.invokeSuspend(ReciteWithMeViewModel.kt:658)
+12-19 07:45:32.288  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.start$app(ReciteWithMeViewModel.kt:643)
+12-19 07:45:32.288  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.start(ReciteWithMeViewModel.kt:623)
+12-19 07:45:32.288  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.start$default(ReciteWithMeViewModel.kt:622)
+12-19 07:45:32.288  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeScreenKt$ReciteWithMeScreen$11$1.invokeSuspend(ReciteWithMeScreen.kt:255)
+12-19 07:45:32.288  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.LongTasmiViewModel$Companion.liveDeviceFits$app(LongTasmiViewModel.kt:1908)
+12-19 07:45:32.288  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.LongTasmiViewModel$Companion.modelForInstalledFiles$app$default(LongTasmiViewModel.kt:1933)
+12-19 07:45:32.288  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.modelStore(ReciteWithMeViewModel.kt:3150)
+12-19 07:45:32.288  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.modelStore$default(ReciteWithMeViewModel.kt:3147)
+12-19 07:45:32.288  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$start$1.invokeSuspend(ReciteWithMeViewModel.kt:658)
+12-19 07:45:32.288  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.start$app(ReciteWithMeViewModel.kt:643)
+12-19 07:45:32.288  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.start(ReciteWithMeViewModel.kt:623)
+12-19 07:45:32.288  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.start$default(ReciteWithMeViewModel.kt:622)
+12-19 07:45:32.288  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeScreenKt$ReciteWithMeScreen$11$1.invokeSuspend(ReciteWithMeScreen.kt:255)
+12-19 07:45:32.289  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.LongTasmiViewModel$Companion.liveDeviceFits$app(LongTasmiViewModel.kt:1908)
+12-19 07:45:32.289  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.LongTasmiViewModel$Companion.modelForInstalledFiles$app$default(LongTasmiViewModel.kt:1933)
+12-19 07:45:32.289  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.modelStore(ReciteWithMeViewModel.kt:3150)
+12-19 07:45:32.289  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.modelStore$default(ReciteWithMeViewModel.kt:3147)
+12-19 07:45:32.289  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$start$1.invokeSuspend(ReciteWithMeViewModel.kt:658)
+12-19 07:45:32.289  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.start$app(ReciteWithMeViewModel.kt:643)
+12-19 07:45:32.289  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.start(ReciteWithMeViewModel.kt:623)
+12-19 07:45:32.289  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.start$default(ReciteWithMeViewModel.kt:622)
+12-19 07:45:32.289  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeScreenKt$ReciteWithMeScreen$11$1.invokeSuspend(ReciteWithMeScreen.kt:255)
+12-19 07:45:32.289  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.LongTasmiViewModel$Companion.liveDeviceFits$app(LongTasmiViewModel.kt:1908)
+12-19 07:45:32.289  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.LongTasmiViewModel$Companion.modelForInstalledFiles$app$default(LongTasmiViewModel.kt:1933)
+12-19 07:45:32.289  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.modelStore(ReciteWithMeViewModel.kt:3150)
+12-19 07:45:32.289  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.modelStore$default(ReciteWithMeViewModel.kt:3147)
+12-19 07:45:32.289  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$start$1.invokeSuspend(ReciteWithMeViewModel.kt:658)
+12-19 07:45:32.289  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.start$app(ReciteWithMeViewModel.kt:643)
+12-19 07:45:32.289  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.start(ReciteWithMeViewModel.kt:623)
+12-19 07:45:32.289  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.start$default(ReciteWithMeViewModel.kt:622)
+12-19 07:45:32.289  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeScreenKt$ReciteWithMeScreen$11$1.invokeSuspend(ReciteWithMeScreen.kt:255)
+12-19 07:45:32.289  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.LongTasmiViewModel$Companion.liveDeviceFits$app(LongTasmiViewModel.kt:1908)
+12-19 07:45:32.289  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.LongTasmiViewModel$Companion.modelForInstalledFiles$app$default(LongTasmiViewModel.kt:1933)
+12-19 07:45:32.289  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.modelStore(ReciteWithMeViewModel.kt:3150)
+12-19 07:45:32.289  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.modelStore$default(ReciteWithMeViewModel.kt:3147)
+12-19 07:45:32.289  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$start$1.invokeSuspend(ReciteWithMeViewModel.kt:658)
+12-19 07:45:32.289  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.start$app(ReciteWithMeViewModel.kt:643)
+12-19 07:45:32.289  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.start(ReciteWithMeViewModel.kt:623)
+12-19 07:45:32.289  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.start$default(ReciteWithMeViewModel.kt:622)
+12-19 07:45:32.289  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeScreenKt$ReciteWithMeScreen$11$1.invokeSuspend(ReciteWithMeScreen.kt:255)
+12-19 07:45:32.290  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.LongTasmiViewModel$Companion.liveDeviceFits$app(LongTasmiViewModel.kt:1908)
+12-19 07:45:32.290  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.LongTasmiViewModel$Companion.modelForInstalledFiles$app$default(LongTasmiViewModel.kt:1933)
+12-19 07:45:32.290  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.modelStore(ReciteWithMeViewModel.kt:3150)
+12-19 07:45:32.290  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.modelStore$default(ReciteWithMeViewModel.kt:3147)
+12-19 07:45:32.290  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$start$1.invokeSuspend(ReciteWithMeViewModel.kt:658)
+12-19 07:45:32.290  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.start$app(ReciteWithMeViewModel.kt:643)
+12-19 07:45:32.290  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.start(ReciteWithMeViewModel.kt:623)
+12-19 07:45:32.290  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.start$default(ReciteWithMeViewModel.kt:622)
+12-19 07:45:32.290  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeScreenKt$ReciteWithMeScreen$11$1.invokeSuspend(ReciteWithMeScreen.kt:255)
+12-19 07:45:32.290  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.LongTasmiViewModel$Companion.liveDeviceFits$app(LongTasmiViewModel.kt:1908)
+12-19 07:45:32.290  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.LongTasmiViewModel$Companion.modelForInstalledFiles$app$default(LongTasmiViewModel.kt:1933)
+12-19 07:45:32.290  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.modelStore(ReciteWithMeViewModel.kt:3150)
+12-19 07:45:32.290  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.modelStore$default(ReciteWithMeViewModel.kt:3147)
+12-19 07:45:32.290  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$start$1.invokeSuspend(ReciteWithMeViewModel.kt:658)
+12-19 07:45:32.290  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.start$app(ReciteWithMeViewModel.kt:643)
+12-19 07:45:32.290  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.start(ReciteWithMeViewModel.kt:623)
+12-19 07:45:32.290  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel.start$default(ReciteWithMeViewModel.kt:622)
+12-19 07:45:32.290  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeScreenKt$ReciteWithMeScreen$11$1.invokeSuspend(ReciteWithMeScreen.kt:255)
+12-19 07:45:32.803  7123  7123 D StrictMode: 	at com.ali.rafiq.recitation.StopAtError$Companion.create(StopAtError.kt:380)
+12-19 07:45:32.803  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$start$1.invokeSuspend(ReciteWithMeViewModel.kt:730)
+12-19 07:45:32.803  7123  7123 D StrictMode: 	at com.ali.rafiq.recitation.StopAtError$Companion.create(StopAtError.kt:380)
+12-19 07:45:32.803  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$start$1.invokeSuspend(ReciteWithMeViewModel.kt:730)
+12-19 07:45:32.804  7123  7123 D StrictMode: 	at com.ali.rafiq.recitation.StopAtError$Companion.create(StopAtError.kt:380)
+12-19 07:45:32.804  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$start$1.invokeSuspend(ReciteWithMeViewModel.kt:730)
+12-19 07:45:32.804  7123  7123 D StrictMode: 	at com.ali.rafiq.recitation.StopAtError$Companion.create(StopAtError.kt:380)
+12-19 07:45:32.804  7123  7123 D StrictMode: 	at com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$start$1.invokeSuspend(ReciteWithMeViewModel.kt:730)
+12-19 07:45:32.982  6147  6260 I AppLinksAsyncVerifierV2: Verification result: checking for a statement with source https://mushafak.pages.dev, relation delegate_permission/common.handle_all_urls, and target com.mushafak.app --> false. [CONTEXT service_id=244 ]
+12-19 07:45:32.982  6147  7185 I AppLinksHostsVerifierV2: Verification com.mushafak.app complete. Successful hosts: . Failed hosts: mushafak.pages.dev. Error hosts: . [CONTEXT service_id=244 ]
+12-19 07:45:33.438  5961  5961 I GCoreUlr: Stopping handler for UlrDispSvcFast
+12-19 07:45:36.217  7123  7315 D ProfileInstaller: Installing profile for com.mushafak.app
+12-19 07:45:36.776  7123  7132 I om.mushafak.app: JIT allocated 82KB for compiled code of void com.ali.rafiq.ui.tasmi.ReciteWithMeScreenKt.ReciteWithMeScreen(com.ali.rafiq.ui.QuranViewModel, androidx.compose.ui.text.font.FontFamily, java.lang.Integer, com.ali.rafiq.ui.tasmi.MemoryStart, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int)
+12-19 07:45:36.776  7123  7132 I om.mushafak.app: JIT allocated 61KB for stack maps of void com.ali.rafiq.ui.tasmi.ReciteWithMeScreenKt.ReciteWithMeScreen(com.ali.rafiq.ui.QuranViewModel, androidx.compose.ui.text.font.FontFamily, java.lang.Integer, com.ali.rafiq.ui.tasmi.MemoryStart, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int)
+12-19 07:45:36.777  7123  7132 I om.mushafak.app: Compiler allocated 12MB to compile void com.ali.rafiq.ui.tasmi.ReciteWithMeScreenKt.ReciteWithMeScreen(com.ali.rafiq.ui.QuranViewModel, androidx.compose.ui.text.font.FontFamily, java.lang.Integer, com.ali.rafiq.ui.tasmi.MemoryStart, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int)
+12-19 07:45:37.967  7123  7132 I om.mushafak.app: Method exceeds compiler instruction limit: 20346 in void com.ali.rafiq.ui.tasmi.ReciteWithMeScreenKt.ReciteWithMeContent(com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Phase, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$View, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Eye, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Notice, java.lang.Long, boolean, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function0, float, kotlin.jvm.functions.Function0, kotlinx.coroutines.flow.StateFlow, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Source, boolean, java.lang.Float, boolean, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$EngineMode, boolean, boolean, boolean, boolean, boolean, boolean, kotlin.jvm.functions.Function0, java.util.List, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, androidx.compose.ui.text.font.FontFamily, float, com.ali.rafiq.ui.mushaf.theme.MushafPalette, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, boolean, com.ali.rafiq.ui.tasmi.ReciteMasteryDrill, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, boolean, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function5, java.util.List, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int, int, int, int, int, int, int, int, int, int, int)
+12-19 07:45:46.357  7123  7132 I om.mushafak.app: Method exceeds compiler instruction limit: 20346 in void com.ali.rafiq.ui.tasmi.ReciteWithMeScreenKt.ReciteWithMeContent(com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Phase, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$View, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Eye, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Notice, java.lang.Long, boolean, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function0, float, kotlin.jvm.functions.Function0, kotlinx.coroutines.flow.StateFlow, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Source, boolean, java.lang.Float, boolean, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$EngineMode, boolean, boolean, boolean, boolean, boolean, boolean, kotlin.jvm.functions.Function0, java.util.List, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, androidx.compose.ui.text.font.FontFamily, float, com.ali.rafiq.ui.mushaf.theme.MushafPalette, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, boolean, com.ali.rafiq.ui.tasmi.ReciteMasteryDrill, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, boolean, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function5, java.util.List, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int, int, int, int, int, int, int, int, int, int, int)
+12-19 07:45:48.176  6147  6442 I GMS_MM_Logger: Memory Metric Logging not allowed. Stopping.
+12-19 07:45:51.923  7123  7132 I om.mushafak.app: Method exceeds compiler instruction limit: 20346 in void com.ali.rafiq.ui.tasmi.ReciteWithMeScreenKt.ReciteWithMeContent(com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Phase, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$View, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Eye, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Notice, java.lang.Long, boolean, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function0, float, kotlin.jvm.functions.Function0, kotlinx.coroutines.flow.StateFlow, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Source, boolean, java.lang.Float, boolean, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$EngineMode, boolean, boolean, boolean, boolean, boolean, boolean, kotlin.jvm.functions.Function0, java.util.List, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, androidx.compose.ui.text.font.FontFamily, float, com.ali.rafiq.ui.mushaf.theme.MushafPalette, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, boolean, com.ali.rafiq.ui.tasmi.ReciteMasteryDrill, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, boolean, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function5, java.util.List, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int, int, int, int, int, int, int, int, int, int, int)
+12-19 07:45:54.419  7123  7132 I om.mushafak.app: JIT allocated 62KB for compiled code of com.ali.rafiq.recitation.ReciteFollower$Eval com.ali.rafiq.recitation.ReciteFollower.evaluate(java.util.List, java.util.List)
+12-19 07:45:54.419  7123  7132 I om.mushafak.app: Compiler allocated 5145KB to compile com.ali.rafiq.recitation.ReciteFollower$Eval com.ali.rafiq.recitation.ReciteFollower.evaluate(java.util.List, java.util.List)
+12-19 07:45:56.975  7123  7132 I om.mushafak.app: Method exceeds compiler instruction limit: 20346 in void com.ali.rafiq.ui.tasmi.ReciteWithMeScreenKt.ReciteWithMeContent(com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Phase, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$View, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Eye, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Notice, java.lang.Long, boolean, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function0, float, kotlin.jvm.functions.Function0, kotlinx.coroutines.flow.StateFlow, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Source, boolean, java.lang.Float, boolean, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$EngineMode, boolean, boolean, boolean, boolean, boolean, boolean, kotlin.jvm.functions.Function0, java.util.List, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, androidx.compose.ui.text.font.FontFamily, float, com.ali.rafiq.ui.mushaf.theme.MushafPalette, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, boolean, com.ali.rafiq.ui.tasmi.ReciteMasteryDrill, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, boolean, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function5, java.util.List, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int, int, int, int, int, int, int, int, int, int, int)
+12-19 07:46:03.329  7123  7132 I om.mushafak.app: Method exceeds compiler instruction limit: 20346 in void com.ali.rafiq.ui.tasmi.ReciteWithMeScreenKt.ReciteWithMeContent(com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Phase, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$View, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Eye, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Notice, java.lang.Long, boolean, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function0, float, kotlin.jvm.functions.Function0, kotlinx.coroutines.flow.StateFlow, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Source, boolean, java.lang.Float, boolean, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$EngineMode, boolean, boolean, boolean, boolean, boolean, boolean, kotlin.jvm.functions.Function0, java.util.List, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, androidx.compose.ui.text.font.FontFamily, float, com.ali.rafiq.ui.mushaf.theme.MushafPalette, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, boolean, com.ali.rafiq.ui.tasmi.ReciteMasteryDrill, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, boolean, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function5, java.util.List, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int, int, int, int, int, int, int, int, int, int, int)
+12-19 07:46:07.322  7123  7132 I om.mushafak.app: Method exceeds compiler instruction limit: 20346 in void com.ali.rafiq.ui.tasmi.ReciteWithMeScreenKt.ReciteWithMeContent(com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Phase, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$View, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Eye, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Notice, java.lang.Long, boolean, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function0, float, kotlin.jvm.functions.Function0, kotlinx.coroutines.flow.StateFlow, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Source, boolean, java.lang.Float, boolean, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$EngineMode, boolean, boolean, boolean, boolean, boolean, boolean, kotlin.jvm.functions.Function0, java.util.List, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, androidx.compose.ui.text.font.FontFamily, float, com.ali.rafiq.ui.mushaf.theme.MushafPalette, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, boolean, com.ali.rafiq.ui.tasmi.ReciteMasteryDrill, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, boolean, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function5, java.util.List, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int, int, int, int, int, int, int, int, int, int, int)
+12-19 07:46:14.703  7123  7132 I om.mushafak.app: Method exceeds compiler instruction limit: 20346 in void com.ali.rafiq.ui.tasmi.ReciteWithMeScreenKt.ReciteWithMeContent(com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Phase, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$View, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Eye, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Notice, java.lang.Long, boolean, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function0, float, kotlin.jvm.functions.Function0, kotlinx.coroutines.flow.StateFlow, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Source, boolean, java.lang.Float, boolean, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$EngineMode, boolean, boolean, boolean, boolean, boolean, boolean, kotlin.jvm.functions.Function0, java.util.List, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, androidx.compose.ui.text.font.FontFamily, float, com.ali.rafiq.ui.mushaf.theme.MushafPalette, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, boolean, com.ali.rafiq.ui.tasmi.ReciteMasteryDrill, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, boolean, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function5, java.util.List, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int, int, int, int, int, int, int, int, int, int, int)
+12-19 07:46:17.168  1439  1439 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.prepareStop:371 no more tasks, stopping service if no task are added in 5000 millis [CONTEXT enable_persistent_logger=true ]
+12-19 07:46:20.344  7123  7132 I om.mushafak.app: Method exceeds compiler instruction limit: 20346 in void com.ali.rafiq.ui.tasmi.ReciteWithMeScreenKt.ReciteWithMeContent(com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Phase, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$View, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Eye, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Notice, java.lang.Long, boolean, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function0, float, kotlin.jvm.functions.Function0, kotlinx.coroutines.flow.StateFlow, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Source, boolean, java.lang.Float, boolean, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$EngineMode, boolean, boolean, boolean, boolean, boolean, boolean, kotlin.jvm.functions.Function0, java.util.List, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, androidx.compose.ui.text.font.FontFamily, float, com.ali.rafiq.ui.mushaf.theme.MushafPalette, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, boolean, com.ali.rafiq.ui.tasmi.ReciteMasteryDrill, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, boolean, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function5, java.util.List, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int, int, int, int, int, int, int, int, int, int, int)
+12-19 07:46:25.439  7123  7132 I om.mushafak.app: Method exceeds compiler instruction limit: 20346 in void com.ali.rafiq.ui.tasmi.ReciteWithMeScreenKt.ReciteWithMeContent(com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Phase, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$View, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Eye, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Notice, java.lang.Long, boolean, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function0, float, kotlin.jvm.functions.Function0, kotlinx.coroutines.flow.StateFlow, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Source, boolean, java.lang.Float, boolean, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$EngineMode, boolean, boolean, boolean, boolean, boolean, boolean, kotlin.jvm.functions.Function0, java.util.List, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, androidx.compose.ui.text.font.FontFamily, float, com.ali.rafiq.ui.mushaf.theme.MushafPalette, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, boolean, com.ali.rafiq.ui.tasmi.ReciteMasteryDrill, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, boolean, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function5, java.util.List, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int, int, int, int, int, int, int, int, int, int, int)
+12-19 07:46:32.342  7123  7132 I om.mushafak.app: Method exceeds compiler instruction limit: 20346 in void com.ali.rafiq.ui.tasmi.ReciteWithMeScreenKt.ReciteWithMeContent(com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Phase, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$View, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Eye, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Notice, java.lang.Long, boolean, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function0, float, kotlin.jvm.functions.Function0, kotlinx.coroutines.flow.StateFlow, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Source, boolean, java.lang.Float, boolean, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$EngineMode, boolean, boolean, boolean, boolean, boolean, boolean, kotlin.jvm.functions.Function0, java.util.List, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, androidx.compose.ui.text.font.FontFamily, float, com.ali.rafiq.ui.mushaf.theme.MushafPalette, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, boolean, com.ali.rafiq.ui.tasmi.ReciteMasteryDrill, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, boolean, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function5, java.util.List, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int, int, int, int, int, int, int, int, int, int, int)
+12-19 07:46:36.373  7123  7132 I om.mushafak.app: Method exceeds compiler instruction limit: 20346 in void com.ali.rafiq.ui.tasmi.ReciteWithMeScreenKt.ReciteWithMeContent(com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Phase, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$View, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Eye, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Notice, java.lang.Long, boolean, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function0, float, kotlin.jvm.functions.Function0, kotlinx.coroutines.flow.StateFlow, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Source, boolean, java.lang.Float, boolean, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$EngineMode, boolean, boolean, boolean, boolean, boolean, boolean, kotlin.jvm.functions.Function0, java.util.List, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, androidx.compose.ui.text.font.FontFamily, float, com.ali.rafiq.ui.mushaf.theme.MushafPalette, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, boolean, com.ali.rafiq.ui.tasmi.ReciteMasteryDrill, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, boolean, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function5, java.util.List, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int, int, int, int, int, int, int, int, int, int, int)
+12-19 07:46:41.425  7123  7132 I om.mushafak.app: Method exceeds compiler instruction limit: 20346 in void com.ali.rafiq.ui.tasmi.ReciteWithMeScreenKt.ReciteWithMeContent(com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Phase, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$View, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Eye, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Notice, java.lang.Long, boolean, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function0, float, kotlin.jvm.functions.Function0, kotlinx.coroutines.flow.StateFlow, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$Source, boolean, java.lang.Float, boolean, com.ali.rafiq.ui.tasmi.ReciteWithMeViewModel$EngineMode, boolean, boolean, boolean, boolean, boolean, boolean, kotlin.jvm.functions.Function0, java.util.List, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, androidx.compose.ui.text.font.FontFamily, float, com.ali.rafiq.ui.mushaf.theme.MushafPalette, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, boolean, com.ali.rafiq.ui.tasmi.ReciteMasteryDrill, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, boolean, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function5, java.util.List, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int, int, int, int, int, int, int, int, int, int, int)
