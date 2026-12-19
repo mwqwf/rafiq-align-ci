@@ -42,6 +42,33 @@ for a in range(1, 6):
     if os.path.exists(mp3) and os.path.getsize(mp3) > 1000:
         parts.append(mp3)
 NOTES.write(f"مقاطع الحقنة: {len(parts)}\n")
+
+# 🎁 تجربة مصحفي+ (بلاغ المالك 2026-12-19): هل يظهر الزرّ ولماذا؟ عدّادات الخادم العامة (بلا بيانات شخصية) وسطور RafiqGift.
+def tap_text(t):
+    import re as _re
+    sh("adb shell uiautomator dump /sdcard/u.xml"); x = sh("adb shell cat /sdcard/u.xml")
+    for m in _re.finditer(r'text="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x):
+        if t in m.group(1):
+            a, b, c, d = map(int, m.groups()[1:]); sh(f"adb shell input tap {(a + c) // 2} {(b + d) // 2}"); return True
+    return False
+try:
+    for u in ("/v1/ads/ssv/stats", "/v1/rewards/integrity/probe"):
+        r = subprocess.run(f"curl -s -m 20 https://mushafak-api.mushafak.workers.dev{u}", shell=True, capture_output=True, text=True)
+        NOTES.write(f"الخادم {u}: {r.stdout[:1500]}\n")
+    sh(f"adb shell am force-stop {PKG}"); sh("adb logcat -c")
+    sh(f"adb shell am start -W -n {ACT}"); time.sleep(10)
+    NOTES.write(f"تبويب يومي: {tap_text('يومي')}\n"); time.sleep(8)
+    shot("10_daily_trial")
+    NOTES.write("زرّ التجربة ظاهر: " + str("مصحفي+ مجان" in sh("adb shell uiautomator dump /sdcard/u.xml && adb shell cat /sdcard/u.xml")) + "\n")
+    if tap_text("مصحفي+ مجان"):
+        time.sleep(8); shot("10_trial_dialog")
+        if tap_text("ابدأ"):
+            time.sleep(12); shot("10_trial_after_start")
+        sh("adb shell input keyevent 4")
+    for l in [l for l in sh("adb logcat -d").splitlines() if "RafiqGift" in l][-8:]:
+        NOTES.write("   " + l.split(": ", 1)[-1][:200] + "\n")
+except Exception as e:
+    NOTES.write(f"تعذّرت تجربة الهدية: {e}\n")
 ff = ""
 if parts:
     lst = "/tmp/inj.txt"
@@ -71,7 +98,7 @@ def pcm(name, a=None, b=None):
     r = subprocess.run(f"{ff or 'ffmpeg'} -loglevel error -i {mp3} {tr}-ac 1 -ar 16000 -f s16le -", shell=True, capture_output=True, timeout=120)
     return r.stdout
 # جولة ثانية: إبدالٌ بلا تصحيح ثم يواصل القارئ («يومئذ» مكان «بعدتهم» ثم «ما يعلمهم…» والآية 23)، على الجهاز فقط (السحابة موقوفة: كلفة مدفوعة).
-for tag, cloud in (("local", "off"), ("clean", "off")):
+for tag, cloud in ():
     try:
         raw = (pcm("018022") if tag == "clean" else pcm("018022", None, 38.73) + pcm("069016", 5.05, 6.23) + pcm("018022", 41.13)) + pcm("018023")
         import wave
@@ -107,9 +134,10 @@ for size, dens, tag in (("720x1612", 320, "small"), ("1080x2340", 450, "big")):
 # الذراعُ «auto»: بصمةُ ضجيج الجلسة حين تهبط SNR دون 16.5 (‏NoiseGate.liveSessionProfileAuto) — تجربةُ الحلّ للظروف الأربعة مجتمعة.
 CONDS = (
     ("clean", "", ""),
-    ("noise", "NOISE", ""),
     ("combo", "COMBO", ""),
-    ("combo2", "COMBO", ""),
+    ("combo_gateoff", "COMBO", "--ez noiseGate false"),
+    ("combo_beam", "COMBO", "--ez decodeGuard true --ei decodeBeam 5"),
+    ("combo_hearall", "COMBO", "--ez hearAll true"),
 )
 try:
     base = b"".join(pcm(f"0020{a:02d}") for a in range(1, 6))
