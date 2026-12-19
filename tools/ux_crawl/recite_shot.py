@@ -70,8 +70,8 @@ def pcm(name, a=None, b=None):
     tr = (f"-ss {a} " if a is not None else "") + (f"-to {b} " if b is not None else "")
     r = subprocess.run(f"{ff or 'ffmpeg'} -loglevel error -i {mp3} {tr}-ac 1 -ar 16000 -f s16le -", shell=True, capture_output=True, timeout=120)
     return r.stdout
-# جولة ثانية: إبدالٌ بلا تصحيح (تقف الحقنة بعد «يومئذ» بسكتة 4ث)، مرّةً على الجهاز ومرّةً بالسحابة.
-for tag, cloud in (("local", "off"), ("cloud", "on")):
+# جولة ثانية: إبدالٌ بلا تصحيح (تقف الحقنة بعد «يومئذ» بسكتة 4ث)، على الجهاز فقط (السحابة موقوفة: كلفة مدفوعة).
+for tag, cloud in (("local", "off"),):
     try:
         raw = pcm("018022", None, 38.73) + pcm("069016", 5.05, 6.23) + b"\0\0" * 64000
         import wave
