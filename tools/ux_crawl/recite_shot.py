@@ -58,7 +58,13 @@ try:
     sh(f"adb shell am force-stop {PKG}"); sh("adb logcat -c")
     sh(f"adb shell am start -W -n {ACT}"); time.sleep(10)
     NOTES.write(f"تبويب يومي: {tap_text('يومي')}\n"); time.sleep(8)
+    sh("adb shell input swipe 540 1700 540 1100 400"); time.sleep(2)
     shot("10_daily_trial")
+    for lab, nm in (("دقائق مقابل إعلان", "10_hub_ads"), ("ادعُ صديق", "10_hub_invite")):
+        if tap_text(lab):
+            time.sleep(7); shot(nm); sh("adb shell input keyevent 4"); time.sleep(2)
+        else:
+            NOTES.write(f"لم يوجد زر {lab}\n")
     NOTES.write("زرّ التجربة ظاهر: " + str("مصحفي+ مجان" in sh("adb shell uiautomator dump /sdcard/u.xml && adb shell cat /sdcard/u.xml")) + "\n")
     if tap_text("مصحفي+ مجان"):
         time.sleep(8); shot("10_trial_dialog")
