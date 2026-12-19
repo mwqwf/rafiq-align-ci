@@ -56,8 +56,17 @@ def tabs_now(root=None):
     return [(int(c.W * f), y, n) for f, n in ((0.125, "Mushaf"), (0.375, "Recite"), (0.625, "Memorise"), (0.875, "Daily"))]
 
 
+def screen_size():
+    import re
+    o = c.adb("shell wm size") or ""
+    m = re.search(r"Override size:\s*(\d+)x(\d+)", o) or re.search(r"(\d+)x(\d+)", o)
+    if m:
+        c.W, c.H = int(m.group(1)), int(m.group(2))
+
+
 def main():
-    c.screen_size()
+    screen_size()
+    lines.append(f"screen={c.W}x{c.H}")
     c.adb("logcat -c")
     c.launch("--ez adsProbe true", wait=12)
     time.sleep(8)  # التحميلُ المسبق + الموافقة
