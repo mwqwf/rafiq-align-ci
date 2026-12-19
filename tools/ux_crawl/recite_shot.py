@@ -138,7 +138,7 @@ try:
         lines = [l for l in sh("adb logcat -d").splitlines() if " recite" in l]
         adv = [l.split("advance", 1)[1].split("hits")[0].strip() for l in lines if " advance " in l]
         errs = sum(1 for l in lines if "wordError" in l)
-        diag = [l.split(": ", 1)[-1][:160] for l in sh("adb logcat -d").splitlines() if any(k in l for k in ("RafiqSnr", "liveNoise", "quality", "stop-gate"))][-6:]
+        diag = [l.split(": ", 1)[-1][:160] for l in sh("adb logcat -d").splitlines() if any(k in l for k in ("RafiqSnr", "live noise", "RafiqFrontEnd", "quality", "stop-gate", "locat", "heard"))][-10:]
         for d in diag: NOTES.write(f"   {tag} · {d}\n")
         NOTES.write(f"التقاط {tag}: آخر تقدّم {adv[-1] if adv else 'لا شيء'} · تقدّمات {len(adv)} · أخطاء مؤكّدة {errs}\n")
 except Exception as e:
