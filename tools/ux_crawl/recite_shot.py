@@ -104,13 +104,14 @@ for size, dens, tag in (("720x1612", 320, "small"), ("1080x2340", 450, "big")):
         NOTES.write(f"تعذّرت لقطة المصحف {tag}: {e}\n")
 # 📉 الالتقاطُ الضعيف (أمر المالك 2026-12-19): البقرة 1–5 بصوت الحصري بظروف هاتفٍ محاكاة، على المحرّك المحلّيّ.
 #    يُسجَّل آخرُ موضعٍ بلغه المتابِع وعددُ الأخطاء المؤكّدة (والتلاوةُ صحيحةٌ كلُّها ⇒ كلُّ خطأٍ اتّهامٌ كاذب).
-CONDS = () if True else (
-    ("clean", ""),
-    ("quiet", "volume=-26dB"),
-    ("noise", "NOISE"),
-    ("reverb", "aecho=0.8:0.6:45|90|140:0.45|0.3|0.2"),
-    ("phone", "highpass=f=300,lowpass=f=3400,volume=-12dB,acompressor=threshold=-30dB:ratio=4"),
-    ("combo", "COMBO"),
+# الذراعُ «auto»: بصمةُ ضجيج الجلسة حين تهبط SNR دون 16.5 (‏NoiseGate.liveSessionProfileAuto) — تجربةُ الحلّ للظروف الأربعة مجتمعة.
+CONDS = (
+    ("clean", "", ""),
+    ("clean_auto", "", "--ez liveNoiseAuto true"),
+    ("noise_auto", "NOISE", "--ez liveNoiseAuto true"),
+    ("combo", "COMBO", ""),
+    ("combo_auto", "COMBO", "--ez liveNoiseAuto true"),
+    ("combo_auto_hold", "COMBO", "--ez liveNoiseAuto true --ez noiseHold true"),
 )
 try:
     base = b"".join(pcm(f"0020{a:02d}") for a in range(1, 6))
@@ -118,9 +119,9 @@ try:
     with wave.open("/tmp/b_clean.wav", "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000); w.writeframes(base)
     dur = len(base) // 32000
-    for tag, af in CONDS:
+    for tag, af, ex in CONDS:
         out = f"/tmp/b_{tag}.wav"
-        if tag == "clean":
+        if af == "":
             out = "/tmp/b_clean.wav"
         elif af == "NOISE":
             sh(f"{ff or 'ffmpeg'} -y -loglevel error -i /tmp/b_clean.wav -f lavfi -i anoisesrc=c=pink:a=0.06:r=16000 -filter_complex '[0][1]amix=inputs=2:duration=first:normalize=0' -ar 16000 -ac 1 -c:a pcm_s16le {out}", 120)
@@ -131,12 +132,14 @@ try:
         sh(f"adb shell am force-stop {PKG}")
         subprocess.run(f"adb shell run-as {PKG} sh -c \"'cat > files/tasmi_inject.wav'\" < {out}", shell=True, timeout=120)
         sh("adb logcat -c")
-        sh(f"adb shell am start -W -n {ACT} --es setRiwaya hafs --es tasmiCloud off --ez openReciteWithMe true --ez autoRecite true")
+        sh(f"adb shell am start -W -n {ACT} --es setRiwaya hafs --es tasmiCloud off --ez openReciteWithMe true --ez autoRecite true {ex}")
         time.sleep(dur + 15)
         shot(f"9_capture_{tag}")
         lines = [l for l in sh("adb logcat -d").splitlines() if " recite" in l]
         adv = [l.split("advance", 1)[1].split("hits")[0].strip() for l in lines if " advance " in l]
         errs = sum(1 for l in lines if "wordError" in l)
+        diag = [l.split(": ", 1)[-1][:160] for l in sh("adb logcat -d").splitlines() if any(k in l for k in ("RafiqSnr", "liveNoise", "quality", "stop-gate"))][-6:]
+        for d in diag: NOTES.write(f"   {tag} · {d}\n")
         NOTES.write(f"التقاط {tag}: آخر تقدّم {adv[-1] if adv else 'لا شيء'} · تقدّمات {len(adv)} · أخطاء مؤكّدة {errs}\n")
 except Exception as e:
     NOTES.write(f"تعذّر قياس الالتقاط: {e}\n")
