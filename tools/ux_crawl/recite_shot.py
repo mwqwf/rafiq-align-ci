@@ -74,8 +74,14 @@ try:
     x = dump()
     NOTES.write(f"يومي: قراءتك اليوم ظاهرة={'قراءتك اليوم' in x} · بطاقة المكافآت ظاهرة={'دقائق مقابل إعلان' in x} · زر 🎁={'المكافآت' in x}\n")
     shot("10_daily_top")
+    def crash(tag):
+        cr = sh("adb logcat -d -b crash")
+        ar = [l for l in sh("adb logcat -d").splitlines() if "AndroidRuntime" in l or "ANR in" in l or "FATAL" in l]
+        if cr.strip() or ar:
+            NOTES.write(f"انهيار عند {tag}:\n" + "\n".join((cr.splitlines() or ar)[-60:]) + "\n")
+            sh("adb logcat -c -b crash")
     def hub():
-        ok = tap_desc("المكافآت"); time.sleep(4); return ok
+        ok = tap_desc("المكافآت"); time.sleep(4); crash("فتح المركز"); return ok
     NOTES.write(f"فتح المركز من الشريط: {hub()}\n"); shot("10_hub")
     x = dump(); NOTES.write(f"صفوف المركز: إعلان={'دقائق مقابل إعلان' in x} تجربة={'مصحفي+ مجان' in x or 'فعّالة' in x} دعوة={'ادعُ صديق' in x}\n")
     for lab, nm in (("دقائق مقابل إعلان", "10_hub_ads"), ("ادعُ صديق", "10_hub_invite")):
