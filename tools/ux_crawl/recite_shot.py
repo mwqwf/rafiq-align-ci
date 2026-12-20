@@ -80,6 +80,8 @@ try:
         if cr.strip() or ar:
             NOTES.write(f"انهيار عند {tag}:\n" + "\n".join((cr.splitlines() or ar)[-60:]) + "\n")
             sh("adb logcat -c -b crash")
+    def front():
+        sh(f"adb shell am start -n {ACT}"); time.sleep(4); tap_text("يومي"); time.sleep(3)
     def hub():
         ok = tap_desc("المكافآت"); time.sleep(4); crash("فتح المركز"); return ok
     NOTES.write(f"فتح المركز من الشريط: {hub()}\n"); shot("10_hub")
@@ -90,7 +92,7 @@ try:
             cr = sh("adb logcat -d -b crash")
             if cr.strip(): NOTES.write("انهيار بعد " + nm + ":\n" + "\n".join(cr.splitlines()[-45:]) + "\n"); sh("adb logcat -c -b crash")
             if nm == "10_hub_ads":
-                w = tap_text("شاهد إعلاناً")
+                w = tap_text("(+")
                 NOTES.write(f"زر مشاهدة إعلان المكافأة: {w}\n")
                 if w:
                     time.sleep(12); shot("10_rewarded_showing"); time.sleep(25); shot("10_rewarded_end")
@@ -109,6 +111,7 @@ try:
     if tap_desc("بقي من تجربتك"):
         time.sleep(5); shot("10_countdown_to_plans"); sh("adb shell input keyevent 4"); time.sleep(2)
     # ☰ القائمة: صفّ «المكافآت» واحد، ولا صفّي التجربة والدعوة.
+    front()
     tap_desc("القائمة") or tap_desc("افتح القائمة"); time.sleep(3)
     for _ in range(4):
         x = dump()
@@ -120,17 +123,20 @@ try:
         time.sleep(4); shot("10_drawer_hub"); sh("adb shell input keyevent 4"); time.sleep(2)
     sh("adb shell input keyevent 4"); time.sleep(2)
     # 📖 بلاطة «وِردي» تفتح الورد والرجوع يعيد إلى «يومي».
+    front()
     for _ in range(4):
         if tap_text("وِردي"): break
         sh("adb shell input swipe 360 1150 360 650 500"); time.sleep(1.5)
     time.sleep(5); shot("10_wird_tile"); sh("adb shell input keyevent 4"); time.sleep(3)
     NOTES.write(f"الرجوع من وِردي إلى يومي: {'القبلة' in dump()}\n")
     # 📺 الإعلان البيني (التصفّح): تنقّلٌ بين الشاشات بمنفذ الاختبار ثم لقطة؛ والسببُ في سجلّ MushafakAds.
+    front()
     for i, lab in enumerate(("القبلة", "الأذكار", "المواقيت")):
         tap_text(lab); time.sleep(6); shot(f"10_inter_{i}")
         sh("adb shell input keyevent 4"); time.sleep(6)
     shot("10_inter_back")
     # 🎙️ «سمّع» بزرّين و«اسأل» بلا حشو تحت الخانة.
+    front()
     tap_text("سمّع"); time.sleep(6); shot("10_tasmi_hub")
     x = dump(); NOTES.write(f"سمّع: معي={'سمّع معي' in x} حفظك={'سمّع من حفظك' in x} تغيير={'تغيير' in x} تحسين={'تحسين التسميع' in x} السطر الصادق={'قد يفوته' in x} ما التالي={'راجع حفظك' in x}\n")
     if tap_text("المساعد الذكي"):
@@ -142,6 +148,20 @@ try:
     x = dump(); t1 = 'text="شارك الصفحة' in x; t2 = 'content-desc="شارك الصفحة' in x
     NOTES.write(f"المصحف: نصّ «شارك الصفحة» ظاهر={t1} · وصفها لقارئ الشاشة={t2}\n")
     shot("10_mushaf_chips")
+    # ⏳ عدّاد التجربة الدائري ورسالة «فعّالة» بتجربةٍ مصطنعة (trialProbeHours، تنقيحٌ فقط).
+    sh(f"adb shell am force-stop {PKG}")
+    sh(f"adb shell am start -W -n {ACT} --ez adsProbe true --ei trialProbeHours 23"); time.sleep(12)
+    tap_text("يومي"); time.sleep(4); shot("11_badge_top")
+    x = dump(); NOTES.write(f"عدّاد التجربة مع تجربةٍ سارية: {'بقي من تجربتك' in x}\n")
+    if hub():
+        shot("11_hub_active"); x = dump(); NOTES.write(f"صفّ التجربة الفعّالة: {'فعّالة' in x}\n")
+        if tap_text("فعّالة"):
+            time.sleep(6); shot("11_trial_active_dialog"); x = dump()
+            NOTES.write(f"حوار التجربة: «فعّالة»={'فعّالة' in x} «الزر أدناه»={'الزر أدناه' in x}\n")
+        front()
+    if tap_desc("بقي من تجربتك"):
+        time.sleep(6); shot("11_badge_to_plans"); NOTES.write("الضغط على العدّاد فتح: " + ("الاشتراك" if "مصحفي+" in dump() else "؟") + "\n")
+    NOTES.write("أسباب خروج التطبيق:\n" + "\n".join(sh(f"adb shell dumpsys activity exit-info {PKG}").splitlines()[:40]) + "\n")
     for l in [l for l in sh("adb logcat -d").splitlines() if "RafiqGift" in l or "MushafakAds" in l][-30:]:
         NOTES.write("   " + l.split(": ", 1)[-1][:200] + "\n")
 except Exception as e:
