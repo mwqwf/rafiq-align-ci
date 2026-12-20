@@ -51,32 +51,90 @@ def tap_text(t):
         if t in m.group(1):
             a, b, c, d = map(int, m.groups()[1:]); sh(f"adb shell input tap {(a + c) // 2} {(b + d) // 2}"); return True
     return False
+def dump():
+    return sh("adb shell uiautomator dump /sdcard/u.xml && adb shell cat /sdcard/u.xml")
+def tap_desc(t):
+    import re as _re
+    x = dump()
+    for m in _re.finditer(r'content-desc="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x):
+        if t in m.group(1):
+            a, b, c, d = map(int, m.groups()[1:]); sh(f"adb shell input tap {(a + c) // 2} {(b + d) // 2}"); return True
+    return False
 try:
     for u in ("/v1/ads/ssv/stats", "/v1/rewards/integrity/probe"):
         r = subprocess.run(f"curl -s -m 20 https://mushafak-api.mushafak.workers.dev{u}", shell=True, capture_output=True, text=True)
         NOTES.write(f"الخادم {u}: {r.stdout[:1500]}\n")
     sh(f"adb shell am force-stop {PKG}"); sh("adb logcat -c")
-    sh(f"adb shell am start -W -n {ACT}"); time.sleep(10)
+    # 🧪 adsProbe (تنقيحٌ فقط): المحاكي بلا متجر Play لا يحسم الاستحقاق؛ المنفذُ يعدّه مجّانياً ويستعمل الوحدات الاختبارية.
+    sh(f"adb shell am start -W -n {ACT} --ez adsProbe true"); time.sleep(10)
     sh("adb shell wm size 720x1612"); sh("adb shell wm density 320")
     NOTES.write(f"تبويب يومي: {tap_text('يومي')}\n"); time.sleep(8)
     tap_text("ليس الآن"); time.sleep(1)
-    for _ in range(6):
-        x = sh("adb shell uiautomator dump /sdcard/u.xml && adb shell cat /sdcard/u.xml")
-        if "دقائق مقابل إعلان" in x: break
-        sh("adb shell input swipe 360 1150 360 650 500"); time.sleep(1.5)
-    shot("10_daily_trial")
+    # 🎁 (أمر المالك 2026-12-20) «يومي» بلا بطاقتي «قراءتك اليوم» و«المكافآت»؛ زرّ 🎁 صغير في الشريط العلوي؛ بلاطة «وِردي».
+    x = dump()
+    NOTES.write(f"يومي: قراءتك اليوم ظاهرة={'قراءتك اليوم' in x} · بطاقة المكافآت ظاهرة={'دقائق مقابل إعلان' in x} · زر 🎁={'المكافآت' in x}\n")
+    shot("10_daily_top")
+    def hub():
+        ok = tap_desc("المكافآت"); time.sleep(4); return ok
+    NOTES.write(f"فتح المركز من الشريط: {hub()}\n"); shot("10_hub")
+    x = dump(); NOTES.write(f"صفوف المركز: إعلان={'دقائق مقابل إعلان' in x} تجربة={'مصحفي+ مجان' in x or 'فعّالة' in x} دعوة={'ادعُ صديق' in x}\n")
     for lab, nm in (("دقائق مقابل إعلان", "10_hub_ads"), ("ادعُ صديق", "10_hub_invite")):
         if tap_text(lab):
-            time.sleep(7); shot(nm); sh("adb shell input keyevent 4"); time.sleep(2)
+            time.sleep(10); shot(nm)
+            if nm == "10_hub_ads":
+                w = tap_text("شاهد إعلاناً")
+                NOTES.write(f"زر مشاهدة إعلان المكافأة: {w}\n")
+                if w:
+                    time.sleep(12); shot("10_rewarded_showing"); time.sleep(25); shot("10_rewarded_end")
+                    sh("adb shell input keyevent 4"); time.sleep(3); shot("10_rewarded_after")
+            sh("adb shell input keyevent 4"); time.sleep(2); hub()
         else:
-            NOTES.write(f"لم يوجد زر {lab}\n")
-    NOTES.write("زرّ التجربة ظاهر: " + str("مصحفي+ مجان" in sh("adb shell uiautomator dump /sdcard/u.xml && adb shell cat /sdcard/u.xml")) + "\n")
-    if tap_text("مصحفي+ مجان"):
+            NOTES.write(f"لم يوجد صف {lab}\n")
+    if tap_text("مصحفي+ مجان") or tap_text("فعّالة"):
         time.sleep(8); shot("10_trial_dialog")
         if tap_text("ابدأ"):
             time.sleep(12); shot("10_trial_after_start")
-        sh("adb shell input keyevent 4")
-    for l in [l for l in sh("adb logcat -d").splitlines() if "RafiqGift" in l][-8:]:
+        sh("adb shell input keyevent 4"); time.sleep(2)
+    else:
+        sh("adb shell input keyevent 4"); time.sleep(2)
+    x = dump(); NOTES.write(f"عدّاد التجربة ظاهر: {'بقي من تجربتك' in x}\n")
+    if tap_desc("بقي من تجربتك"):
+        time.sleep(5); shot("10_countdown_to_plans"); sh("adb shell input keyevent 4"); time.sleep(2)
+    # ☰ القائمة: صفّ «المكافآت» واحد، ولا صفّي التجربة والدعوة.
+    tap_desc("القائمة") or tap_desc("افتح القائمة"); time.sleep(3)
+    for _ in range(4):
+        x = dump()
+        if "ادعم" in x: break
+        sh("adb shell input swipe 300 1300 300 600 500"); time.sleep(1.5)
+    NOTES.write(f"الدرج: جرّب مصحفي+ ظاهر={'جرّب مصحفي' in x} · ادعُ صديقًا ظاهر={'ادعُ صديق' in x} · المكافآت ظاهر={'المكافآت' in x}\n")
+    shot("10_drawer")
+    if tap_text("المكافآت"):
+        time.sleep(4); shot("10_drawer_hub"); sh("adb shell input keyevent 4"); time.sleep(2)
+    sh("adb shell input keyevent 4"); time.sleep(2)
+    # 📖 بلاطة «وِردي» تفتح الورد والرجوع يعيد إلى «يومي».
+    for _ in range(4):
+        if tap_text("وِردي"): break
+        sh("adb shell input swipe 360 1150 360 650 500"); time.sleep(1.5)
+    time.sleep(5); shot("10_wird_tile"); sh("adb shell input keyevent 4"); time.sleep(3)
+    NOTES.write(f"الرجوع من وِردي إلى يومي: {'القبلة' in dump()}\n")
+    # 📺 الإعلان البيني (التصفّح): تنقّلٌ بين الشاشات بمنفذ الاختبار ثم لقطة؛ والسببُ في سجلّ MushafakAds.
+    for i, lab in enumerate(("القبلة", "الأذكار", "المواقيت")):
+        tap_text(lab); time.sleep(6); shot(f"10_inter_{i}")
+        sh("adb shell input keyevent 4"); time.sleep(6)
+    shot("10_inter_back")
+    # 🎙️ «سمّع» بزرّين و«اسأل» بلا حشو تحت الخانة.
+    tap_text("سمّع"); time.sleep(6); shot("10_tasmi_hub")
+    x = dump(); NOTES.write(f"سمّع: معي={'سمّع معي' in x} حفظك={'سمّع من حفظك' in x} تغيير={'تغيير' in x} تحسين={'تحسين التسميع' in x} السطر الصادق={'قد يفوته' in x} ما التالي={'راجع حفظك' in x}\n")
+    if tap_text("المساعد الذكي"):
+        time.sleep(6); x = dump(); shot("10_ask")
+        NOTES.write(f"اسأل: ليس شيخاً={'ليس شيخ' in x} إفصاح الإملاء={'عند الإملاء' in x}\n")
+        sh("adb shell input keyevent 4"); time.sleep(3)
+    # 📤 «شارك الصفحة» أيقونة بلا كتابة (يظهر في المصوَّر).
+    tap_text("المصحف"); time.sleep(6)
+    x = dump(); t1 = 'text="شارك الصفحة' in x; t2 = 'content-desc="شارك الصفحة' in x
+    NOTES.write(f"المصحف: نصّ «شارك الصفحة» ظاهر={t1} · وصفها لقارئ الشاشة={t2}\n")
+    shot("10_mushaf_chips")
+    for l in [l for l in sh("adb logcat -d").splitlines() if "RafiqGift" in l or "MushafakAds" in l][-30:]:
         NOTES.write("   " + l.split(": ", 1)[-1][:200] + "\n")
 except Exception as e:
     NOTES.write(f"تعذّرت تجربة الهدية: {e}\n")
