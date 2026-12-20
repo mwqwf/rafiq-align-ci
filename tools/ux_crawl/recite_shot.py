@@ -122,8 +122,8 @@ try:
     if tap_text("المكافآت"):
         time.sleep(4); shot("10_drawer_hub"); sh("adb shell input keyevent 4"); time.sleep(2)
     sh("adb shell input keyevent 4"); time.sleep(2)
-    # 📖 بلاطة «وِردي» تفتح الورد والرجوع يعيد إلى «يومي».
-    front()
+    # 📖 بلاطة «وِردي» تفتح الورد والرجوع يعيد إلى «يومي» (بلا منفذ الإعلانات).
+    sh(f"adb shell am force-stop {PKG}"); sh(f"adb shell am start -W -n {ACT}"); time.sleep(10); tap_text("يومي"); time.sleep(3)
     for _ in range(4):
         if tap_text("وِردي"): break
         sh("adb shell input swipe 360 1150 360 650 500"); time.sleep(1.5)
@@ -135,8 +135,8 @@ try:
         tap_text(lab); time.sleep(6); shot(f"10_inter_{i}")
         sh("adb shell input keyevent 4"); time.sleep(6)
     shot("10_inter_back")
-    # 🎙️ «سمّع» بزرّين و«اسأل» بلا حشو تحت الخانة.
-    front()
+    # 🎙️ «سمّع» بزرّين و«اسأل» بلا حشو تحت الخانة — بلا منفذ الإعلانات كي لا يغطّي البينيُّ الشاشة.
+    sh(f"adb shell am force-stop {PKG}"); sh(f"adb shell am start -W -n {ACT}"); time.sleep(10)
     tap_text("سمّع"); time.sleep(6); shot("10_tasmi_hub")
     x = dump(); NOTES.write(f"سمّع: معي={'سمّع معي' in x} حفظك={'سمّع من حفظك' in x} تغيير={'تغيير' in x} تحسين={'تحسين التسميع' in x} السطر الصادق={'قد يفوته' in x} ما التالي={'راجع حفظك' in x}\n")
     if tap_text("المساعد الذكي"):
