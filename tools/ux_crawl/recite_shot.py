@@ -51,6 +51,12 @@ def tap_text(t):
         if t in m.group(1):
             a, b, c, d = map(int, m.groups()[1:]); sh(f"adb shell input tap {(a + c) // 2} {(b + d) // 2}"); return True
     return False
+def tap_exact(t):
+    import re as _re
+    sh("adb shell uiautomator dump /sdcard/u.xml"); x = sh("adb shell cat /sdcard/u.xml")
+    hits = [m for m in _re.finditer(r'text="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x) if m.group(1).strip() == t]
+    if not hits: return False
+    m = hits[-1]; a, b, c, d = map(int, m.groups()[1:]); sh(f"adb shell input tap {(a + c) // 2} {(b + d) // 2}"); return True
 def dump():
     return sh("adb shell uiautomator dump /sdcard/u.xml && adb shell cat /sdcard/u.xml")
 def tap_desc(t):
@@ -137,14 +143,14 @@ try:
     shot("10_inter_back")
     # 🎙️ «سمّع» بزرّين و«اسأل» بلا حشو تحت الخانة — بلا منفذ الإعلانات كي لا يغطّي البينيُّ الشاشة.
     sh(f"adb shell am force-stop {PKG}"); sh(f"adb shell am start -W -n {ACT}"); time.sleep(10)
-    tap_text("سمّع"); time.sleep(6); shot("10_tasmi_hub")
+    tap_exact("سمّع"); time.sleep(6); shot("10_tasmi_hub")
     x = dump(); NOTES.write(f"سمّع: معي={'سمّع معي' in x} حفظك={'سمّع من حفظك' in x} تغيير={'تغيير' in x} تحسين={'تحسين التسميع' in x} السطر الصادق={'قد يفوته' in x} ما التالي={'راجع حفظك' in x}\n")
     if tap_text("المساعد الذكي"):
         time.sleep(6); x = dump(); shot("10_ask")
         NOTES.write(f"اسأل: ليس شيخاً={'ليس شيخ' in x} إفصاح الإملاء={'عند الإملاء' in x}\n")
         sh("adb shell input keyevent 4"); time.sleep(3)
     # 📤 «شارك الصفحة» أيقونة بلا كتابة (يظهر في المصوَّر).
-    tap_text("المصحف"); time.sleep(6)
+    tap_exact("المصحف"); time.sleep(6)
     x = dump(); t1 = 'text="شارك الصفحة' in x; t2 = 'content-desc="شارك الصفحة' in x
     NOTES.write(f"المصحف: نصّ «شارك الصفحة» ظاهر={t1} · وصفها لقارئ الشاشة={t2}\n")
     shot("10_mushaf_chips")
