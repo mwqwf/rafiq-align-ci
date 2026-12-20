@@ -81,6 +81,8 @@ try:
     for lab, nm in (("دقائق مقابل إعلان", "10_hub_ads"), ("ادعُ صديق", "10_hub_invite")):
         if tap_text(lab):
             time.sleep(10); shot(nm)
+            cr = sh("adb logcat -d -b crash")
+            if cr.strip(): NOTES.write("انهيار بعد " + nm + ":\n" + "\n".join(cr.splitlines()[-45:]) + "\n"); sh("adb logcat -c -b crash")
             if nm == "10_hub_ads":
                 w = tap_text("شاهد إعلاناً")
                 NOTES.write(f"زر مشاهدة إعلان المكافأة: {w}\n")
