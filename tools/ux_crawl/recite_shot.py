@@ -94,27 +94,33 @@ try:
     t = rewards_flow("B_noplay")
     if any('أعد المحاولة' in s for s in t):
         tap_text("أعد المحاولة"); time.sleep(2); shot("B_retry_2s")
-    # (ج) تداخل «اقرأ المكتوب» مع الرقاقات (بلاغ المالك 2026-12-21): بعرض 360 و411 نقطة وبخطّ 1.0 و1.3.
-    def overlaps(tag):
-        x = dump(); boxes = []
-        for m in re.finditer(r'<node [^>]*?(?:text="([^"]*)")?[^>]*?content-desc="([^"]*)"[^>]*?clickable="true"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x):
-            a, b, c, d = map(int, m.groups()[2:])
-            if b < 1100: boxes.append(((m.group(1) or "") + "|" + (m.group(2) or ""), (a, b, c, d)))
-        bad = []
-        for i in range(len(boxes)):
-            for j in range(i + 1, len(boxes)):
-                (n1, (a1, b1, c1, d1)), (n2, (a2, b2, c2, d2)) = boxes[i], boxes[j]
-                inside = (a1 <= a2 and b1 <= b2 and c1 >= c2 and d1 >= d2) or (a2 <= a1 and b2 <= b1 and c2 >= c1 and d2 >= d1)
-                w = min(c1, c2) - max(a1, a2); h = min(d1, d2) - max(b1, b2)
-                if w > 4 and h > 4 and not inside: bad.append(f"{n1} ⟂ {n2}")
-        NOTES.write(f"[{tag}] تداخل: {bad if bad else 'لا'} · عناصر: {len(boxes)}\n")
+    def texts_of(x):
+        return [t for t in re.findall(r'text="([^"]+)"', x) if t.strip()]
+    # (ج) رأس المصحف بلا شريط أدوات (أمر المالك 2026-12-22): بعرض 360 و411 نقطة وبخطّ 1.0 و1.3، ثم قائمة «المزيد».
     for size, dens in (("720x1612", 320), ("1080x2340", 420)):
         for fs in ("1.0", "1.3"):
             sh(f"adb shell am force-stop {PKG}"); sh(f"adb shell wm size {size}"); sh(f"adb shell wm density {dens}")
             sh(f"adb shell settings put system font_scale {fs}")
             sh(f"adb shell am start -W -n {ACT}"); time.sleep(12); tap_text("المصحف"); time.sleep(4)
-            tag = f"C_{size}_{fs}"; shot(tag); overlaps(tag)
-    sh("adb shell settings put system font_scale 1.0"); sh("adb shell wm size 720x1612"); sh("adb shell wm density 320")
+            tag = f"C_{size}_{fs}"; shot(tag)
+            x = dump()
+            descs = [d for d in re.findall(r'content-desc="([^"]+)"', x) if d.strip()]
+            texts = [t for t in re.findall(r'text="([^"]+)"', x) if t.strip()]
+            NOTES.write(f"[{tag}] أوصاف: {descs[:20]}\n[{tag}] نصوص: {texts[:20]}\n")
+    sh("adb shell settings put system font_scale 1.3"); sh("adb shell wm size 720x1612"); sh("adb shell wm density 320")
+    sh(f"adb shell am force-stop {PKG}"); sh(f"adb shell am start -W -n {ACT}"); time.sleep(12); tap_text("المصحف"); time.sleep(4)
+    NOTES.write(f"[D] فتح المزيد: {tap_desc('المزيد')}\n"); time.sleep(2); shot("D_more_menu")
+    items = texts_of(dump()); NOTES.write(f"[D] بنود المزيد: {items[:15]}\n")
+    sh("adb shell input keyevent 4"); time.sleep(1)
+    NOTES.write(f"[D] تنبيه الصفحة: {'الصفحة كلها' in dump()}\n")
+    # (هـ) «اسأل عن الآية»: يُضغط على الصفحة لفتح ورقة الآية، ثم «اسأل عن الآية»، وينتظر 25ث.
+    sh("adb shell settings put system font_scale 1.0")
+    sh(f"adb shell am force-stop {PKG}"); sh(f"adb shell am start -W -n {ACT}"); time.sleep(12); tap_text("المصحف"); time.sleep(4)
+    sh("adb shell input tap 360 1000"); time.sleep(3); shot("E_sheet")
+    ok = tap_text("اسأل عن الآية"); NOTES.write(f"[E] ضغط اسأل عن الآية: {ok}\n"); time.sleep(25); shot("E_ask")
+    x = dump(); items = texts_of(x); NOTES.write(f"[E] نصوص اسأل: {items[:12]}\n")
+    NOTES.write(f"[E] السؤال أُرسل: {'ما معنى هذه الآية' in x}\n")
+    sh("adb shell wm size 720x1612"); sh("adb shell wm density 320")
     crash = sh("adb logcat -d -b crash")
     NOTES.write(f"انهيار: {crash[-800:] if crash.strip() else 'لا'}\n")
 except Exception as e:
