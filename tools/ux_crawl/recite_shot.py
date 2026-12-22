@@ -116,7 +116,13 @@ try:
     # (هـ) «اسأل عن الآية»: يُضغط على الصفحة لفتح ورقة الآية، ثم «اسأل عن الآية»، وينتظر 25ث.
     sh("adb shell settings put system font_scale 1.0")
     sh(f"adb shell am force-stop {PKG}"); sh(f"adb shell am start -W -n {ACT}"); time.sleep(12); tap_text("المصحف"); time.sleep(4)
-    sh("adb shell input tap 360 1000"); time.sleep(3); shot("E_sheet")
+    tap_text("فهمت"); time.sleep(1)
+    xx = dump(); held = False
+    for m in re.finditer(r'text="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xx):
+        if "ٱلۡحَمۡدُ" in m.group(1):
+            a1, b1, c1, d1 = map(int, m.groups()[1:]); cx, cy = (a1 + c1) // 2, (b1 + d1) // 2
+            sh(f"adb shell input swipe {cx} {cy} {cx} {cy} 900"); held = True; break
+    NOTES.write(f"[E] ضغطة مطوّلة على الآية: {held}\n"); time.sleep(3); shot("E_sheet")
     ok = tap_text("اسأل عن الآية"); NOTES.write(f"[E] ضغط اسأل عن الآية: {ok}\n"); time.sleep(25); shot("E_ask")
     x = dump(); items = texts_of(x); NOTES.write(f"[E] نصوص اسأل: {items[:12]}\n")
     NOTES.write(f"[E] السؤال أُرسل: {'ما معنى هذه الآية' in x}\n")
