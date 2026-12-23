@@ -5,7 +5,8 @@
 - **W4:** النافذةُ تُمدّ إلى 4ث فقط (القفزةُ نفسُها).
 - **V:** نافذةُ A بعد حذف الصمت على الجهاز قبل الإرسال (طاقةٌ بإطاراتِ 20مث وهامشِ 250مث). ⚠️ `vad_filter` في الخادم لا يوفّر:
   Workers AI يحاسب بطول الصوت المرسَل، فالتوفيرُ لا يكون إلا بالقصّ قبل الرفع.
-- **L:** الهاتفُ أوّلاً (كما في lf_sim) — مرجعٌ مقترن.
+- **Lt:** الهاتفُ أوّلاً بحكم الشوط الأوّل (الكلماتُ المغطّاةُ كلُّها بالزمن) — مرجعٌ مقترن.
+- **L:** الهاتفُ أوّلاً بحكم التطبيق نفسِه (`LocalFirstGate`): كلُّ كلمةٍ مسموعةٍ تطابق، ولا فجوةَ ولا زيادة.
 - **LWV:** الهاتفُ أوّلاً، والنافذةُ المشكوكُ فيها تُرسل بآخر 4ث منها مقصوصةَ الصمت.
 - **T:** الجهازُ وحده.
 العتبةُ نفسُها: كشفُ X−A حدُّه الأدنى ≥ −3 نقاط، واتّهامٌ كاذبٌ X−A حدُّه الأعلى ≤ +1 نقطة.
@@ -25,8 +26,30 @@ sys.path.insert(0, HERE)
 from hop_sim import MAX_WINDOW_S, SR, CliDecoder, follow_span, judge, load_wav, windows, word_times  # noqa: E402
 from lf_sim import doubtful  # noqa: E402
 
-ARMS = ("A", "W4", "V", "L", "LWV", "T")
+ARMS = ("A", "W4", "V", "Lt", "L", "LWV", "T")
 OTHERS = [a for a in ARMS if a != "A"]
+
+
+def gate_clean(words, times, win, hyp, scorer, margin=2):
+    """مرآةُ `LocalFirstGate.clean` في التطبيق (أشدّ: أيُّ زيادةٍ شكّ). المرجعُ كلماتُ المصحف المتقاطعةُ مع النافذة ± [margin]."""
+    a, b = win
+    n = len(words)
+    idx = [i for i in range(n) if times[i][1] > a - 0.05 and times[i][0] < b + 0.05]
+    toks = [t for t in hyp.split() if scorer.norm(t)]
+    if not idx or not toks:
+        return False
+    lo_r, hi_r = max(0, idx[0] - margin), min(n, idx[-1] + 1 + margin)
+    ref = words[lo_r:hi_r]
+    r = scorer.score(ref, hyp)
+    if r["additions"]:
+        return False
+    v = r["words"]
+    cor = [i for i, w in enumerate(v) if w[1] == scorer.CORRECT]
+    if len(cor) < 2:
+        return False
+    if any(v[i][1] != scorer.CORRECT and scorer.norm(ref[i]) for i in range(cor[0], cor[-1] + 1)):
+        return False
+    return len(cor) >= len(toks)
 
 
 def windows_min(dur, min_s, hop=1.8, window=3.6, overlap=2.0):
@@ -105,7 +128,8 @@ def measure_item(it, wav_path, dl, dc, scorer):
     wa = [(a, min(b, dur)) for a, b in windows("A", dur)]
     local = [dl(wav_path, audio, a, b) for a, b in wa]
     cloud = [dc(wav_path, audio, a, b) for a, b in wa]
-    flags = [doubtful(words, times, w, h, scorer) for w, h in zip(wa, local)]
+    flags_t = [doubtful(words, times, w, h, scorer) for w, h in zip(wa, local)]
+    flags = [not gate_clean(words, times, w, h, scorer) for w, h in zip(wa, local)]
     res = {}
     res["A"] = {"verdict": judge(words, times, wa, cloud, scorer), "billed": sum(b - a for a, b in wa)}
     w4 = windows_min(dur, 4.0)
@@ -117,6 +141,8 @@ def measure_item(it, wav_path, dl, dc, scorer):
         hv.append(dc.arr(hashlib.md5(f"{wav_path}|V|{a:.3f}|{b:.3f}".encode()).hexdigest(), seg))
         sv += s
     res["V"] = {"verdict": judge(words, times, wa, hv, scorer), "billed": sv}
+    hlt = [c if f else l for f, l, c in zip(flags_t, local, cloud)]
+    res["Lt"] = {"verdict": judge(words, times, wa, hlt, scorer), "billed": sum(b - a for (a, b), f in zip(wa, flags_t) if f)}
     hl = [c if f else l for f, l, c in zip(flags, local, cloud)]
     res["L"] = {"verdict": judge(words, times, wa, hl, scorer), "billed": sum(b - a for (a, b), f in zip(wa, flags) if f)}
     spans, hyps, s_lwv = [], [], 0.0
@@ -176,6 +202,17 @@ def verdict_text(agg, margin_det=0.03, margin_fa=0.01):
 
 def selftest():
     import numpy as np
+    class FS:
+        CORRECT = "CORRECT"
+        @staticmethod
+        def norm(w): return w
+        @staticmethod
+        def score(ref, hyp):
+            h = hyp.split(); return {"words": [(i, "CORRECT" if w in h else "MISSED", None) for i, w in enumerate(ref)], "additions": [x for x in h if x not in ref]}
+    ws = ["a", "b", "c", "d"]; tm = word_times(ws, 8.0)
+    assert gate_clean(ws, tm, (0.0, 8.0), "a b c d", FS)
+    assert not gate_clean(ws, tm, (0.0, 8.0), "a b d", FS)          # فجوة
+    assert not gate_clean(ws, tm, (0.0, 8.0), "a b c x", FS)        # طرفٌ خاطئ
     w4 = windows_min(60.0, 4.0)
     assert all(b - a <= 6.0 + 1e-6 for a, b in w4[3:])
     s4 = sum(b - a for a, b in w4); s6 = sum(b - a for a, b in windows("A", 60.0))
