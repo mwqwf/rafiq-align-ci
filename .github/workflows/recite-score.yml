@@ -17,14 +17,14 @@ jobs:
       matrix: { shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] }
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 1, sparse-checkout: "tools/recite_judge\nops/recite_score_request.txt", sparse-checkout-cone-mode: false }
+        with: { fetch-depth: 1, sparse-checkout: "tools/recite_judge\nops/recite_score_request.txt\nops/out/recite_judge", sparse-checkout-cone-mode: false }
       - run: |
           which ffmpeg || (sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg > /dev/null)
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu; pip install -q transformers numpy
           curl -sSLf --retry 3 -o a.zip https://github.com/cpfair/quran-align/releases/download/release-2016-11-24/quran-align-data-2016-11-24.zip
           mkdir -p align out && unzip -q a.zip -d align
-          L=$(sed -n 's/^limit=//p' ops/recite_score_request.txt)
-          cd tools/recite_judge && python3 score.py --align "$PWD/../../align" --shard "${{ matrix.shard }}/12" --limit "${L:-0}" --out "../../out/c_${{ matrix.shard }}.json"
+          L=$(sed -n 's/^limit=//p' ops/recite_score_request.txt); S=$(sed -n 's/^script=//p' ops/recite_score_request.txt)
+          cd tools/recite_judge && python3 "${S:-score}.py" --align "$PWD/../../align" --shard "${{ matrix.shard }}/12" --limit "${L:-0}" --out "../../out/c_${{ matrix.shard }}.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "c-${{ matrix.shard }}", path: out/*.json, retention-days: 3 }
@@ -35,15 +35,15 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-        with: { ref: claude/recite-judge-bench, fetch-depth: 1, sparse-checkout: "ops/out/recite_judge", sparse-checkout-cone-mode: false }
+        with: { ref: claude/recite-judge-bench, fetch-depth: 1, sparse-checkout: "ops/out/recite_judge\nops/recite_score_request.txt", sparse-checkout-cone-mode: false }
       - uses: actions/download-artifact@v4
         with: { pattern: c-*, merge-multiple: true, path: shards }
       - run: |
-          mkdir -p ops/out/recite_judge
+          NAME=$(sed -n 's/^script=//p' ops/recite_score_request.txt); mkdir -p ops/out/recite_judge
           python3 -c "
           import json,glob,gzip
           r=[x for f in sorted(glob.glob('shards/*.json')) for x in json.load(open(f,encoding='utf-8'))]
-          gzip.open('ops/out/recite_judge/score.json.gz','wt',encoding='utf-8').write(json.dumps(r,ensure_ascii=False,separators=(',',':'))); print(len(r))"
+          gzip.open('ops/out/recite_judge/${NAME:-score}.json.gz','wt',encoding='utf-8').write(json.dumps(r,ensure_ascii=False,separators=(',',':'))); print(len(r))"
           git config user.name "recite-judge[bot]"; git config user.email "actions@users.noreply.github.com"
           git add ops/out/recite_judge; git commit -qm "نتائج التحقق الصوتي (${GITHUB_RUN_ID})"
           for i in 1 2 3 4; do git pull -q --rebase origin claude/recite-judge-bench && git push -q origin HEAD:claude/recite-judge-bench && exit 0; sleep 5; done; exit 1
