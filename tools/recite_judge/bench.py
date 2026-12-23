@@ -67,7 +67,8 @@ def quiet(x, a, b):
 
 def trim(x):
     e = np.sqrt(np.convolve(x * x, np.ones(400) / 400, "same")); ix = np.where(e > 0.02 * e.max())[0]
-    return x[max(0, ix[0] - SR // 10):ix[-1] + SR // 5] if len(ix) else x
+    a = max(0, ix[0] - SR // 10) if len(ix) else 0
+    return x[a:ix[-1] + SR // 5] if len(ix) else x, a / SR
 
 
 def pink(n, rng):
@@ -81,7 +82,7 @@ def build(it, adir, cache):
     for (flat, a, b), (s, y, n, raw) in zip(it["segs"], it["src"]):
         x = load(rec, s, y, cache)
         if a == 0 and b == n:
-            c = trim(x)
+            c, off = trim(x)
         else:
             t = bounds(T.get((s, y), []) or [[0, 1, 0, 0]], n, raw)
             if t is None:
@@ -95,12 +96,11 @@ def build(it, adir, cache):
             i, j = edge(a), edge(b)
             if i is None or j is None or j - i < SR * 0.15:
                 return None, "edge"
-            c = x[i:j].copy()
-            if a == 0: c = c[max(0, len(c) - len(trim(c)) - SR):] if False else c
+            c = x[i:j].copy(); off = i / SR
             k = min(fade, len(c) // 2); r = np.linspace(0, 1, k, dtype=np.float32); c[:k] *= r; c[-k:] *= r[::-1]
         if out and a == 0:
             g = np.zeros(int(0.35 * SR), np.float32); out.append(g); pos += len(g) / SR
-        marks.append([flat, a, b, round(pos, 3), round(pos + len(c) / SR, 3)])
+        marks.append([flat, a, b, round(pos, 3), round(pos + len(c) / SR, 3), round(off, 3)])
         out.append(c); pos += len(c) / SR
     x = np.concatenate(out)
     if it["noise"]:
