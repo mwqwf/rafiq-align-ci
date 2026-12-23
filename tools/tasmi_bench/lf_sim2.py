@@ -99,6 +99,9 @@ def vad_trim(seg, frame=320, pad_s=0.25, rel=0.15, floor=0.004):
 class ArrDecoder(CliDecoder):
     """whisper-cli على مصفوفةٍ معطاة (مقصوصةِ الصمت)، مخبّأٌ بالمفتاح."""
 
+    def __call__(self, wav_path, audio, a, b):
+        return self.arr(hashlib.md5(f"{wav_path}|{a:.3f}|{b:.3f}".encode()).hexdigest(), audio[int(a * SR):int(b * SR)])
+
     def arr(self, key, seg):
         if key in self.cache:
             return self.cache[key]
@@ -111,7 +114,8 @@ class ArrDecoder(CliDecoder):
             f = os.path.join(td, "w.wav")
             sf.write(f, seg.astype(np.float32), SR, subtype="PCM_16")
             r = subprocess.run([self.cli, "-m", self.model, "-f", f, "-l", self.lang, "-t", str(self.threads),
-                                "-bo", "1", "-bs", "1", "-nt", "-np"] + self.flags, capture_output=True, text=True, timeout=300)
+                                "-bo", "1", "-bs", "1", "-nt", "-np"] + self.flags, capture_output=True, text=True,
+                               encoding="utf-8", errors="replace", timeout=300)  # هلوسةٌ ببايتٍ مبتور لا تُسقط الشظيّة
             if r.returncode != 0:
                 raise RuntimeError(f"whisper-cli rc={r.returncode}: {r.stderr[-200:]}")
             text = " ".join(r.stdout.split())
