@@ -54,15 +54,65 @@ jobs:
         with: { name: g3r, path: tools/tasmi_bench/work/g3r.tar, retention-days: 1 }
       - uses: actions/upload-artifact@v4
         with: { name: whisper-cli, path: bin/whisper-cli, retention-days: 1 }
+  keep:
+    # يحفظ نتائج الأجزاء الثمانية من التشغيلة الملغاة قبل انتهاء مدّتها (يوم واحد) — بلا إعادة تفريغ
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rows-*
+          merge-multiple: true
+          path: old
+          run-id: 51334414081
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - run: ls old
+      - uses: actions/upload-artifact@v4
+        with: { name: rows-prev, path: old/*.json, retention-days: 14 }
   run:
     needs: prep
     runs-on: ubuntu-latest
     timeout-minutes: 180
     strategy:
       fail-fast: false
+      max-parallel: 20   # أمر المالك 2026-12-23: نصفُ المهام المتزامنة فقط، والباقي للمونتاج
       matrix:
-        set: [clean, noisy]
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+        # الاستئناف: الأجزاءُ الثمانيةُ المكتملة في التشغيلة 51334414081 تُحفظ في keep وتُدمج، فلا تُعاد
+        include:
+          - { set: clean, shard: 1 }
+          - { set: clean, shard: 3 }
+          - { set: clean, shard: 4 }
+          - { set: clean, shard: 5 }
+          - { set: clean, shard: 6 }
+          - { set: clean, shard: 7 }
+          - { set: clean, shard: 8 }
+          - { set: clean, shard: 9 }
+          - { set: clean, shard: 10 }
+          - { set: clean, shard: 11 }
+          - { set: clean, shard: 13 }
+          - { set: clean, shard: 14 }
+          - { set: clean, shard: 15 }
+          - { set: clean, shard: 16 }
+          - { set: clean, shard: 17 }
+          - { set: clean, shard: 18 }
+          - { set: clean, shard: 19 }
+          - { set: noisy, shard: 0 }
+          - { set: noisy, shard: 1 }
+          - { set: noisy, shard: 2 }
+          - { set: noisy, shard: 3 }
+          - { set: noisy, shard: 5 }
+          - { set: noisy, shard: 6 }
+          - { set: noisy, shard: 7 }
+          - { set: noisy, shard: 8 }
+          - { set: noisy, shard: 9 }
+          - { set: noisy, shard: 10 }
+          - { set: noisy, shard: 11 }
+          - { set: noisy, shard: 14 }
+          - { set: noisy, shard: 16 }
+          - { set: noisy, shard: 17 }
+          - { set: noisy, shard: 19 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -94,7 +144,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: "rows-${{ matrix.set }}-${{ matrix.shard }}", path: tools/tasmi_bench/work/out/*.json, retention-days: 1 }
   merge:
-    needs: run
+    needs: [run, keep]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
