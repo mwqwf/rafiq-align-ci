@@ -1,0 +1,141 @@
+# 📱 (2026-12-23 · دراسة خفض كلفة Workers AI) «الجهاز أولاً والسحابة عند الشك» مقابل البثّ السحابيّ الحاليّ على g3r (800 بنداً، نظيفٌ ومضجّج).
+# مستودعٌ عامٌّ ⇒ دقائقُ مجانيّة، بلا أسرار، بلا نشرٍ ولا خطوطِ مصحف. يُشعَل بتغيير ops/lf_request.txt على فرعه أو يدويّاً، ويودِع النتائج في ops/out/lf2b/.
+name: tasmi-lf2b
+on:
+  push:
+    branches: ["claude/lf-sim"]
+    paths: ["ops/lf2b_cells.json"]
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "حدُّ البنود لكلّ مجموعة (0 = الكلّ)"
+        required: false
+        default: "0"
+permissions:
+  contents: write
+concurrency:
+  group: tasmi-lf2b
+  cancel-in-progress: false
+env:
+  BRANCH: claude/lf-sim
+  LOCAL_URL: https://pub-2c2e1dcd92e84a2898820dd38d3e09e6.r2.dev/models/whisper-tiny-ar-quran/ggml-q8_0.bin
+  CLOUD_URL: https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q8_0.bin
+  CLOUD_URL_FALLBACK: https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin
+  LIMIT: ${{ github.event.inputs.limit || '240' }}
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: deps
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg cmake build-essential > /dev/null
+          pip install -q numpy soundfile scipy
+      - name: whisper.cpp (إيداع المحرك المشحون)
+        run: |
+          WCPP_SHA=c4ac0012a8f5a2082dfca6aad4ddfd8b2c02b337
+          mkdir -p /tmp/wcpp && git -C /tmp/wcpp init -q \
+            && git -C /tmp/wcpp fetch -q --depth 1 https://github.com/ggml-org/whisper.cpp "$WCPP_SHA" \
+            && git -C /tmp/wcpp checkout -q FETCH_HEAD
+          cmake -S /tmp/wcpp -B /tmp/wcpp/build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DWHISPER_BUILD_TESTS=OFF -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON > /dev/null
+          cmake --build /tmp/wcpp/build --config Release -j"$(nproc)" --target whisper-cli > /dev/null
+          mkdir -p bin && cp /tmp/wcpp/build/bin/whisper-cli bin/
+      - name: g3r (clean + noisy)
+        run: |
+          cd tools/tasmi_bench
+          python inject_riwaya_local.py --plan inject_plan_riwaya_x4.json
+          for d in work/g3r/clean work/g3r/noisy; do echo "$d: $(ls $d | wc -l)"; done
+          tar -cf work/g3r.tar -C work g3r
+      - uses: actions/upload-artifact@v4
+        with: { name: g3r, path: tools/tasmi_bench/work/g3r.tar, retention-days: 1 }
+      - uses: actions/upload-artifact@v4
+        with: { name: whisper-cli, path: bin/whisper-cli, retention-days: 1 }
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      cells: ${{ steps.c.outputs.cells }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        run: echo "cells=$(jq -c . ops/lf2b_cells.json)" >> "$GITHUB_OUTPUT"
+  run:
+    needs: [prep, plan]
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 30
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.cells) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q numpy soundfile scipy
+      - uses: actions/download-artifact@v4
+        with: { name: g3r, path: tools/tasmi_bench/work }
+      - uses: actions/download-artifact@v4
+        with: { name: whisper-cli, path: bin }
+      - name: النموذجان + المجموعة
+        run: |
+          chmod +x bin/whisper-cli
+          mkdir -p models
+          curl -sSL -f --retry 3 -o models/local.bin "$LOCAL_URL"
+          curl -sSL -f --retry 3 -o models/cloud.bin "$CLOUD_URL" || curl -sSL -f --retry 3 -o models/cloud.bin "$CLOUD_URL_FALLBACK"
+          ls -l models
+          cd tools/tasmi_bench/work && tar -xf g3r.tar && rm g3r.tar
+      - name: lf_sim (شظية ${{ matrix.shard }}/20 من ${{ matrix.set }})
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          cd tools/tasmi_bench
+          python lf_sim2.py --selftest
+          mkdir -p work/out
+          python lf_sim2.py --set "${{ matrix.set }}" --cli "$GITHUB_WORKSPACE/bin/whisper-cli" \
+            --local-model "$GITHUB_WORKSPACE/models/local.bin" --cloud-model "$GITHUB_WORKSPACE/models/cloud.bin" \
+            --threads 4 --limit "$LIMIT" --shard "${{ matrix.shard }}/20" --sub "${{ matrix.sub }}" --plan inject_plan_riwaya_x4.json --out "work/out/${{ matrix.set }}_${{ matrix.shard }}_${{ matrix.sub_id }}.json"
+      - uses: actions/upload-artifact@v4
+        with: { name: "rows-${{ matrix.set }}-${{ matrix.shard }}-${{ matrix.sub_id }}", path: tools/tasmi_bench/work/out/*.json, retention-days: 1 }
+  merge:
+    needs: run
+    permissions:
+      contents: write
+      actions: read
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: claude/lf-sim }
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v4
+        with: { pattern: rows-*, merge-multiple: true, path: shards }
+      - name: دمج وتقرير
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          ls shards | wc -l
+          mkdir -p ops/out/lf2b
+          for S in clean noisy; do
+            ls shards/${S}_*.json >/dev/null 2>&1 || continue
+            python tools/tasmi_bench/lf_sim2.py --merge shards/${S}_*.json --out ops/out/lf2b/$S.json | tee ops/out/lf2b/$S.txt
+          done
+          { echo "التشغيلة ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID} · الجهاز tiny q8 · السحابة large-v3-turbo · whisper.cpp c4ac0012 · -l ar greedy"; tail -n 1 ops/out/lf2b/*.txt; } > ops/out/lf2b/summary.md
+          cat ops/out/lf2b/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: إيداعُ النتائج على الفرع
+        run: |
+          git config user.name "tasmi-lf[bot]"; git config user.email "actions@users.noreply.github.com"
+          git add ops/out/lf2b
+          git commit -m "ops: نتائجُ قياس الجهاز أولاً والسحابة عند الشك (tasmi-lf2b ${GITHUB_RUN_ID})" -- ops/out/lf2b
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH" && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

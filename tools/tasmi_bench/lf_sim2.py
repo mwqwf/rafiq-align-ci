@@ -237,6 +237,7 @@ def main():
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--shard", default=None)
+    ap.add_argument("--sub", default=None, help="j/m: جزءٌ من الشظيّة نفسِها (لإعادة شظيّةٍ تجاوزت المهلة مقسّمةً)")
     ap.add_argument("--merge", nargs="+", default=None)
     ap.add_argument("--plan", default=os.path.join(HERE, "inject_plan_riwaya.json"))
     ap.add_argument("--out", default=None)
@@ -262,6 +263,9 @@ def main():
     if args.shard:
         k, n = (int(x) for x in args.shard.split("/"))
         items = [x for i, x in enumerate(items) if i % n == k]
+    if args.sub:
+        j, m = (int(x) for x in args.sub.split("/"))
+        items = [x for i, x in enumerate(items) if i % m == j]
     dl = ArrDecoder(args.cli, args.local_model, threads=args.threads)
     dc = ArrDecoder(args.cli, args.cloud_model, threads=args.threads)
     rows = []
