@@ -1,0 +1,84 @@
+# قياس كشف الأخطاء والتتبع في «سمّع معي» على تلاوات عامة بأخطاء معلومة. مستودع عام: دقائق مجانية، بلا أسرار ولا نشر.
+name: recite-judge
+on:
+  push:
+    branches: ["claude/recite-judge-bench"]
+    paths: ["ops/recite_judge_request.txt"]
+permissions:
+  contents: write
+concurrency: { group: recite-judge, cancel-in-progress: false }
+env:
+  BRANCH: claude/recite-judge-bench
+  LOCAL_URL: https://pub-2c2e1dcd92e84a2898820dd38d3e09e6.r2.dev/models/whisper-tiny-ar-quran/ggml-q8_0.bin
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      shards: ${{ steps.s.outputs.shards }}
+      n: ${{ steps.s.outputs.n }}
+      limit: ${{ steps.s.outputs.limit }}
+      plan: ${{ steps.s.outputs.plan }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, sparse-checkout: "ops/recite_judge_request.txt\ntools/recite_judge", sparse-checkout-cone-mode: false }
+      - id: s
+        run: |
+          N=$(sed -n 's/^shards=//p' ops/recite_judge_request.txt); L=$(sed -n 's/^limit=//p' ops/recite_judge_request.txt); P=$(sed -n 's/^plan=//p' ops/recite_judge_request.txt)
+          echo "n=$N" >> $GITHUB_OUTPUT; echo "limit=${L:-0}" >> $GITHUB_OUTPUT; echo "plan=${P:-plan}" >> $GITHUB_OUTPUT
+          echo "shards=$(python3 -c "import json;print(json.dumps(list(range($N))))")" >> $GITHUB_OUTPUT
+      - name: محرك الجهاز المشحون
+        run: |
+          git init -q /tmp/wcpp && git -C /tmp/wcpp fetch -q --depth 1 https://github.com/ggml-org/whisper.cpp c4ac0012a8f5a2082dfca6aad4ddfd8b2c02b337 && git -C /tmp/wcpp checkout -q FETCH_HEAD
+          cmake -S /tmp/wcpp -B /tmp/wcpp/build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DWHISPER_BUILD_TESTS=OFF -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON > /dev/null
+          cmake --build /tmp/wcpp/build -j"$(nproc)" --target whisper-cli > /dev/null
+          mkdir -p kit && cp /tmp/wcpp/build/bin/whisper-cli kit/
+          curl -sSLf --retry 3 -o kit/local.bin "$LOCAL_URL"
+          curl -sSLf --retry 3 -o a.zip https://github.com/cpfair/quran-align/releases/download/release-2016-11-24/quran-align-data-2016-11-24.zip
+          mkdir -p kit/align && unzip -q a.zip -d kit/align && find kit/align -name '*.json' | head -40
+          pip install -q faster-whisper soundfile numpy
+          python3 -c "from faster_whisper import download_model; download_model('large-v3-turbo', output_dir='kit/turbo')"
+          du -sh kit/*
+      - uses: actions/upload-artifact@v4
+        with: { name: kit, path: kit, retention-days: 3 }
+  run:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 24
+      matrix: { shard: "${{ fromJson(needs.prep.outputs.shards) }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, sparse-checkout: "tools/recite_judge", sparse-checkout-cone-mode: false }
+      - uses: actions/download-artifact@v4
+        with: { name: kit, path: kit }
+      - run: |
+          chmod +x kit/whisper-cli; pip install -q faster-whisper soundfile numpy; which ffmpeg || (sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg > /dev/null)
+          sed -i "s#\"large-v3-turbo\"#\"$PWD/kit/turbo\"#" tools/recite_judge/bench.py
+          mkdir -p out; python3 tools/recite_judge/bench.py --align kit/align --shard "${{ matrix.shard }}/${{ needs.prep.outputs.n }}" --limit "${{ needs.prep.outputs.limit }}" \
+            --plan "tools/recite_judge/${{ needs.prep.outputs.plan }}.json" --cli "$PWD/kit/whisper-cli" --local "$PWD/kit/local.bin" --out "out/s_${{ matrix.shard }}.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "s-${{ matrix.shard }}", path: out/*.json, retention-days: 3 }
+  merge:
+    needs: [prep, run]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: claude/recite-judge-bench, fetch-depth: 1, sparse-checkout: "ops/out/recite_judge", sparse-checkout-cone-mode: false }
+      - uses: actions/download-artifact@v4
+        with: { pattern: s-*, merge-multiple: true, path: shards }
+      - run: |
+          mkdir -p ops/out/recite_judge
+          python3 -c "
+          import json,glob,gzip
+          r=[x for f in sorted(glob.glob('shards/*.json')) for x in json.load(open(f,encoding='utf-8'))]
+          gzip.open('ops/out/recite_judge/${{ needs.prep.outputs.plan }}.json.gz','wt',encoding='utf-8').write(json.dumps(r,ensure_ascii=False,separators=(',',':')))
+          print(len(r),'مقيس',sum('wins' in x for x in r))"
+          git config user.name "recite-judge[bot]"; git config user.email "actions@users.noreply.github.com"
+          git add ops/out/recite_judge; git commit -qm "نتائج قياس «سمّع معي» (${GITHUB_RUN_ID})"
+          for i in 1 2 3 4; do git pull -q --rebase origin "$BRANCH" && git push -q origin "HEAD:$BRANCH" && exit 0; sleep 5; done; exit 1
