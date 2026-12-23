@@ -124,14 +124,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--align", required=True); ap.add_argument("--shard", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--cache", default="/tmp/ayat"); ap.add_argument("--cli"); ap.add_argument("--local"); ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--plan", default=os.path.join(HERE, "plan.json"))
+    ap.add_argument("--no-cloud", action="store_true"); ap.add_argument("--plan", default=os.path.join(HERE, "plan.json"))
     a = ap.parse_args(); os.makedirs(a.cache, exist_ok=True)
     k, n = map(int, a.shard.split("/"))
     items = json.load(open(a.plan, encoding="utf-8"))["items"][k::n]
     if a.limit: items = items[:a.limit]
     import soundfile as sf
-    from faster_whisper import WhisperModel
-    M = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8", cpu_threads=4)
+    if not a.no_cloud: from faster_whisper import WhisperModel
+    M = None if a.no_cloud else WhisperModel("large-v3-turbo", device="cpu", compute_type="int8", cpu_threads=4)
     res = []
     for it in items:
         t0 = time.time()
@@ -147,7 +147,7 @@ def main():
         wins = []
         for s, e in windows(d):
             seg = x[int(s * SR):int(e * SR)]
-            sg, _ = M.transcribe(seg, language="ar", task="transcribe", beam_size=5, word_timestamps=True, vad_filter=False)
+            sg = [] if a.no_cloud else M.transcribe(seg, language="ar", task="transcribe", beam_size=5, word_timestamps=True, vad_filter=False)[0]
             cw = [[w.word.strip(), round(s + w.start, 2), round(s + w.end, 2), round(w.probability, 3), 1 if (g.temperature or 0) > 0 else 0]
                   for g in sg for w in (g.words or [])]
             lt = None
