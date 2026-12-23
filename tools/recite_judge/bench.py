@@ -55,6 +55,54 @@ def bounds(segs, n, raw):
     return [t.get(k) for k in range(n)]
 
 
+# ورش وقالون: ملفُّ السورة + فهرسُ الآيات المنشور، وحدودُ الكلمات بمحاذاةٍ قسريّة (CTC، Apache-2.0) على نصّ الرواية
+R2 = "https://pub-2c2e1dcd92e84a2898820dd38d3e09e6.r2.dev"
+RW = {"warsh": ["husary_warsh", "basit_warsh", "koshi_warsh", "qazabri", "bl3_warsh", "benkirane_warsh"],
+      "qalun": ["husary_qalun", "huthaify_qalun", "dokali", "trablsi", "qeniwa_qalun", "tareq_qalun"]}
+CTC = ("jonatasgrosman/wav2vec2-large-xlsr-53-arabic", "af46c2d8531b8dcbb5e23b952f739b372c2e5d2d")
+_IDX, _C = {}, {}
+
+
+def rw_load(rw, rec, s, a, cache):
+    import gzip
+    if (rw, rec) not in _IDX:
+        t = json.loads(gzip.open(get(f"{R2}/timings/{rw}/{rec}.jz", os.path.join(cache, f"{rw}_{rec}.jz"))).read())
+        _IDX[rw, rec] = {e["ayahId"]: e for e in t["entries"] if e.get("confBand", "HIGH") != "LOW"}
+    e = _IDX[rw, rec].get(f"{s}:{a}")
+    if e is None: return None
+    for i in range(4):
+        r = subprocess.run(["ffmpeg", "-loglevel", "error", "-user_agent", "Mozilla/5.0 (recite bench)", "-ss", f"{e['startMs']/1000:.3f}", "-t", f"{(e['endMs']-e['startMs'])/1000:.3f}",
+                            "-i", e["fileRef"], "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True)
+        if r.returncode == 0 and len(r.stdout) > SR // 2: break
+        time.sleep(3 * i + 2)
+    else: raise RuntimeError("ffmpeg " + r.stderr.decode("utf8", "ignore")[-60:])
+    return np.frombuffer(r.stdout, dtype=np.int16).astype(np.float32) / 32768.0
+
+
+def ctc_words(x, words):
+    """(بدء، نهاية، ثقة) لكلِّ كلمة، بمحاذاةٍ قسريّة."""
+    import torch, torchaudio
+    if not _C:
+        from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor
+        _C["p"] = Wav2Vec2Processor.from_pretrained(CTC[0], revision=CTC[1]); m = Wav2Vec2ForCTC.from_pretrained(CTC[0], revision=CTC[1]).eval()
+        _C["m"] = torch.quantization.quantize_dynamic(m, {torch.nn.Linear}, dtype=torch.qint8); _C["v"] = _C["p"].tokenizer.get_vocab()
+    v, blank = _C["v"], _C["p"].tokenizer.pad_token_id
+    al = {"ء": ["ء", "ا"], "ؤ": ["ؤ", "و"], "ئ": ["ئ", "ي"], "ى": ["ى", "ا"], "ة": ["ة", "ه"]}
+    tk, own = [], []
+    for k, w in enumerate(words):
+        for ch in w:
+            c = next((z for z in al.get(ch, [ch]) if z in v), None)
+            if c is not None: tk.append(v[c]); own.append(k)
+    with torch.inference_mode():
+        lp = torch.log_softmax(_C["m"](_C["p"](x, sampling_rate=SR, return_tensors="pt").input_values).logits, -1)
+        path, sc = torchaudio.functional.forced_align(lp, torch.tensor([tk], dtype=torch.int32), blank=blank)
+        sp = torchaudio.functional.merge_tokens(path[0], sc[0].exp(), blank=blank)
+    h = len(x) / lp.shape[1] / SR; o = [None] * len(words); q = [[] for _ in words]
+    for z, k in zip(sp, own):
+        o[k] = (z.start * h if o[k] is None else o[k][0], z.end * h); q[k].append(z.score)
+    return [None if o[k] is None else (o[k][0], o[k][1], float(np.mean(q[k]))) for k in range(len(words))]
+
+
 def quiet(x, a, b):
     """أخمدُ إطارٍ (10 م.ث) بين الزمنين."""
     w = SR // 100
@@ -77,14 +125,19 @@ def pink(n, rng):
 
 
 def build(it, adir, cache):
-    rec = RECITERS[it["rec"]]; T = timings(adir, rec); out, marks, pos = [], [], 0.0
+    rw = it.get("rw"); rec = (RW[rw] if rw else RECITERS)[it["rec"]]; T = None if rw else timings(adir, rec); out, marks, pos = [], [], 0.0
     fade = SR // 100
-    for (flat, a, b), (s, y, n, raw) in zip(it["segs"], it["src"]):
-        x = load(rec, s, y, cache)
+    for si, ((flat, a, b), (s, y, n, raw)) in enumerate(zip(it["segs"], it["src"])):
+        x = rw_load(rw, rec, s, y, cache) if rw else load(rec, s, y, cache)
+        if x is None: return None, "noentry"
+        if rw:
+            ct = ctc_words(x, it["txt"][si]); sc = [w[2] if w else 0.0 for w in ct]
+            if float(np.median(sc)) < 0.35: return None, "ctc-low"
+            if any(min(sc[max(0, k - 1):k + 1]) < 0.2 for k in (a, b) if 0 < k < n): return None, "ctc-edge"
         if a == 0 and b == n:
             c, off = trim(x)
         else:
-            t = bounds(T.get((s, y), []) or [[0, 1, 0, 0]], n, raw)
+            t = ct if rw else bounds(T.get((s, y), []) or [[0, 1, 0, 0]], n, raw)
             if t is None:
                 return None, "count"
             def edge(k):   # الحدُّ بين الكلمتين k-1 وk
@@ -104,7 +157,7 @@ def build(it, adir, cache):
         out.append(c); pos += len(c) / SR
     x = np.concatenate(out)
     if it["noise"]:
-        rng = np.random.default_rng(int(it["id"].split("_")[1])); act = np.sqrt(np.mean(x[np.abs(x) > 0.01] ** 2))
+        rng = np.random.default_rng(int(it["id"].split("_")[-1])); act = np.sqrt(np.mean(x[np.abs(x) > 0.01] ** 2))
         x = x + pink(len(x), rng) * act * 10 ** (-it["noise"] / 20)
     m = np.max(np.abs(x)); x = x * (0.7 / m) if m > 0 else x
     return (x, marks), None
@@ -150,12 +203,13 @@ def main():
             sg = [] if a.no_cloud else M.transcribe(seg, language="ar", task="transcribe", beam_size=5, word_timestamps=True, vad_filter=False)[0]
             cw = [[w.word.strip(), round(s + w.start, 2), round(s + w.end, 2), round(w.probability, 3), 1 if (g.temperature or 0) > 0 else 0]
                   for g in sg for w in (g.words or [])]
-            lt = None
-            if a.cli:
+            lt = None; ls = []
+            for lm in (a.local or "").split(",") if a.cli else []:
                 sf.write("/tmp/w.wav", seg, SR, subtype="PCM_16")
-                r = subprocess.run([a.cli, "-m", a.local, "-f", "/tmp/w.wav", "-l", "ar", "-t", "4", "-bo", "1", "-bs", "1", "-nt", "-np"], capture_output=True, text=True, timeout=120)
-                lt = " ".join(r.stdout.split())
-            wins.append([round(s, 2), round(e, 2), cw, lt])
+                r = subprocess.run([a.cli, "-m", lm, "-f", "/tmp/w.wav", "-l", "ar", "-t", "4", "-bo", "1", "-bs", "1", "-nt", "-np"], capture_output=True, text=True, timeout=120)
+                ls.append(" ".join(r.stdout.split()))
+            if ls: lt = ls[0]
+            wins.append([round(s, 2), round(e, 2), cw, lt] + ls[1:])
         res.append({"id": it["id"], "dur": round(d, 2), "marks": marks, "wins": wins})
         print(it["id"], f"{d:.0f}ث {len(wins)} نافذة في {time.time()-t0:.0f}ث", flush=True)
     json.dump(res, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
