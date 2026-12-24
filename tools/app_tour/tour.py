@@ -393,13 +393,18 @@ def j_perf():
     setup(); launch(wait=20); adb(f"shell am force-stop {PKG}"); cached_play()
     def net(): 
         t = adb("shell cat /proc/net/dev"); return sum(int(l.split(":")[1].split()[0]) + int(l.split(":")[1].split()[8]) for l in t.splitlines() if re.match(r"\s*(eth0|wlan0|radio0):", l))
+    uid = (re.search(r"userId=(\d+)", adb(f"shell dumpsys package {PKG}")) or [0, "0"])[1]
+    adb("root"); time.sleep(4)
+    def appnet():
+        t = adb("shell dumpsys connectivity trafficcontroller"); m = re.search(r"mAppUidStatsMap[^\n]*\n(?:.*\n)*?\s*" + uid + r" (\d+) \d+ (\d+)", t); return int(m[1]) + int(m[2]) if m else -1
+    a0 = appnet()
     for k in range(8):
         adb(f"shell am force-stop {PKG}"); time.sleep(3); n0 = net()
         o = adb(f"shell am start -W -n {ACT}", 60); tt = re.search(r"TotalTime: (\d+)", o); time.sleep(40)
         n1 = net(); m = adb(f"shell dumpsys meminfo {PKG}"); pss = re.search(r"TOTAL PSS:\s+(\d+)", m) or re.search(r"TOTAL\s+(\d+)", m)
         pid = adb(f"shell pidof {PKG}").split(); th = adb(f"shell ls /proc/{pid[0]}/task").split() if pid else []
         cpu = adb(f"shell cat /proc/{pid[0]}/stat").split() if pid else []
-        FL.write(f"{JOB}\t{LANG}\trun{k}\tPERF\tstart={tt and tt.group(1)} pss_kb={pss and pss.group(1)} net_b={n1-n0} threads={len(th)} cpu_ticks={int(cpu[13])+int(cpu[14]) if len(cpu)>15 else ''}\n"); FL.flush()
+        FL.write(f"{JOB}\t{LANG}\trun{k}\tPERF\tstart={tt and tt.group(1)} pss_kb={pss and pss.group(1)} net_b={n1-n0} app_net={appnet()-a0} threads={len(th)} cpu_ticks={int(cpu[13])+int(cpu[14]) if len(cpu)>15 else ''}\n"); FL.flush()
     adb(f"shell dumpsys gfxinfo {PKG} reset")
     for k in range(25): adb("shell input swipe 150 800 600 800 180"); time.sleep(.6)
     g = adb(f"shell dumpsys gfxinfo {PKG}"); shot("perf_end")
