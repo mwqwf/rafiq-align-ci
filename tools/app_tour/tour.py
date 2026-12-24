@@ -450,6 +450,11 @@ def riw(ids):
         info(f"{r}:log", "LOG", " ⏎ ".join(l[-220:] for l in adb("logcat -d *:W").splitlines() if re.search(r"RiwayaQuranFont|mapping|RemoteJz|Mushaf", l))[-900:])
 
 
+def j_peek():
+    for r in ("warsh", "qalun", "douri", "sousi"):
+        sh(f"curl -s -A 'QuranRafiq/1 (Android; mushafak)' -o {OUT}/{r}.jz https://pub-2c2e1dcd92e84a2898820dd38d3e09e6.r2.dev/mapping/{r}.jz")
+
+
 def j_audio():
     """سماعُ أوّل قارئين لكلّ رواية: هل يعمل الصوتُ فعلاً ويتقدّم الموضع؟"""
     setup(); launch(wait=10)
