@@ -1,0 +1,76 @@
+# «سمّع معي» حيّاً على المحاكي بصوتٍ محقون (تلاواتٌ عامّة بخطأ معلوم)، بلا سحابة. مستودع عام: دقائق مجانية. الحزمةُ مشفّرةٌ كما في ux-crawl.
+name: recite-live
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["ops/ux_crawl/live_request.txt"]
+concurrency: { group: "recite-live-${{ github.ref }}", cancel-in-progress: true }
+permissions:
+  contents: write
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, sparse-checkout: "tools/recite_live", sparse-checkout-cone-mode: false }
+      - run: |
+          which ffmpeg || (sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg > /dev/null)
+          pip install -q numpy; pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip install -q transformers
+          curl -sSLf --retry 3 -o a.zip https://github.com/cpfair/quran-align/releases/download/release-2016-11-24/quran-align-data-2016-11-24.zip
+          mkdir -p align && unzip -q a.zip -d align; python3 tools/recite_live/prep.py align wavs
+      - uses: actions/upload-artifact@v4
+        with: { name: wavs, path: wavs, retention-days: 1 }
+  live:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      R2_CREDENTIALS_JSON: ${{ secrets.R2_CREDENTIALS_JSON }}
+      KEYNAME: tmp/ux/${{ github.ref_name }}.pem
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/download-artifact@v4
+        with: { name: wavs, path: wavs }
+      - name: فكّ الحزمتين والنموذجان
+        run: |
+          set -euo pipefail
+          pip install -q boto3==1.43.123
+          umask 077
+          python3 - <<'PY'
+          import json, os, boto3
+          c = json.loads(os.environ["R2_CREDENTIALS_JSON"])
+          s = boto3.client("s3", endpoint_url=c["endpoint"], aws_access_key_id=c["accessKeyId"], aws_secret_access_key=c["secretAccessKey"])
+          s.download_file(c["bucket"], os.environ["KEYNAME"], os.path.join(os.environ["RUNNER_TEMP"], "k.pem"))
+          PY
+          openssl pkeyutl -decrypt -inkey "$RUNNER_TEMP/k.pem" -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 \
+            -in ops/ux_crawl/key.bin.enc -out "$RUNNER_TEMP/aes.key"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 100000 -pass file:"$RUNNER_TEMP/aes.key" -in ops/ux_crawl/app.apk.enc -out app.apk
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 100000 -pass file:"$RUNNER_TEMP/aes.key" -in ops/ux_crawl/hudhud.apk.enc -out hudhud.apk
+          rm -f "$RUNNER_TEMP/k.pem" "$RUNNER_TEMP/aes.key"
+          U=https://pub-2c2e1dcd92e84a2898820dd38d3e09e6.r2.dev/models
+          curl -sSLf --retry 3 -o m.onnx $U/mushafak1/release/munsit-1.0/model.int8.onnx; curl -sSLf --retry 3 -o tokens.txt $U/mushafak1/release/munsit-1.0/tokens.txt; curl -sSLf --retry 3 -o tiny.bin $U/whisper-tiny-ar-quran/ggml-q8_0.bin
+          echo "456960fceab268e5d5ab56ed59550eaf5515dd952b8cb3db5fced9b5956df362  m.onnx" | sha256sum -c; echo "ef01ab441b004f9e6f1ea98d397b43452b3a45efab7c3928ab37af655dde8b52  tiny.bin" | sha256sum -c
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: adb install-multiple -r -t -g app.apk hudhud.apk && python3 tools/recite_live/live.py wavs live
+      - name: إيداعُ السجلّ
+        if: always()
+        run: |
+          rm -f app.apk hudhud.apk m.onnx tiny.bin; pip install -q pillow; python3 -c "import glob;from PIL import Image;[Image.open(f).convert('RGB').resize((360,800)).save(f[:-3]+'jpg',quality=60) for f in glob.glob('live/*.png')]" || true; rm -f live/*.png
+          mkdir -p ops/out/recite_live; cp live/* wavs/info.json ops/out/recite_live/ || true
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ops/out/recite_live && git commit -q -m "recite-live: السجلّ"
+          for i in 1 2 3; do git pull -q --no-rebase --no-edit -X ours origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && break; sleep 5; done
