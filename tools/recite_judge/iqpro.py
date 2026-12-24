@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """النموذجُ الصغير (Hisnlabs/tajweed-v2 · Apache-2.0) على مقاطع القياس نفسِها: نوافذُ 6 ث كلَّ 2.4 ث كما يسمع الهاتف. أرقامٌ لا صوت."""
+# ٢: ورش وقالون معها
 import json, os, sys, time, subprocess
 import numpy as np, onnxruntime as ort, bench as B
 from transformers import WhisperFeatureExtractor
