@@ -25,14 +25,19 @@ def tap(x, *names):
 
 
 sh("shell", "am", "start", "-n", P + "/com.ali.rafiq.MainActivity"); time.sleep(20)
-put("m.onnx", "files/models/munsit-1.0/model.int8.onnx"); put("tokens.txt", "files/models/munsit-1.0/tokens.txt"); put("tiny.bin", "files/models/whisper-tiny-ar-quran-q8_0.bin")
+put("m.onnx", "files/models/munsit-1.0/model.int8.onnx"); put("tokens.txt", "files/models/munsit-1.0/tokens.txt"); put("letters.onnx", "files/models/letters-2/tajweed-v2-int8.onnx"); put("tiny.bin", "files/models/whisper-tiny-ar-quran-q8_0.bin")
 open(O + "/_env.txt", "w").write(sh("shell", "run-as", P, "ls", "-lR", "files/models") + sh("shell", "pm", "path", P))
 for iid, z in json.load(open(D + "/info.json", encoding="utf-8")).items():
     sh("shell", "am", "force-stop", P); put(f"{D}/{iid}.wav", "files/tasmi_inject.wav"); sh("logcat", "-c")
+    sh("shell", f"""run-as {P} sed -i -e '/recite_eye/d' -e 's#</map>#<string name="recite_eye">{z.get('eye', 'VISIBLE')}</string></map>#' shared_prefs/rafiq_prefs.xml""")
     sh("shell", "am", "start", "-n", P + "/com.ali.rafiq.MainActivity", "--es", "setRiwaya", z["rw"], "--es", "tasmiCloud", "off", "--ez", "munsitLocal", "true", "--ez", "openReciteWithMe", "true", "--ez", "autoRecite", "true")
     t0 = time.time(); L = lambda: sh("logcat", "-d", "-v", "time", "-s", "recite:D", "RafiqFrontEnd:I", "AndroidRuntime:E")
     while time.time() - t0 < 200 and "audio inject" not in L():
         time.sleep(4); x = ui(); tap(x, "تخطَّ", "Skip", "Wait")
-    ok = "audio inject" in L(); time.sleep(z["dur"] + 12 if ok else 1); png = subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout
+    ok = "audio inject" in L(); n = 0; end = time.time() + z["dur"] + 12
+    while ok and time.time() < end:   # لقطةٌ لأوّل بطاقتين، ولكلّ درجةٍ من الفتح
+        time.sleep(2); l = L(); g = l.count("coach step=") + l.count("notes=[Note") + l.count("Stop(")
+        if g > n and (n < 2 or "eye" in z): n = g; time.sleep(1); open(f"{O}/{iid}.{int(time.time() - t0)}.png", "wb").write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout)
+    png = subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout
     open(f"{O}/{iid}.png", "wb").write(png); tap(ui(), "أنهِ الجلسة", "End session"); time.sleep(12)
     open(f"{O}/{iid}.log", "w").write(L()); print(iid, "بدأ" if ok else "لم يبدأ", flush=True)

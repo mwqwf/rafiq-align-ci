@@ -24,7 +24,7 @@ jobs:
   live:
     needs: prep
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       R2_CREDENTIALS_JSON: ${{ secrets.R2_CREDENTIALS_JSON }}
       KEYNAME: tmp/ux/${{ github.ref_name }}.pem
@@ -51,6 +51,7 @@ jobs:
           rm -f "$RUNNER_TEMP/k.pem" "$RUNNER_TEMP/aes.key"
           U=https://pub-2c2e1dcd92e84a2898820dd38d3e09e6.r2.dev/models
           curl -sSLf --retry 3 -o m.onnx $U/mushafak1/release/munsit-1.0/model.int8.onnx; curl -sSLf --retry 3 -o tokens.txt $U/mushafak1/release/munsit-1.0/tokens.txt; curl -sSLf --retry 3 -o tiny.bin $U/whisper-tiny-ar-quran/ggml-q8_0.bin
+          curl -sSLf --retry 3 -o letters.onnx https://huggingface.co/Hisnlabs/tajweed-v2/resolve/b3b0503d32b4d9a8a0447880b4564fd3e9d69c15/onnx/model-int8.onnx; echo "79cca1a2fc7ef81e325a3071a5f26cfec69203ef2c63177549065cdc1022c373  letters.onnx" | sha256sum -c
           echo "456960fceab268e5d5ab56ed59550eaf5515dd952b8cb3db5fced9b5956df362  m.onnx" | sha256sum -c; echo "ef01ab441b004f9e6f1ea98d397b43452b3a45efab7c3928ab37af655dde8b52  tiny.bin" | sha256sum -c
       - name: KVM
         run: |
@@ -69,7 +70,7 @@ jobs:
       - name: إيداعُ السجلّ
         if: always()
         run: |
-          rm -f app.apk hudhud.apk m.onnx tiny.bin; pip install -q pillow; python3 -c "import glob;from PIL import Image;[Image.open(f).convert('RGB').resize((360,800)).save(f[:-3]+'jpg',quality=60) for f in glob.glob('live/*.png')]" || true; rm -f live/*.png
+          rm -f app.apk hudhud.apk m.onnx tiny.bin letters.onnx; pip install -q pillow; python3 -c "import glob;from PIL import Image;[Image.open(f).convert('RGB').resize((360,800)).save(f[:-3]+'jpg',quality=60) for f in glob.glob('live/*.png')]" || true; rm -f live/*.png
           mkdir -p ops/out/recite_live; cp live/* wavs/info.json ops/out/recite_live/ || true
           git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
           git add ops/out/recite_live && git commit -q -m "recite-live: السجلّ"
