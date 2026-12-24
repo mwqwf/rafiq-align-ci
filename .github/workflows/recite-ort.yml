@@ -8,19 +8,39 @@ permissions: { contents: read }
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: |
-          pip install -q onnxruntime==1.22.0 onnx numpy
           curl -sSLf --retry 3 -o m.onnx https://huggingface.co/Hisnlabs/tajweed-v2/resolve/b3b0503d32b4d9a8a0447880b4564fd3e9d69c15/onnx/model-int8.onnx
-          python3 - <<'P'
-          import onnx, collections, numpy as np, onnxruntime as o
-          m = onnx.load("m.onnx"); print("ORTCHK ir", m.ir_version, [(x.domain, x.version) for x in m.opset_import], m.producer_name, m.producer_version)
-          print("ORTCHK ops", collections.Counter((n.domain, n.op_type) for n in m.graph.node).most_common(40))
-          print("ORTCHK in", [(i.name, i.type.tensor_type.elem_type, [d.dim_value or d.dim_param for d in i.type.tensor_type.shape.dim]) for i in m.graph.input])
-          try:
-              s = o.InferenceSession("m.onnx", providers=["CPUExecutionProvider"]); r = s.run(None, {"mel": np.zeros((1, 80, 600), np.float32), "riwaya": np.zeros(1, np.int64)}); print("ORTCHK ok", r[0].shape)
-          except Exception as e: print("ORTCHK fail", str(e)[:600])
+          pip install -q onnx numpy; for v in 1.22.0 1.23.2 1.24.4 1.29.0; do python3 -m venv v$v; v$v/bin/pip install -q onnxruntime==$v numpy; done
+          cat > patch.py <<'P'
+          import onnx, struct
+          m = onnx.load("m.onnx"); b = bytearray(open("m.onnx", "rb").read()); init = {t.name: t for t in m.graph.initializer}
+          for n in m.graph.node:
+              if n.op_type != "ConvInteger": continue
+              print("ORTCHK node", n.name, list(n.input), [(k, init[k].data_type, list(init[k].dims), len(init[k].raw_data), len(init[k].int32_data)) for k in n.input if k in init])
+              for k in n.input[1:2] + n.input[3:4]:
+                  t = init[k]; s = t.SerializeToString(); p = bytes(b).find(s); assert p >= 0 and bytes(b).find(s, p + 1) < 0, k
+                  d = s.find(b"\x10" + bytes([t.data_type])); r = len(s) - len(t.raw_data) if s.endswith(t.raw_data) and t.raw_data else s.find(t.raw_data)
+                  print("ORTCHK tensor", k, "type@", p + d + 1, "raw@", p + r, "len", len(t.raw_data), "ctx", s[:24].hex())
+                  assert b[p + d + 1] == 3 and len(t.raw_data)
+                  b[p + d + 1] = 2
+                  for i in range(p + r, p + r + len(t.raw_data)): b[i] ^= 0x80
+          open("p.onnx", "wb").write(b); q = onnx.load("p.onnx"); onnx.checker.check_model(q); print("ORTCHK patched", len(b))
           P
+          python3 patch.py || true
+          cat > t.py <<'P'
+          import numpy as np, onnxruntime as o, os, sys
+          x = np.random.default_rng(1).normal(-0.3, 0.5, (1, 80, 600)).astype(np.float32)
+          for f in ("m.onnx", "p.onnx"):
+              if not os.path.exists(f): continue
+              try:
+                  s = o.InferenceSession(f, providers=["CPUExecutionProvider"]); r = s.run(None, {"mel": x, "riwaya": np.zeros(1, np.int64)})[0]
+                  g = np.load("ref.npy") if os.path.exists("ref.npy") else None
+                  if g is None: np.save("ref.npy", r)
+                  print("ORTCHK", o.__version__, f, "ok", r.shape, "maxdiff", None if g is None else float(np.abs(np.maximum(r, -20) - np.maximum(g, -20)).max()), "argmax same", None if g is None else float((r.argmax(-1) == g.argmax(-1)).mean()))
+              except Exception as e: print("ORTCHK", o.__version__, f, "fail", str(e)[:160])
+          P
+          for v in 1.29.0 1.24.4 1.23.2 1.22.0; do v$v/bin/python t.py; done
