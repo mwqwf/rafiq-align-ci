@@ -80,4 +80,4 @@ jobs:
           git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
           git add ops/app_build/out; [ -f ops/ux_crawl/app.apk.enc ] && git add ops/ux_crawl/app.apk.enc || true
           git commit -q -m "app-build-enc: مخرجاتٌ مشفّرة" || true
-          for i in 1 2 3; do git pull -q --no-rebase --no-edit origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && break; sleep 5; done
+          for i in 1 2 3; do git pull -q --no-rebase --no-edit -X ours origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && break; sleep 5; done
