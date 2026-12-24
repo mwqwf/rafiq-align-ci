@@ -68,15 +68,19 @@ def sped(wav_path):
 
 def measure_item(it, wav_path, dl, db, dc, sc):
     audio = load_wav(wav_path); dur = len(audio) / SR
-    sp = sped(wav_path); saud = load_wav(sp)
+    sp = saud = None if os.environ.get("LF_MIN") else sped(wav_path)
+    if sp: saud = load_wav(sp)
     words = it["refText"].split()
     skip = it["wordIndex"] if it["op"] == "OMIT" else None
     times = word_times(words, dur, skip)
     wa = [(a, min(b, dur)) for a, b in windows("A", dur)]
     lt = [dl(wav_path, audio, a, b) for a, b in wa]
-    lb = [db(wav_path, audio, a, b) for a, b in wa]
     cloud = [dc(wav_path, audio, a, b) for a, b in wa]
-    cs = [dc(sp, saud, a / TEMPO, b / TEMPO) for a, b in wa]
+    if os.environ.get("LF_MIN"):   # الشحنُ وحده (A · Lr · G2): بلا النموذج الأكبر ولا التسريع
+        lb, cs = lt, cloud
+    else:
+        lb = [db(wav_path, audio, a, b) for a, b in wa]
+        cs = [dc(sp, saud, a / TEMPO, b / TEMPO) for a, b in wa]
     sec = [b - a for a, b in wa]
     J = lambda hyp: judge(words, times, wa, hyp, sc)
     res = {"A": {"verdict": J(cloud), "billed": sum(sec)},
@@ -121,7 +125,7 @@ def aggregate(rows, seed=7, boot=2000):
 
 def verdict_text(agg, md=0.03, mf=0.01):
     parts = []
-    for arm in OTHERS:
+    for arm in (("Lr", "G2") if os.environ.get("LF_MIN") else OTHERS):
         d, f = agg["detect"].get(arm + "-A"), agg["false_accuse"].get(arm + "-A")
         if not d or not f: parts.append(f"{arm}: لا بنود"); continue
         ok = d[1] >= -md and f[2] <= mf
@@ -155,7 +159,7 @@ def main():
         rows = []
         for f in args.merge: rows += json.load(open(f, encoding="utf-8"))["rows"]
         agg = aggregate(rows); print("الكلّ", verdict_text(agg))
-        for rw in ("hafs", "warsh", "qalun"):
+        for rw in sorted({r.get("riwaya") for r in rows}):
             sub = [r for r in rows if r.get("riwaya") == rw]
             if sub: agg[rw] = aggregate(sub); print(rw, verdict_text(agg[rw]))
         if args.out: json.dump({"agg": agg, "rows": rows}, open(args.out, "w", encoding="utf-8"), ensure_ascii=False)
