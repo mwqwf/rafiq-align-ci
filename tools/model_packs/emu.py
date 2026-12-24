@@ -47,5 +47,19 @@ while time.time() - t < 150:
     if c and c not in seen: seen.append(c); say(f"{time.time() - t:.0f}s {c}")
     if "model.int8.onnx\n" in files(): break
 time.sleep(3); say(f"{time.time() - t:.0f}s\n" + files() + logs() + ui()[:200])
+def recite(wait, tag):
+    sh("shell", "am", "force-stop", P); forget(); sh("logcat", "-c"); sh("shell", "am", "start", "-n", A, "--es", "setRiwaya", "warsh", "--ez", "munsitLocal", "true", "--ez", "openReciteWithMe", "true")
+    t = time.time(); card = set()
+    while time.time() - t < wait:
+        x = ui(); tap(x, "تخطَّ", "Skip", "Wait"); card |= {m for m in re.findall(r'text="([^"]*)"', x) if "نصِت" in m or "Munsit" in m or "MB" in m}
+    say(f"{tag}: card={sorted(card)}\n" + files() + logs())
+
+
+say("## ب٢) بيانات الجوّال: لا يبدأ وحدَه والبطاقةُ ظاهرة"); sh("shell", "svc", "wifi", "disable"); time.sleep(8)
+recite(45, "metered"); say("\n".join(l for l in sh("shell", "dumpsys", "jobscheduler").splitlines() if P in l and "JOB" in l)[:900])
+say("## ب٣) رفضه المستخدم: لا يعود وحدَه على الواي-فاي"); net(True); sh("shell", "am", "force-stop", P)
+f = "shared_prefs/rafiq_prefs.xml"
+sh("shell", f"run-as {P} sed -i 's#</map>#<boolean name=\"munsit_declined\" value=\"true\" /></map>#' {f}"); say(sh("shell", "run-as", P, "grep", "munsit", f))
+recite(45, "declined")
 say("## ج) بلا متجر: الرابط المباشر"); install(PLAIN); probe("munsit"); probe("tiny"); say(files())
 say("## د) بلا متجر ولا شبكة: إخفاقٌ مهذّب"); forget(); net(False); probe("munsit"); say(files()); net(True)

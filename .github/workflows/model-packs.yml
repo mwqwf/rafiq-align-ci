@@ -59,9 +59,8 @@ jobs:
           if [ $R = 0 ]; then
             ls -l app/build/outputs/bundle/release/*.aab >> "$O/sizes.txt"
             for m in model_tiny model_base model_munsit model_hudhud; do echo "$m $(java -jar "$RUNNER_TEMP/bt.jar" get-size total --apks=app/build/outputs/size/arm64.apks --device-spec=tools/size/device-arm64.json --modules=base,$m 2>&1 | tail -1)"; done >> "$O/sizes.txt"
-            # قبل: البناءُ نفسُه بلا الوحدات
-            sed -i '/dynamicFeatures += setOf(":modelpacks/d' app/build.gradle.kts; sed -i '/^include(":modelpacks/d' settings.gradle.kts
-            $G :app:bundleRelease > "$O/release0.log" 2>&1; echo "before exit=$?" >> "$O/sizes.txt"; grep -hE "📏|🚚" "$O/release0.log" | sed 's/^/before /' >> "$O/sizes.txt"
+            java -jar "$RUNNER_TEMP/bt.jar" extract-apks --apks=app/build/outputs/size/arm64.apks --output-dir="$RUNNER_TEMP/dev" --device-spec=tools/size/device-arm64.json >> "$O/release.log" 2>&1
+            ls -l "$RUNNER_TEMP/dev" >> "$O/sizes.txt"; python3 -I tools/size/size_guard.py report --download-csv app/build/outputs/size/arm64-size.csv --apks-dir "$RUNNER_TEMP/dev" -o "$O/report.json" >> "$O/sizes.txt" 2>&1; python3 -I tools/size/size_guard.py check "$O/report.json" >> "$O/sizes.txt" 2>&1
           fi
           echo "debug=$D release=$R"; ls "$RUNNER_TEMP"/*.apks
       - name: KVM
