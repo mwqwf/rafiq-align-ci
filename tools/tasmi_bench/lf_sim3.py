@@ -124,7 +124,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--selftest", action="store_true"); ap.add_argument("--set", default="clean", choices=["clean", "noisy"])
     ap.add_argument("--cli", default="bin/whisper-cli"); ap.add_argument("--local-model"); ap.add_argument("--cloud-model")
-    ap.add_argument("--threads", type=int, default=4); ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--threads", type=int, default=4); ap.add_argument("--limit", type=int, default=0); ap.add_argument("--skip", type=int, default=0)
     ap.add_argument("--shard", default=None); ap.add_argument("--sub", default=None); ap.add_argument("--merge", nargs="+", default=None)
     ap.add_argument("--plan", default=os.path.join(HERE, "inject_plan_riwaya.json")); ap.add_argument("--out", default=None)
     args = ap.parse_args()
@@ -143,7 +143,7 @@ def main():
     wdir = os.path.join(HERE, "work", "g3r", args.set)
     items = [(it, os.path.join(wdir, it["id"] + ".wav")) for it in plan]
     items = [(it, p) for it, p in items if os.path.exists(p)]
-    if args.limit: random.Random(1).shuffle(items); items = items[:args.limit]
+    if args.limit: random.Random(1).shuffle(items); items = items[args.skip:args.skip + args.limit]
     if args.shard:
         k, n = (int(x) for x in args.shard.split("/")); items = [x for i, x in enumerate(items) if i % n == k]
     if args.sub:
