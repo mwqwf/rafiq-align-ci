@@ -1,0 +1,287 @@
+[0;93m2026-12-24 16:48:54.680151272 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+== models/Hisnlabs/tajweed-v2  b3b0503d32b4 2026-11-06 gated False ['license:apache-2.0'] 13 ['.gitattributes', 'README.md', 'assets/banner.png', 'assets/daghia-ai-recite.png', 'assets/daghia.webp', 'config.json', 'imam.py', 'inference.py', 'model.safetensors', 'modeling.py', 'onnx/model-fp32.onnx', 'onnx/model-int8.onnx', 'warsh.py']
+== models/obadx/muaalem-model-v3_2  5e1a7220bb4f 2026-12-11 gated False ['license:other'] 11 ['.gitattributes', 'README.md', 'added_tokens.json', 'config.json', 'model.safetensors', 'preprocessor_config.json', 'special_tokens_map.json', 'tokenizer_config.json', 'vocab.json']
+== models/ahmady36/shaikhy-models HTTP Error 401: Unauthorized   gated None [] 0 []
+== datasets/MuazAhmad7/Surah_Ikhlas-Labeled_Dataset  973b5ef1d153 2025-12-09 gated False ['license:cc-by-4.0', 'size_categories:1K<n<10K'] 1505 ['.gitattributes', 'README.md', 'metadata.csv', 'prepare_and_upload.py', 'prepare_dataset.py']
+== datasets/RetaSy/quranic_audio_dataset  36bce3ea3bc5 2026-12-22 gated False ['license:cc-by-4.0', 'size_categories:1K<n<10K'] 5 ['.gitattributes', 'README.md', 'data/train-00000-of-00003.parquet', 'data/train-00001-of-00003.parquet', 'data/train-00002-of-00003.parquet']
+== datasets/obadx/qdat_bench  8003b22ece41 2026-10-19 gated False ['license:apache-2.0', 'size_categories:n<1K'] 6 ['.gitattributes', 'README.md', 'age_gender_histograms.png', 'correctness_histogram.png', 'data/train-00000-of-00001.parquet', 'tajweed_columns_histograms.png']
+== datasets/sobolev210/quran-recitation-errors  d196cd3132c6 2024-07-14 gated False ['license:mit', 'size_categories:1K<n<10K'] 1045 ['.gitattributes', 'README.md', 'metadata.jsonl']
+== datasets/obadx/muaalem-annotated-v3  8e3fe50ec5ef 2025-09-04 gated False ['license:mit', 'size_categories:100K<n<1M'] 218 ['.gitattributes', 'README.md', 'histogram_all_lengths.png', 'moshaf_0.0/train-00000-of-00007.parquet', 'moshaf_0.0/train-00001-of-00007.parquet', 'moshaf_0.0/train-00002-of-00007.parquet', 'moshaf_0.0/train-00003-of-00007.parquet', 'moshaf_0.0/train-00004-of-00007.parquet', 'moshaf_0.0/train-00005-of-00007.parquet', 'moshaf_0.0/train-00006-of-00007.parquet', 'moshaf_0.1/train-00000-of-00010.parquet', 'moshaf_0.1/train-00001-of-00010.parquet', 'moshaf_0.1/train-00002-of-00010.parquet', 'moshaf_0.1/train-00003-of-00010.parquet', 'moshaf_0.1/train-00004-of-00010.parquet', 'moshaf_0.1/train-00005-of-00010.parquet', 'moshaf_0.1/train-00006-of-00010.parquet', 'moshaf_0.1/train-00007-of-00010.parquet', 'moshaf_0.1/train-00008-of-00010.parquet', 'moshaf_0.1/train-00009-of-00010.parquet', 'moshaf_0.2/train-00000-of-00012.parquet', 'moshaf_0.2/train-00001-of-00012.parquet', 'moshaf_0.2/train-00002-of-00012.parquet', 'moshaf_0.2/train-00003-of-00012.parquet', 'moshaf_0.2/train-00004-of-00012.parquet']
+L datasets AliEldeen/muaalem-noon-ikhfaa-izhar-modified - 70 2026-12-20
+L datasets AymanMansour/tarteel-ai-EA-DI-combined-stream-streaming - 27 2025-07-20
+L datasets AymanMansour/tarteel-ai-EA-DI-phonemized - 15 2025-07-12
+L datasets AymanMansour/tarteel-ai-EA-DI-phonemized-Final - 366 2025-07-17
+L datasets Elbakrin/quran-recitation-contributions other 3376 2026-12-24
+L datasets FaresElmenshawi/quran-recitations-asr cc-by-nc-4.0 1333 2026-07-12
+L datasets Haitam03/warsh-phonemes cc-by-nc-4.0 72 2026-12-15
+L datasets Haitam03/warsh-phonemes-v2 cc-by-nc-4.0 58 2026-12-20
+L datasets Haitam03/warsh-phonemes-v3 cc-by-nc-4.0 82 2026-12-21
+L datasets Haitam03/warsh-segments - 58 2026-04-18
+L datasets Haitam03/warsh-segments-v3 cc-by-nc-4.0 33237 2026-08-28
+L datasets Haitam03/whisper-warsh - 9 2026-04-25
+L datasets IntelligenceResearchLab/quran_warsh cc-by-nc-4.0 17 2026-07-10
+L datasets IntelligenceResearchLab/quran_warsh_integral cc-by-4.0 57 2026-12-22
+L datasets IntelligenceResearchLab/quran_warsh_maghribi cc0-1.0 107 2026-12-21
+L datasets IntelligenceResearchLab/quran_warsh_naskh cc-by-sa-4.0 57 2026-07-10
+L datasets Luxbg/quran-muaalem-aligned mit 307 2026-10-27
+L datasets Madu786/Quran_recitation_dataset_Hafs_Asim cc-by-4.0 51 2025-05-13
+L datasets MohamedRashad/Quran-Recitations - 542 2025-03-30
+L datasets MoneerProject/warsh_quran_audio_dataset_everyAyah - 98 2025-03-03
+L datasets MoneerProject/warsh_quran_audio_dataset_everyAyahv2 - 34 2025-03-03
+L datasets MoneerProject/warsh_quran_audio_eval_test - 16 2025-04-08
+L datasets MoneerProject/warsh_quran_audio_eval_test-v2 - 22 2025-04-11
+L datasets MoneerProject/warsh_quran_audio_train - 57 2025-03-18
+L datasets Quran-Auido/warsh-abdul-basit-128kbps other 514 2026-11-03
+L datasets Quran-Auido/warsh-ibrahim-al-dosari-128kbps other 626 2026-11-03
+L datasets Quran-Auido/warsh-yassin-al-jazairi-64kbps other 410 2026-11-03
+L datasets Quran-Lab/quran-tajweed-benchmark other 365 2026-11-13
+L datasets Quran-Lab/quran-tajweed-phonetics other 2016 2026-11-25
+L datasets Quran-Lab/sawt-v6-restored-recitations other 315 2026-12-06
+L datasets RJ45Thompson/WarShip apache-2.0 67 2026-05-15
+L datasets SakinaDevGroup/mushaf-tajweed-cdn - 666 2026-12-06
+L datasets SakinaDevGroup/tajweed-quran-images - 411 2026-12-06
+L datasets Salama1429/tarteel-ai-EA-DI - 785 2023-06-07
+L datasets Salama1429/tarteel-ai-EA-UD - 795 2023-06-07
+L datasets Salama1429/tarteel-ai-QuranQA cc-by-nd-4.0 105 2024-09-11
+L datasets Salama1429/tarteel-ai-everyayah-Quran mit 2434 2024-11-02
+L datasets Salama1429/tarteel-ai-quran-tafsir - 25 2023-06-06
+L datasets TLFZ/warship-girl-r-lexington-cv2-voice-dataset mit 15 2025-04-12
+L datasets TalqinApp/warsh-recitations other 590 2026-12-22
+L datasets Zackmortar/Quran-Recitations - 179 2026-01-19
+L datasets abdo666666666/quran-muaalem-ghunnah-madd-dataset other 109 2026-12-16
+L datasets abosalah/filtered_dataset_Quran_recitations_30_seconds_or_less - 24 2026-05-29
+L datasets benhadjermed/warsh-quran-multi-reciter - 55 2026-05-11
+L datasets benhadjermed/warsh-quran-multi-reciter-processed - 98 2026-03-27
+L datasets benhadjermed/warsh_quran_aligned - 231 2026-03-16
+L datasets benhadjermed/warsh_quran_aligned_processed - 24 2026-03-18
+L datasets elmimouni/Dataset_warsh - 44 2026-07-16
+L datasets eyadnnasr/walaw-aya-tajweed-dataset cc-by-4.0 149 2026-12-18
+L datasets haidaragh007/quran-tajweed-iqlab-pilot other 52 2026-10-26
+L datasets maqra-project/warsh-abdul-basit-128kbps other 318 2026-08-30
+L datasets maqra-project/warsh-ibrahim-al-dosari-128kbps other 289 2026-08-30
+L datasets maqra-project/warsh-yassin-al-jazairi-64kbps other 453 2026-08-30
+L datasets moukal/warsh-recitation-dataset mit 180 2026-02-26
+L datasets naomihsjsksk/zebra-warship-shots - 27 2026-12-10
+L datasets nurlingo/quran-recitation-detect-split cc-by-4.0 90 2026-11-29
+L datasets nurlingo/quran-recitation-events cc-by-4.0 1070 2026-12-02
+L datasets obadx/muaalem-annotated-compressed-v3 - 184 2026-01-31
+L datasets obadx/muaalem-annotated-v3 mit 9721 2025-09-04
+L datasets obadx/ood_muaalem_test - 55 2025-09-05
+L datasets omar-abu-hfs-siraj/tasmee3-muaalem-findings - 31 2026-09-10
+L datasets omartariq612/everyayah-mapped-to-tajweed-tokens - 110 2024-07-13
+L datasets omartariq612/everyayah-with-tajweed-tokens - 163 2024-07-10
+L datasets salman-raza/quran-recitations - 685 2026-12-24
+L datasets sobolev210/quran-recitation-errors mit 2947 2024-07-14
+L datasets sobolev210/quran-recitation-errors-test mit 746 2024-07-14
+L datasets tarteel-ai/EA-DI - 970 2022-07-15
+L datasets tarteel-ai/EA-UD - 495 2022-07-15
+L datasets tarteel-ai/everyayah - 9203 2026-09-17
+L datasets tarteel-ai/quran-tafsir - 65 2023-02-11
+L datasets tarteel-ai/quranqa cc-by-nd-4.0 76 2024-09-11
+L datasets tarteel-ai/tlog cc-by-4.0 8740 2026-09-17
+L datasets vdem17/rami-aldhuwaybi-qalun - 163 2026-11-28
+L datasets warshakhan/DocVQA_spatial_HMP_data - 128 2024-02-19
+L datasets warshakhan/DocVQA_spatial_HMP_lmv2_data - 102 2024-02-24
+L datasets warshakhan/DocVQA_spatial_demo - 121 2024-02-18
+L datasets warshakhan/Donut_documentparsing_synHMP unknown 31 2023-08-04
+L datasets warshakhan/donut_vqa_ISynHMP unknown 93 2023-09-15
+L datasets warshakhan/donut_vqa_ISynHMP_all_labels - 50 2023-09-19
+L datasets warshakhan/donut_vqa_ISynHMP_all_labels_modified - 53 2023-09-28
+L datasets warshakhan/donut_vqa_synHMP unknown 35 2023-08-08
+L datasets warshakhan/nielsr_lmv2_docvqa_1200_examples - 25 2024-02-22
+L models Abddar/muaalem-v3-2-int8-android-onnx mit 0 2026-08-13
+L models Abdelkareem/muaalem-fastconformer-base-v1-litert-opt other 303 2026-12-11
+L models AbdullahHedeya/muaalem-model-w2v2-384 - 0 2026-10-04
+L models AbdullahHedeya/muaalem-model-w2v2bert-384 - 21 2026-10-06
+L models AdamunFatima/musaddeeq-muaalem other 114 2026-12-15
+L models AiArtifisens/michkat-tajweed-v1 apache-2.0 61 2026-11-30
+L models AliEldeen/muaalem-noon-ikhfaa-izhar - 20 2026-12-20
+L models Aymencca/tajweed-v2-ggml apache-2.0 0 2026-11-21
+L models Democtic/whisper-base-quran-ai-by-tarteel apache-2.0 41 2024-07-21
+L models Dr-pisto/tahkik-warsh-medium-lora - 6 2026-10-28
+L models Habib-HF/tarbiyah-whisper-medium-peft-tarteel mit 13 2025-07-05
+L models Haitam03/warsh-ctc-v1 - 158 2026-12-19
+L models Haitam03/warsh-ctc-v2 cc-by-nc-4.0 234 2026-12-22
+L models Haitam03/whisper-warsh-small - 12 2026-05-23
+L models Hisnlabs/tajweed-v2 apache-2.0 3451 2026-11-06
+L models IJyad/whisper-large-v3-Tarteel mit 431 2025-06-04
+L models IbrahimKal/whisper-warsh-turbo-lora - 0 2026-04-06
+L models IbrahimKal/whisper-warsh-v2 - 4 2026-04-07
+L models Idi-quran/quran-tajweed-app - 0 2026-10-15
+L models Jafar35891/Tajweed apache-2.0 0 2024-10-24
+L models Khaledmohamd496/Quran-Recitation-Engine - 0 2026-11-06
+L models Kycorn99/Warship apache-2.0 0 2024-03-14
+L models Madasti/tarteel1.0 - 0 2026-06-02
+L models Mathani-Ayat/rattil-qaloon-tajweed-v2 other 21 2026-10-05
+L models MoneerProject/whisper-small-warsh-quran-v4 - 21 2025-04-18
+L models Muno459/zipformer_p-quran other 37 2026-11-13
+L models Mysteryworld3/quran-recitation-classifier apache-2.0 0 2026-12-14
+L models NZ2026/muaalem-model-v3_2-int4-onnx other 0 2026-11-15
+L models Osmanoor/quran-zipformer-ctc-v1 - 0 2026-12-05
+L models Quran-Lab/tajweedformer-v4 other 0 2026-11-24
+L models Quran-Lab/zipformer_p-arabic-v3 other 213 2026-11-24
+L models Rdz21/muaalem-onnx other 0 2026-12-16
+L models RetaSy/tarteel-whisper-base-ar-quran - 0 2023-01-01
+L models RetaSy/whisper-huge-ar-tarteel - 0 2022-12-15
+L models RetaSy/whisper-test-ar-tarteel apache-2.0 15 2022-12-15
+L models RetaSy/whisper-tiny-ar-tarteel - 0 2023-01-01
+L models Saifali-93257/whisper-tarteel-quran-onnx - 0 2026-03-02
+L models Salama1429/tarteel-ai-whisper-base-ar-quran apache-2.0 30 2023-06-06
+L models Salama1429/tarteel-ai-whisper-tiny-ar-quran apache-2.0 15 2023-06-06
+L models SwordShadow/tarteeli-cohere-nano-onnx apache-2.0 26 2026-12-11
+L models SwordShadow/tarteeli-command-model-onnx apache-2.0 0 2026-12-12
+L models Synthesium/quran-recitation-v2-onnx other 0 2026-11-08
+L models TalqinApp/talqin-zipformer-warsh agpl-3.0 0 2026-12-19
+L models Tidzo/darten-zipformer-quran other 0 2026-09-14
+L models Trinadadd/AyyadiH-W-S-warsh - 0 2025-12-06
+L models Trinadadd/AyyadiH-W-S-warshV2 - 0 2025-12-05
+L models Trinadadd/whisper-large-v3-turbo-warsh - 0 2025-12-05
+L models Trinadadd/whisper-small-warsh - 0 2025-12-05
+L models Tyrone42/tarteel-whisper-ggml mit 0 2026-07-10
+L models Warshall26/HRMSModel llama3 0 2024-07-23
+L models ZahrizhalAli/quran-tarteel-finetune-whisperbase apache-2.0 17 2023-08-19
+L models abdo666666666/quran-muaalem-joint-ghunnah-madd-lora other 32 2026-12-16
+L models abdoeid/quran-whisper-ar-tiny-tajweed mit 0 2024-07-01
+L models abdoeid/whisper_onnx_tarteel_base_test - 6 2024-06-27
+L models abuelnasr/tarteel-ai-whisper-base-ar-quran apache-2.0 28 2026-06-15
+L models adel203047/Tarteel-Qwen2.5-1.5B-GGUF apache-2.0 0 2026-11-18
+L models ahmad1703/tajweed-whisper-models - 0 2025-04-16
+L models ahmedAlawneh/wav2vec2-tajweed-juzamma mit 4 2025-10-27
+L models akbargherbal/quran-pronunciation-yue2-lora cc-by-nc-4.0 0 2026-10-13
+L models alwamry-qiraat/qiraat-audio-abdulbasit-warsh - 0 2026-12-21
+L models anannabil/mushafi-tarteel-model - 0 2026-06-28
+L models ashrf96x/muno-zipformer_p-quran other 0 2026-12-16
+L models bakhtawar2304/quran-recitation-16 - 4 2025-03-17
+L models bakhtawar2304/quran-recitation-4000 - 4 2025-03-17
+L models bakhtawar2304/quran-recitation-8000 - 3 2025-03-18
+L models bakhtawar2304/quran-recitation-basemodel - 0 2025-03-15
+L models bakhtawar2304/quran-recitation-final - 4 2025-04-12
+L models bakhtawar2304/quran-recitation-model - 0 2025-03-04
+L models bakhtawar2304/quran-recitation-model-large - 3 2025-03-08
+L models bakhtawar2304/quran-recitation-model2 - 3 2025-03-07
+L models bakhtawar2304/quran-recitation-new - 2 2025-03-17
+L models bakhtawar2304/quran-recitation-optimized - 4 2025-04-20
+L models bakhtawar2304/quran-recitation-optimizedword - 0 2025-04-13
+L models benhadjermed/tahkik-basic-warsh apache-2.0 83 2026-03-29
+L models benhadjermed/tahkik-live-warsh-v2 - 0 2026-05-08
+L models benhadjermed/tahkik-small-warsh apache-2.0 36 2026-03-30
+L models benhadjermed/tahkik-small-warsh-ct2 - 3 2026-04-17
+L models cherifkhalifah/quran-recitation-errors-test apache-2.0 11 2024-09-03
+L models cherifkhalifah/sobolev210-quran-recitation-errors-test - 4 2024-09-03
+L models dmoayad/whisper-medium-tarteel - 0 2026-02-15
+L models dmoayad/whisper-medium-tarteel-quraan apache-2.0 43 2026-02-15
+L models elgemiei/tajweed-wav2vec2 - 3 2026-09-16
+L models enver/tajweedsst - 0 2026-02-06
+L models eventhorizon0/tarteel-ai-onnx-whisper-base-ar-quran apache-2.0 2445 2025-12-29
+L models fazalshaikh123/ultra-fast-tarteel-coreml - 3 2025-07-08
+L models forgers20/tarteel-ai-onnx-whisper-base-ar-quran apache-2.0 7 2026-10-25
+L models fryad-yaseen/quran-phoneme-ctc-small-v2 - 0 2026-03-15
+L models fryad-yaseen/quran-phoneme-ctc-tiny-v2 - 0 2026-03-13
+L models hashhh123/tarteel-base-coreml - 0 2026-05-21
+L models jadl1/muaalem-fastconformer-int8-inline other 19 2026-12-18
+L models jodijhouranda/ayata-tajweed-multilevel-v1 - 0 2026-11-22
+L models kasimyazan/sherpa-tarteel-whisper-tiny-ar-quran - 0 2026-06-11
+L models litert-community/quran-recitation-align-litert apache-2.0 77 2026-12-20
+L models mahmoudtahtawy/ghiras-tajweed-models - 0 2026-12-20
+L models mahmud71/muaalem-streaming agpl-3.0 66 2026-11-30
+L models manahilsohail/tajweed-wav2vec2 - 6 2026-09-14
+L models mark-muhammad/tarteel-base-finetuned apache-2.0 197 2026-05-19
+L models minhalvp/whisper-small-ar-tarteel-everyayah - 0 2024-04-21
+L models mohammeddec/tarteel-whisper-onnx - 1 2026-06-23
+L models mohammeddec/tarteel-whisper-transformersjs - 1 2026-06-23
+L models mostafanewir70/quran-recitation-ctc-onnx apache-2.0 548 2026-10-05
+L models mrmuminov/quranic-phoneme-tokenizer - 0 2025-11-20
+L models nazmulsds/tarteel-whisper-ggml - 0 2026-11-22
+L models noubou/quran-zipformer-live - 0 2026-10-17
+L models obadx/Muaalem-model-dev mit 25 2025-08-12
+L models obadx/muaalem-fastconformer-base-v1 other 3201 2026-12-07
+L models obadx/muaalem-model-v0 mit 9 2025-08-13
+L models obadx/muaalem-model-v1 mit 29 2025-08-13
+L models obadx/muaalem-model-v2 mit 5 2025-08-14
+L models obadx/muaalem-model-v2_0 - 13 2025-08-14
+L models obadx/muaalem-model-v2_1 - 21 2025-08-14
+L models obadx/muaalem-model-v3 mit 27 2025-09-04
+L models obadx/muaalem-model-v3_0 - 126 2025-08-24
+L models obadx/muaalem-model-v3_1 mit 140 2025-09-04
+L models obadx/muaalem-model-v3_2 other 29955 2026-12-11
+L models olabrini/tarteel-warsh-asr-onnx apache-2.0 94 2026-10-14
+L models omaribnabdelmajid/quran-warsh-asr apache-2.0 0 2026-11-18
+L models omartariq612/tarteel-ai-whisper-tiny-ar-quran-onnx - 860 2024-06-28
+L models omartariq612/whisper-small-with-tajweed-tokens apache-2.0 18 2024-07-03
+L models ouzmane/tarteel-senegalais-whisper - 0 2026-05-14
+L models ram-a-dhan/tarteel-whisper-quran-ggml apache-2.0 0 2026-05-06
+L models raufazhda/zipformer-quran-ternary other 4 2026-09-21
+L models ridloabelian/quran-recitation-align-onnx apache-2.0 364 2026-12-17
+L models ridloabelian/quran-recitation-align-v2-onnx apache-2.0 357 2026-12-09
+L models roboegypt/muaalem_fastconformer_base_v1 other 15 2026-12-22
+L models roboegypt/quran_asr_tarteel_tiny apache-2.0 0 2026-12-05
+L models sadnblueish/whisper-large-v3-Tarteel-GGML apache-2.0 0 2026-08-23
+L models safisaf5/salam-warsh cc-by-nc-4.0 29 2026-12-23
+L models sobolev210/quran-recitation-errors-test - 0 2024-05-23
+L models swaraadam/quran-phoneme-zipformer other 0 2026-09-25
+L models swaraadam/tarteel-fastconformer - 0 2026-03-05
+L models swaraadam/tarteel-whisper-base-ar-quran-onnx - 7 2026-02-25
+L models sysofwan/hifzguide-muaalem-mini agpl-3.0 78 2026-09-22
+L models t4g5g4dr4/warsha-releases - 0 2026-12-17
+L models tarteel-ai/whisper-base-ar-quran apache-2.0 18754 2026-12-09
+L models tarteel-ai/whisper-tiny-ar-quran apache-2.0 2048 2022-12-14
+L models tifa613/itqan-muaalem-mini-onnx agpl-3.0 0 2026-11-28
+L models treeshark/warshipz-v1.safetensors cc-by-4.0 7 2025-10-04
+L models tryzahid/rawaan-tajweed-v2 apache-2.0 0 2026-12-12
+L models uabbas79/quran-phoneme-w2v-bert mit 682 2026-12-23
+L models uetianafridi/quran-tajweed-whisper-tiny apache-2.0 0 2026-11-09
+L models warshanks/Dolphin-Mistral-24B-Venice-Edition-AWQ apache-2.0 320 2025-07-17
+L models warshanks/GLM-4.7-Flash-REAP-23B-A3B-4bit mit 25 2026-01-25
+L models warshanks/GLM-4.7-Flash-REAP-23B-A3B-8bit mit 12 2026-01-25
+L models warshanks/Hermes-4-14B-AWQ apache-2.0 30 2025-09-03
+L models warshanks/Huihui-Qwen3-14B-abliterated-v2-AWQ apache-2.0 1214 2025-08-05
+L models warshanks/Jan-nano-128k-AWQ apache-2.0 19 2025-07-14
+L models warshanks/Jan-nano-AWQ apache-2.0 38 2025-07-12
+L models warshanks/Josiefied-Qwen3-4B-Instruct-2507-gabliterated-v1-AWQ - 4 2025-08-09
+L models warshanks/Josiefied-Qwen3-4B-Instruct-2507-gabliterated-v2-AWQ - 20 2025-08-10
+L models warshanks/Josiefied-Qwen3-4B-abliterated-v2-AWQ - 14 2025-07-09
+L models warshanks/Lucy-128k-AWQ apache-2.0 8 2025-07-18
+L models warshanks/Lucy-AWQ apache-2.0 12 2025-07-18
+L models warshanks/Ministral-8B-Instruct-2410-AWQ other 40 2025-07-11
+L models warshanks/Qwen3-1.7B-abliterated-AWQ apache-2.0 19 2025-07-27
+L models warshanks/Qwen3-16B-A3B-abliterated-AWQ apache-2.0 26 2025-08-05
+L models warshanks/Qwen3-30B-A3B-Instruct-2507-AWQ apache-2.0 65 2025-08-01
+L models warshanks/Qwen3-4B-Instruct-2507-AWQ apache-2.0 1181 2025-08-06
+L models warshanks/Qwen3-4B-Thinking-2507-AWQ apache-2.0 15 2025-08-06
+L models warshanks/Qwen3-4B-abliterated-AWQ apache-2.0 25 2025-07-11
+L models warshanks/Qwen3-8B-abliterated-AWQ apache-2.0 567 2025-07-27
+L models warshanks/Voxtral-Mini-3B-2507-FP8 apache-2.0 13 2025-07-17
+L models warshanks/bernie0.1-AWQ mit 3 2025-07-29
+L models warshanks/gemma-4-12B-it-assistant-coreai apache-2.0 2 2026-06-12
+L models warshanks/gemma-4-12B-it-coreai apache-2.0 20 2026-06-12
+L models warshanks/gpt-oss-120b-4bit apache-2.0 40 2025-08-24
+L models warshanks/gpt-oss-120b-6bit apache-2.0 25 2025-08-24
+L models warshanks/gpt-oss-20b-4bit apache-2.0 23 2025-08-24
+L models warshanks/gpt-oss-20b-8bit apache-2.0 26 2025-08-24
+L models warshanks/gpt2-xl-bf16 mit 24 2025-05-30
+L models warshanks/talkie-1930-13b-it-mlx-4bit apache-2.0 18 2026-04-30
+L models warshanks/talkie-1930-13b-it-mlx-4bit-DWQ apache-2.0 22 2026-04-30
+L models warshanks/talkie-1930-13b-it-mlx-6bit apache-2.0 12 2026-04-30
+L models warshanks/talkie-1930-13b-it-mlx-8bit apache-2.0 28 2026-04-30
+L models warshanks/talkie-1930-13b-it-mlx-bf16 apache-2.0 32 2026-04-30
+L models warshep7/adddetail - 0 2024-03-04
+L models warshep7/epicreallife - 0 2024-03-04
+L models zaibihsn/whisper-hifz-by-tarteel - 0 2026-03-29
+1506 {'file_name': 'data/ID1V1F.wav', 'label': '0', 'label_name': 'error', 'verse_number': '1', 'verse_text': 'قُلْ هُوَ اللَّهُ أَحَدٌ', 'error_type': 'تجويد', 'error_location': 'أَحَدٌ', 'error_explanation': 'خطأ في قلقلة حرف الدال', 'error_count': '5'}
+label [('0', 851), ('1', 655)]
+verse_number [('3', 384), ('2', 380), ('1', 378), ('4', 364)]
+error_type [('', 656), ('تجويد', 459), ('تجويد, تجويد', 166), ('حركات, تجويد', 90), ('حركات, تجويد ', 41), ('حركات', 12), ('تجويد, حركات, تجويد', 12), ('حركات وتجويد, تجويد', 11), ('تجويد, تجويد, تجويد', 9), ('تجويد ', 7), ('تجويد, تجويد ', 7), ('حركات ', 7), ('حركات, حركات, تجويد', 7), ('تجويد, تجويد, تجويد, تجويد ', 3), ('حركات, حركات, تجويد ', 3), ('تجويد, تجويد, تجويد, تجويد', 2), (' حركات, تجويد', 2), ('حركات, تجويد  ', 2), ('حركات, تجويد, تجويد', 1), ('حركات وتجويد, تجويد وتجويد', 1), ('تجويد, حركات وتجويد, تجويد', 1), ('تجويد,  تجويد', 1), ('تجويد, حركات, تجويد ', 1), ('حركات , تجويد', 1), ('تجويد, حركات, تجويد  ', 1), ('تجويد, حركات, حركات, تجويد', 1), ('تجويد, حركات ', 1), ('تجويد  ', 1)]
+error_location [('', 656), ('ٱلصَّمَدُ', 195), ('يَلِدْ, يُولَدْ', 159), ('أَحَدٌ', 153), ('كُفُوًا, أَحَدٌۢ', 108), ('أَحَدٌۢ', 47), ('يَلِدْ', 31), ('يُولَدْ', 23), (' كُفُوًا, أَحَدٌۢ', 15), ('اللَّهُ, أَحَدٌ', 12), ('كُفُوًا', 10), ('وَلَمْ, كُفُوًا, أَحَدٌۢ', 9), (' أَحَدٌۢ', 9), ('كُفُوًا, أَحَدٌۢ ', 8), ('لَّهُ, كُفُوًا, أَحَدٌۢ', 7), (' أَحَدٌ', 5), ('قُلْ', 5), ('قُلْ, أَحَدٌ', 4), ('لَمْ, يَلِدْ, يُولَدْ', 4), ('وَلَمْ, أَحَدٌۢ', 4), ('قُلْ, هُوَ, اللَّهُ, أَحَدٌ', 3), ('ٱللَّهُ, ٱلصَّمَدُ', 3), ('يَلِدْ, وَلَمْ, يُولَدْ', 3), (' كُفُوًا', 3), ('يَكُن, كُفُوًا, أَحَدٌۢ', 3), ('  لَّهُ, كُفُوًا, أَحَدٌۢ', 3), (' هُوَ, أَحَدٌ', 2), (' كُفُوًا , أَحَدٌۢ', 2), ('اللهُ, أَحَدٌ', 1), ('قُلْ, اللَّهُ, أَحَدٌ', 1)]
+error_count [('0', 656), ('5', 431), ('15', 147), ('35', 113), ('40', 31), ('33', 13), ('16', 11), ('31', 10), ('10', 9), ('9', 7), ('30', 7), ('37', 7), ('6', 5), ('18', 5), ('28', 5), ('23', 5), ('17', 4), ('39', 4), ('3', 3), ('8', 3), ('24', 3), ('4', 2), ('19', 2), ('34', 2), ('27', 2), ('36', 2), ('32', 2), ('22', 2), ('2', 1), ('1', 1)]
+cfg {"phonemes": ["ء", "ب", "ت", "ث", "ج", "ح", "خ", "د", "ذ", "ر", "ز", "س", "ش", "ص", "ض", "ط", "ظ", "ع", "غ", "ف", "ق", "ك", "ل", "م", "ن", "ه", "و", "ي", "ا", "ۦ", "ۥ", "َ", "ُ", "ِ", "۪", "ـ", "ٲ", "ڇ", "ں", "۾", "ۜ", "ؙ"], "riwayat": ["hafs", "warsh"], "blank": 0, "base": "tarteel-ai/whisper-base-ar-quran", "epoch": 6, "metrics": {"val_loss": 0.11620418913662434, "val_loss_phonemes": 0.08056452076804514, "val_loss_sifat": 0.035639671378127485, "qdat_per": 0.07017543859649122, "qdat_madd_ok": 0.9586114819759679, "qdat_madd_n": 749, "val_per": 0.023255813953488372, "warsh_val_per": 0.0, "train_loss": 0.0343071769817594}}
+vocab {"ghonna": {"[PAD]": 0, "[لا غنة]": 2, "[مغن]": 1}, "hams_or_jahr": {"[PAD]": 0, "[جهر]": 2, "[همس]": 1}, "istitala": {"[PAD]": 0, "[لا إستطالة]": 2, "[مستطيل]": 1}, "itbaq": {"[PAD]": 0, "[مطبق]": 2, "[منفتح]": 1}, "phonemes": {"[PAD]": 0, "ؙ": 42, "ء": 1, "ا": 29, "ب": 2, "ت": 3, "ث": 4, "ج": 5, "ح": 6, "خ": 7, "د": 8, "ذ": 9, "ر": 10, "ز": 11, "س": 12, "ش": 13, "ص": 14, "ض": 15, "ط": 16, "ظ": 17, "ع": 18, "غ": 19, "ـ": 36, "ف": 20, "ق": 21, "ك": 22, "ل": 23, "م": 24, "ن": 25, "ه": 26, "و": 27, "ي": 28, "َ": 32, "ُ": 33, "ِ": 34, "ٲ": 37, "ڇ": 38, "ں": 39, "ۜ": 41, "ۥ": 31, "ۦ": 30, "۪": 35, "۾": 40}, "qalqla": {"[PAD]": 0, "[لا قلقلة]": 2, "[مقلقل]": 1}, "safeer": {"[PAD]": 0, "[صفير]": 1, "[لا صفير]": 2}, "shidda_or_rakhawa": {"[PAD]": 0, "[بين الشدة والرخاوة]": 2, "[رخو]": 3, "[شديد]": 1}, "tafashie": {"[PAD]": 0, "[لا تفشي]": 2, "[متفشي]": 1}, "tafkheem_or_taqeeq": {"[PAD]": 0, "[أدنى المفخم]": 3, "[مرقق]": 2, "[مفخم]": 1}, "tikraar": {"[PAD]": 0, "[لا تكرار]": 2, "[مكرر]": 1}}
+/tmp/tv2.onnx [('mel', ['b', 80, 't'], 'tensor(float)'), ('riwaya', ['b'], 'tensor(int64)')] [('logprobs', ['b', 'f', 43])] {'onnx.infer': 'onnxruntime.quant'}
+Traceback (most recent call last):
+  File "/home/runner/work/rafiq-align-ci/rafiq-align-ci/tools/recite_judge/iqprobe.py", line 24, in <module>
+    s = ort.InferenceSession(p, providers=["CPUExecutionProvider"]); print(p, [(i.name, i.shape, i.type) for i in s.get_inputs()], [(i.name, i.shape) for i in s.get_outputs()], s.get_modelmeta().custom_metadata_map)
+  File "/home/runner/.local/lib/python3.14/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py", line 694, in __init__
+    self._create_inference_session(providers, provider_options, disabled_optimizers)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py", line 753, in _create_inference_session
+    sess = C.InferenceSession(session_options, self._model_path, True, self._read_config_from_model)
+onnxruntime.capi.onnxruntime_pybind11_state.NoSuchFile: [ONNXRuntimeError] : 3 : NO_SUCHFILE : Load model from /tmp/teacher.onnx failed:Load model /tmp/teacher.onnx failed. File doesn't exist
