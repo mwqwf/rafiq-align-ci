@@ -1,0 +1,69 @@
+# 🔎 جولةُ تفتيش «مصحفي» على المحاكي: المهامُّ من ops/app_tour/request.txt (سطرٌ لكلِّ مهمّة). الحزمةُ مشفّرةٌ كما في ux-crawl،
+#    والمخرجاتُ (لقطاتٌ وسجلّ) تُشفَّر بالمفتاح نفسه قبل الإيداع في ops/app_tour/out/<المهمّة>.tgz.enc.
+name: app-tour
+on:
+  push:
+    branches: ["claude/bug-hunt"]
+    paths: ["ops/app_tour/request.txt"]
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.p.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: ops/app_tour }
+      - id: p
+        run: echo "jobs=$(grep -E '^[a-z0-9_]+$' ops/app_tour/request.txt | jq -Rsc 'split("\n")|map(select(length>0))')" >> "$GITHUB_OUTPUT"
+  tour:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        job: ${{ fromJson(needs.plan.outputs.jobs) }}
+    env:
+      R2_CREDENTIALS_JSON: ${{ secrets.R2_CREDENTIALS_JSON }}
+      KEYNAME: tmp/ux/${{ github.ref_name }}.pem
+      JOB: ${{ matrix.job }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "ops/ux_crawl\nops/app_tour\ntools/app_tour\n" }
+      - name: فكّ الحزمة
+        run: |
+          set -euo pipefail
+          umask 077
+          pip install -q boto3==1.43.123 pillow
+          python3 - <<'PY'
+          import json, os, boto3
+          c = json.loads(os.environ["R2_CREDENTIALS_JSON"])
+          s = boto3.client("s3", endpoint_url=c["endpoint"], aws_access_key_id=c["accessKeyId"], aws_secret_access_key=c["secretAccessKey"])
+          s.download_file(c["bucket"], os.environ["KEYNAME"], os.path.join(os.environ["RUNNER_TEMP"], "k.pem"))
+          PY
+          openssl pkeyutl -decrypt -inkey "$RUNNER_TEMP/k.pem" -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in ops/ux_crawl/key.bin.enc -out "$RUNNER_TEMP/aes.key"
+          rm -f "$RUNNER_TEMP/k.pem"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 100000 -pass file:"$RUNNER_TEMP/aes.key" -in ops/ux_crawl/app.apk.enc -out app.apk
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: adb install -r -t -g app.apk && python3 tools/app_tour/tour.py "$JOB" out > run.log 2>&1 || true
+      - name: التشفير والإيداع
+        if: always()
+        run: |
+          rm -f app.apk; mkdir -p out ops/app_tour/out; cp run.log out/ 2>/dev/null || true
+          tar -czf t.tgz -C out . && openssl enc -aes-256-cbc -pbkdf2 -iter 100000 -pass file:"$RUNNER_TEMP/aes.key" -in t.tgz -out "$RUNNER_TEMP/$JOB.enc"
+          rm -f t.tgz "$RUNNER_TEMP/aes.key"
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5 6; do git fetch -q --depth=1 origin "$GITHUB_REF_NAME" && git reset -q --hard FETCH_HEAD && mkdir -p ops/app_tour/out && cp "$RUNNER_TEMP/$JOB.enc" "ops/app_tour/out/$JOB.tgz.enc" && git add --sparse "ops/app_tour/out/$JOB.tgz.enc" && git commit -q -m "app-tour: $JOB" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((RANDOM % 9 + 3)); done
