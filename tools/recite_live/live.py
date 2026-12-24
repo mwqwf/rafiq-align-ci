@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""«سمّع معي» حيّاً على المحاكي بصوتٍ محقون، بلا سحابة: يحفظ سطورَ السجلّ لكلّ جلسة."""
+import json, os, re, subprocess, sys, time
+P, D, O = "com.mushafak.app", sys.argv[1], sys.argv[2]; os.makedirs(O, exist_ok=True)
+
+
+def sh(*a, t=90):
+    try: return subprocess.run(["adb", *a], capture_output=True, text=True, timeout=t).stdout
+    except subprocess.TimeoutExpired: return ""
+
+
+def put(src, dst):
+    sh("push", src, "/data/local/tmp/x", t=240); sh("shell", "run-as", P, "mkdir", "-p", dst.rsplit("/", 1)[0]); sh("shell", "run-as", P, "cp", "/data/local/tmp/x", dst, t=120)
+
+
+def ui():
+    sh("shell", "uiautomator", "dump", "/sdcard/u.xml"); return sh("shell", "cat", "/sdcard/u.xml")
+
+
+def tap(x, *names):
+    for n in names:
+        m = re.search(r'text="' + re.escape(n) + r'"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x) or re.search(r'content-desc="' + re.escape(n) + r'"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)
+        if m: a, b, c, d = map(int, m.groups()); sh("shell", "input", "tap", str((a + c) // 2), str((b + d) // 2)); return True
+    return False
+
+
+sh("shell", "am", "start", "-n", P + "/com.ali.rafiq.MainActivity"); time.sleep(20)
+put("m.onnx", "files/models/munsit-1.0/model.int8.onnx"); put("tokens.txt", "files/models/munsit-1.0/tokens.txt"); put("tiny.bin", "files/models/whisper-tiny-ar-quran-q8_0.bin")
+open(O + "/_env.txt", "w").write(sh("shell", "run-as", P, "ls", "-lR", "files/models") + sh("shell", "pm", "path", P))
+for iid, z in json.load(open(D + "/info.json", encoding="utf-8")).items():
+    sh("shell", "am", "force-stop", P); put(f"{D}/{iid}.wav", "files/tasmi_inject.wav"); sh("logcat", "-c")
+    sh("shell", "am", "start", "-n", P + "/com.ali.rafiq.MainActivity", "--es", "setRiwaya", z["rw"], "--es", "tasmiCloud", "off", "--ez", "munsitLocal", "true", "--ez", "openReciteWithMe", "true", "--ez", "autoRecite", "true")
+    t0 = time.time(); L = lambda: sh("logcat", "-d", "-v", "time", "-s", "recite:D", "RafiqFrontEnd:I", "AndroidRuntime:E")
+    while time.time() - t0 < 200 and "audio inject" not in L():
+        time.sleep(4); x = ui(); tap(x, "تخطَّ", "Skip", "Wait")
+    ok = "audio inject" in L(); time.sleep(z["dur"] + 12 if ok else 1); png = subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout
+    open(f"{O}/{iid}.png", "wb").write(png); tap(ui(), "أنهِ الجلسة", "End session"); time.sleep(12)
+    open(f"{O}/{iid}.log", "w").write(L()); print(iid, "بدأ" if ok else "لم يبدأ", flush=True)
