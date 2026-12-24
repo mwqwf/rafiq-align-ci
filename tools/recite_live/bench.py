@@ -60,6 +60,7 @@ R2 = "https://pub-2c2e1dcd92e84a2898820dd38d3e09e6.r2.dev"
 RW = {"warsh": ["husary_warsh", "basit_warsh", "koshi_warsh", "qazabri", "bl3_warsh", "benkirane_warsh"],
       "qalun": ["husary_qalun", "huthaify_qalun", "dokali", "trablsi", "qeniwa_qalun", "tareq_qalun"]}
 RW2 = {"warsh": ["m_sayed_warsh", "qari_warsh", "deban_warsh"], "qalun": ["akri_qalun", "deban_qalun", "sneineh_qalun", "kshidan_qalun"]}   # قرّاءُ التحقّق: لم يُضبط على أيٍّ منهم
+RW3 = {"shuba": ["deban_shuba", "huthaify_shuba"], "douri": ["husary_douri", "nourin_douri", "fateh_douri", "deban_douri", "sultani_douri"], "sousi": ["soufi_sousi"]}   # بقيّةُ روايات التطبيق
 CTC = ("jonatasgrosman/wav2vec2-large-xlsr-53-arabic", "af46c2d8531b8dcbb5e23b952f739b372c2e5d2d")
 _IDX, _C = {}, {}
 
@@ -126,7 +127,7 @@ def pink(n, rng):
 
 
 def build(it, adir, cache):
-    rw = it.get("rw"); rec = ((RW2 if it.get("set") == 2 else RW)[rw] if rw else RECITERS)[it["rec"]]; T = None if rw else timings(adir, rec); out, marks, pos = [], [], 0.0
+    rw = it.get("rw"); rec = ({2: RW2, 3: RW3}.get(it.get("set"), RW)[rw] if rw else RECITERS)[it["rec"]]; T = None if rw else timings(adir, rec); out, marks, pos = [], [], 0.0
     fade = SR // 100
     for si, ((flat, a, b), (s, y, n, raw)) in enumerate(zip(it["segs"], it["src"])):
         x = rw_load(rw, rec, s, y, cache) if rw else load(rec, s, y, cache)
@@ -166,6 +167,8 @@ def build(it, adir, cache):
 
 def windows(d):
     """نوافذُ البث المشحونة: قفزة 1.8ث ونافذة 6ث (الأولى أقصر)."""
+    if "plan_hop" in " ".join(sys.argv):   # ⏱️ النوافذُ البينيّة (‏نصفُ القفزة) لقياس تعجيل التنبيه
+        return [(max(0.0, t - MIN_W), t) for t in (0.9 + 1.8 * i for i in range(2, int(d / 1.8) + 1)) if t <= d]
     o, t = [], 0.0
     while t + HOP <= d + 1e-9:
         t += HOP
