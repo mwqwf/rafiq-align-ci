@@ -1,115 +1,29 @@
-[0;93m2026-12-24 17:15:37.798895958 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
-تخطّي warsh-omit_164 No module named 'torch'
-تخطّي warsh-subst_135 No module named 'torch'
-تخطّي qalun-plain_307 No module named 'torch'
-تخطّي qalun-clean_048 No module named 'torch'
-تخطّي warsh-plain_290 No module named 'torch'
-تخطّي qalun-omit_183 No module named 'torch'
-تخطّي warsh-twin_042 No module named 'torch'
-تخطّي warsh-skip_219 No module named 'torch'
-تخطّي qalun-plain_268 No module named 'torch'
+[0;93m2026-12-24 17:24:18.853996125 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 19861.79it/s]
+/home/runner/.local/lib/python3.14/site-packages/torch/ao/nn/quantized/modules/utils.py:72: UserWarning: torch.quantize_per_tensor, torch.quantize_per_channel and other quantized tensor creation functions that produce tensors with dtype torch.quint8, torch.qint8, and torch.qint32 are deprecated and will be removed in a future PyTorch release. Please see https://github.com/pytorch/pytorch/issues/184982 for more information. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/quantized/Quantizer.cpp:111.)
+  qweight = torch.quantize_per_tensor(
+تخطّي warsh-twin_042 ctc-low
+تخطّي qalun-plain_268 noentry
 تخطّي warsh-plain_280 noentry
-تخطّي warsh-plain_297 No module named 'torch'
-تخطّي qalun-twin_032 No module named 'torch'
-تخطّي qalun-subst_132 No module named 'torch'
-تخطّي warsh-twin_047 No module named 'torch'
-تخطّي warsh-plain_314 No module named 'torch'
-تخطّي warsh-plain_252 No module named 'torch'
-تخطّي warsh-cross_232 No module named 'torch'
-تخطّي warsh-omit_165 No module named 'torch'
-تخطّي warsh-clean_069 No module named 'torch'
-تخطّي qalun-subst_141 No module named 'torch'
-تخطّي qalun-plain_329 No module named 'torch'
-تخطّي qalun-skip_218 No module named 'torch'
-تخطّي warsh-twin_019 No module named 'torch'
-تخطّي qalun-plain_326 No module named 'torch'
-تخطّي warsh-plain_279 No module named 'torch'
-تخطّي warsh-plain_302 No module named 'torch'
-تخطّي qalun-clean_062 No module named 'torch'
-تخطّي qalun-omit_163 No module named 'torch'
+تخطّي warsh-cross_232 noentry
+تخطّي warsh-plain_302 noentry
 تخطّي qalun-subst_142 noentry
-تخطّي warsh-skip_210 No module named 'torch'
-تخطّي qalun-twin_006 No module named 'torch'
-تخطّي qalun-subst_138 No module named 'torch'
-تخطّي qalun-subst_107 No module named 'torch'
-تخطّي warsh-twin_003 No module named 'torch'
-تخطّي warsh-subst_093 No module named 'torch'
-تخطّي warsh-omit_157 No module named 'torch'
-تخطّي qalun-skip_208 No module named 'torch'
-تخطّي qalun-skip_216 No module named 'torch'
-تخطّي warsh-twin_043 No module named 'torch'
-تخطّي warsh-plain_308 No module named 'torch'
-تخطّي qalun-twin_034 No module named 'torch'
-تخطّي warsh-clean_083 No module named 'torch'
-تخطّي warsh-cross_220 No module named 'torch'
-تخطّي warsh-subst_130 No module named 'torch'
-تخطّي warsh-subst_151 No module named 'torch'
-تخطّي warsh-omit_190 No module named 'torch'
-تخطّي qalun-plain_332 No module named 'torch'
-تخطّي qalun-omit_172 No module named 'torch'
-تخطّي warsh-omit_161 No module named 'torch'
-تخطّي warsh-omit_184 No module named 'torch'
-تخطّي warsh-plain_247 No module named 'torch'
-تخطّي qalun-skip_203 No module named 'torch'
-تخطّي qalun-cross_232 No module named 'torch'
-تخطّي qalun-subst_094 No module named 'torch'
-تخطّي qalun-twin_016 No module named 'torch'
-تخطّي warsh-omit_177 No module named 'torch'
-تخطّي warsh-skip_218 No module named 'torch'
-تخطّي qalun-omit_180 No module named 'torch'
-تخطّي warsh-plain_257 No module named 'torch'
-تخطّي qalun-plain_303 No module named 'torch'
+تخطّي qalun-twin_034 noentry
+تخطّي warsh-clean_083 noentry
+تخطّي warsh-subst_130 noentry
 تخطّي qalun-subst_088 noentry
-تخطّي qalun-plain_300 No module named 'torch'
-تخطّي warsh-subst_095 No module named 'torch'
-تخطّي warsh-subst_119 No module named 'torch'
-تخطّي qalun-twin_004 No module named 'torch'
-تخطّي warsh-cross_228 No module named 'torch'
-تخطّي qalun-cross_241 No module named 'torch'
-تخطّي warsh2-omit_121 No module named 'torch'
-تخطّي qalun2-subst_077 No module named 'torch'
-تخطّي warsh2-subst_066 No module named 'torch'
-تخطّي warsh2-clean_040 No module named 'torch'
-تخطّي warsh2-cross_147 No module named 'torch'
-تخطّي qalun2-cross_146 No module named 'torch'
-تخطّي warsh2-plain_200 No module named 'torch'
-تخطّي warsh2-subst_083 No module named 'torch'
-تخطّي warsh2-plain_217 No module named 'torch'
-تخطّي qalun2-twin_018 No module named 'torch'
-تخطّي qalun2-subst_052 No module named 'torch'
-تخطّي warsh2-plain_211 No module named 'torch'
-تخطّي qalun2-plain_157 No module named 'torch'
-تخطّي qalun2-skip_132 No module named 'torch'
-تخطّي warsh2-omit_100 No module named 'torch'
-تخطّي warsh2-subst_072 No module named 'torch'
-تخطّي qalun2-skip_133 No module named 'torch'
-تخطّي warsh2-plain_206 No module named 'torch'
-تخطّي warsh2-plain_213 No module named 'torch'
-تخطّي qalun2-plain_161 No module named 'torch'
+تخطّي qalun-twin_004 ctc-edge
+تخطّي warsh2-subst_066 ctc-edge
+تخطّي warsh2-plain_211 noentry
+تخطّي qalun2-skip_132 noentry
 تخطّي warsh2-plain_171 noentry
-تخطّي warsh2-clean_026 No module named 'torch'
-تخطّي qalun2-omit_112 No module named 'torch'
-تخطّي qalun2-skip_137 No module named 'torch'
-تخطّي warsh2-plain_182 No module named 'torch'
-تخطّي qalun2-omit_102 No module named 'torch'
-تخطّي warsh2-plain_214 No module named 'torch'
-تخطّي qalun2-subst_078 No module named 'torch'
-تخطّي warsh2-skip_135 No module named 'torch'
-تخطّي warsh2-twin_002 No module named 'torch'
-تخطّي warsh2-subst_065 No module named 'torch'
-تخطّي qalun2-plain_150 No module named 'torch'
+تخطّي warsh2-twin_002 noentry
+تخطّي warsh2-subst_065 noentry
 تخطّي warsh2-skip_136 noentry
-تخطّي warsh2-subst_054 No module named 'torch'
-تخطّي warsh2-plain_159 No module named 'torch'
+تخطّي warsh2-subst_054 noentry
 تخطّي warsh2-plain_158 noentry
-تخطّي qalun2-subst_063 No module named 'torch'
-تخطّي warsh2-cross_142 No module named 'torch'
-تخطّي warsh2-plain_185 No module named 'torch'
 تخطّي qalun2-omit_123 noentry
-تخطّي warsh2-omit_118 No module named 'torch'
-تخطّي warsh2-plain_186 No module named 'torch'
-تخطّي qalun2-plain_189 No module named 'torch'
-تخطّي qalun2-subst_088 No module named 'torch'
-تخطّي warsh2-clean_046 No module named 'torch'
-ثوانٍ للنافذة 0.06853569621302742
+تخطّي warsh2-omit_118 noentry
+تخطّي qalun2-subst_088 noentry
+ثوانٍ للنافذة 0.09335786392535604
