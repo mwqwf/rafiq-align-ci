@@ -17,12 +17,7 @@ for P in ("plan", "plan_rw", "plan_rw2"):
         try: b, why = B.build(it, "/tmp/align", "/tmp/ayat")
         except Exception as e: b, why = None, str(e)[:80]
         if b is None: print("تخطّي", it["id"], why, flush=True); continue
-        x = b[0][:int(B.MAX_S * 16000)].astype(np.float32); rw = 0 if "warsh" not in str(it).lower() else 1; ws = []; e = 6.0; t = time.time()
-        while True:
-            s = x[max(0, int((e - 6) * 16000)):int(e * 16000)]
-            if len(s) > 8000: ws.append((round(max(0, e - 6), 2), hear(s, rw)))
-            if e * 16000 >= len(x): break
-            e += 2.4
+        x = b[0][:int(B.MAX_S * 16000)].astype(np.float32); rw = 0 if "warsh" not in str(it).lower() else 1; t = time.time(); d = len(x) / 16000; ws = [(round(q, 3), hear(x[int(q * 16000):int(e * 16000)], rw)) for q, e in (B.windows(d) or [(0.0, d)])]
         T += time.time() - t; key = P + "|" + it["id"]; res[key] = np.concatenate([w for _, w in ws]); meta.append([key, round(len(x) / 16000, 2), rw, [[s, len(w)] for s, w in ws]])
 if K == 0:   # متعلّمو sobolev210 (MIT) بالنوافذ نفسِها
     import urllib.request as R
@@ -35,12 +30,7 @@ if K == 0:   # متعلّمو sobolev210 (MIT) بالنوافذ نفسِها
         p = B.get(U + R.quote(fn), "/tmp/lrn/" + "_".join(map(str, k)) + os.path.splitext(fn)[1])
         x = np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", p, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], check=True, capture_output=True).stdout, np.int16).astype(np.float32) / 32768
         if len(x) < 8000: continue
-        ws, e = [], 6.0
-        while True:
-            q = x[max(0, int((e - 6) * 16000)):int(e * 16000)]
-            if len(q) > 8000: ws.append((round(max(0, e - 6), 2), hear(q, 0)))
-            if e * 16000 >= len(x): break
-            e += 2.4
+        d = len(x) / 16000; ws = [(round(q, 3), hear(x[int(q * 16000):int(e * 16000)], 0)) for q, e in (B.windows(d) or [(0.0, d)])]
         key = f"sob|{k[0]}|{k[1]}:{k[2]}"; res[key] = np.concatenate([w for _, w in ws]); meta.append([key, round(len(x) / 16000, 2), 0, [[s, len(w)] for s, w in ws]])
 print("ثوانٍ للنافذة", T / max(1, sum(len(m[3]) for m in meta)))
-np.savez_compressed(f"{OUT}pro_tv_{K}.npz", **res); json.dump(meta, open(f"{OUT}pro_{K}.json", "w"))
+np.savez_compressed(f"{OUT}prw_tv_{K}.npz", **res); json.dump(meta, open(f"{OUT}prw_{K}.json", "w"))
