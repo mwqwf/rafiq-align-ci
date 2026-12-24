@@ -154,6 +154,7 @@ def rec(name, r, extra=None):
 
 
 def launch(route=None, extra="", wait=5, stop=True):
+    globals()["START"] = 0
     if stop: adb(f"shell am force-stop {PKG}")
     e = f"--es openRoute \"'{route}'\"" if route else ""
     adb(f"shell \"am start -W -n {ACT} {e.replace(chr(34), '')} --es tasmiCloud off {extra}\"", 40); time.sleep(wait)
@@ -303,9 +304,13 @@ def nav(t):
     adb(f"shell input tap {NAVX[t]} 1455"); return True
 
 
+START = 0
+
+
 def walk(order, tag, gap=3.0):
+    global START
     """يتنقّل بين التبويبات ويسجّل ما ظهر بعد كلّ انتقال، ويغلق ما ظهر."""
-    prev = 0; res = []
+    prev = START; res = []
     for k, t in enumerate(order):
         ok = nav(t); st = []
         for _ in range(3): time.sleep(gap / 3); st.append(adstate())
@@ -317,7 +322,7 @@ def walk(order, tag, gap=3.0):
             if adstate() == "AD": flag(tag, "AD_NOT_CLOSED_BY_BACK", ""); adb("shell input keyevent 4"); time.sleep(2)
         if s == "PROMO": adb("shell input keyevent 4"); time.sleep(1)
         if 0 in (prev, t) and s != "APP": flag(tag, "AD_IN_MUSHAF", res[-1])
-        prev = t
+        prev = START = t
     FL.write(f"{JOB}\t{LANG}\t{tag}\tWALK\t{' · '.join(res)}\n"); FL.flush()
     FL.write(f"{JOB}\t{LANG}\t{tag}\tADLOG\t" + adb("logcat -d -s MushafakAds:* RafiqBilling:* RafiqGift:*")[-3500:].replace("\n", " ⏎ ") + "\n"); FL.flush()
 
@@ -348,6 +353,7 @@ def j_ads():
     launch("Ulum", "--ez adsProbe true", 10); rec("E_sub_ulum", dump())
     adb(f"shell am force-stop {PKG}"); adb(f"shell run-as {PKG} rm -f shared_prefs/monetization.xml")
     # (و) تغيّرُ حجم الخطّ أثناء «سنواصل بعد قليل» (إعادةُ إنشاء النشاط): هل يعلق الإشعار؟
+    adb(f"shell run-as {PKG} rm -f shared_prefs/ads_interstitial.xml")
     launch(extra="--ez adsProbe true", wait=16); nav(1); time.sleep(4)
     if True:
         adb(f"shell \"input tap {NAVX[2]} 1455; sleep 0.4; settings put system font_scale 1.15\""); time.sleep(8)
@@ -366,7 +372,7 @@ def j_ads():
     # (ح) دقائق المكافأة: بالمنفذ وبدونه
     for ex, tg in (("", "H_noprobe"), ("--ez adsProbe true", "H_probe")):
         launch("Daily", ex, 10); tapt("rewards_top", res=True); time.sleep(3); rec(tg + "_hub", dump()); tapt("دقائق مقابل إعلان"); time.sleep(16); rec(tg + "_ads", dump())
-        if tapt("minutes_reward_watch", res=True):
+        if tapt("شاهد إعلاناً ("):
             time.sleep(12); rec(tg + "_watch", dump()); time.sleep(30); shot(tg + "_watch30"); adb("shell input keyevent 4"); time.sleep(3); rec(tg + "_after", dump())
     # (ط) تسميعٌ وإذاعةٌ بلا إعلان
     launch("ReciteWithMe", "--ez adsProbe true", 14); shot("I_recite")
