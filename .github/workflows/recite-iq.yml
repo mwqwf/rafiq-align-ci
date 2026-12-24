@@ -11,8 +11,8 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, matrix: { sh: [0, 1, 2, 3, 4, 5] } }
-    env: { SH: "${{ matrix.sh }}/6" }
+    strategy: { fail-fast: false, matrix: { sh: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] } }
+    env: { SH: "${{ matrix.sh }}/10" }
     steps:
       - uses: actions/checkout@v4
         with: { ref: claude/recite-judge-bench, fetch-depth: 1, sparse-checkout: "tools/recite_judge\nops/out/recite_iq\nops/recite_iq_request.txt", sparse-checkout-cone-mode: false }
