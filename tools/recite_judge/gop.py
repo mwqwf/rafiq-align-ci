@@ -60,13 +60,19 @@ def causal(m, x, ws, seg):
     return out, cost
 
 
+def snr(x):
+    """مرآةُ `NoiseGate.snrDb`: مئين 95 ÷ مئين 1 لطاقات إطارات 512 عيّنة."""
+    e = (x[:len(x) // 512 * 512].reshape(-1, 512).astype(np.float64) ** 2).mean(1); e = np.sort(e[e > 1e-9]); k = len(e) - 1
+    return round(float(10 * np.log10(e[int(.95 * k)] / e[int(.01 * k)])), 1) if k > 8 else None
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     for k in ("align", "shard", "out", "model", "plan"): ap.add_argument("--" + k, required=True)
-    ap.add_argument("--limit", type=int, default=0); ap.add_argument("--seg", type=int, default=-1); a = ap.parse_args(); os.makedirs("/tmp/ayat", exist_ok=True); m = M(a.model)
+    ap.add_argument("--limit", type=int, default=0); ap.add_argument("--seg", type=int, default=-1); ap.add_argument("--noise", type=int, default=-1); a = ap.parse_args(); os.makedirs("/tmp/ayat", exist_ok=True); m = M(a.model)
     k, n = map(int, a.shard.split("/")); its = json.load(open(a.plan, encoding="utf-8"))["items"][k::n]; res, meta = {}, []
     for it in its[:a.limit or None]:
-        t = time.time()
+        t = time.time(); it = {**it, "noise": a.noise} if a.noise >= 0 else it
         try: b, why = B.build(it, a.align, "/tmp/ayat")
         except Exception as e: b, why = None, "err:" + str(e)[:80]
         if b is None: print("تخطّي", it["id"], why, flush=True); continue
@@ -74,6 +80,6 @@ if __name__ == "__main__":
         # نافذةٌ بحالةٍ جديدة كلَّ مرّة (‏6ث كلَّ 1.8ث كنوافذ المتابعة): الحالةُ الممتدّةُ تعلق بعد المدّ الطويل فتبتلع ثوانيَ من الكلام
         o, c = causal(m, x, ws, a.seg) if a.seg >= 0 else ([m.run(x[int(s0 * SR):int(e0 * SR)]) for s0, e0 in ws], 0)
         o = [z if len(z) else np.full((1, 56), -12, np.float32) for z in o]; lp = np.concatenate(o); q = np.clip(np.round(-lp * 12), 0, 144)
-        q = np.where(q > 48, q // 8 * 8, q) if a.seg >= 0 else q; res[it["id"]] = q.astype(np.uint8); meta.append([it["id"], round(d, 2), marks, [[round(s0, 3), round(e0, 3), len(z)] for (s0, e0), z in zip(ws, o)]])
+        q = np.where(q > 48, q // 8 * 8, q) if a.seg >= 0 else q; res[it["id"]] = q.astype(np.uint8); meta.append([it["id"], round(d, 2), marks, [[round(s0, 3), round(e0, 3), len(z)] for (s0, e0), z in zip(ws, o)], snr(x)])
         print(it["id"], lp.shape, f"{len(x)/SR:.0f}ث قطع {c} بناء {u-t:.1f} نموذج {time.time()-u:.1f}", flush=True)
     np.savez_compressed(a.out + ".npz", **res); json.dump(meta, open(a.out + ".json", "w"))
