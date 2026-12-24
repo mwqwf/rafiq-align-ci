@@ -37,10 +37,33 @@ class M:
         return np.concatenate(out)
 
 
+def causal(m, x, ws, seg):
+    """بثٌّ متّصلٌ رخيص (‏كلُّ قطعةٍ تُفكّ مرّةً) بعلاجَي الركود: رجوعُ `MunsitStreamer` إلى آخر قطعةٍ بثّت بحالةٍ جديدة، و[seg]>0: حالةٌ جديدةٌ كلَّ
+    seg قطعةٍ بإحماء 4 قطع. المخرَجُ لكلّ نافذةٍ ما كان متاحاً عند نهايتها."""
+    f = fbank(np.concatenate([x, np.zeros(int(0.6 * SR), np.float32)])); T, H = m.T, m.hop; n = len(x) // 160
+    en = np.sqrt((x[:n * 160].reshape(-1, 160).astype(np.float64) ** 2).mean(1) + 1e-12); names = [i.name for i in m.ins[1:]]
+    run = lambda p, st: (lambda o: (o[0][0], o[1:]))(m.s.run(None, {"x": f[p:p + T][None], **dict(zip(names, st))}))
+    lp, st, k, le, rw, cost, out, base = [], m.zero(), 0, -1, set(), 0, [], 0
+    for s0, e0 in ws:
+        while k * H + T <= min(int(e0 * 100), len(f)):
+            if seg and k - base >= seg and k >= 4:      # حالةٌ جديدةٌ محمّاةٌ بأربع قطعٍ سابقة
+                st = m.zero(); base = k
+                for j in range(k - 4, k): _, st = run(j * H, st); cost += 1
+            y, st = run(k * H, st); cost += 1; del lp[k:]; lp.append(y); em = (y.argmax(1) != 0).any()
+            if em: le = k
+            hi = min(n, k * H + T); a = le * H + T
+            if le >= 0 and le not in rw and le != k and hi - a >= 100:
+                p90 = np.percentile(en[:hi], 90)
+                if p90 > 1e-3 and (en[a:hi] > 0.25 * p90).mean() >= 0.5: rw.add(le); k = le + 1; st = m.zero(); base = k; le = -1; continue
+            k += 1
+        z = np.concatenate(lp[:k]) if k else np.zeros((0, 56), np.float32); out.append(z[int(s0 / 0.04):])
+    return out, cost
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     for k in ("align", "shard", "out", "model", "plan"): ap.add_argument("--" + k, required=True)
-    ap.add_argument("--limit", type=int, default=0); a = ap.parse_args(); os.makedirs("/tmp/ayat", exist_ok=True); m = M(a.model)
+    ap.add_argument("--limit", type=int, default=0); ap.add_argument("--seg", type=int, default=-1); a = ap.parse_args(); os.makedirs("/tmp/ayat", exist_ok=True); m = M(a.model)
     k, n = map(int, a.shard.split("/")); its = json.load(open(a.plan, encoding="utf-8"))["items"][k::n]; res, meta = {}, []
     for it in its[:a.limit or None]:
         t = time.time()
@@ -49,7 +72,8 @@ if __name__ == "__main__":
         if b is None: print("تخطّي", it["id"], why, flush=True); continue
         x, marks = b; x = x[:int(B.MAX_S * SR)].astype(np.float32); u = time.time(); d = len(x) / SR; ws = B.windows(d)
         # نافذةٌ بحالةٍ جديدة كلَّ مرّة (‏6ث كلَّ 1.8ث كنوافذ المتابعة): الحالةُ الممتدّةُ تعلق بعد المدّ الطويل فتبتلع ثوانيَ من الكلام
-        o = [m.run(x[int(s0 * SR):int(e0 * SR)]) for s0, e0 in ws]; lp = np.concatenate(o); q = np.clip(np.round(-lp * 12), 0, 144)
-        res[it["id"]] = q.astype(np.uint8); meta.append([it["id"], round(d, 2), marks, [[round(s0, 3), round(e0, 3), len(z)] for (s0, e0), z in zip(ws, o)]])
-        print(it["id"], lp.shape, f"{len(x)/SR:.0f}ث بناء {u-t:.1f} نموذج {time.time()-u:.1f}", flush=True)
+        o, c = causal(m, x, ws, a.seg) if a.seg >= 0 else ([m.run(x[int(s0 * SR):int(e0 * SR)]) for s0, e0 in ws], 0)
+        o = [z if len(z) else np.full((1, 56), -12, np.float32) for z in o]; lp = np.concatenate(o); q = np.clip(np.round(-lp * 12), 0, 144)
+        q = np.where(q > 48, q // 8 * 8, q) if a.seg >= 0 else q; res[it["id"]] = q.astype(np.uint8); meta.append([it["id"], round(d, 2), marks, [[round(s0, 3), round(e0, 3), len(z)] for (s0, e0), z in zip(ws, o)]])
+        print(it["id"], lp.shape, f"{len(x)/SR:.0f}ث قطع {c} بناء {u-t:.1f} نموذج {time.time()-u:.1f}", flush=True)
     np.savez_compressed(a.out + ".npz", **res); json.dump(meta, open(a.out + ".json", "w"))

@@ -27,7 +27,8 @@ jobs:
           curl -sSLf --retry 3 -o a.zip https://github.com/cpfair/quran-align/releases/download/release-2016-11-24/quran-align-data-2016-11-24.zip
           mkdir -p align out && unzip -q a.zip -d align
           IFS=/ read P S N <<< "${{ matrix.p }}"; L=$(sed -n 's/^limit=//p' ops/recite_gop_request.txt)
-          python3 tools/recite_judge/gop.py --align align --plan tools/recite_judge/$P.json --shard $S/$N --model m.onnx --limit ${L:-0} --out out/gop_${P}_$S; cp tokens.txt out/
+          python3 tools/recite_judge/gop.py --align align --plan tools/recite_judge/$P.json --shard $S/$N --model m.onnx --limit ${L:-0} --seg 0 --out out/f0_${P}_$S
+          python3 tools/recite_judge/gop.py --align align --plan tools/recite_judge/$P.json --shard $S/$N --model m.onnx --limit ${L:-0} --seg 17 --out out/f1_${P}_$S
           echo "n=${P}_$S" >> $GITHUB_ENV
       - uses: actions/upload-artifact@v4
         if: always()
@@ -39,11 +40,11 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-        with: { ref: claude/recite-judge-bench, fetch-depth: 1, sparse-checkout: "ops/out/recite_gopw", sparse-checkout-cone-mode: false }
+        with: { ref: claude/recite-judge-bench, fetch-depth: 1, sparse-checkout: "ops/out/recite_gopf", sparse-checkout-cone-mode: false }
       - uses: actions/download-artifact@v4
         with: { pattern: g-*, merge-multiple: true, path: shards }
       - run: |
-          mkdir -p ops/out/recite_gopw; cp shards/* ops/out/recite_gopw/; du -sh ops/out/recite_gopw
+          mkdir -p ops/out/recite_gopf; cp shards/* ops/out/recite_gopf/; du -sh ops/out/recite_gopf
           git config user.name "recite-judge[bot]"; git config user.email "actions@users.noreply.github.com"
-          git add ops/out/recite_gopw; git commit -qm "مخرجات نموذج الفونيمات (${GITHUB_RUN_ID})"
+          git add ops/out/recite_gopf; git commit -qm "مخرجات نموذج الفونيمات (${GITHUB_RUN_ID})"
           for i in 1 2 3 4; do git pull -q --rebase origin claude/recite-judge-bench && git push -q origin HEAD:claude/recite-judge-bench && exit 0; sleep 5; done; exit 1
