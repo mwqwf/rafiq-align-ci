@@ -296,11 +296,18 @@ def put(name, xml):
 TAGS = {0: "المصحف", 1: "سمّع", 2: "حفظي", 3: "يومي"}
 
 
+NAVX = {0: 618, 1: 445, 2: 273, 3: 100}
+
+
+def nav(t):
+    adb(f"shell input tap {NAVX[t]} 1455"); return True
+
+
 def walk(order, tag, gap=3.0):
     """يتنقّل بين التبويبات ويسجّل ما ظهر بعد كلّ انتقال، ويغلق ما ظهر."""
     prev = 0; res = []
     for k, t in enumerate(order):
-        ok = tapt(TAGS[t], True); st = []
+        ok = nav(t); st = []
         for _ in range(3): time.sleep(gap / 3); st.append(adstate())
         s = "AD" if "AD" in st else "PROMO" if "PROMO" in st else "NOTICE" if "NOTICE" in st else "APP"
         res.append(f"{TAGS[prev]}→{TAGS[t]}:{s}{'' if ok else '(لم يُلمس)'}")
@@ -341,24 +348,24 @@ def j_ads():
     launch("Ulum", "--ez adsProbe true", 10); rec("E_sub_ulum", dump())
     adb(f"shell am force-stop {PKG}"); adb(f"shell run-as {PKG} rm -f shared_prefs/monetization.xml")
     # (و) تغيّرُ حجم الخطّ أثناء «سنواصل بعد قليل» (إعادةُ إنشاء النشاط): هل يعلق الإشعار؟
-    launch(extra="--ez adsProbe true", wait=16); tapt(TAGS[1], True); time.sleep(4)
-    ns = [n for n in nodes(dump()) if (n.get("text") or "").strip() == TAGS[2]]
-    if ns:
-        x1, y1, x2, y2 = b(ns[0]); adb(f"shell \"input tap {(x1+x2)//2} {(y1+y2)//2}; sleep 0.4; settings put system font_scale 1.15\""); time.sleep(8)
+    launch(extra="--ez adsProbe true", wait=16); nav(1); time.sleep(4)
+    if True:
+        adb(f"shell \"input tap {NAVX[2]} 1455; sleep 0.4; settings put system font_scale 1.15\""); time.sleep(8)
         s = adstate(); shot("F_recreate_" + s); time.sleep(8); s2 = adstate(); shot("F_recreate_later_" + s2)
         adb("shell input keyevent 4"); time.sleep(1.5); s3 = adstate(); shot("F_after_back_" + s3); FL.write(f"{JOB}\t{LANG}\tF_recreate\tRESULT\t{s}/{s2}/{s3}\n"); FL.flush()
     adb("shell settings put system font_scale 1.0")
     # (ز) رفُّ الكتب: بالمنفذ وبدونه
     adb(f"shell am force-stop {PKG}"); cached_play(); adb("logcat -c"); launch("Ulum", wait=10); r = dump(); rec("G_ulum", r)
-    launch("More", wait=6); rec("G_drawer", dump())
-    for n in [n for n in nodes(dump()) if (n.get("resource-id") or "").startswith("drawer_shelf")][:2]:
-        rid = n.get("resource-id"); launch("More", wait=6); tapt(rid, res=True); time.sleep(12); rec("G_" + rid, dump())
-        for k in range(8): swipe(); 
-        time.sleep(3); rec("G_end_" + rid, dump())
+    for ex, tg in (("", "G_noprobe"), ("--ez adsProbe true", "G_probe")):
+        launch("Ulum", ex, 8); tapt("الحديث", True); time.sleep(14); rec(tg + "_shelf", dump())
+        for k in range(10):
+            swipe(); time.sleep(1)
+            if "أبلغ عن الإعلان" in " ".join(texts(dump())): break
+        time.sleep(2); rec(tg + "_scrolled", dump())
     FL.write(f"{JOB}\t{LANG}\tG\tADLOG\t" + adb("logcat -d -s MushafakAds:* Ads:*")[-3000:].replace("\n", " ⏎ ") + "\n")
     # (ح) دقائق المكافأة: بالمنفذ وبدونه
     for ex, tg in (("", "H_noprobe"), ("--ez adsProbe true", "H_probe")):
-        launch("Daily", ex, 10); tapt("rewards_top", res=True); time.sleep(3); rec(tg + "_hub", dump()); tapt("rewards_entry", res=True); time.sleep(16); rec(tg + "_ads", dump())
+        launch("Daily", ex, 10); tapt("rewards_top", res=True); time.sleep(3); rec(tg + "_hub", dump()); tapt("دقائق مقابل إعلان"); time.sleep(16); rec(tg + "_ads", dump())
         if tapt("minutes_reward_watch", res=True):
             time.sleep(12); rec(tg + "_watch", dump()); time.sleep(30); shot(tg + "_watch30"); adb("shell input keyevent 4"); time.sleep(3); rec(tg + "_after", dump())
     # (ط) تسميعٌ وإذاعةٌ بلا إعلان
