@@ -450,6 +450,22 @@ def riw(ids):
         info(f"{r}:log", "LOG", " ⏎ ".join(l[-220:] for l in adb("logcat -d *:W").splitlines() if re.search(r"RiwayaQuranFont|mapping|RemoteJz|Mushaf", l))[-900:])
 
 
+def j_audio():
+    """سماعُ أوّل قارئين لكلّ رواية: هل يعمل الصوتُ فعلاً ويتقدّم الموضع؟"""
+    setup(); launch(wait=10)
+    def pos():
+        t = adb("shell dumpsys media_session"); i = t.find(PKG); m = re.search(r"state=PlaybackState \{state=(\w+)[^,]*, position=(\d+)", t[i:]) if i >= 0 else None
+        d = re.search(r"description=([^\n]*)", t[i:]) if i >= 0 else None
+        return (m and m[1], m and int(m[2]), d and d[1][:120])
+    for r in RW:
+        for k in (0, 1):
+            launch("ReciterPick", f"--es setRiwaya {r}", 8)
+            bs = [b(n) for n in nodes(dump()) if (n.get("content-desc") or "") == "استماع"]
+            if len(bs) <= k: info(f"{r}:audio{k}", "PLAY", f"لا قارئ {k}"); continue
+            x1, y1, x2, y2 = bs[k]; adb("logcat -c"); adb(f"shell input tap {(x1+x2)//2} {(y1+y2)//2}"); time.sleep(12); a = pos(); time.sleep(5); c = pos()
+            info(f"{r}:audio{k}", "PLAY", f"{a} -> {c} err=" + " ⏎ ".join(l[-160:] for l in adb("logcat -d *:W").splitlines() if re.search(r"ExoPlayer|PlaybackException|RafiqNet", l))[:300]); rec(f"{r}:audio{k}", dump())
+
+
 def j_pick():
     """«سمّع معي» ▸ اختر موضع البدء لكلّ رواية: هل يُقبل الموضع؟"""
     setup(); launch(wait=10)
