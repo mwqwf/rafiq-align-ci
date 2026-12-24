@@ -17,8 +17,8 @@ jobs:
       matrix:
         shard: [0, 1, 2, 3, 4, 5]
         m:
-          - { n: base, u: "https://github.com/mwqwf/rafiq-align-ci/releases/download/model-whisper-base-ar-quran-q51/ggml-q5_1.bin" }
-          - { n: tiny2, u: "https://pub-2c2e1dcd92e84a2898820dd38d3e09e6.r2.dev/models/whisper-tiny-ar-quran-v2/ggml-q8_0.bin" }
+          - { n: baseac512, x: "-ac 512", u: "https://github.com/mwqwf/rafiq-align-ci/releases/download/model-whisper-base-ar-quran-q51/ggml-q5_1.bin" }
+          - { n: baseac768, x: "-ac 768", u: "https://github.com/mwqwf/rafiq-align-ci/releases/download/model-whisper-base-ar-quran-q51/ggml-q5_1.bin" }
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1, sparse-checkout: "tools/recite_judge", sparse-checkout-cone-mode: false }
@@ -30,7 +30,7 @@ jobs:
           curl -sSLf --retry 3 -o m.bin "${{ matrix.m.u }}"
           curl -sSLf --retry 3 -o a.zip https://github.com/cpfair/quran-align/releases/download/release-2016-11-24/quran-align-data-2016-11-24.zip
           mkdir -p align out && unzip -q a.zip -d align
-          python3 tools/recite_judge/bench.py --no-cloud --align align --shard "${{ matrix.shard }}/6" --cli /tmp/w/build/bin/whisper-cli --local "$PWD/m.bin" --out "out/${{ matrix.m.n }}_${{ matrix.shard }}.json"
+          python3 tools/recite_judge/bench.py --no-cloud --cli-args="${{ matrix.m.x }}" --align align --shard "${{ matrix.shard }}/6" --cli /tmp/w/build/bin/whisper-cli --local "$PWD/m.bin" --out "out/${{ matrix.m.n }}_${{ matrix.shard }}.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "l-${{ matrix.m.n }}-${{ matrix.shard }}", path: out/*.json, retention-days: 3 }
@@ -46,7 +46,7 @@ jobs:
         with: { pattern: l-*, merge-multiple: true, path: shards }
       - run: |
           mkdir -p ops/out/recite_judge
-          for n in base tiny2; do python3 -c "
+          for n in baseac512 baseac768; do python3 -c "
           import json,glob,gzip
           r=[x for f in sorted(glob.glob('shards/${n}_*.json')) for x in json.load(open(f,encoding='utf-8'))]
           gzip.open('ops/out/recite_judge/local_${n}.json.gz','wt',encoding='utf-8').write(json.dumps(r,ensure_ascii=False,separators=(',',':'))); print(len(r))"; done

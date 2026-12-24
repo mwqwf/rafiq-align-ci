@@ -177,7 +177,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--align", required=True); ap.add_argument("--shard", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--cache", default="/tmp/ayat"); ap.add_argument("--cli"); ap.add_argument("--local"); ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--no-cloud", action="store_true"); ap.add_argument("--plan", default=os.path.join(HERE, "plan.json"))
+    ap.add_argument("--cli-args", default=""); ap.add_argument("--no-cloud", action="store_true"); ap.add_argument("--plan", default=os.path.join(HERE, "plan.json"))
     a = ap.parse_args(); os.makedirs(a.cache, exist_ok=True)
     k, n = map(int, a.shard.split("/"))
     items = json.load(open(a.plan, encoding="utf-8"))["items"][k::n]
@@ -206,7 +206,7 @@ def main():
             lt = None; ls = []
             for lm in (a.local or "").split(",") if a.cli else []:
                 sf.write("/tmp/w.wav", seg, SR, subtype="PCM_16")
-                r = subprocess.run([a.cli, "-m", lm, "-f", "/tmp/w.wav", "-l", "ar", "-t", "4", "-bo", "1", "-bs", "1", "-nt", "-np"], capture_output=True, text=True, timeout=120)
+                r = subprocess.run([a.cli, "-m", lm, "-f", "/tmp/w.wav", "-l", "ar", "-t", "4", "-bo", "1", "-bs", "1", "-nt", "-np"] + a.cli_args.split(), capture_output=True, text=True, errors="replace", timeout=120)
                 ls.append(" ".join(r.stdout.split()))
             if ls: lt = ls[0]
             wins.append([round(s, 2), round(e, 2), cw, lt] + ls[1:])
