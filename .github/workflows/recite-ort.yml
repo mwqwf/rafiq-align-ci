@@ -1,0 +1,24 @@
+# أيفتح إصدارُ ONNX Runtime المشحونُ في التطبيق النموذجَ الصغير؟ دقائق مجانية، بلا أسرار.
+name: recite-ort
+on:
+  push:
+    branches: ["claude/recite-judge-app"]
+    paths: [".github/workflows/recite-ort.yml"]
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          pip install -q onnxruntime==1.22.0 onnx numpy
+          curl -sSLf --retry 3 -o m.onnx https://huggingface.co/Hisnlabs/tajweed-v2/resolve/b3b0503d32b4d9a8a0447880b4564fd3e9d69c15/onnx/model-int8.onnx
+          python3 - <<'P'
+          import onnx, collections, numpy as np, onnxruntime as o
+          m = onnx.load("m.onnx"); print("ORTCHK ir", m.ir_version, [(x.domain, x.version) for x in m.opset_import], m.producer_name, m.producer_version)
+          print("ORTCHK ops", collections.Counter((n.domain, n.op_type) for n in m.graph.node).most_common(40))
+          print("ORTCHK in", [(i.name, i.type.tensor_type.elem_type, [d.dim_value or d.dim_param for d in i.type.tensor_type.shape.dim]) for i in m.graph.input])
+          try:
+              s = o.InferenceSession("m.onnx", providers=["CPUExecutionProvider"]); r = s.run(None, {"mel": np.zeros((1, 80, 600), np.float32), "riwaya": np.zeros(1, np.int64)}); print("ORTCHK ok", r[0].shape)
+          except Exception as e: print("ORTCHK fail", str(e)[:600])
+          P
