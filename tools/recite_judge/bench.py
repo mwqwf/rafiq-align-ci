@@ -166,6 +166,8 @@ def build(it, adir, cache):
 
 def windows(d):
     """نوافذُ البث المشحونة: قفزة 1.8ث ونافذة 6ث (الأولى أقصر)."""
+    if "plan_hop" in " ".join(sys.argv):   # ⏱️ النوافذُ البينيّة (‏نصفُ القفزة) لقياس تعجيل التنبيه
+        return [(max(0.0, t - MIN_W), t) for t in (0.9 + 1.8 * i for i in range(2, int(d / 1.8) + 1)) if t <= d]
     o, t = [], 0.0
     while t + HOP <= d + 1e-9:
         t += HOP
