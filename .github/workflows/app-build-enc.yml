@@ -67,6 +67,9 @@ jobs:
           # ⚠️ مع android.injected.build.abi يضع AGP الحزمةَ في intermediates لا outputs.
           APK="$(find app/build -name '*debug*.apk' ! -path '*androidTest*' -printf '%T@ %p\n' | sort -nr | head -1 | cut -d' ' -f2-)"
           if [ -n "$APK" ]; then cp "$APK" "$O/app.apk"; cp "$APK" "$RUNNER_TEMP/app.apk"; fi
+          # وحدةُ المُنصِت (hudhud) للجولة الحيّة: tools/recite_live
+          ./gradlew :feature:hudhud:assembleDebug -Pandroid.injected.build.abi=x86_64 --no-daemon --console=plain >> "$O/apk.log" 2>&1
+          H="$(find feature/hudhud/build -name '*debug*.apk' ! -path '*androidTest*' -printf '%T@ %p\n' | sort -nr | head -1 | cut -d' ' -f2-)"; [ -n "$H" ] && cp "$H" "$O/hudhud.apk"
           echo "tests_exit=$T apk_exit=$A"
       - name: تشفيرُ المخرجات وإيداعُها
         if: always()
@@ -76,8 +79,9 @@ jobs:
           tar -czf "$RUNNER_TEMP/logs.tgz" -C "$O" summary.txt failures.txt test.log apk.log 2>/dev/null || tar -czf "$RUNNER_TEMP/logs.tgz" -C "$O" .
           openssl enc -aes-256-cbc -pbkdf2 -iter 100000 -pass file:"$RUNNER_TEMP/aes.key" -in "$RUNNER_TEMP/logs.tgz" -out ops/app_build/out/logs.tgz.enc
           if [ -f "$O/app.apk" ]; then openssl enc -aes-256-cbc -pbkdf2 -iter 100000 -pass file:"$RUNNER_TEMP/aes.key" -in "$O/app.apk" -out ops/ux_crawl/app.apk.enc; fi
+          if [ -f "$O/hudhud.apk" ]; then openssl enc -aes-256-cbc -pbkdf2 -iter 100000 -pass file:"$RUNNER_TEMP/aes.key" -in "$O/hudhud.apk" -out ops/ux_crawl/hudhud.apk.enc; fi
           rm -f "$RUNNER_TEMP/aes.key" "$RUNNER_TEMP/app.apk"; rm -rf "$RUNNER_TEMP/src" "$O"
           git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ops/app_build/out; [ -f ops/ux_crawl/app.apk.enc ] && git add ops/ux_crawl/app.apk.enc || true
-          git commit -q -m "app-build-enc: مخرجاتٌ مشفّرة" || true
-          for i in 1 2 3; do git pull -q --no-rebase --no-edit origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && break; sleep 5; done
+          # ⚠️ لا git pull: النسخةُ ضحلة، والدمجُ بعد دفعٍ آخر على الفرع يجلب التاريخَ كلَّه فيعلق الشوط.
+          T="$(mktemp -d)"; cp -r --parents ops/app_build/out ops/ux_crawl/*.apk.enc "$T"
+          for i in 1 2 3 4; do git fetch -q --depth=1 origin ${{ github.ref_name }} && git reset -q --hard FETCH_HEAD && cp -r "$T/." . && git add ops/app_build/out ops/ux_crawl/*.apk.enc && { git commit -q -m "app-build-enc: مخرجاتٌ مشفّرة" || true; } && git push -q origin HEAD:${{ github.ref_name }} && break; sleep 5; done
