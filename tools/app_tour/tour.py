@@ -450,6 +450,17 @@ def riw(ids):
         info(f"{r}:log", "LOG", " ⏎ ".join(l[-220:] for l in adb("logcat -d *:W").splitlines() if re.search(r"RiwayaQuranFont|mapping|RemoteJz|Mushaf", l))[-900:])
 
 
+def j_pick():
+    """«سمّع معي» ▸ اختر موضع البدء لكلّ رواية: هل يُقبل الموضع؟"""
+    setup(); launch(wait=10)
+    for r in RW:
+        launch("ReciteWithMe", f"--es setRiwaya {r}", 9); tapt("اختر موضع البدء"); time.sleep(5); rec(f"{r}:pick", dump())
+        info(f"{r}:pick", "PICK", " ¦ ".join(texts(dump()))[-500:] + " ENABLED=" + str([(label(n)[0], n.get("enabled")) for n in nodes(dump()) if "اعتمد" in label(n)[0]]))
+        launch("Quran", wait=5); tapt("usearch_topbar", res=True); time.sleep(2); adb("shell input text 2:255"); time.sleep(4); info(f"{r}:search", "SEARCH", " ¦ ".join(texts(dump()))[:400])
+        launch("QuranIndex", wait=6)
+        if tapt("نزّل"): time.sleep(4); info(f"{r}:dl", "DL", " ¦ ".join(texts(dump()))[:500])
+
+
 def j_riwa(): riw(["hafs", "warsh"])
 def j_riwb(): riw(["qalun", "shuba"])
 def j_riwc(): riw(["douri", "sousi"])
