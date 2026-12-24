@@ -90,20 +90,11 @@ def timing_for(read_id, surah):
     return [(int(x["start_time"]), int(x["end_time"])) for x in rows] or None
 
 
-def pick_read(cands, reads):
-    """أوّلُ مصحفٍ تعطي توقيتاتُه سورةَ الإخلاص بعدٍّ صحيح؛ رقمُ القراءة من القائمة أو رقمُ المصحف نفسه."""
-    ids = []
-    for c in cands:
-        for r in reads or []:
-            if isinstance(r, dict) and (str(r.get("moshaf_id", r.get("moshaf", ""))) == str(c["moshaf"])
-                                        or c["reciter"] in str(r.get("name", ""))):
-                ids.append((c, r.get("id")))
-        ids.append((c, c["moshaf"]))
-    for c, rid in ids:
-        t = timing_for(rid, 112)
-        if t and len(t) == 4:
-            return c, rid
-    return None, None
+def pick_reads(cands):
+    """المصاحفُ مرتّبةً بتغطيتها للسور 78–114، ورقمُ القراءة في التوقيتات = رقمُ المصحف (الفاتح الدوري: 211 في الاثنين).
+    ⛔ لا مطابقةَ بالاسم: القارئُ الواحد له مصاحفُ بروايات عدّة (السلطني: شعبة والدوري)."""
+    cov = lambda c: len([s for s in range(FIRST_SURAH, 115) if not c["surahs"] or s in c["surahs"]])  # noqa: E731
+    return sorted(cands, key=cov, reverse=True)
 
 
 def word_bounds(cli, model, wav, a_ms, b_ms, threads):
@@ -112,8 +103,11 @@ def word_bounds(cli, model, wav, a_ms, b_ms, threads):
                     "-ar", str(SR), "-ac", "1", clip], check=True)
     subprocess.run([cli, "-m", model, "-f", clip, "-l", "ar", "-t", str(threads), "-ml", "1", "-sow", "-oj",
                     "-of", clip, "-np"], check=True, capture_output=True)
-    js = json.load(open(clip + ".json", encoding="utf-8"))
-    os.remove(clip); os.remove(clip + ".json")
+    jp = clip + ".json"
+    if not os.path.exists(jp):          # مقطعٌ بلا كلامٍ يُفرَّغ: لا حدود
+        os.remove(clip); return []
+    js = json.load(open(jp, encoding="utf-8"))
+    os.remove(clip); os.remove(jp)
     out = []
     for s in js.get("transcription", []):
         t = s["text"].strip()
@@ -147,38 +141,51 @@ def main():
     ap.add_argument("--ayat", type=int, default=150, help="سقفُ الآيات المفرَّغة لكلّ رواية")
     args = ap.parse_args()
     index = load_index(); start = {s["n"]: (s["start"], s["ayahs"]) for s in index["surahs"]}
-    found, reads = discover()
+    found, _reads = discover()
     rng = random.Random(SEED)
     items, census = [], {}
     work = os.path.join(HERE, "work", "six_src"); os.makedirs(work, exist_ok=True)
     for rw in WANT:
-        c, rid = pick_read(found[rw], reads)
-        if not c:
-            census[rw] = "⛔ لا مصحفَ بتوقيتاتٍ صالحة — لا بنود"; print(census[rw], flush=True); continue
-        print(f"✅ {rw}: {c['reciter']} · {c['name']} · read={rid}", flush=True)
+        pool, skipped, c, taken = [], [], None, set()   # ⛔ سورةٌ واحدةٌ لقارئٍ واحد: مخبأُ inject_riwaya_local مفتاحُه (رواية، سورة)
         text = load_text(rw)
-        pool, skipped = [], []
-        surahs = [s for s in range(FIRST_SURAH, 115) if not c["surahs"] or s in c["surahs"]]
-        rng.shuffle(surahs)
-        for s in surahs:
+        for cand in pick_reads(found[rw]):
             if len(pool) >= args.ayat:
                 break
-            t = timing_for(rid, s)
-            st, n = start[s]
-            if not t or len(t) != n:
-                skipped.append(s); continue
-            url = c["server"].rstrip("/") + f"/{s:03d}.mp3"
-            mp3 = os.path.join(work, f"{rw}_{s:03d}.mp3"); wav = mp3[:-4] + ".wav"
-            if not os.path.exists(wav):
-                open(mp3, "wb").write(get(url))
-                subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", mp3, "-ar", str(SR), "-ac", "1", wav], check=True)
-                os.remove(mp3)
-            for a, (a0, b0) in enumerate(t, 1):
-                ref = text[st + a - 1].split()
-                if not (MIN_WORDS <= len(ref) <= MAX_WORDS) or b0 - a0 < 1500:
+            rid = cand["moshaf"]
+            surahs = [s for s in range(FIRST_SURAH, 115) if not cand["surahs"] or s in cand["surahs"]]
+            rng.shuffle(surahs)
+            got = 0
+            for s in surahs:
+                if len(pool) >= args.ayat:
+                    break
+                if s in taken:
                     continue
-                wb = match(ref, word_bounds(args.cli, args.model, wav, a0, b0, args.threads))
-                pool.append((s, a, ref, wb, url, (a0, b0)))
+                t = timing_for(rid, s)
+                st, n = start[s]
+                if not t or len(t) != n:
+                    skipped.append(f"{rid}:{s}"); continue
+                url = cand["server"].rstrip("/") + f"/{s:03d}.mp3"
+                mp3 = os.path.join(work, f"{rw}_{rid}_{s:03d}.mp3"); wav = mp3[:-4] + ".wav"
+                if not os.path.exists(wav):
+                    try:
+                        open(mp3, "wb").write(get(url))
+                        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", mp3, "-ar", str(SR), "-ac", "1", wav], check=True)
+                    except Exception as e:  # noqa: BLE001
+                        skipped.append(f"{rid}:{s}:{type(e).__name__}"); continue
+                    finally:
+                        if os.path.exists(mp3): os.remove(mp3)
+                for a, (a0, b0) in enumerate(t, 1):
+                    ref = text[st + a - 1].split()
+                    if not (MIN_WORDS <= len(ref) <= MAX_WORDS) or b0 - a0 < 1500:
+                        continue
+                    wb = match(ref, word_bounds(args.cli, args.model, wav, a0, b0, args.threads))
+                    if sum(x is not None for x in wb) >= len(ref) // 2:
+                        pool.append((s, a, ref, wb, url, (a0, b0))); got += 1; taken.add(s)
+            if got:
+                c = c or cand
+                print(f"✅ {rw}: {cand['reciter']} · {cand['name']} · read={rid} · {got} آية", flush=True)
+        if not pool:
+            census[rw] = {"⛔": "لا مصحفَ بتوقيتاتٍ صالحة", "تُركت": skipped[:40]}; print(rw, census[rw], flush=True); continue
         good = lambda wb, i: wb[i] is not None and wb[i][1] - wb[i][0] >= MIN_WORD_MS  # noqa: E731
         rng.shuffle(pool)
         used, per = 0, {}
@@ -191,7 +198,7 @@ def main():
                     continue
                 wi = rng.choice(inner)
                 it = {"id": f"inj_{rw}_{op.lower()}_{s:03d}{a:03d}", "op": op, "surah": s, "ayah": a, "wordIndex": wi,
-                      "riwaya": rw, "reciter": f"mp3quran_{c['moshaf']}", "refText": " ".join(ref), "wordCount": len(ref),
+                      "riwaya": rw, "reciter": url.split("/")[3], "refText": " ".join(ref), "wordCount": len(ref),
                       "targetWord": ref[wi], "url": url, "ayahMs": [a0, b0], "cutMs": list(wb[wi])}
                 if op == "SWAP":
                     it["swapMs"] = list(wb[wi + 1]); it["targetWord"] = ref[wi] + " ↔ " + ref[wi + 1]
@@ -205,7 +212,7 @@ def main():
                     if "donor" not in it:
                         continue
                 items.append(it); per[op] += 1
-        census[rw] = {"القارئ": c["reciter"], "المصحف": c["name"], "آياتٌ مفرَّغة": len(pool),
+        census[rw] = {"القارئ": c["reciter"], "المصحف": c["name"], "القرّاء": sorted({p[4].split("/")[3] for p in pool}), "آياتٌ مفرَّغة": len(pool),
                       "سورٌ تُركت لاختلاف العدّ أو غياب التوقيت": skipped, "بنود": per}
         print(rw, json.dumps(census[rw], ensure_ascii=False), flush=True)
     json.dump({"seed": SEED, "endsPolicy": "whisper-word-ts", "pad": 0,
