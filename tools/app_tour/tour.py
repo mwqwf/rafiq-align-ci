@@ -281,6 +281,15 @@ def j_states():
         if len(set(texts(a)) & set(texts(c))) < .5 * max(1, len(set(texts(a)))): flag("rot:" + rt, "STATE_LOST", str(texts(c))[:200])
 
 
+def j_deny():
+    """كلُّ الأذون مرفوضةٌ نهائياً: لا سقوط، ولا زرٌّ صامت."""
+    setup()
+    for p in ("RECORD_AUDIO", "POST_NOTIFICATIONS", "ACCESS_COARSE_LOCATION"):
+        adb(f"shell pm revoke {PKG} android.permission.{p}"); adb(f"shell pm set-permission-flags {PKG} android.permission.{p} user-set user-fixed")
+    adb(f"shell appops set {PKG} SCHEDULE_EXACT_ALARM deny")
+    crawl(["ReciteWithMe", "Tasmi", "LongTasmi", "HifzFlow", "Ask|", "Qibla", "Prayer", "Daily", "Adhkar"], 12)
+
+
 def adstate():
     p, a = fg(); t = " | ".join(texts(dump()))
     if "AdActivity" in a: return "AD"
