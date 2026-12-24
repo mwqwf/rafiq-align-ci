@@ -47,7 +47,9 @@ if __name__ == "__main__":
         try: b, why = B.build(it, a.align, "/tmp/ayat")
         except Exception as e: b, why = None, "err:" + str(e)[:80]
         if b is None: print("تخطّي", it["id"], why, flush=True); continue
-        x, marks = b; x = x[:int(B.MAX_S * SR)].astype(np.float32); u = time.time(); lp = m.run(x)
-        res[it["id"]] = np.clip(np.round(-lp * 16), 0, 255).astype(np.uint8); meta.append([it["id"], round(len(x) / SR, 2), marks])
+        x, marks = b; x = x[:int(B.MAX_S * SR)].astype(np.float32); u = time.time(); d = len(x) / SR; ws = B.windows(d)
+        # نافذةٌ بحالةٍ جديدة كلَّ مرّة (‏6ث كلَّ 1.8ث كنوافذ المتابعة): الحالةُ الممتدّةُ تعلق بعد المدّ الطويل فتبتلع ثوانيَ من الكلام
+        o = [m.run(x[int(s0 * SR):int(e0 * SR)]) for s0, e0 in ws]; lp = np.concatenate(o); q = np.clip(np.round(-lp * 12), 0, 144)
+        res[it["id"]] = q.astype(np.uint8); meta.append([it["id"], round(d, 2), marks, [[round(s0, 3), round(e0, 3), len(z)] for (s0, e0), z in zip(ws, o)]])
         print(it["id"], lp.shape, f"{len(x)/SR:.0f}ث بناء {u-t:.1f} نموذج {time.time()-u:.1f}", flush=True)
     np.savez_compressed(a.out + ".npz", **res); json.dump(meta, open(a.out + ".json", "w"))
