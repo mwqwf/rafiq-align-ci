@@ -11,17 +11,21 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    strategy: { fail-fast: false, matrix: { sh: [0, 1, 2, 3, 4, 5] } }
+    env: { SH: "${{ matrix.sh }}/6" }
     steps:
       - uses: actions/checkout@v4
         with: { ref: claude/recite-judge-bench, fetch-depth: 1, sparse-checkout: "tools/recite_judge\nops/out/recite_iq\nops/recite_iq_request.txt", sparse-checkout-cone-mode: false }
       - run: |
           which ffmpeg || (sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg > /dev/null)
-          pip install -q numpy onnxruntime soundfile
+          pip install -q numpy onnxruntime soundfile transformers pyarrow
           H=https://huggingface.co
           curl -sSLf --retry 3 -o /tmp/tv2.onnx $H/Hisnlabs/tajweed-v2/resolve/main/onnx/model-int8.onnx || echo لا-tv2
+          curl -sSLf --retry 3 -o /tmp/teacher.onnx $H/Abddar/muaalem-v3-2-int8-android-onnx/resolve/main/muaalem_tajweed_int8.onnx
+          curl -sSLf --retry 3 -o /tmp/m.onnx https://pub-2c2e1dcd92e84a2898820dd38d3e09e6.r2.dev/models/mushafak1/release/munsit-1.0/model.int8.onnx; echo "456960fceab268e5d5ab56ed59550eaf5515dd952b8cb3db5fced9b5956df362  /tmp/m.onnx" | sha256sum -c
           ls -la /tmp/*.onnx; mkdir -p ops/out/recite_iq
           S=$(sed -n 's/^script=//p' ops/recite_iq_request.txt)
-          python3 tools/recite_judge/$S.py /tmp/tv2.onnx /tmp/teacher.onnx 2>&1 | tee ops/out/recite_iq/$S.log
+          python3 tools/recite_judge/$S.py /tmp/tv2.onnx /tmp/teacher.onnx 2>&1 | tee ops/out/recite_iq/$S.${{ matrix.sh }}.log
           git config user.name "recite-judge[bot]"; git config user.email "actions@users.noreply.github.com"
           git add ops/out/recite_iq; git commit -qm "جرد/قياس أخطاء الحرف والتجويد (${GITHUB_RUN_ID})"
-          for i in 1 2 3 4; do git pull -q --rebase origin claude/recite-judge-bench && git push -q origin HEAD:claude/recite-judge-bench && exit 0; sleep 5; done; exit 1
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin claude/recite-judge-bench && git push -q origin HEAD:claude/recite-judge-bench && exit 0; sleep 5; done; exit 1
