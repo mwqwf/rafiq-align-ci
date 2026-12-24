@@ -1,0 +1,28 @@
+# قياسُ نماذجَ وبياناتٍ مفتوحةٍ لأخطاء الحرف والتجويد. مستودع عام: دقائق مجانية، بلا أسرار ولا نشر، ولا يُودَع صوت.
+name: recite-iq
+on:
+  push:
+    branches: ["claude/recite-judge-bench"]
+    paths: ["ops/recite_iq_request.txt"]
+permissions:
+  contents: write
+concurrency: { group: recite-iq, cancel-in-progress: true }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: claude/recite-judge-bench, fetch-depth: 1, sparse-checkout: "tools/recite_judge\nops/out/recite_iq\nops/recite_iq_request.txt", sparse-checkout-cone-mode: false }
+      - run: |
+          which ffmpeg || (sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg > /dev/null)
+          pip install -q numpy onnxruntime soundfile
+          H=https://huggingface.co
+          curl -sSLf --retry 3 -o /tmp/tv2.onnx $H/Hisnlabs/tajweed-v2/resolve/main/onnx/model-int8.onnx || echo لا-tv2
+          curl -sSLf --retry 3 -o /tmp/teacher.onnx $H/ahmady36/shaikhy-models/resolve/main/muaalem_tajweed_int8_fastattn.onnx || echo لا-معلّم
+          ls -la /tmp/*.onnx; mkdir -p ops/out/recite_iq
+          S=$(sed -n 's/^script=//p' ops/recite_iq_request.txt)
+          python3 tools/recite_judge/$S.py /tmp/tv2.onnx /tmp/teacher.onnx 2>&1 | tee ops/out/recite_iq/$S.log
+          git config user.name "recite-judge[bot]"; git config user.email "actions@users.noreply.github.com"
+          git add ops/out/recite_iq; git commit -qm "جرد/قياس أخطاء الحرف والتجويد (${GITHUB_RUN_ID})"
+          for i in 1 2 3 4; do git pull -q --rebase origin claude/recite-judge-bench && git push -q origin HEAD:claude/recite-judge-bench && exit 0; sleep 5; done; exit 1
