@@ -1,4 +1,4 @@
-# ⏩ (2026-12-24 · lf7) تسريع الصوت ×1.15 و×1.25 قبل السحابة على بنودٍ جديدة، يُدمج مع صفوف lf5.
+# ⏩ (2026-12-24 · lf7، الشوط 2: المضجّج وحده، 36 شظيّة صغيرة) تسريع الصوت ×1.15 و×1.25 قبل السحابة على بنودٍ جديدة، يُدمج مع صفوف lf5.
 # 📱 (2026-12-23 · دراسة خفض كلفة Workers AI) «الجهاز أولاً والسحابة عند الشك» مقابل البثّ السحابيّ الحاليّ على g3r (800 بنداً، نظيفٌ ومضجّج).
 # مستودعٌ عامٌّ ⇒ دقائقُ مجانيّة، بلا أسرار، بلا نشرٍ ولا خطوطِ مصحف. يُشعَل بتغيير ops/lf_request.txt على فرعه أو يدويّاً، ويودِع النتائج في ops/out/lf3/.
 name: tasmi-lf7
@@ -67,62 +67,42 @@ jobs:
       max-parallel: 12   # يُترك مكانٌ لقياسات الجودة والمصنع
       matrix:
         include:
-          - { g: g3r, set: noisy, skip: 160, limit: 640, shard: 0, of: 24 }
-          - { g: g3r, set: noisy, skip: 160, limit: 640, shard: 1, of: 24 }
-          - { g: g3r, set: noisy, skip: 160, limit: 640, shard: 2, of: 24 }
-          - { g: g3r, set: noisy, skip: 160, limit: 640, shard: 3, of: 24 }
-          - { g: g3r, set: noisy, skip: 160, limit: 640, shard: 4, of: 24 }
-          - { g: g3r, set: noisy, skip: 160, limit: 640, shard: 5, of: 24 }
-          - { g: g3r, set: noisy, skip: 160, limit: 640, shard: 6, of: 24 }
-          - { g: g3r, set: noisy, skip: 160, limit: 640, shard: 7, of: 24 }
-          - { g: g3r, set: noisy, skip: 160, limit: 640, shard: 8, of: 24 }
-          - { g: g3r, set: noisy, skip: 160, limit: 640, shard: 9, of: 24 }
-          - { g: g3r, set: noisy, skip: 160, limit: 640, shard: 10, of: 24 }
-          - { g: g3r, set: noisy, skip: 160, limit: 640, shard: 11, of: 24 }
-          - { g: g3r, set: noisy, skip: 160, limit: 640, shard: 12, of: 24 }
-          - { g: g3r, set: noisy, skip: 160, limit: 640, shard: 13, of: 24 }
-          - { g: g3r, set: noisy, skip: 160, limit: 640, shard: 14, of: 24 }
-          - { g: g3r, set: noisy, skip: 160, limit: 640, shard: 15, of: 24 }
-          - { g: g3r, set: noisy, skip: 160, limit: 640, shard: 16, of: 24 }
-          - { g: g3r, set: noisy, skip: 160, limit: 640, shard: 17, of: 24 }
-          - { g: g3r, set: noisy, skip: 160, limit: 640, shard: 18, of: 24 }
-          - { g: g3r, set: noisy, skip: 160, limit: 640, shard: 19, of: 24 }
-          - { g: g3r, set: noisy, skip: 160, limit: 640, shard: 20, of: 24 }
-          - { g: g3r, set: noisy, skip: 160, limit: 640, shard: 21, of: 24 }
-          - { g: g3r, set: noisy, skip: 160, limit: 640, shard: 22, of: 24 }
-          - { g: g3r, set: noisy, skip: 160, limit: 640, shard: 23, of: 24 }
-          - { g: g3r, set: clean, skip: 320, limit: 480, shard: 0, of: 16 }
-          - { g: g3r, set: clean, skip: 320, limit: 480, shard: 1, of: 16 }
-          - { g: g3r, set: clean, skip: 320, limit: 480, shard: 2, of: 16 }
-          - { g: g3r, set: clean, skip: 320, limit: 480, shard: 3, of: 16 }
-          - { g: g3r, set: clean, skip: 320, limit: 480, shard: 4, of: 16 }
-          - { g: g3r, set: clean, skip: 320, limit: 480, shard: 5, of: 16 }
-          - { g: g3r, set: clean, skip: 320, limit: 480, shard: 6, of: 16 }
-          - { g: g3r, set: clean, skip: 320, limit: 480, shard: 7, of: 16 }
-          - { g: g3r, set: clean, skip: 320, limit: 480, shard: 8, of: 16 }
-          - { g: g3r, set: clean, skip: 320, limit: 480, shard: 9, of: 16 }
-          - { g: g3r, set: clean, skip: 320, limit: 480, shard: 10, of: 16 }
-          - { g: g3r, set: clean, skip: 320, limit: 480, shard: 11, of: 16 }
-          - { g: g3r, set: clean, skip: 320, limit: 480, shard: 12, of: 16 }
-          - { g: g3r, set: clean, skip: 320, limit: 480, shard: 13, of: 16 }
-          - { g: g3r, set: clean, skip: 320, limit: 480, shard: 14, of: 16 }
-          - { g: g3r, set: clean, skip: 320, limit: 480, shard: 15, of: 16 }
-          - { g: g3, set: noisy, skip: 0, limit: 0, shard: 0, of: 8 }
-          - { g: g3, set: noisy, skip: 0, limit: 0, shard: 1, of: 8 }
-          - { g: g3, set: noisy, skip: 0, limit: 0, shard: 2, of: 8 }
-          - { g: g3, set: noisy, skip: 0, limit: 0, shard: 3, of: 8 }
-          - { g: g3, set: noisy, skip: 0, limit: 0, shard: 4, of: 8 }
-          - { g: g3, set: noisy, skip: 0, limit: 0, shard: 5, of: 8 }
-          - { g: g3, set: noisy, skip: 0, limit: 0, shard: 6, of: 8 }
-          - { g: g3, set: noisy, skip: 0, limit: 0, shard: 7, of: 8 }
-          - { g: g3, set: clean, skip: 0, limit: 0, shard: 0, of: 8 }
-          - { g: g3, set: clean, skip: 0, limit: 0, shard: 1, of: 8 }
-          - { g: g3, set: clean, skip: 0, limit: 0, shard: 2, of: 8 }
-          - { g: g3, set: clean, skip: 0, limit: 0, shard: 3, of: 8 }
-          - { g: g3, set: clean, skip: 0, limit: 0, shard: 4, of: 8 }
-          - { g: g3, set: clean, skip: 0, limit: 0, shard: 5, of: 8 }
-          - { g: g3, set: clean, skip: 0, limit: 0, shard: 6, of: 8 }
-          - { g: g3, set: clean, skip: 0, limit: 0, shard: 7, of: 8 }
+          - { g: g3r, set: noisy, skip: 160, limit: 320, shard: 0, of: 24 }
+          - { g: g3r, set: noisy, skip: 160, limit: 320, shard: 1, of: 24 }
+          - { g: g3r, set: noisy, skip: 160, limit: 320, shard: 2, of: 24 }
+          - { g: g3r, set: noisy, skip: 160, limit: 320, shard: 3, of: 24 }
+          - { g: g3r, set: noisy, skip: 160, limit: 320, shard: 4, of: 24 }
+          - { g: g3r, set: noisy, skip: 160, limit: 320, shard: 5, of: 24 }
+          - { g: g3r, set: noisy, skip: 160, limit: 320, shard: 6, of: 24 }
+          - { g: g3r, set: noisy, skip: 160, limit: 320, shard: 7, of: 24 }
+          - { g: g3r, set: noisy, skip: 160, limit: 320, shard: 8, of: 24 }
+          - { g: g3r, set: noisy, skip: 160, limit: 320, shard: 9, of: 24 }
+          - { g: g3r, set: noisy, skip: 160, limit: 320, shard: 10, of: 24 }
+          - { g: g3r, set: noisy, skip: 160, limit: 320, shard: 11, of: 24 }
+          - { g: g3r, set: noisy, skip: 160, limit: 320, shard: 12, of: 24 }
+          - { g: g3r, set: noisy, skip: 160, limit: 320, shard: 13, of: 24 }
+          - { g: g3r, set: noisy, skip: 160, limit: 320, shard: 14, of: 24 }
+          - { g: g3r, set: noisy, skip: 160, limit: 320, shard: 15, of: 24 }
+          - { g: g3r, set: noisy, skip: 160, limit: 320, shard: 16, of: 24 }
+          - { g: g3r, set: noisy, skip: 160, limit: 320, shard: 17, of: 24 }
+          - { g: g3r, set: noisy, skip: 160, limit: 320, shard: 18, of: 24 }
+          - { g: g3r, set: noisy, skip: 160, limit: 320, shard: 19, of: 24 }
+          - { g: g3r, set: noisy, skip: 160, limit: 320, shard: 20, of: 24 }
+          - { g: g3r, set: noisy, skip: 160, limit: 320, shard: 21, of: 24 }
+          - { g: g3r, set: noisy, skip: 160, limit: 320, shard: 22, of: 24 }
+          - { g: g3r, set: noisy, skip: 160, limit: 320, shard: 23, of: 24 }
+          - { g: g3, set: noisy, skip: 0, limit: 0, shard: 0, of: 12 }
+          - { g: g3, set: noisy, skip: 0, limit: 0, shard: 1, of: 12 }
+          - { g: g3, set: noisy, skip: 0, limit: 0, shard: 2, of: 12 }
+          - { g: g3, set: noisy, skip: 0, limit: 0, shard: 3, of: 12 }
+          - { g: g3, set: noisy, skip: 0, limit: 0, shard: 4, of: 12 }
+          - { g: g3, set: noisy, skip: 0, limit: 0, shard: 5, of: 12 }
+          - { g: g3, set: noisy, skip: 0, limit: 0, shard: 6, of: 12 }
+          - { g: g3, set: noisy, skip: 0, limit: 0, shard: 7, of: 12 }
+          - { g: g3, set: noisy, skip: 0, limit: 0, shard: 8, of: 12 }
+          - { g: g3, set: noisy, skip: 0, limit: 0, shard: 9, of: 12 }
+          - { g: g3, set: noisy, skip: 0, limit: 0, shard: 10, of: 12 }
+          - { g: g3, set: noisy, skip: 0, limit: 0, shard: 11, of: 12 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
