@@ -161,8 +161,31 @@ jobs:
             --out "work/out/${{ matrix.set }}_${{ matrix.g }}_${{ matrix.shard }}.json"
       - uses: actions/upload-artifact@v4
         with: { name: "rows-${{ matrix.g }}-${{ matrix.set }}-${{ matrix.shard }}", path: tools/tasmi_bench/work/out/*.json, retention-days: 3 }
+  so_pause:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q numpy soundfile scipy
+      - uses: actions/download-artifact@v4
+        with: { name: whisper-cli, path: bin }
+      - name: ضغط الوقفات قبل الرأي الثاني
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          chmod +x bin/whisper-cli; mkdir -p models out
+          curl -sSL -f --retry 3 -o models/cloud.bin "$CLOUD_URL" || curl -sSL -f --retry 3 -o models/cloud.bin "$CLOUD_URL_FALLBACK"
+          python tools/tasmi_bench/so_pause.py --cli bin/whisper-cli --model models/cloud.bin --out out/so_pause
+      - uses: actions/upload-artifact@v4
+        with: { name: so-pause, path: out/so_pause.*, retention-days: 3 }
   merge:
-    needs: run
+    needs: [run, so_pause]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -174,6 +197,9 @@ jobs:
           python-version: "3.11"
       - uses: actions/download-artifact@v4
         with: { pattern: rows-*, merge-multiple: true, path: shards }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: so-pause, path: sopause }
       - name: دمج وتقرير
         env:
           PYTHONIOENCODING: utf-8
@@ -184,6 +210,7 @@ jobs:
             ls shards/${S}_*.json >/dev/null 2>&1 || continue
             python tools/tasmi_bench/lf_sim5.py --merge shards/${S}_*.json --out ops/out/lf6/$S.json | tee ops/out/lf6/$S.txt
           done
+          cp sopause/so_pause.* ops/out/lf6/ 2>/dev/null || true
           { echo "التشغيلة ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID} · الجهاز tiny q8 · السحابة large-v3-turbo · سياقٌ نصّيّ 20 كلمة · whisper.cpp c4ac0012 · -l ar greedy"; cat ops/out/lf6/*.txt; } > ops/out/lf6/summary.md
           cat ops/out/lf6/summary.md >> "$GITHUB_STEP_SUMMARY"
       - name: إيداعُ النتائج على الفرع
