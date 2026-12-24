@@ -64,7 +64,7 @@ jobs:
     timeout-minutes: 330
     strategy:
       fail-fast: false
-      max-parallel: 30   # يُترك 10 للمصنع ومنبر وغيره
+      max-parallel: 20   # يُترك مكانٌ لقياسات الجودة والمصنع
       matrix:
         include:
           - { g: g3r, set: clean, limit: 320, shard: 0, of: 24 }
