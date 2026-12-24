@@ -19,7 +19,6 @@ jobs:
           pip install -q numpy onnxruntime soundfile
           H=https://huggingface.co
           curl -sSLf --retry 3 -o /tmp/tv2.onnx $H/Hisnlabs/tajweed-v2/resolve/main/onnx/model-int8.onnx || echo لا-tv2
-          curl -sSLf --retry 3 -o /tmp/teacher.onnx $H/ahmady36/shaikhy-models/resolve/main/muaalem_tajweed_int8_fastattn.onnx || echo لا-معلّم
           ls -la /tmp/*.onnx; mkdir -p ops/out/recite_iq
           S=$(sed -n 's/^script=//p' ops/recite_iq_request.txt)
           python3 tools/recite_judge/$S.py /tmp/tv2.onnx /tmp/teacher.onnx 2>&1 | tee ops/out/recite_iq/$S.log
