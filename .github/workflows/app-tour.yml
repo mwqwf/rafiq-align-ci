@@ -48,8 +48,10 @@ jobs:
           s.download_file(c["bucket"], os.environ["KEYNAME"], os.path.join(os.environ["RUNNER_TEMP"], "k.pem"))
           PY
           openssl pkeyutl -decrypt -inkey "$RUNNER_TEMP/k.pem" -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in $D/key.bin.enc -out "$RUNNER_TEMP/aes.key"
+          if [ "${JOBAT%@*}" = perfab ]; then openssl pkeyutl -decrypt -inkey "$RUNNER_TEMP/k.pem" -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in ops/apk_base/key.bin.enc -out "$RUNNER_TEMP/base.key"; fi
           rm -f "$RUNNER_TEMP/k.pem"
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 100000 -pass file:"$RUNNER_TEMP/aes.key" -in $D/app.apk.enc -out app.apk
+          if [ "${JOBAT%@*}" = perfab ]; then openssl enc -d -aes-256-cbc -pbkdf2 -iter 100000 -pass file:"$RUNNER_TEMP/base.key" -in ops/apk_base/app.apk.enc -out base.apk; rm -f "$RUNNER_TEMP/base.key"; fi
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
@@ -65,7 +67,7 @@ jobs:
       - name: التشفير والإيداع
         if: always()
         run: |
-          rm -f app.apk; mkdir -p out ops/app_tour/out; cp run.log out/ 2>/dev/null || true
+          rm -f app.apk base.apk; mkdir -p out ops/app_tour/out; cp run.log out/ 2>/dev/null || true
           tar -czf t.tgz -C out . && openssl enc -aes-256-cbc -pbkdf2 -iter 100000 -pass file:"$RUNNER_TEMP/aes.key" -in t.tgz -out "$RUNNER_TEMP/$OUTN.enc"
           rm -f t.tgz "$RUNNER_TEMP/aes.key"
           git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"

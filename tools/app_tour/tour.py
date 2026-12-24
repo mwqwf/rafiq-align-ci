@@ -411,6 +411,66 @@ def j_perf():
     FL.write(f"{JOB}\t{LANG}\tpages\tPERF\t" + " | ".join(l.strip() for l in g.splitlines() if re.search(r"Total frames|Janky frames:|percentile", l))[:600] + "\n")
 
 
+def info(name, kind, d): FL.write(f"{JOB}\t{LANG}\t{name}\t{kind}\t{d[:900]}\n"); FL.flush()
+
+
+RW = {"hafs": "حفص", "warsh": "ورش", "qalun": "قالون", "shuba": "شعبة", "douri": "الدوري", "sousi": "السوسي"}
+
+
+def riw(ids):
+    """كلُّ روايةٍ بشاشاتها: الصفحات والنصّ والخطّ والترقيم والبحث والصوت والتنزيل، ثم ما بعد التبديل (إعلانات · إعدادات · بقاء الاختيار · بلا شبكة)."""
+    setup(); launch(wait=10)
+    R2 = "https://pub-2c2e1dcd92e84a2898820dd38d3e09e6.r2.dev"
+    for r in RW: info("remote:" + r, "HTTP", sh(f"curl -s -o /dev/null -w '%{{http_code}} %{{size_download}}' {R2}/mapping/{r}.jz"))
+    for r in ids:
+        ex = f"--es setRiwaya {r}"; adb("logcat -c")
+        launch("Quran", ex, 14); d = rec(f"{r}:Quran", dump())
+        if tapt("اقرأ المكتوب"): time.sleep(9); rec(f"{r}:Quran_written", dump())
+        for rt in ("QuranSurah|1|1", "QuranSurah|2|255", "QuranSurah|18|1", "QuranIndex", "ReciterPick", "Tasmi", "ReciteWithMe", "Hifz", "HifzTool|QUIZ", "Tafsir", "Tajweed", "Compare", "Settings", "Storage", "Wird"):
+            launch(rt, wait=7); rec(f"{r}:{rt}", dump())
+        # ورقةُ الآية وفروق الروايات
+        launch("QuranSurah|2|255", wait=8); adb("shell input swipe 360 760 360 760 900"); time.sleep(2.5); rec(f"{r}:sheet", dump())
+        if tapt("فروق"): time.sleep(3); rec(f"{r}:farsh", dump())
+        # البحث برقمٍ بعدّ الرواية
+        launch("Quran", wait=6); tapt("usearch_topbar", res=True); time.sleep(2); adb("shell input text 2:255"); time.sleep(5); rec(f"{r}:search", dump())
+        # الصوت
+        launch("QuranSurah|36|1", wait=8); tapt("تشغيل", True); time.sleep(12); ms = adb("shell dumpsys media_session")
+        info(f"{r}:audio", "AUDIO", " | ".join(l.strip() for l in ms.splitlines() if re.search(r"state=PlaybackState|description=", l))[:400]); rec(f"{r}:audio", dump())
+        # التنزيل
+        launch("QuranIndex", wait=6)
+        if tapt("نزّل"): time.sleep(6); rec(f"{r}:download", dump())
+        # التبديل من الواجهة
+        launch("Quran", wait=6)
+        if tapt("تُعرض لك رواية") or tapt("غيّرها"): time.sleep(3); rec(f"{r}:switch_sheet", dump())
+        # إعلاناتٌ بعد التبديل
+        launch(extra=ex + " --ez adsProbe true", wait=14); walk([1, 2, 0, 3, 0], f"{r}:ads")
+        # الاختيار يبقى بعد إغلاق التطبيق، وبلا شبكة
+        adb("shell svc wifi disable"); adb("shell svc data disable"); launch("QuranSurah|2|255", wait=9); rec(f"{r}:offline", dump()); adb("shell svc wifi enable"); adb("shell svc data enable"); time.sleep(6)
+        info(f"{r}:files", "FILES", adb(f"shell run-as {PKG} find files -name '*{r}*' -o -name '*.ttf' -o -path '*mapping*' -type f").replace("\n", " "))
+        info(f"{r}:log", "LOG", " ⏎ ".join(l[-220:] for l in adb("logcat -d *:W").splitlines() if re.search(r"RiwayaQuranFont|mapping|RemoteJz|Mushaf", l))[-900:])
+
+
+def j_riwa(): riw(["hafs", "warsh"])
+def j_riwb(): riw(["qalun", "shuba"])
+def j_riwc(): riw(["douri", "sousi"])
+
+
+def j_perfab():
+    """قبل/بعد على المحاكي نفسه بالتناوب: حزمتان app.apk (الجديدة) وbase.apk (الأصل)."""
+    res = {"base": [], "new": []}
+    for rnd in range(3):
+        for tag, apk in (("base", "base.apk"), ("new", "app.apk")) if rnd % 2 == 0 else (("new", "app.apk"), ("base", "base.apk")):
+            adb(f"uninstall {PKG}"); adb(f"install -t -g {apk}", 180); adb(f"shell cmd package compile -m speed-profile -f {PKG}", 180)
+            setup(); launch(wait=30); adb(f"shell am force-stop {PKG}"); cached_play()
+            for k in range(4):
+                adb(f"shell am force-stop {PKG}"); time.sleep(4)
+                o = adb(f"shell am start -W -n {ACT}", 60); tt = re.search(r"TotalTime: (\d+)", o); time.sleep(30)
+                m = adb(f"shell dumpsys meminfo {PKG}"); p = re.search(r"TOTAL PSS:\s+(\d+)", m)
+                pid = adb(f"shell pidof {PKG}").split(); th = adb(f"shell ls /proc/{pid[0]}/task").split() if pid else []; cpu = adb(f"shell cat /proc/{pid[0]}/stat").split() if pid else []
+                row = [int(tt[1]) if tt else 0, int(p[1]) if p else 0, len(th), int(cpu[13]) + int(cpu[14]) if len(cpu) > 15 else 0]; res[tag].append(row); info(f"r{rnd}{tag}{k}", "PERF", str(row))
+    for t in res: info(t, "MEDIAN", str([sorted(c)[len(c) // 2] for c in zip(*res[t])]))
+
+
 JOBS = {k[2:]: v for k, v in list(globals().items()) if k.startswith("j_")}
 try: JOBS[JOB]()
 except Exception as e:
