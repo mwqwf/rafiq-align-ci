@@ -10,7 +10,7 @@ SR = 16000
 HERE = os.path.dirname(os.path.abspath(__file__))
 RECITERS = ["Alafasy_128kbps", "Husary_64kbps", "Minshawy_Murattal_128kbps", "Abu_Bakr_Ash-Shaatree_128kbps",
             "Abdul_Basit_Murattal_64kbps", "Hani_Rifai_192kbps"]
-HOP, MIN_W, MAX_S = 1.8, 6.0, 75.0
+HOP, MIN_W, MAX_S = float(os.environ.get("HOP", 1.8)), float(os.environ.get("MIN_W", 6.0)), 75.0
 
 
 def get(url, path):
@@ -169,7 +169,7 @@ def windows(d):
     o, t = [], 0.0
     while t + HOP <= d + 1e-9:
         t += HOP
-        if t >= 3.6 - 1e-9 or t + HOP > d: o.append((max(0.0, t - MIN_W), t))
+        if t >= min(3.6, 2 * HOP) - 1e-9 or t + HOP > d: o.append((max(0.0, t - MIN_W), t))
     if d - t > 0.3: o.append((max(0.0, d - MIN_W), d))
     return o
 
