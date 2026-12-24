@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
       - run: |
           pip install -q onnxruntime==1.22.0 onnx numpy
           curl -sSLf --retry 3 -o m.onnx https://huggingface.co/Hisnlabs/tajweed-v2/resolve/b3b0503d32b4d9a8a0447880b4564fd3e9d69c15/onnx/model-int8.onnx
