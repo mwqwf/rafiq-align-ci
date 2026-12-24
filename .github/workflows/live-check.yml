@@ -1,0 +1,36 @@
+# 🩺 (2026-12-24) فحصٌ قرائيٌّ للخادم الحيّ بعد دمج حارس الميزانية (#1415): هل يجيب التفريغ؟ وأرقامُ الرأي الثاني العامّة.
+# مستودعٌ عامّ ⇒ دقائقُ مجانيّة، بلا أسرار. يُشعَل بتغيير ops/live/request.txt على فرعه.
+name: live-check
+on:
+  push:
+    branches: ["claude/lf-sim"]
+    paths: ["ops/live/request.txt"]
+permissions:
+  contents: write
+concurrency:
+  group: live-check
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: claude/lf-sim}
+      - name: المسبار والأرقام
+        run: |
+          set -o pipefail
+          mkdir -p ops/out
+          B=https://mushafak-api.mushafak.workers.dev
+          {
+            echo "run ${{ github.run_id }} $(date -u +%FT%TZ)"
+            python3 tools/tasmi_bench/cloud_stream_probe.py 2>&1 || echo "probe-exit=$?"
+            echo "--- version"; curl -s -m 20 "$B/v1/app/version"; echo
+            echo "--- so-stats"; curl -s -m 20 "$B/v1/tasmi/second-opinion/stats?days=30"; echo
+          } | tee ops/out/live_check.txt
+      - name: دفعُ الجواب
+        run: |
+          git config user.name rafiq-live-check; git config user.email actions@github.com
+          git add ops/out/live_check.txt
+          git commit -q -m "ops: فحصُ الخادم الحيّ بعد الحارس" -- ops/out/live_check.txt
+          for i in 1 2 3 4; do git pull -q --rebase origin claude/lf-sim && git push -q origin HEAD:claude/lf-sim && break; sleep $((i*3)); done
