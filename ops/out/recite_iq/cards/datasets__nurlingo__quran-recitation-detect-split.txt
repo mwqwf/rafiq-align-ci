@@ -1,0 +1,120 @@
+datasets/nurlingo/quran-recitation-detect-split ['license:cc-by-4.0', 'size_categories:n<1K'] 2026-11-29 used=166782
+[('.gitattributes', 2504), ('README.md', 4233), ('quran_ref.json', 2297575), ('test.csv', 293725), ('train.csv', 400031)]
+{"dataset":"nurlingo/quran-recitation-detect-split","config":"default","split":"train","features":[{"feature_idx":0,"name":"id","type":{"dtype":"string","_type":"Value"}},{"feature_idx":1,"name":"transcript","type":{"dtype":"string","_type":"Value"}},{"feature_idx":2,"name":"ayah_assignment","type":{"dtype":"string","_type":"Value"}},{"feature_idx":3,"name":"confidence","type":{"dtype":"string","_type":"Value"}},{"feature_idx":4,"name":"transcript_split_by_ayahs","type":{"dtype":"string","_type":"Value"}},{"feature_idx":5,"name":"actual_ayahs","type":{"dtype":"string","_type":"Value"}}],"rows":[{"row_idx":0,"row":{"id":"train-001","transcript":"قل هو الله أحد","ayah_assignment":"112001","confidence":"high","transcript_split_by_ayahs":"[{\"id\": \"112001\", \"transcript\": \"قل هو الله أحد\"}]","actual_ayahs":"[{\"id\": \"112001\", \"type\": \"ayah\", \"ar\": \"قُلْ هُوَ اللَّهُ أَحَدٌ\", \"clean\": \"\", \"en\": \"Qul huwaLlaahu aĥad.\"}]"},"truncated_cells":[]},{"row_idx":1,"row":{"id":"train-002","transcript":"لا يقاتلونكم إلا في قرى محصنة أو من وراء جدر","ayah_assignment":"059014","confidence":"medium","transcript_split_by_ayahs":"[{\"id\": \"059014\", \"transcript\": \"لا يقاتلونكم إلا في قرى محصنة أو من وراء جدر\"}]","actual_ayahs":"[{\"id\": \"059014\", \"type\": \"ayah\", \"ar\": \"لَا يُقَاتِلُونَكُمْ جَمِيعًا إِلَّا فِي قُرًى مُّحَصَّنَةٍ أَوْ مِن وَرَاءِ جُدُرٍ ۚ بَأْسُهُم بَيْنَهُمْ شَدِيدٌ ۚ تَحْسَبُهُمْ جَمِيعًا وَقُلُوبُهُمْ شَتَّىٰ ۚ ذَٰلِكَ بِأَنَّهُمْ قَوْمٌ لَّا يَعْقِلُونَ\", \"clean\": \"\", \"en\": \"\"}]"},"truncated_cells":[]},{"row_idx":2,"row":{"id":"train-003","transcript":"لا يقاتلونكم إلا في قرى محصنة أو من وراء جدر بأسهم بينهم شديد تحسبهم جميعا وقلوبهم شتى ذلك بأنهم قوم لا يفقهون","ayah_assignment":"059014","confidence":"high","transcript_split_by_ayahs":"[{\"id\": \"059014\", \"transcript\": \"لا يقاتلونكم إلا في قرى محصنة أو من وراء جدر بأسهم بينهم شديد تحسبهم جميعا وقلوبهم شتى ذلك بأنهم قوم لا يفقهون\"}]","actual_ayahs":"[{\"id\": \"059014\", \"type\": \"ayah\", \"ar\": \"لَا يُقَاتِلُونَكُمْ جَمِيعًا إِلَّا فِي قُرًى مُّحَصَّنَةٍ أَوْ مِن وَرَاءِ جُدُرٍ ۚ بَأْسُهُم بَيْنَهُمْ شَدِيدٌ ۚ تَحْسَبُهُمْ جَمِيعًا وَقُلُوبُهُمْ شَتَّىٰ ۚ ذَٰلِكَ بِأَنَّهُمْ قَوْمٌ لَّا يَعْقِلُونَ\", \"clean\": \"\", \"en\": \"\"}]"},"truncated_cells":[]},{"row_idx":3,"row":{"id":"train-004","transcript":"وإني أعيدكم بسلطان مبين وإني عذت بربي وربكم أن ترجمون وإن لم تؤمنوا لي فاعتزلون فدعا ربه أن هؤلاء القوم مجرمون فأسر بعبادي ليلا إنكم متبعون واترك البحر رهوا إنهم جند مغرقون كم تركوا من جنات وعيون وزروع ومقام كريم ونعمة كانوا فيها فاكهين كذلك وأورثناها قوما آخرين فما بكت عليهم السماء والأرض وما كانوا منظرين","ayah_assignment":"044019-044029","confidence":"high","transcript_split_by_ayahs":"[{\"id\": \"044019\", \"transcript\": \"وإني أعيدكم بسلطان مبين\"}, {\"id\": \"044020\", \"transcript\": \"وإني عذت بربي وربكم أن ترجمون\"}, {\"id\": \"044021\", \"transcript\": \"وإن لم تؤمنوا لي فاعتزلون\"}, {\"id\": \"044022\", \"transcript\": \"فدعا ربه أن هؤلاء القوم مجرمون\"}, {\"id\": \"044023\", \"transcript\": \"فأسر بعبادي ليلا إنكم متبعون\"}, {\"id\": \"044024\", \"transcript\": \"واترك البحر رهوا إنهم جند مغرقون\"}, {\"id\": \"044025\", \"transcript\": \"كم تركوا من جنات وعيون\"}, {\"id\": \"044026\", \"transcript\": \"وزروع ومقام كريم\"}, {\"id\": \"044027\", \"transcript\": \"ونعمة كانوا فيها فاكهين\"}, {\"id\": \"044028\", \"transcript\": \"كذلك وأورثناها قوما آخرين\"}, {\"id\": \"044029\", \"transcript\": \"فما بكت عليهم السما
+---
+license: cc-by-4.0
+language:
+  - ar
+pretty_name: Quran Recitation Detect & Split
+size_categories:
+  - n<1K
+task_categories:
+  - text-classification
+tags:
+  - arabic
+  - quran
+  - asr-transcripts
+  - text-segmentation
+  - benchmark
+  - agent-evaluation
+configs:
+  - config_name: default
+    data_files:
+      - split: train
+        path: train.csv
+      - split: test
+        path: test.csv
+---
+
+# Quran Recitation Detect & Split
+
+258 human-reviewed ASR transcripts of real Quran recitations (254 Quranic,
+4 non-Quran), with gold labels for two tasks:
+
+1. **Detection** — which ayahs (verses) does the transcript contain?
+2. **Split** — segment the transcript text by ayah.
+
+Transcripts come from a production recitation-checking application:
+users recite from memory, audio is transcribed by a commercial ASR model,
+and each transcript was manually reviewed (ayah assignment, per-ayah split,
+confidence). Transcripts are noisy — they contain ASR errors, hesitations,
+repeated words, and openings such as the *isti'adhah* and *basmala* that are
+not part of the labeled ayahs. The 4 non-Quran rows are negative examples on
+which a system should **abstain**.
+
+This is the frozen dataset used in the paper
+*Autoresearch with Coding Agents: Generalizers and Metric-Maximizers on
+Quran Recitation Data* (under review). The train/test split is exactly the
+split used in the paper's held-out study (deterministic stratified 60/40,
+seed 42; both non-Quran pairs split 2/2). The evaluation harness
+(`eval.py`, `research_score`) is in the companion code repository
+(link added upon paper acceptance).
+
+## Schema
+
+| column | description |
+| --- | --- |
+| `id` | row id (`train-NNN` / `test-NNN`) |
+| `transcript` | raw ASR transcript (Arabic, no diacritics) |
+| `ayah_assignment` | gold ayah ids, e.g. `002001-002005`; comma-separated segments for non-contiguous recitations; `non_quran` for negative examples |
+| `confidence` | reviewer confidence for the gold label |
+| `transcript_split_by_ayahs` | gold split: transcript text segmented by ayah (`|`-separated) |
+| `actual_ayahs` | reference ayah ids covered by the recitation |
+
+Ayah ids are `SSSAAA` (3-digit surah + 3-digit ayah), e.g. `095001` =
+Surah 95 (At-Tin), ayah 1.
+
+`quran_ref.json` is a slim Quran reference used by the harness:
+`{surah: [{id, ar, clean}]}` with `ar` the Uthmani text and `clean` a
+harakat-free canonicalized form (public text).
+
+## Splits
+
+| split | rows | Quran | non-Quran |
+| --- | --- | --- | --- |
+| train | 151 | 149 | 2 |
+| test | 107 | 105 | 2 |
+
+## Provenance & privacy
+
+- Recordings were made by consenting users of the application; only
+  ASR-derived **text** is released — no audio.
+- The dataset is **de-identified**: user and recording identifiers are
+  removed and replaced by sequential row ids. The 4 non-Quran transcripts
+  were manually reviewed and contain no personal content.
+- Quranic text itself is public domain.
+
+## Versioning
+
+This release corresponds to dataset freeze **v1.1** in the paper
+(the frozen inputs are pinned by SHA-256 in the companion repository).
+
+SHA-256 of released files:
+
+```
+train.csv        fa2cb114df7972946f3f48f0384b5081e94a1a8c8d46a9e3713cb3d9dc9386fa
+test.csv         deef397e82f54106eac65e40fcc75b02cd44fbc5b1d03ab3f345842930938fd4
+quran_ref.json   0795fe4e3dd01ebdce3f732ba3645226849e299e07a6db7e40eee5c8882baca7
+```
+
+## See also
+
+[nurlingo/quran-recitation-events](https://huggingface.co/datasets/nurlingo/quran-recitation-events):
+the next step on the same application's transcripts. 200 recordings with every
+difference from the reference typed and located as a mistake, a self-correction
+or a benign variation, with a rubric and an evaluator.
+
+## Citation
+
+```bibtex
+@inproceedings{askarbekuly2026autoresearch,
+  author    = {Askarbekuly, Nursultan and Al Mdfaa, Mohamad and Helaly, Ahmed and Ferrer, Gonzalo and Mazzara, Manuel},
+  title     = {Autoresearch with Coding Agents: Generalizers and Metric-Maximizers on {Quran} Recitation Data},
+  booktitle = {Analysis of Images, Social Networks and Texts (AIST)},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  pages     = {392--410},
+  year      = {2026},
+  doi       = {10.1007/978-3-032-41546-2_25}
+}
+```

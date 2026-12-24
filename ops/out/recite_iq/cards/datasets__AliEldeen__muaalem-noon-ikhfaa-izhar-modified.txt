@@ -1,0 +1,108 @@
+datasets/AliEldeen/muaalem-noon-ikhfaa-izhar-modified ['size_categories:10K<n<100K'] 2026-12-20 used=9517095381
+[('.gitattributes', 2504), ('README.md', 2038), ('data/train-00000-of-00020.parquet', 487745220), ('data/train-00001-of-00020.parquet', 471266933), ('data/train-00002-of-00020.parquet', 472352553), ('data/train-00003-of-00020.parquet', 464196321), ('data/train-00004-of-00020.parquet', 467517810), ('data/train-00005-of-00020.parquet', 477973398), ('data/train-00006-of-00020.parquet', 457254636), ('data/train-00007-of-00020.parquet', 517740021), ('data/train-00008-of-00020.parquet', 465087597), ('data/train-00009-of-00020.parquet', 447375088), ('data/train-00010-of-00020.parquet', 506026649), ('data/train-00011-of-00020.parquet', 498897239), ('data/train-00012-of-00020.parquet', 499527432), ('data/train-00013-of-00020.parquet', 490610991), ('data/train-00014-of-00020.parquet', 441837963), ('data/train-00015-of-00020.parquet', 481140139), ('data/train-00016-of-00020.parquet', 468206186), ('data/train-00017-of-00020.parquet', 488104766), ('data/train-00018-of-00020.parquet', 463048518), ('data/train-00019-of-00020.parquet', 451185921)]
+{"dataset":"AliEldeen/muaalem-noon-ikhfaa-izhar-modified","config":"default","split":"train","features":[{"feature_idx":0,"name":"audio","type":{"decode":false,"_type":"Audio"}},{"feature_idx":1,"name":"segment_index","type":{"dtype":"string","_type":"Value"}},{"feature_idx":2,"name":"tarteel_transcript","type":{"feature":{"dtype":"string","_type":"Value"},"_type":"List"}},{"feature_idx":3,"name":"moshaf_id","type":{"dtype":"string","_type":"Value"}},{"feature_idx":4,"name":"moshaf_name","type":{"dtype":"string","_type":"Value"}},{"feature_idx":5,"name":"reciter_id","type":{"dtype":"int64","_type":"Value"}},{"feature_idx":6,"name":"reciter_arabic_name","type":{"dtype":"string","_type":"Value"}},{"feature_idx":7,"name":"reciter_english_name","type":{"dtype":"string","_type":"Value"}},{"feature_idx":8,"name":"sura_or_aya_index","type":{"dtype":"string","_type":"Value"}},{"feature_idx":9,"name":"index_type","type":{"dtype":"string","_type":"Value"}},{"feature_idx":10,"name":"sample_rate","type":{"dtype":"int64","_type":"Value"}},{"feature_idx":11,"name":"duration_seconds","type":{"dtype":"float64","_type":"Value"}},{"feature_idx":12,"name":"timestamp_seconds","type":{"feature":{"dtype":"float64","_type":"Value"},"_type":"List"}},{"feature_idx":13,"name":"imlaey","type":{"dtype":"string","_type":"Value"}},{"feature_idx":14,"name":"uthmani","type":{"dtype":"string","_type":"Value"}},{"feature_idx":15,"name":"has_quran","type":{"dtype":"bool","_type":"Value"}},{"feature_idx":16,"name":"has_istiaatha","type":{"dtype":"bool","_type":"Value"}},{"feature_idx":17,"name":"has_bismillah","type":{"dtype":"bool","_type":"Value"}},{"feature_idx":18,"name":"has_sadaka","type":{"dtype":"bool","_type":"Value"}},{"feature_idx":19,"name":"start_span","type":{"aya_idx":{"dtype":"int64","_type":"Value"},"imlaey":{"dtype":"int64","_type":"Value"},"sura_idx":{"dtype":"int64","_type":"Value"},"uthmani":{"dtype":"int64","_type":"Value"}}},{"feature_idx":20,"name":"end_span","type":{"aya_idx":{"dtype":"int64","_type":"Value"},"imlaey":{"dtype":"int64","_type":"Value"},"sura_idx":{"dtype":"int64","_type":"Value"},"uthmani":{"dtype":"int64","_type":"Value"}}},{"feature_idx":21,"name":"match_ratio","type":{"dtype":"float64","_type":"Value"}},{"feature_idx":22,"name":"phonemes","type":{"dtype":"string","_type":"Value"}},{"feature_idx":23,"name":"sifat","type":{"feature":{"ghonna":{"dtype":"string","_type":"Value"},"hams_or_jahr":{"dtype":"string","_type":"Value"},"istitala":{"dtype":"string","_type":"Value"},"itbaq":{"dtype":"string","_type":"Value"},"phonemes":{"dtype":"string","_type":"Value"},"qalqla":{"dtype":"string","_type":"Value"},"safeer":{"dtype":"string","_type":"Value"},"shidda_or_rakhawa":{"dtype":"string","_type":"Value"},"tafashie":{"dtype":"string","_type":"Value"},"tafkheem_or_taqeeq":{"dtype":"string","_type":"Value"},"tikraar":{"dtype":"string","_type":"Value"}},"_type":"List"}},{"feature_idx":24,"name":"sample_role","type":{"dtype":"string","_type":"Value"}}],"rows":[{"row_idx":0,"row":{"audio":[{"src":"https://datasets-server.huggingface.co/assets/AliEldeen/muaalem-noon-ikhfaa-izhar-modified/--/24dc7e6ce65c225cad8c8c3fd148bd43637fb189/--/default/train/0/audio/audio.wav?Expires=1798134612&Signature=N41-SH4a3b4ymIfKtnQyBlWfbSaNOVG6sN6Q5bhxR6Vt3e9mV5oJWMbfPatDyP3J7SSKK~kf0eGAShznoqSx1kINBuM-B2kOLFX1ZsmJ1W-9QVvwJeTsuIkHOmJRePigTivIakEC84~f4q5R8q4T3gKcVVETHI79EpkI06xY13opLXBSD~6ghdXhaLO49OP2K3bTxOkZU-6dK-41YzKLHmn~QOryIdb6Ki16Rk-inkdnSZHxmsr6gyC8af1oSx
+---
+dataset_info:
+  features:
+  - name: audio
+    dtype:
+      audio:
+        decode: false
+  - name: segment_index
+    dtype: string
+  - name: tarteel_transcript
+    list: string
+  - name: moshaf_id
+    dtype: string
+  - name: moshaf_name
+    dtype: string
+  - name: reciter_id
+    dtype: int64
+  - name: reciter_arabic_name
+    dtype: string
+  - name: reciter_english_name
+    dtype: string
+  - name: sura_or_aya_index
+    dtype: string
+  - name: index_type
+    dtype: string
+  - name: sample_rate
+    dtype: int64
+  - name: duration_seconds
+    dtype: float64
+  - name: timestamp_seconds
+    list: float64
+  - name: imlaey
+    dtype: string
+  - name: uthmani
+    dtype: string
+  - name: has_quran
+    dtype: bool
+  - name: has_istiaatha
+    dtype: bool
+  - name: has_bismillah
+    dtype: bool
+  - name: has_sadaka
+    dtype: bool
+  - name: start_span
+    struct:
+    - name: aya_idx
+      dtype: int64
+    - name: imlaey
+      dtype: int64
+    - name: sura_idx
+      dtype: int64
+    - name: uthmani
+      dtype: int64
+  - name: end_span
+    struct:
+    - name: aya_idx
+      dtype: int64
+    - name: imlaey
+      dtype: int64
+    - name: sura_idx
+      dtype: int64
+    - name: uthmani
+      dtype: int64
+  - name: match_ratio
+    dtype: float64
+  - name: phonemes
+    dtype: string
+  - name: sifat
+    list:
+    - name: ghonna
+      dtype: string
+    - name: hams_or_jahr
+      dtype: string
+    - name: istitala
+      dtype: string
+    - name: itbaq
+      dtype: string
+    - name: phonemes
+      dtype: string
+    - name: qalqla
+      dtype: string
+    - name: safeer
+      dtype: string
+    - name: shidda_or_rakhawa
+      dtype: string
+    - name: tafashie
+      dtype: string
+    - name: tafkheem_or_taqeeq
+      dtype: string
+    - name: tikraar
+      dtype: string
+  - name: sample_role
+    dtype: string
+  splits:
+  - name: train
+    num_bytes: 9529196223
+    num_examples: 35970
+  download_size: 9517095381
+  dataset_size: 9529196223
+configs:
+- config_name: default
+  data_files:
+  - split: train
+    path: data/train-*
+---

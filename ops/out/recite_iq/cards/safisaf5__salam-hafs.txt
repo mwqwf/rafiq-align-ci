@@ -1,0 +1,142 @@
+safisaf5/salam-hafs ['license:cc-by-nc-4.0'] 2026-12-23 used=188232705
+[('.gitattributes', 1519), ('LICENSE', 19658), ('LICENSE-APACHE-2.0.txt', 11358), ('NOTICE', 926), ('README.md', 7904), ('config.json', 793), ('entrainement.json', 140), ('imam.py', 32521), ('inference.py', 3469), ('model.safetensors', 82532268), ('modeling.py', 3674), ('onnx/model-fp32.onnx', 82524290), ('onnx/model-int8.onnx', 23176147), ('warsh.py', 10204)]
+---
+license: cc-by-nc-4.0
+language:
+- ar
+library_name: onnxruntime
+pipeline_tag: automatic-speech-recognition
+base_model: Hisnlabs/tajweed-v2
+base_model_relation: finetune
+datasets:
+- obadx/muaalem-annotated-v3
+- RetaSy/quranic_audio_dataset
+- azizbekphd/ikhlas_recitations
+- greentechapps/user_recited_verses_full
+tags:
+- quran
+- tajweed
+- quranic-recitation
+- pronunciation-assessment
+- mispronunciation-detection
+- hafs
+- onnx
+- ctc
+---
+
+# Salam Hafs
+
+Salam Hafs listens to a verse of the Quran recited in Hafs and writes how each sound was pronounced. The rules in `imam.py` compare that with the expected text and give remarks word by word: letters, vowels, shadda, madd, ghunnah, qalqalah.
+
+It is a fine-tuned version of [HisnLabs Tajweed v2](https://huggingface.co/Hisnlabs/tajweed-v2) (20.6 M parameters). This is version `sg1`, the average of the weights of v14 and v22, and it is the model used in the Salam app. For Warsh, see [salam-warsh](https://huggingface.co/safisaf5/salam-warsh). All versions are in [salam-modeles](https://huggingface.co/safisaf5/salam-modeles).
+
+**En français.** Ce modèle écoute un verset récité en Hafs, écrit ce qu'il a entendu, puis signale mot par mot les lettres, voyelles et règles de tajwid à revoir. Il tourne sur un ordinateur ou un téléphone, sans connexion. Il se trompe encore souvent avec des apprenants et ne remplace pas un professeur. L'audio d'entraînement n'est pas inclus.
+
+## Example
+
+```bash
+pip install huggingface_hub onnxruntime numpy faster-whisper quran-transcript==0.6.4 levenshtein
+ffmpeg -i my_recitation.mp3 -ar 16000 -ac 1 -c:a pcm_s16le recitation.wav   # one verse, 30 s at most
+```
+
+```python
+import sys, wave
+import numpy as np
+from huggingface_hub import snapshot_download
+
+folder = snapshot_download("safisaf5/salam-hafs")
+sys.path.insert(0, folder)
+from inference import hear   # audio -> phonetic script
+import imam
+from quran_transcript import Aya
+
+with wave.open("recitation.wav") as f:   # 16 kHz, mono, 16-bit
+    audio = np.frombuffer(f.readframes(f.getnframes()), "<i2").astype(np.float32) / 32768
+
+heard, probs, times = hear(audio, riwaya="hafs")
+words = Aya(112, 1).get().uthmani.split(" ")
+ref = imam.recited(words, heard, riwaya="hafs")
+print(heard)
+for w in imam.listen(ref, heard, heard_probs=probs, heard_times=times,
+                     min_prob=0.2, min_prob_jali=0.5, langs=("en",)):   # "ar", "en" or "fr"
+    print(w["word"], "ok" if w["ok"] else "check", [n["msg"]["en"] for n in w["notes"]])
+```
+
+Output for a correct recitation of 112:1:
+
+```
+قُلهُوَللَااهُءَحَدڇ
+قُلْ ok []
+هُوَ ok []
+ٱللَّهُ ok []
+أَحَدٌ ok []
+```
+
+Tested with Python 3.12, onnxruntime 1.32.0, faster-whisper 1.2.1 and quran-transcript 0.6.4. Keep quran-transcript below 0.7: with later versions `imam.py` stops reporting madd, without any error message.
+
+## Files
+
+| File | Use |
+|---|---|
+| `onnx/model-int8.onnx` | 23 MB, runs on a CPU or a phone. The scores on this page were measured with this file |
+| `onnx/model-fp32.onnx` | 83 MB, full precision |
+| `model.safetensors` | 83 MB, PyTorch weights with the 10 sifat heads. Architecture in `modeling.py` |
+| `imam.py`, `warsh.py` | rules that compare what was heard with the expected text |
+| `inference.py` | audio to phonetic script, also usable from the command line |
+
+Input: `mel` (Whisper 80-bin log-mel, 16 kHz audio) and `riwaya` (0 = Hafs, 1 = Warsh). Output: `logprobs`, 50 frames per second, 43 symbols.
+
+## Results
+
+Surahs 1 and 78 to 114 were kept out of training and are used for all the tests.
+
+| Test | Data | Result |
+|---|---|---|
+| Wrong letter found | correct audio, one letter changed in the expected text (59 cases) | 100 % |
+| Wrong vowel found | same method (50 cases) | 100 % |
+| Shadda mistake found | same method (59 cases) | 83 % |
+| Letter replaced in the audio, found | professional audio edited by script (349 cases) | 52 % |
+| Letter cut from the audio, found | professional audio edited by script (551 cases) | 51 % |
+| Missing qalqalah found | learners, Al-Ikhlas test split (156 cases) | 78.2 % |
+| Correct learner verses flagged by mistake | Al-Ikhlas test split (174 verses) | 17.8 % |
+| Wrong learner verses flagged | RetaSy test split, human labels (113 verses) | 82 % |
+| **Correct** learner verses flagged by mistake | RetaSy test split, human labels (75 verses) | 48 % |
+| Words flagged by mistake, studio, with the example above | professional reciters, private test set (2,782 words) | 13.3 per 1,000 |
+| Words flagged by mistake, studio, with the extra filters of the project | same recordings | 7.9 per 1,000 |
+| Words flagged by mistake, prayers | live prayer recordings, private test set (1,915 words) | 24.5 per 1,000 |
+
+Except for the 13.3 figure, these results were measured with quran-transcript 0.7.2, so without madd remarks, and with filters that are not in `imam.py`, such as a stricter limit of 0.95 on the last word of the verse. The thresholds are those of the example (`min_prob=0.2`, `min_prob_jali=0.5`). The same tests were used to choose between versions, so expect lower results on new voices.
+
+## Limits
+
+- Tested mostly on professional reciters. With learners the model is much less reliable: about half of the correct RetaSy verses had at least one word flagged in strict mode.
+- It misses mistakes. About half of the letters changed or cut in real audio were not found.
+- It does not replace a teacher. Do not use it to certify a reciter or to grade an exam.
+- Women, children, noisy rooms and phone microphones are less represented than studio voices.
+- One verse or one phrase per call, 30 seconds at most. You must give the expected verse: the model does not guess which one was read.
+
+## Training data
+
+v14 was trained on 232,199 clips (783 hours) and v22 on 359,333 clips (1,253 hours). Each version starts from an earlier one, so all the data below counts.
+
+| Source | Content | Terms |
+|---|---|---|
+| [Muaalem v3](https://huggingface.co/datasets/obadx/muaalem-annotated-v3) | professional reciters, Hafs | MIT |
+| [RetaSy](https://huggingface.co/datasets/RetaSy/quranic_audio_dataset) | learners who are not native Arabic speakers | CC BY 4.0 |
+| [Al-Ikhlas recitations](https://huggingface.co/datasets/azizbekphd/ikhlas_recitations) | learners, surah 112, mistakes included | MIT |
+| [mp3quran.net](https://www.mp3quran.net/ar/contact-us) | professional reciters, Warsh | the site allows any use, commercial use included |
+| Private datasets | professional and live recitations | not published, not described here |
+
+A large part of the training audio comes from the private datasets. The rights on some of these recordings are not specified by their sources. No audio is included in this repository. The base model was trained by HisnLabs on its own data, listed on [its card](https://huggingface.co/Hisnlabs/tajweed-v2).
+
+## Licence
+
+The model weights are released under **CC BY-NC 4.0 (non-commercial)**. Commercial use is not allowed. This licence covers the weights and gives no rights over the recordings behind them.
+
+The base model and the code (`config.json`, `modeling.py`, `inference.py`, `warsh.py` and `imam.py`) come from HisnLabs Tajweed v2 and stay under Apache-2.0. `imam.py` was changed by Salam. See `NOTICE` and `LICENSE-APACHE-2.0.txt`.
+
+## Credits
+
+- HisnLabs, [HisnLabs Tajweed v2](https://huggingface.co/Hisnlabs/tajweed-v2), 2026: base model, rules and code.
+- R. Salameh, M. Al Mdfaa, N. Askarbekuly and M. Mazzara, [Quranic Audio Dataset: Crowdsourced and Labeled Recitation from Non-Arabic Speakers](https://doi.org/10.1016/j.procs.2024.09.404), Procedia Computer Science 246, 2024: RetaSy recordings, converted to 16 kHz.
+- obadx, [Muaalem](https://huggingface.co/datasets/obadx/muaalem-annotated-v3) and [quran-transcript](https://github.com/obadx/quran-transcript): recitations with phonetic script, and the phonetizer.
