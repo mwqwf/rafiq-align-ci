@@ -20,7 +20,7 @@ for i, t in (("35", "TTTF"), ("179", "TTFF"), ("23", "TFFF")):
     save("ikh-" + i, np.concatenate([q for v in range(4) for q in (ikh(f"ID{i}V{v+1}", t[v]), gap(.6))] + [gap(5), ikh("ID3V4", "T"), gap(3)]), {})
 for i in ("4", "21", "25"): save("ikh-ok-" + i, np.concatenate([q for v in range(4) for q in (ikh(f"ID{i}V{v+1}", "T"), gap(.6))]), {})
 # الفتحُ المتدرّج: قارئٌ من حفظه (النصُّ مخفيّ) أبدل كلمةً ثمّ سكت
-for k in [k for k, z in info.items() if "subst" in k and z["rw"] == "hafs"][:1]:
+for k in [k for k in ("subst_151", "warsh-subst_154", "shuba-subst_058") if k in info]:
     w = wave.open(f"{out}/{k}.wav"); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768; e = info[k]["marks"][2][3]
-    save("coach-" + k, np.concatenate([x[:int((e + 7) * 16000)], gap(32)]), {"eye": "HIDDEN"})
+    save("coach-" + k, np.concatenate([x[:int((e + 7) * 16000)], gap(32)]), {"eye": "HIDDEN", "rw": info[k]["rw"]})
 json.dump(info, open(f"{out}/info.json", "w"), ensure_ascii=False); print(len(info))
