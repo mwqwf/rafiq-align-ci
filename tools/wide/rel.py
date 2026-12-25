@@ -261,7 +261,23 @@ def j_mic():
         pl.wait(); rec(k + ":end"); tapt("أنهِ الجلسة"); time.sleep(5); rec(k + ":summary"); say(k, "MARKS", json.dumps(z.get("marks"), ensure_ascii=False)[:300])
 
 
-try: globals()["j_" + JOB]()
+def mic_rw():
+    """قارئٌ يجرّب بصوته: يفتح «سمّع معي» ويقرأ عبر الميكروفون، وتُسجَّل كلُّ عبارةٍ تظهر على الشاشة بزمنها."""
+    setup(); install("new"); rw = JOB.split("_")[1]; launch(wait=15); adb("shell input keyevent 3"); riwaya(rw); info = json.load(open("wavs/info.json", encoding="utf-8")); recite("warm", 100); tapt("أنهِ الجلسة"); time.sleep(4)
+    TL = open(OUT + "/timeline.jsonl", "w", encoding="utf-8")
+    for k, z in info.items():
+        if time.time() - T0 > 4300: say(k, "SKIPPED_TIME"); continue
+        launch(EXTRAS["سمّع"], 5); tapt("سمّع معي"); time.sleep(4); r = dump(); base = set(texts(r))
+        ok = tapt("ابدأ القراءة", r=r); time.sleep(7); tapt("تخطَّ", "ليس الآن"); base |= set(texts(dump())); pl = subprocess.Popen(f"paplay --device=mic wavs/{k}.wav", shell=True); t0 = time.time(); seen = set(base); ns = 0
+        while time.time() - t0 < z["dur"] + 7:
+            t = texts(dump()); new = [x for x in t if x not in seen]; seen |= set(new)
+            if new: TL.write(json.dumps({"id": k, "t": round(time.time() - t0, 1), "new": new}, ensure_ascii=False) + "\n"); TL.flush()
+            if any(re.search(r"صحّح|راجع|أعد |تخطّيت|تركت|انتبه|سورة أخرى|هنا", x) for x in new) and ns < 4: ns += 1; shot(f"{k}_{int(time.time()-t0)}")
+        pl.wait(); e = texts(dump()); shot(k + "_end"); tapt("أنهِ الجلسة"); time.sleep(6); f = texts(dump()); shot(k + "_summary"); swipe(); f += [x for x in texts(dump()) if x not in f]; crash(k)
+        TL.write(json.dumps({"id": k, "kind": z.get("kind"), "started": ok, "end": e, "summary": f, "z": {a: b for a, b in z.items()}}, ensure_ascii=False) + "\n"); TL.flush(); say(k, "DONE", f"started={ok} summary={f[:12]}")
+
+
+try: (mic_rw if JOB.startswith("mic_") else globals()["j_" + JOB])()
 except Exception:
     import traceback; say("runner", "EXC", traceback.format_exc()[-1500:].replace("\n", " ⏎ "))
 finally:

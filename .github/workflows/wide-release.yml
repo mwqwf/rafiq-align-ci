@@ -88,8 +88,8 @@ jobs:
     needs: [plan, build]
     if: always() && needs.plan.outputs.jobs != '[]' && needs.build.result != 'failure' && needs.build.result != 'cancelled'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
-    strategy: { fail-fast: false, max-parallel: 8, matrix: { job: "${{ fromJson(needs.plan.outputs.jobs) }}" } }
+    timeout-minutes: 120
+    strategy: { fail-fast: false, max-parallel: 10, matrix: { job: "${{ fromJson(needs.plan.outputs.jobs) }}" } }
     env:
       R2_CREDENTIALS_JSON: ${{ secrets.R2_CREDENTIALS_JSON }}
       KEYNAME: tmp/ux/${{ github.ref_name }}.pem
@@ -117,7 +117,7 @@ jobs:
           sudo apt-get update -qq; sudo apt-get install -y -qq pulseaudio pulseaudio-utils ffmpeg > /dev/null
           pip install -q numpy; pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip install -q transformers
           curl -sSLf --retry 3 -o a.zip https://github.com/cpfair/quran-align/releases/download/release-2016-11-24/quran-align-data-2016-11-24.zip
-          mkdir -p align && unzip -q a.zip -d align; python3 tools/recite_live/prep.py align wavs || true
+          mkdir -p align && unzip -q a.zip -d align; case "$JOB" in mic_*) timeout 1500 python3 tools/wide/micprep.py align wavs "${JOB#mic_}";; *) timeout 1200 python3 tools/recite_live/prep.py align wavs || true;; esac
           pulseaudio --start --exit-idle-time=-1; sleep 2
           pactl load-module module-null-sink sink_name=mic rate=44100; pactl set-default-sink mic; pactl set-default-source mic.monitor; pactl info
           echo "QEMU_AUDIO_DRV=pa" >> "$GITHUB_ENV"; echo "QEMU_AUDIO_IN_FREQUENCY=16000" >> "$GITHUB_ENV"
