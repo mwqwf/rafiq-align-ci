@@ -1,0 +1,31 @@
+# ⏱️ قياسُ زمن «اسأل» على الخادم الحيّ كما يراه التطبيق. مستودعٌ عامّ ⇒ دقائقُ مجّانية، بلا أسرار. يُشعَل بتغيير ops/ask_speed/request.json على فرعه.
+name: ask-speed
+on:
+  push:
+    branches: ["claude/ask-speed"]
+    paths: ["ops/ask_speed/request.json"]
+permissions:
+  contents: write
+concurrency:
+  group: ask-speed
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {ref: claude/ask-speed, sparse-checkout: "tools/ask_speed\nops/ask_speed\nops/out/ask_speed"}
+      - name: القياس
+        run: |
+          N=$(python3 -c "import json;print(json.load(open('ops/ask_speed/request.json')).get('netem',''))")
+          if [ -n "$N" ]; then D=$(ip route show default | awk '{print $5;exit}'); sudo tc qdisc add dev "$D" root netem $N; fi
+          python3 tools/ask_speed/probe.py
+          if [ -n "$N" ]; then sudo tc qdisc del dev "$D" root; fi
+      - name: دفعُ النتيجة
+        if: always()
+        run: |
+          git config user.name ask-speed; git config user.email actions@github.com
+          git add ops/out/ask_speed
+          git commit -q -m "ops: قياسُ زمن اسأل" || exit 0
+          for i in 1 2 3 4; do git pull -q --rebase origin claude/ask-speed && git push -q origin HEAD:claude/ask-speed && break; sleep $((i*3)); done
