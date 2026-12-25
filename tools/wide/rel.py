@@ -170,6 +170,7 @@ def recite(tag, wait=70):
     if not tapt("ابدأ", r=r): say(tag, "NO_START", texts(r)[:20])
     time.sleep(8); r = rec(tag + ":started"); tapt("تخطَّ", "ليس الآن", r=r); time.sleep(wait); rec(tag + ":running")
     say(tag, "MODELS", adb(f"shell \"find {DATA}/files/models -type f -size +100k -exec ls -l {{}} +\"").replace("\n", " ⏎ "))
+    say(tag, "MEM", " | ".join(l.strip() for l in adb(f"shell dumpsys meminfo {PKG}").splitlines() if re.search(r"TOTAL|Native Heap|Graphics|Dalvik Heap", l))[:600])
     L = [l for l in adb("logcat -d *:I").splitlines() if re.search(r"NoSuchMethod|NoClassDef|ClassNotFound|UnsatisfiedLink|onnx|ORT|whisper|SplitInstall|VerifyError|hudhud|recite", l, re.I)]
     say(tag, "LOG", " ⏎ ".join(l[-170:] for l in L[-14:]))
 
