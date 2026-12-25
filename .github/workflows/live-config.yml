@@ -12,12 +12,13 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: ops/live }
+        with: { sparse-checkout: "ops/live\ntools/wide\n" }
       - run: |
           set -euo pipefail
           B=https://mushafak-api.mushafak.workers.dev
           curl -sS -m 25 "$B/v1/config" | jq '{version,flags,rollout,early_access,free_daily,plus,tasmi,paywall,update,announce:(.announce|{id,from,until}),ads:(.ads|with_entries(if (.key|endswith("unit_id")) then .value=((.value|length)>0) else . end))}' > ops/live/config.json
           { date -u +%FT%TZ; curl -sS -m 25 "$B/v1/app/version"; echo; curl -sS -m 25 "$B/v1/tasmi/second-opinion/stats?days=14"; } > ops/live/stats.txt
+          pip install -q pillow; python3 tools/wide/hdr.py > ops/live/hdr.json || true
           git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
           git add ops/live && git commit -q -m "live-config: قراءة"
           for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
