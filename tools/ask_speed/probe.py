@@ -96,6 +96,17 @@ def base(req, out, tok):
             print(mode, k[0], sorted(x.get("headers", -1) for x in v), {x.get("colo") for x in v}, {x.get("place") for x in v}, flush=True)
 
 
+def iso(req, out):
+    """أيبقى العاملُ دافئاً؟ نداءاتٌ متلاصقةٌ على اتصالٍ واحدٍ بلا تخزين، ومقابلَها ردُّ الحافّة نفسِها بلا عامل (/cdn-cgi/trace)."""
+    c = Conn()
+    for name, m, p, n in (("edge", "GET", "/cdn-cgi/trace", 10), ("worker", "OPTIONS", "/v1/ai/ask", req["iso"]), ("edge", "GET", "/cdn-cgi/trace", 5), ("version", "GET", "/v1/app/version", req.get("iso_ver", 0))):
+        v = []
+        for _ in range(n):
+            st, _, t = call(m, p, conn=c); v.append([st, t.get("headers")])
+        out["rows"].append({"kind": "iso", "name": name, "v": v}); print("iso", name, v, flush=True)
+    c.close()
+
+
 def main():
     req = json.loads(Path("ops/ask_speed/request.json").read_text("utf-8"))
     out = {"at": time.strftime("%FT%TZ", time.gmtime()), "tag": req["tag"], "rows": []}
@@ -106,6 +117,7 @@ def main():
         for _ in range(3): out["rows"].append({"kind": "rtt", "t": call("GET", "/v1/app/version")[2]})
         tok = tok_new(); used = {"free": 0, "chip": 0}
         if req.get("base"): base(req, out, tok)
+        if req.get("iso"): iso(req, out)
         for q in req["questions"]:
             body = {"q": q["q"], "lang": q.get("lang", "ar"), "nomem": True, "ver": 106}
             if q.get("acct", True): body["acct"] = {"wal": 0, "sub": "none", "pass": False}
