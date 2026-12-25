@@ -1,0 +1,128 @@
+# 📦 تجربةُ بناء المتجر نفسِه (bundleRelease بعد التصغير) لا بناء التنقيح: التحديثُ فوق النسخة المنشورة، وهاتفٌ ضعيف، وشبكةٌ بطيئةٌ أو غائبة،
+#    والرواياتُ الستّ، وصوتٌ حيٌّ عبر ميكروفون المحاكي. المصدرُ مشفَّرٌ وخطُّ المصحف مستبدَلٌ بأميري، والتوقيعُ بمفتاحٍ عابرٍ للتجربة. لا رفعَ إلى المتجر.
+# ops/wide/request.txt: سطرُ build=old,new أو build=none (يعيد استعمال ناتج تشغيلة run=<id>) وسطرُ jobs=…
+name: wide-release
+on:
+  push:
+    branches: ["claude/wide-release"]
+    paths: ["ops/wide/request.txt"]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: "wide-release-${{ github.run_id }}"
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { build: "${{ steps.p.outputs.build }}", jobs: "${{ steps.p.outputs.jobs }}", old: "${{ steps.p.outputs.old }}", new: "${{ steps.p.outputs.new }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: ops/wide/request.txt, sparse-checkout-cone-mode: false }
+      - id: p
+        run: |
+          f(){ grep -m1 "^$1=" ops/wide/request.txt | cut -d= -f2; }
+          l(){ f $1 | tr ',' '\n' | jq -Rsc 'split("\n")|map(select(length>0 and . != "none"))'; }
+          { echo "build=$(l build)"; echo "jobs=$(l jobs)"; echo "old=$(f old || true)"; echo "new=$(f new || true)"; } >> "$GITHUB_OUTPUT"
+  build:
+    needs: plan
+    if: needs.plan.outputs.build != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { fail-fast: false, matrix: { w: "${{ fromJson(needs.plan.outputs.build) }}" } }
+    env:
+      R2_CREDENTIALS_JSON: ${{ secrets.R2_CREDENTIALS_JSON }}
+      KEYNAME: tmp/ux/${{ github.ref_name }}.pem
+      W: ${{ matrix.w }}
+      GRADLE_OPTS: -Xmx5g
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "ops/wide\ntools/wide\n" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - name: المصدر
+        run: |
+          set -euo pipefail
+          bash tools/wide/key.sh
+          mkdir -p "$RUNNER_TEMP/src" "$RUNNER_TEMP/out"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 100000 -pass file:"$RUNNER_TEMP/aes.key" -in ops/wide/$W.tgz.enc | tar -xz -C "$RUNNER_TEMP/src"
+          cd "$RUNNER_TEMP/src" && mkdir -p third_party && chmod +x gradlew
+          git clone -q --filter=blob:none --no-checkout https://github.com/ggml-org/whisper.cpp third_party/whisper.cpp
+          git -C third_party/whisper.cpp fetch -q --depth 1 origin c4ac0012a8f5a2082dfca6aad4ddfd8b2c02b337
+          git -C third_party/whisper.cpp checkout -q --detach FETCH_HEAD
+          curl -sSLf --retry 3 -o "$RUNNER_TEMP/bt.jar" https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar
+      - name: بناء الإصدار وفحوص النشر
+        shell: bash {0}
+        run: |
+          cd "$RUNNER_TEMP/src"; O="$RUNNER_TEMP/out"
+          ./gradlew --no-daemon --console=plain -PALLOW_TEST_ADMOB_APP_ID=true :app:bundleRelease > "$O/release.log" 2>&1; R=$?
+          { echo "release=$R"; grep -hE "📏|🚚|^e: |⛔|FAILED" "$O/release.log"; grep -h -A12 "What went wrong" "$O/release.log"; } > "$O/summary.txt"
+          A="$(find app/build/outputs/bundle/release -name '*.aab' | head -1)"
+          if [ -n "$A" ]; then
+            python3 tools/store/verify_release_manifest.py >> "$O/summary.txt" 2>&1
+            cp "$(find app/build/intermediates/merged_manifest* -path '*elease*' -name AndroidManifest.xml | head -1)" "$O/AndroidManifest.xml"
+            S=app/build/outputs/size; mkdir -p "$RUNNER_TEMP/dev"
+            java -jar "$RUNNER_TEMP/bt.jar" extract-apks --apks="$S/arm64.apks" --output-dir="$RUNNER_TEMP/dev" --device-spec=tools/size/device-arm64.json >> "$O/release.log" 2>&1
+            python3 -I tools/size/size_guard.py report --download-csv "$S/arm64-size.csv" --apks-dir "$RUNNER_TEMP/dev" -o "$O/size.json" >> "$O/summary.txt" 2>&1
+            python3 -I tools/size/size_guard.py check "$O/size.json" >> "$O/summary.txt" 2>&1
+            java -jar "$RUNNER_TEMP/bt.jar" build-apks --bundle="$A" --output="$RUNNER_TEMP/$W.apks" --local-testing --ks=secure/t.jks --ks-pass=pass:testtest --ks-key-alias=t --key-pass=pass:testtest >> "$O/release.log" 2>&1
+            # المحاكي x86_64: تُسقط حزمُ المعماريات الأخرى فيصغر الناتج
+            ls -l "$RUNNER_TEMP/$W.apks" >> "$O/summary.txt"
+            openssl enc -aes-256-cbc -pbkdf2 -iter 100000 -pass file:"$RUNNER_TEMP/aes.key" -in "$RUNNER_TEMP/$W.apks" -out "$RUNNER_TEMP/$W.apks.enc"
+          fi
+          echo "release=$R"
+      - uses: actions/upload-artifact@v4
+        with: { name: "apks-${{ matrix.w }}", path: "${{ runner.temp }}/${{ matrix.w }}.apks.enc", retention-days: 3, compression-level: 0 }
+      - name: السجلّ مشفّراً
+        if: always()
+        run: bash tools/wide/save.sh "$RUNNER_TEMP/out" "build_$W"
+  test:
+    needs: [plan, build]
+    if: always() && needs.plan.outputs.jobs != '[]' && needs.build.result != 'failure' && needs.build.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { fail-fast: false, max-parallel: 8, matrix: { job: "${{ fromJson(needs.plan.outputs.jobs) }}" } }
+    env:
+      R2_CREDENTIALS_JSON: ${{ secrets.R2_CREDENTIALS_JSON }}
+      KEYNAME: tmp/ux/${{ github.ref_name }}.pem
+      GH_TOKEN: ${{ github.token }}
+      JOB: ${{ matrix.job }}
+      OLD_RUN: ${{ needs.plan.outputs.old || github.run_id }}
+      NEW_RUN: ${{ needs.plan.outputs.new || github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "ops/wide/key.bin.enc\ntools/wide\ntools/recite_live\n", sparse-checkout-cone-mode: false }
+      - name: الحزم
+        id: dev
+        run: |
+          set -euo pipefail
+          bash tools/wide/key.sh; pip install -q pillow
+          for w in old new; do r=$NEW_RUN; [ $w = old ] && r=$OLD_RUN; gh run download "$r" -R "$GITHUB_REPOSITORY" -n apks-$w -D . ; openssl enc -d -aes-256-cbc -pbkdf2 -iter 100000 -pass file:"$RUNNER_TEMP/aes.key" -in $w.apks.enc -out $w.apks; rm $w.apks.enc; done
+          curl -sSLf --retry 3 -o bt.jar https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar
+          case "$JOB" in weak*) echo "api=26"; echo "ram=1536M"; echo "cores=2"; echo "profile=Nexus 5";; old24*) echo "api=24"; echo "ram=1536M"; echo "cores=2"; echo "profile=Nexus 5";; new35*) echo "api=35"; echo "ram=4096M"; echo "cores=4"; echo "profile=pixel_6";; *) echo "api=33"; echo "ram=4096M"; echo "cores=4"; echo "profile=pixel_6";; esac >> "$GITHUB_OUTPUT"
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: ميكروفونٌ حيّ (صوتُ المقاطع يدخل المحاكي)
+        if: startsWith(matrix.job, 'mic')
+        run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq pulseaudio pulseaudio-utils ffmpeg > /dev/null
+          pip install -q numpy; pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip install -q transformers
+          curl -sSLf --retry 3 -o a.zip https://github.com/cpfair/quran-align/releases/download/release-2016-11-24/quran-align-data-2016-11-24.zip
+          mkdir -p align && unzip -q a.zip -d align; python3 tools/recite_live/prep.py align wavs || true
+          pulseaudio --start --exit-idle-time=-1; sleep 2
+          pactl load-module module-null-sink sink_name=mic rate=44100; pactl set-default-sink mic; pactl set-default-source mic.monitor; pactl info
+          echo "QEMU_AUDIO_DRV=pa" >> "$GITHUB_ENV"; echo "QEMU_AUDIO_IN_FREQUENCY=16000" >> "$GITHUB_ENV"
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ steps.dev.outputs.api }}
+          target: google_apis
+          arch: x86_64
+          profile: ${{ steps.dev.outputs.profile }}
+          ram-size: ${{ steps.dev.outputs.ram }}
+          cores: ${{ steps.dev.outputs.cores }}
+          disk-size: 6000M
+          emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -camera-back none ${{ startsWith(matrix.job, 'mic') && '-allow-host-audio' || '-noaudio' }}
+          disable-animations: true
+          script: python3 tools/wide/rel.py "$JOB" out > run.log 2>&1 || true
+      - name: السجلّ مشفّراً
+        if: always()
+        run: mkdir -p out; cp run.log out/ || true; bash tools/wide/save.sh out "$JOB"
