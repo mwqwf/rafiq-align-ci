@@ -90,8 +90,12 @@ def setup(size="720x1612", dens=320):
     W, H = map(int, size.split("x")); adb("root"); time.sleep(4); adb("wait-for-device")
     adb(f"shell wm size {size}"); adb(f"shell wm density {dens}"); adb("shell settings put global window_animation_scale 0")
     api = int(adb("shell getprop ro.build.version.sdk").strip() or 0)
-    if api >= 33: globals()["LOC"] = True
-    else: adb("shell \"setprop persist.sys.locale ar-EG; stop; sleep 3; start\"", 60); time.sleep(40); adb("root"); time.sleep(3)
+    adb("shell \"setprop persist.sys.locale ar-EG; stop; sleep 3; start\"", 60); time.sleep(15)
+    for _ in range(40):
+        if "1" in adb("shell getprop sys.boot_completed") and "package:" in adb("shell pm path android"): break
+        time.sleep(3)
+    time.sleep(12); adb("root"); time.sleep(3); adb(f"shell wm size {size}"); adb(f"shell wm density {dens}"); adb("shell svc power stayon true"); adb("shell input keyevent 82")
+    globals()["LOC"] = api >= 33; say("locale", "LOCALE", adb("shell getprop persist.sys.locale").strip())
     say("device", "DEVICE", f"api={api} " + adb("shell cat /proc/meminfo | head -1").strip() + " cores=" + adb("shell nproc").strip() + " lowram=" + adb("shell getprop ro.config.low_ram").strip())
 LOC = False
 
