@@ -572,6 +572,40 @@ def j_a24c(): rootlang("ar-DZ"); setup("480x854", 240); launch(wait=20); crawl([
 def j_a35(): setup(); tour(MAIN, 1, "a35:")
 
 
+def j_a24l():
+    """أندرويد 7: اختيارُ لغةٍ من مدخل ورقة اللغة — لا سقوطَ، والواجهةُ تتبدّل."""
+    setup("480x854", 240); launch(wait=20)
+    for lg in ("fr", "ar", "tr"):
+        launch(extra=f"--es langProbe {lg}", wait=15); c = crash(); rec("a24l:" + lg, dump()); info("a24l:" + lg, "CRASH" if c else "OK", adb("logcat -d -s RafiqLangPack")[-300:].replace("\n", " ") + (adb("logcat -d -b crash")[-900:].replace("\n", " ⏎ ") if c else ""))
+
+
+def prefs():
+    o = {}
+    for f in adb(f"shell run-as {PKG} ls shared_prefs databases files").split(): 
+        if f.endswith(".xml"):
+            x = adb(f"exec-out run-as {PKG} cat shared_prefs/{f}")
+            try: o[f] = {n.get("name"): (n.get("value") or n.text or "|".join(sorted((s.text or "") for s in n))) for n in ET.fromstring(x)}
+            except ET.ParseError: pass
+    return o, adb(f"shell run-as {PKG} find databases files -type f -size +0").split()
+
+
+def j_upg():
+    """ترقيةٌ من نسخةٍ قديمة فوق بياناتها: تُستعمل القديمةُ حقّاً ثم تُثبَّت الجديدةُ فوقها، ويُقارن ما حُفظ."""
+    setup(); launch(wait=25)
+    for e in ("--es setRiwaya warsh", "--es openMushaf 18,text", "--ez openHifz true", "--ez openQuiz true", "--ez openDaily true", "--ez openWird true", "--ez openPrayer true"):
+        launch(extra=e, wait=6); rec("old:" + e.split()[1], dump())
+        adb(f"shell monkey -p {PKG} -s 77 --throttle 150 --pct-syskeys 0 --pct-anyevent 0 --pct-appswitch 0 --ignore-security-exceptions --ignore-crashes 350", 300)
+    adb(f"shell am force-stop {PKG}"); p0, f0 = prefs(); crash()
+    info("upg", "INSTALL", adb("install -r -t -g app.apk", 240)); info("upg", "VER", adb(f"shell dumpsys package {PKG} | grep versionCode"))
+    adb("logcat -c"); launch(wait=25); rec("upg:first", dump()); launch(wait=10); rec("upg:second", dump())
+    p1, f1 = prefs()
+    for f in p0:
+        lost = [k for k in p0[f] if k not in p1.get(f, {})]; ch = [f"{k}: {str(p0[f][k])[:40]} => {str(p1[f][k])[:40]}" for k in p0[f] if k in p1.get(f, {}) and p0[f][k] != p1[f][k]]
+        if lost: info("upg:" + f, "PREF_LOST", str(lost))
+        if ch: info("upg:" + f, "PREF_CHANGED", str(ch))
+    info("upg", "FILES_GONE", str([x for x in f0 if x not in f1])); tour(MAIN, 1, "upg:")
+
+
 def j_perfab():
     """قبل/بعد على المحاكي نفسه بالتناوب: حزمتان app.apk (الجديدة) وbase.apk (الأصل)."""
     res = {"base": [], "new": []}

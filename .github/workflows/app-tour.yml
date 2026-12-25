@@ -32,7 +32,7 @@ jobs:
       JOBAT: ${{ matrix.job }}
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: "ops/ux_crawl\nops/apk_base\nops/app_tour\ntools/app_tour\n" }
+        with: { sparse-checkout: "ops/ux_crawl\nops/apk_base\nops/apk_old\nops/app_tour\ntools/app_tour\n" }
       - name: فكّ الحزمة
         run: |
           set -euo pipefail
@@ -49,9 +49,16 @@ jobs:
           PY
           openssl pkeyutl -decrypt -inkey "$RUNNER_TEMP/k.pem" -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in $D/key.bin.enc -out "$RUNNER_TEMP/aes.key"
           if [ "${JOBAT%@*}" = perfab ]; then openssl pkeyutl -decrypt -inkey "$RUNNER_TEMP/k.pem" -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in ops/apk_base/key.bin.enc -out "$RUNNER_TEMP/base.key"; fi
+          if [ "${JOBAT%@*}" = upg ]; then openssl pkeyutl -decrypt -inkey "$RUNNER_TEMP/k.pem" -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in ops/apk_old/key.bin.enc -out "$RUNNER_TEMP/old.key"; fi
           rm -f "$RUNNER_TEMP/k.pem"
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 100000 -pass file:"$RUNNER_TEMP/aes.key" -in $D/app.apk.enc -out app.apk
           if [ "${JOBAT%@*}" = perfab ]; then openssl enc -d -aes-256-cbc -pbkdf2 -iter 100000 -pass file:"$RUNNER_TEMP/base.key" -in ops/apk_base/app.apk.enc -out base.apk; rm -f "$RUNNER_TEMP/base.key"; fi
+          if [ "${JOBAT%@*}" = upg ]; then
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 100000 -pass file:"$RUNNER_TEMP/old.key" -in ops/apk_old/app.apk.enc -out old.apk; rm -f "$RUNNER_TEMP/old.key"
+            keytool -genkeypair -keystore "$RUNNER_TEMP/t.jks" -storepass testtest -alias t -keyalg RSA -validity 30 -dname CN=t 2>/dev/null
+            BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+            for A in old.apk app.apk; do "$BT/apksigner" sign --ks "$RUNNER_TEMP/t.jks" --ks-pass pass:testtest "$A"; done
+          fi
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
@@ -63,11 +70,11 @@ jobs:
           ram-size: ${{ (startsWith(matrix.job,'a24') && '1536M') || '4096M' }}
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: adb install -r -t -g app.apk && python3 tools/app_tour/tour.py "$JOB" out > run.log 2>&1 || true
+          script: if [ "$JOB" = upg ]; then adb install -t -g old.apk; else adb install -r -t -g app.apk; fi; python3 tools/app_tour/tour.py "$JOB" out > run.log 2>&1 || true
       - name: التشفير والإيداع
         if: always()
         run: |
-          rm -f app.apk base.apk; mkdir -p out ops/app_tour/out; cp run.log out/ 2>/dev/null || true
+          rm -f app.apk base.apk old.apk; mkdir -p out ops/app_tour/out; cp run.log out/ 2>/dev/null || true
           tar -czf t.tgz -C out . && openssl enc -aes-256-cbc -pbkdf2 -iter 100000 -pass file:"$RUNNER_TEMP/aes.key" -in t.tgz -out "$RUNNER_TEMP/$OUTN.enc"
           rm -f t.tgz "$RUNNER_TEMP/aes.key"
           git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
