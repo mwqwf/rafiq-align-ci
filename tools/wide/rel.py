@@ -6,6 +6,7 @@ import xml.etree.ElementTree as ET
 PKG = "com.mushafak.app"; ACT = PKG + "/com.ali.rafiq.MainActivity"; DATA = f"/data/data/{PKG}"
 JOB, OUT = sys.argv[1], sys.argv[2]; SH = OUT + "/shots"; os.makedirs(SH, exist_ok=True)
 F = open(OUT + "/flags.txt", "w", encoding="utf-8"); ST = open(OUT + "/screens.txt", "w", encoding="utf-8"); T0 = time.time()
+if JOB == "trial": PKG = "com.mushafak.app.trial"; ACT = PKG + "/com.ali.rafiq.MainActivity"; DATA = f"/data/data/{PKG}"
 RW = {"hafs": "حفص", "warsh": "ورش", "qalun": "قالون", "shuba": "شعبة", "douri": "الدوري", "sousi": "السوسي"}
 W, H = 720, 1612
 
@@ -227,6 +228,12 @@ def j_weak():
 
 def j_old24(): j_weak()
 def j_new35(): j_fresh()
+
+
+def j_trial():
+    """نسخةُ التجربة على الهاتف: تُثبَّت بجانب المنشورة، والنماذجُ من الرابط المباشر."""
+    setup(); PK = "com.mushafak.app"; sh("java -jar bt.jar install-apks --apks=old.apks", 400); say("install", "INSTALL", adb("install -r -g trial.apk", 300).strip()[-200:])
+    say("both", "PACKAGES", adb("shell pm list packages mushafak").replace("\n", " ")); launch(wait=20); rec("first"); tabs("t"); recite("recite", 150); menu("m")
 
 
 def j_mic():
