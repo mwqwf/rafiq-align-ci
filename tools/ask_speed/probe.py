@@ -42,6 +42,8 @@ def call(method, path, body=None, tok=None, hdr=None, conn=None):
         conn.c.request(method, path, body=data, headers=h)
         r = conn.c.getresponse()
         t["headers"] = ms(t0, time.perf_counter())
+        t["colo"] = (r.getheader("cf-ray") or "").split("-")[-1]
+        if r.getheader("cf-placement"): t["place"] = r.getheader("cf-placement")
         if "event-stream" in (r.getheader("content-type") or ""):
             ev, out, st = "", None, 0
             t["events"] = []
@@ -76,6 +78,24 @@ def device():
     return d["token"]
 
 
+def base(req, out, tok):
+    """أساسُ الزمن بلا نموذج: عاملٌ بلا تخزين · قراءةُ KV · D1 · سؤالٌ توجيهيٌّ فقط؛ على اتصالٍ واحدٍ محفوظ، ثم باتصالٍ جديدٍ لكلّ نداء."""
+    ask = {"q": req.get("base_q", "ما حكم قراءة المأموم الفاتحة خلف الإمام في الصلاة الجهرية؟"), "lang": "ar", "nomem": True, "ver": 106}
+    kinds = [("none", "OPTIONS", "/v1/ai/ask", None, None, None), ("kv", "GET", "/v1/config", None, None, None), ("d1", "GET", "/v1/app/version", None, None, None),
+             ("credits", "GET", "/v1/ai/credits", None, tok, None), ("route", "POST", "/v1/ai/ask", ask, tok, {"x-mueen": "route-only"})]
+    for mode in ("kept", "new"):
+        c = Conn() if mode == "kept" else None
+        for i in range(req["base"]):
+            for name, m, p, b, k, h in kinds:
+                st, _, t = call(m, p, b, k, h, conn=c)
+                out["rows"].append({"kind": "base", "mode": mode, "name": name, "http": st, "t": t})
+        if c: c.close()
+    for mode in ("kept", "new"):
+        for k in kinds:
+            v = [r["t"] for r in out["rows"] if r.get("kind") == "base" and r["mode"] == mode and r["name"] == k[0]]
+            print(mode, k[0], sorted(x.get("headers", -1) for x in v), {x.get("colo") for x in v}, {x.get("place") for x in v}, flush=True)
+
+
 def main():
     req = json.loads(Path("ops/ask_speed/request.json").read_text("utf-8"))
     out = {"at": time.strftime("%FT%TZ", time.gmtime()), "tag": req["tag"], "rows": []}
@@ -85,6 +105,7 @@ def main():
     try:
         for _ in range(3): out["rows"].append({"kind": "rtt", "t": call("GET", "/v1/app/version")[2]})
         tok = tok_new(); used = {"free": 0, "chip": 0}
+        if req.get("base"): base(req, out, tok)
         for q in req["questions"]:
             body = {"q": q["q"], "lang": q.get("lang", "ar"), "nomem": True, "ver": 106}
             if q.get("acct", True): body["acct"] = {"wal": 0, "sub": "none", "pass": False}
