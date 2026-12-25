@@ -1,0 +1,23 @@
+# لقطةٌ للموقع العام للمقارنة قبل النشر وبعده (قراءة فقط، بلا أسرار).
+name: site-snap
+on:
+  push:
+    branches: ["claude/bug-hunt"]
+    paths: ["ops/site_snap/request.txt"]
+permissions:
+  contents: write
+jobs:
+  snap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          L=$(tail -1 ops/site_snap/request.txt)
+          python3 ops/site_snap/snap.py /tmp/s | tee /tmp/log.txt
+          tar -C /tmp/s --sort=name --mtime=@0 -c . | xz -T0 -6 > "ops/site_snap/$L.txz"
+          cp /tmp/log.txt "ops/site_snap/$L.log"
+          git config user.name site-snap; git config user.email noreply@users.noreply.github.com
+          git add "ops/site_snap/$L.txz" "ops/site_snap/$L.log"; git commit -qm "لقطة الموقع: $L"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 4; done
