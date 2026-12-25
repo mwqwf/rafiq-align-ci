@@ -36,7 +36,7 @@ def call(method, path, body=None, tok=None, hdr=None, conn=None):
     try:
         conn = conn or Conn()
         t = dict(conn.phases) if own else {"reused": True}
-        h = {"content-type": "application/json; charset=utf-8", "user-agent": UA, "x-mushafak-plan": "free-daily-1", **(hdr or {})}
+        h = {"content-type": "application/json; charset=utf-8", "user-agent": UA, **(hdr or {})}
         if tok: h["authorization"] = "Bearer " + tok
         data = None if body is None else json.dumps(body, ensure_ascii=False).encode()
         conn.c.request(method, path, body=data, headers=h)
@@ -71,7 +71,7 @@ def call(method, path, body=None, tok=None, hdr=None, conn=None):
 
 
 def device():
-    st, d, _ = call("POST", "/v1/device", {"app_version": "qa-ask-speed", "platform": "qa"})
+    st, d, _ = call("POST", "/v1/device", {"app_version": "ask-eval", "platform": "eval"})
     if st != 200: raise SystemExit(f"تعذّر تسجيل جهاز القياس: {st} {d}")
     return d["token"]
 
