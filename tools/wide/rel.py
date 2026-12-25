@@ -236,6 +236,14 @@ def j_trial():
     say("both", "PACKAGES", adb("shell pm list packages mushafak").replace("\n", " ")); launch(wait=20); rec("first"); tabs("t"); recite("recite", 150); menu("m")
 
 
+def j_why35():
+    """هل يبدأ المُنصِتُ وحدَه على أندرويد 15؟ الشبكةُ والمساحةُ والذاكرةُ عند القرار."""
+    setup(); install("new"); launch(wait=12); launch(EXTRAS["سمّع"], 6); tapt("سمّع معي"); time.sleep(4); rec("rwm")
+    say("net", "NET", " | ".join(l.strip()[:600] for l in adb("shell dumpsys connectivity").splitlines() if "NetworkAgentInfo{" in l)[:1700]); say("df", "DF", adb("shell df -h /data").replace("\n", " ")); say("mem", "MEM", adb("shell cat /proc/meminfo").replace("\n", " ")[:200])
+    for i in range(6): time.sleep(15); say(f"models{i}", "MODELS", adb(f"shell ls -lR {DATA}/files/models").replace("\n", " ⏎ "))
+    rec("rwm2"); say("jobs", "JOBS", " | ".join(l.strip() for l in adb(f"shell dumpsys jobscheduler {PKG}").splitlines() if re.search("onstraint|Satisf|JOB #", l))[:1500])
+
+
 def j_mic():
     """تلاوةٌ حيّةٌ عبر ميكروفون المحاكي على بناء المتجر: نماذجُ الهاتف، والوقوفُ عند الخطأ."""
     setup(); install("new"); launch(wait=15); adb("shell input keyevent 3"); info = json.load(open("wavs/info.json", encoding="utf-8")); recite("warm", 150)
