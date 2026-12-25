@@ -44,7 +44,8 @@ jobs:
           set -euo pipefail
           bash tools/wide/key.sh
           mkdir -p "$RUNNER_TEMP/src" "$RUNNER_TEMP/out"
-          openssl enc -d -aes-256-cbc -pbkdf2 -iter 100000 -pass file:"$RUNNER_TEMP/aes.key" -in ops/wide/$W.tgz.enc | tar -xz -C "$RUNNER_TEMP/src"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 100000 -pass file:"$RUNNER_TEMP/aes.key" -in ops/wide/$([ $W = trial ] && echo new || echo $W).tgz.enc | tar -xz -C "$RUNNER_TEMP/src"
+          if [ $W = trial ]; then openssl enc -d -aes-256-cbc -pbkdf2 -iter 100000 -pass file:"$RUNNER_TEMP/aes.key" -in ops/wide/trial.sh.enc -out "$RUNNER_TEMP/trial.sh"; (cd "$RUNNER_TEMP/src" && bash "$RUNNER_TEMP/trial.sh"); fi
           cd "$RUNNER_TEMP/src" && mkdir -p third_party && chmod +x gradlew
           git clone -q --filter=blob:none --no-checkout https://github.com/ggml-org/whisper.cpp third_party/whisper.cpp
           git -C third_party/whisper.cpp fetch -q --depth 1 origin c4ac0012a8f5a2082dfca6aad4ddfd8b2c02b337
@@ -65,9 +66,17 @@ jobs:
             python3 -I tools/size/size_guard.py report --download-csv "$S/arm64-size.csv" --apks-dir "$RUNNER_TEMP/dev" -o "$O/size.json" >> "$O/summary.txt" 2>&1
             python3 -I tools/size/size_guard.py check "$O/size.json" >> "$O/summary.txt" 2>&1
             java -jar "$RUNNER_TEMP/bt.jar" build-apks --bundle="$A" --output="$RUNNER_TEMP/$W.apks" --local-testing --ks=secure/t.jks --ks-pass=pass:testtest --ks-key-alias=t --key-pass=pass:testtest >> "$O/release.log" 2>&1
+            for z in "$RUNNER_TEMP"/dev/*.apk; do unzip -l "$z" | awk -v n="$(basename "$z")" '/\.dex$/{s+=$1} END{if(s) printf "🧮 dex %s %.1f MB\n", n, s/1e6}'; done >> "$O/summary.txt"
             # المحاكي x86_64: تُسقط حزمُ المعماريات الأخرى فيصغر الناتج
             ls -l "$RUNNER_TEMP/$W.apks" >> "$O/summary.txt"
             openssl enc -aes-256-cbc -pbkdf2 -iter 100000 -pass file:"$RUNNER_TEMP/aes.key" -in "$RUNNER_TEMP/$W.apks" -out "$RUNNER_TEMP/$W.apks.enc"
+          fi
+          if [ $W = trial ] && [ -n "$A" ]; then
+            java -jar "$RUNNER_TEMP/bt.jar" build-apks --bundle="$A" --output="$RUNNER_TEMP/u.apks" --mode=universal --ks=secure/t.jks --ks-pass=pass:testtest --ks-key-alias=t --key-pass=pass:testtest >> "$O/release.log" 2>&1
+            cd "$RUNNER_TEMP"; unzip -oq u.apks universal.apk; zip -q -d universal.apk 'lib/x86/*' 'lib/x86_64/*' 'lib/armeabi-v7a/*' 'META-INF/*' || true
+            BT="$(ls -d "$ANDROID_HOME"/build-tools/3* | sort -V | tail -1)"; "$BT/zipalign" -P 16 -f 4 universal.apk t.apk || "$BT/zipalign" -p -f 4 universal.apk t.apk; "$BT/apksigner" sign --ks src/secure/t.jks --ks-pass pass:testtest --ks-key-alias t --key-pass pass:testtest t.apk && "$BT/apksigner" verify --print-certs t.apk >> "$O/summary.txt" 2>&1
+            ls -l t.apk >> "$O/summary.txt"; "$BT/aapt" dump badging t.apk | grep -E "^package|native-code|application-label:" >> "$O/summary.txt"
+            openssl enc -aes-256-cbc -pbkdf2 -iter 100000 -pass file:"$RUNNER_TEMP/aes.key" -in t.apk -out "$RUNNER_TEMP/trial.apk.enc"
           fi
           echo "release=$R"
       - uses: actions/upload-artifact@v4
