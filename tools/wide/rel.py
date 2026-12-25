@@ -269,6 +269,10 @@ def mic_rw():
     """قارئٌ يجرّب بصوته: يفتح «سمّع معي» ويقرأ عبر الميكروفون، وتُسجَّل كلُّ عبارةٍ تظهر على الشاشة بزمنها."""
     setup(); install("new"); rw = JOB.split("_")[1]; launch(wait=15); adb("shell input keyevent 3"); riwaya(rw); info = json.load(open("wavs/info.json", encoding="utf-8")); recite("warm", 100); tapt("أنهِ الجلسة"); time.sleep(4)
     say("host", "MIC_ON", sh("adb emu avd hostmicon") + " | " + sh("pactl list short source-outputs; pactl list short sources"))
+    if JOB.startswith("mic2"):   # ضوضاءُ غرفةٍ خافتةٌ دائمة كميكروفون الهاتف الحقيقيّ (‏لا صفرَ رقميّ)
+        import numpy as np, wave
+        w = wave.open("noise.wav", "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000); w.writeframes((np.random.default_rng(3).normal(0, 0.0012, 16000 * 60) * 32767).astype("<i2").tobytes()); w.close()
+        subprocess.Popen("while true; do paplay --device=mic noise.wav; done", shell=True)
     TL = open(OUT + "/timeline.jsonl", "w", encoding="utf-8")
     for k, z in info.items():
         if time.time() - T0 > 4300: say(k, "SKIPPED_TIME"); continue
@@ -282,7 +286,7 @@ def mic_rw():
         TL.write(json.dumps({"id": k, "kind": z.get("kind"), "started": ok, "end": e, "summary": f, "z": {a: b for a, b in z.items()}}, ensure_ascii=False) + "\n"); TL.flush(); say(k, "DONE", f"started={ok} summary={f[:12]}")
 
 
-try: (mic_rw if JOB.startswith("mic_") else globals()["j_" + JOB])()
+try: (mic_rw if re.match(r"mic\d?_", JOB) else globals()["j_" + JOB])()
 except Exception:
     import traceback; say("runner", "EXC", traceback.format_exc()[-1500:].replace("\n", " ⏎ "))
 finally:
