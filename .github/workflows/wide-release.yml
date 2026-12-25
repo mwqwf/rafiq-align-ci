@@ -114,13 +114,13 @@ jobs:
       - name: ميكروفونٌ حيّ (صوتُ المقاطع يدخل المحاكي)
         if: startsWith(matrix.job, 'mic')
         run: |
-          sudo apt-get update -qq; sudo apt-get install -y -qq pulseaudio pulseaudio-utils ffmpeg > /dev/null
+          sudo apt-get update -qq; sudo apt-get install -y -qq pulseaudio pulseaudio-utils ffmpeg libpulse0 libxkbfile1 libxcb-cursor0 libxcb-xinerama0 libnss3 libx11-xcb1 libsm6 libice6 > /dev/null
           pip install -q numpy; pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip install -q transformers
           curl -sSLf --retry 3 -o a.zip https://github.com/cpfair/quran-align/releases/download/release-2016-11-24/quran-align-data-2016-11-24.zip
           mkdir -p align && unzip -q a.zip -d align; case "$JOB" in mic_*) timeout 1500 python3 tools/wide/micprep.py align wavs "${JOB#mic_}";; *) timeout 1200 python3 tools/recite_live/prep.py align wavs || true;; esac
           pulseaudio --start --exit-idle-time=-1; sleep 2
-          pactl load-module module-null-sink sink_name=mic rate=44100; pactl set-default-sink mic; pactl set-default-source mic.monitor; pactl info
-          echo "QEMU_AUDIO_DRV=pa" >> "$GITHUB_ENV"; echo "QEMU_AUDIO_IN_FREQUENCY=16000" >> "$GITHUB_ENV"
+          pactl load-module module-null-sink sink_name=mic rate=44100; pactl load-module module-null-sink sink_name=spk rate=44100; pactl set-default-sink spk; pactl set-default-source mic.monitor; pactl info
+          echo "QEMU_AUDIO_DRV=pa" >> "$GITHUB_ENV"; printf "PULSE_SOURCE=mic.monitor\nPULSE_SINK=spk\nQT_QPA_PLATFORM=offscreen\n" >> "$GITHUB_ENV"
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ steps.dev.outputs.api }}
@@ -130,7 +130,7 @@ jobs:
           ram-size: ${{ steps.dev.outputs.ram }}
           cores: ${{ steps.dev.outputs.cores }}
           disk-size: 6000M
-          emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -camera-back none ${{ startsWith(matrix.job, 'mic') && '-allow-host-audio' || '-noaudio' }}
+          emulator-options: ${{ startsWith(matrix.job, 'mic') && '-qt-hide-window' || '-no-window' }} -gpu swiftshader_indirect -no-boot-anim -camera-back none ${{ startsWith(matrix.job, 'mic') && '-allow-host-audio' || '-noaudio' }}
           disable-animations: true
           script: python3 tools/wide/rel.py "$JOB" out > run.log 2>&1 || true
       - name: السجلّ مشفّراً

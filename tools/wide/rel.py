@@ -261,14 +261,19 @@ def j_mic():
         pl.wait(); rec(k + ":end"); tapt("أنهِ الجلسة"); time.sleep(5); rec(k + ":summary"); say(k, "MARKS", json.dumps(z.get("marks"), ensure_ascii=False)[:300])
 
 
+def mic_ok(k):
+    v = sh("pactl list short source-outputs"); print("source-outputs", k, v, flush=True)
+
+
 def mic_rw():
     """قارئٌ يجرّب بصوته: يفتح «سمّع معي» ويقرأ عبر الميكروفون، وتُسجَّل كلُّ عبارةٍ تظهر على الشاشة بزمنها."""
     setup(); install("new"); rw = JOB.split("_")[1]; launch(wait=15); adb("shell input keyevent 3"); riwaya(rw); info = json.load(open("wavs/info.json", encoding="utf-8")); recite("warm", 100); tapt("أنهِ الجلسة"); time.sleep(4)
+    say("host", "MIC_ON", sh("adb emu avd hostmicon") + " | " + sh("pactl list short source-outputs; pactl list short sources"))
     TL = open(OUT + "/timeline.jsonl", "w", encoding="utf-8")
     for k, z in info.items():
         if time.time() - T0 > 4300: say(k, "SKIPPED_TIME"); continue
         launch(EXTRAS["سمّع"], 5); tapt("سمّع معي"); time.sleep(4); r = dump(); base = set(texts(r))
-        ok = tapt("ابدأ القراءة", r=r); time.sleep(7); tapt("تخطَّ", "ليس الآن"); base |= set(texts(dump())); pl = subprocess.Popen(f"paplay --device=mic wavs/{k}.wav", shell=True); t0 = time.time(); seen = set(base); ns = 0
+        ok = tapt("ابدأ القراءة", r=r); time.sleep(7); tapt("تخطَّ", "ليس الآن"); base |= set(texts(dump())); mic_ok(k); pl = subprocess.Popen(f"paplay --device=mic wavs/{k}.wav", shell=True); t0 = time.time(); seen = set(base); ns = 0
         while time.time() - t0 < z["dur"] + 7:
             t = texts(dump()); new = [x for x in t if x not in seen]; seen |= set(new)
             if new: TL.write(json.dumps({"id": k, "t": round(time.time() - t0, 1), "new": new}, ensure_ascii=False) + "\n"); TL.flush()
