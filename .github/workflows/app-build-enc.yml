@@ -64,6 +64,7 @@ jobs:
           { echo "tests_exit=$T apk_exit=$A"; grep -E "^e: |FAILED|tests completed|BUILD (SUCCESSFUL|FAILED)|What went wrong" "$O/test.log" "$O/apk.log" | head -150
             for f in $(find . -path "*/build/test-results/*" -name "*.xml"); do [ -f "$f" ] && grep -o '<testsuite name="[^"]*" tests="[0-9]*" skipped="[0-9]*" failures="[0-9]*" errors="[0-9]*"' "$f"; done; } > "$O/summary.txt" 2>/dev/null
           find . -path "*/build/test-results/*" -name "*.xml" -exec grep -h -B2 -A14 "<failure" {} + > "$O/failures.txt" 2>/dev/null
+          for L in $(find . -path "*/build/reports/lint-results-*.txt" -o -path "*/build/reports/lint-results-*.xml"); do cp "$L" "$O/$(echo "$L" | tr / _)"; done
           # ⚠️ مع android.injected.build.abi يضع AGP الحزمةَ في intermediates لا outputs.
           APK="$(find app/build -name '*debug*.apk' ! -path '*androidTest*' -printf '%T@ %p\n' | sort -nr | head -1 | cut -d' ' -f2-)"
           if [ -n "$APK" ]; then cp "$APK" "$O/app.apk"; cp "$APK" "$RUNNER_TEMP/app.apk"; fi
@@ -76,7 +77,7 @@ jobs:
         run: |
           set -euo pipefail
           O="$RUNNER_TEMP/out"; mkdir -p ops/app_build/out
-          tar -czf "$RUNNER_TEMP/logs.tgz" -C "$O" summary.txt failures.txt test.log apk.log 2>/dev/null || tar -czf "$RUNNER_TEMP/logs.tgz" -C "$O" .
+          tar -czf "$RUNNER_TEMP/logs.tgz" -C "$O" $(cd "$O" && ls | grep -v "\.apk$") 2>/dev/null || tar -czf "$RUNNER_TEMP/logs.tgz" -C "$O" .
           openssl enc -aes-256-cbc -pbkdf2 -iter 100000 -pass file:"$RUNNER_TEMP/aes.key" -in "$RUNNER_TEMP/logs.tgz" -out ops/app_build/out/logs.tgz.enc
           if [ -f "$O/app.apk" ]; then openssl enc -aes-256-cbc -pbkdf2 -iter 100000 -pass file:"$RUNNER_TEMP/aes.key" -in "$O/app.apk" -out ops/ux_crawl/app.apk.enc; fi
           if [ -f "$O/hudhud.apk" ]; then openssl enc -aes-256-cbc -pbkdf2 -iter 100000 -pass file:"$RUNNER_TEMP/aes.key" -in "$O/hudhud.apk" -out ops/ux_crawl/hudhud.apk.enc; fi
