@@ -67,7 +67,7 @@ def rec(name):
 def tapt(*ts, exact=False, res=False, r=None):
     r = r if r is not None else dump()
     for t in ts:
-        for n in nodes(r):
+        for n in (reversed(nodes(r)) if exact else nodes(r)):
             own = [(n.get("text") or "").strip(), (n.get("content-desc") or "").strip()]
             if (res and (n.get("resource-id") or "").split("/")[-1] == t) or (not res and any((o == t) if exact else (t in o) for o in own if o)):
                 x1, y1, x2, y2 = b(n); adb(f"shell input tap {(x1+x2)//2} {(y1+y2)//2}"); return True
