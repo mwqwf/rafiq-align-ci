@@ -56,11 +56,11 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 33
+          api-level: ${{ (startsWith(matrix.job,'a24') && 24) || (startsWith(matrix.job,'a35') && 35) || 33 }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
-          ram-size: 4096M
+          ram-size: ${{ (startsWith(matrix.job,'a24') && '1536M') || '4096M' }}
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
           script: adb install -r -t -g app.apk && python3 tools/app_tour/tour.py "$JOB" out > run.log 2>&1 || true

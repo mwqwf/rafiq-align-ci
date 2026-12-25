@@ -123,7 +123,7 @@ def checks(name, r):
                 if k not in seen: seen.add(k); flag(name, "TEXT_OVERLAP", f"«{ta[:50]}» × «{tb[:50]}» {ix/px:.0f}x{iy/px:.0f}dp")
 
 
-n_shot = 0
+n_shot = 0; CR = None; CONTRAST = ("light", "night", "drive")
 
 
 def shot(name):
@@ -133,9 +133,29 @@ def shot(name):
     sh(f"adb exec-out screencap -p > '{p}.png'")
     try:
         from PIL import Image
+        if CR is not None and JOB in CONTRAST: contrast(name, CR, p + ".png")
         im = Image.open(p + ".png").convert("RGB"); im.thumbnail((400, 900)); im.save(p + ".jpg", quality=62); os.remove(p + ".png")
     except Exception as e: print("shot", e)
     return nm
+
+
+def _lum(c):
+    f = [(v / 255) / 12.92 if v <= 10.3 else (((v / 255) + .055) / 1.055) ** 2.4 for v in c[:3]]
+    return .2126 * f[0] + .7152 * f[1] + .0722 * f[2]
+
+
+def contrast(name, r, png):
+    """تباينُ كلِّ نصٍّ مع خلفيّته من اللقطة نفسها (WCAG): أقلُّ من ٣ للنصّ ⇒ إشارة."""
+    from PIL import Image
+    im = Image.open(png).convert("RGB"); sx, sy = im.width / W, im.height / H; done = set()
+    for n in nodes(r):
+        tx = (n.get("text") or "").strip(); x1, y1, x2, y2 = b(n)
+        if len(tx) < 2 or x2 - x1 < 12 or y2 - y1 < 12 or y1 < 0 or y2 > H or x1 < 0 or x2 > W or n.get("enabled") == "false": continue
+        c = im.crop((int(x1 * sx), int(y1 * sy), int(x2 * sx), int(y2 * sy)))
+        q = c.quantize(8).convert("RGB").getcolors(100000) or []
+        q.sort(reverse=True); bg = q[0][1]; tot = sum(k for k, _ in q)
+        best = max((max(_lum(bg), _lum(co)) + .05) / (min(_lum(bg), _lum(co)) + .05) for k, co in q if k > tot * .004) if len(q) > 1 else 1
+        if best < 3 and tx[:30] not in done: done.add(tx[:30]); flag(name, "LOW_CONTRAST", f"{best:.1f} «{tx[:60]}» {x1},{y1},{x2},{y2} bg={bg}")
 
 
 def rec(name, r, extra=None):
@@ -143,7 +163,7 @@ def rec(name, r, extra=None):
     d = {"name": name, "t": round(time.time() - T0), "texts": texts(r)[:60], "n": len(ns), "prog": any("ProgressBar" in (n.get("class") or "") for n in ns),
          "clicks": [list(label(n)) + [n.get("bounds")] for n in ns if n.get("clickable") == "true"][:60]}
     if extra: d.update(extra)
-    d["shot"] = shot(name)
+    globals()["CR"] = r; d["shot"] = shot(name); globals()["CR"] = None
     STEPS.write(json.dumps(d, ensure_ascii=False) + "\n"); STEPS.flush()
     if crash(): flag(name, "CRASH", adb("logcat -d -b crash")[-1500:].replace("\n", " ⏎ "))
     p, a = fg()
@@ -485,6 +505,71 @@ def j_pick():
 def j_riwa(): riw(["hafs", "warsh"])
 def j_riwb(): riw(["qalun", "shuba"])
 def j_riwc(): riw(["douri", "sousi"])
+
+
+def j_light(): setup(); tour(MAIN, 2, "L:")
+def j_night(): setup(dark=True); tour(MAIN, 2, "N:")
+
+
+LSCR = ["Quran", "Tasmi", "ReciteWithMe", "Hifz", "Daily", "Prayer", "Settings", "Premium", "Minutes", "LearnRead", "Ulum", "More"]
+def lng(ls):
+    for lg in ls: setup("720x1440", 340, "1.15", lg); tour(LSCR, 0, lg + ":", 4)
+def j_lga(): lng(["am", "az", "bn", "bs", "ckb", "de", "es"])
+def j_lgb(): lng(["fa", "ha", "hi", "kk", "ml", "ms", "ps"])
+def j_lgc(): lng(["so", "sq", "sw", "ta", "uz", "yo", "ur"])
+
+
+def mk(seed, routes, n=2500, **k):
+    setup(**k)
+    for i, rt in enumerate(routes):
+        if left() < 200: break
+        launch(rt, wait=4)
+        o = adb(f"shell monkey -p {PKG} -s {seed + i} --throttle 120 --pct-syskeys 0 --pct-anyevent 0 --pct-appswitch 3 --pct-rotation 3 --ignore-security-exceptions {n}", 900)
+        m = re.search(r"// CRASH[\s\S]{0,1800}|NOT RESPONDING[\s\S]{0,1200}", o)
+        if m: flag(f"monkey:{rt}", "CRASH", m[0].replace("\n", " ⏎ ")[:2000])
+        info(f"monkey:{rt}", "END", o[-160:].replace("\n", " ")); 
+        if crash(): flag(f"monkey:{rt}", "CRASHLOG", adb("logcat -d -b crash")[-1800:].replace("\n", " ⏎ "))
+        adb("shell settings put system user_rotation 0")
+
+
+def j_mka(): mk(101, ["Quran", "QuranSurah|2|255", "Tasmi", "ReciteWithMe", "Hifz", "HifzTool|QUIZ"])
+def j_mkb(): mk(211, ["Daily", "Adhkar", "Wird", "Prayer", "Settings", "More"], dark=True)
+def j_mkc(): mk(307, ["Ulum", "Tafsir", "Tajweed", "Compare", "LearnRead", "Ask|", "Storage"], lang="fr")
+
+
+def j_dnk():
+    """«لا تُبقِ الأنشطة»: كلُّ خروجٍ يدمّر النشاط، والعودةُ تستعيد الشاشة."""
+    setup(); adb("shell settings put global always_finish_activities 1")
+    for rt in MAIN:
+        if left() < 60: break
+        launch(rt); a = dump(); adb("shell input keyevent 3"); time.sleep(2); adb(f"shell monkey -p {PKG} -c android.intent.category.LAUNCHER 1"); time.sleep(5); c = dump(); rec("dnk:" + rt, c)
+        ta, tc = set(texts(a)), set(texts(c))
+        if len(ta & tc) < .5 * max(1, len(ta)): flag("dnk:" + rt, "STATE_LOST", f"before={list(ta)[:6]} after={list(tc)[:6]}")
+    adb("shell settings put global always_finish_activities 0")
+
+
+def j_boot():
+    """قفلُ الشاشة ثم إعادةُ التشغيل: لا سقوطَ قبل أوّل فتحٍ ولا بعده."""
+    setup(); launch(wait=10); adb("shell locksettings set-pin 1234"); adb("reboot"); time.sleep(5); sh("adb wait-for-device", 180)
+    for _ in range(60):
+        if adb("shell getprop sys.boot_completed").strip() == "1": break
+        time.sleep(3)
+    time.sleep(60); info("boot", "LOCKED", adb("logcat -d -b crash")[-1500:].replace("\n", " ⏎ "))
+    adb("shell input keyevent 224"); time.sleep(1); adb("shell input swipe 360 1200 360 300 300"); time.sleep(2); adb("shell input text 1234"); adb("shell input keyevent 66"); time.sleep(40)
+    info("boot", "UNLOCKED", adb("logcat -d -b crash")[-1500:].replace("\n", " ⏎ ")); info("boot", "ALARMS", adb(f"shell dumpsys alarm | grep -A3 {PKG}")[:900].replace("\n", " ⏎ ")); launch(wait=8); rec("boot:open", dump()); adb("shell locksettings clear --old 1234")
+
+
+def rootlang(lang):
+    adb("root"); time.sleep(3); adb(f"shell setprop persist.sys.locale {lang}"); adb("shell stop"); time.sleep(2); adb("shell start"); time.sleep(5)
+    for _ in range(60):
+        if "mCurrentFocus" in adb("shell dumpsys window windows") and adb("shell getprop sys.boot_completed").strip() == "1": break
+        time.sleep(3)
+    time.sleep(20)
+
+
+def j_a24(): rootlang("ar-DZ"); setup("480x854", 240); launch(wait=20); tour(MAIN, 1, "a24:", 8)
+def j_a24c(): rootlang("ar-DZ"); setup("480x854", 240); launch(wait=20); crawl(["Quran", "Tasmi", "ReciteWithMe", "Hifz", "Daily", "Prayer", "Adhkar", "Settings", "Ulum", "Ask|", "Premium"], 14)
+def j_a35(): setup(); tour(MAIN, 1, "a35:")
 
 
 def j_perfab():
