@@ -597,6 +597,19 @@ def j_nocfg():
     adb("logcat -c"); launch("Daily", "--ez adsProbe true", 20); hub("5restart")
 
 
+def j_upd():
+    """شارةُ التحديث: الخادمُ أعلن رقماً أعلى. بلا متجرٍ تظهر، ومن ثبّت من Play لا تظهر ما لم يقل Play إنّه متاح."""
+    def one(n, inst):
+        adb(f"uninstall {PKG}"); adb(f"install -g {inst} app.apk", 240); launch(wait=22)
+        adb(f"shell am force-stop {PKG}")
+        now = int(time.time() * 1000)
+        put("rafiq_update", f"<map><int name=\"latest_version_code\" value=\"999\" /><long name=\"checked_at_ms\" value=\"{now}\" /></map>")
+        launch("Quran", wait=25); r = dump(); rec(n, r)
+        seen = any(x.get("resource-id", "").endswith("update_badge") for x in nodes(r))
+        info(n, "BADGE", f"{seen} installer=" + adb(f"shell pm list packages -i {PKG}").strip() + " " + adb(f"shell run-as {PKG} cat shared_prefs/rafiq_update.xml").replace("\n", " ")[:400] + (" CRASH" if crash() else ""))
+    setup(); one("upd:sideload", ""); one("upd:play", "-i com.android.vending")
+
+
 def prefs():
     o = {}
     for f in adb(f"shell run-as {PKG} ls shared_prefs databases files").split(): 
