@@ -587,7 +587,7 @@ def j_nocfg():
         for _ in range(3):
             if tapt("rewards_top", res=True): break
             adb("shell input keyevent 4"); time.sleep(3)
-        time.sleep(4); st(n + ":hub"); tapt("rewards_entry", res=True); time.sleep(16); st(n + ":ads")
+        time.sleep(4); st(n + ":hub"); tapt("دقائق مقابل إعلان"); time.sleep(16); st(n + ":ads")
     adb(f"shell pm clear {PKG}"); setup(); adb("logcat -c")
     adb("shell svc wifi disable"); adb("shell svc data disable"); time.sleep(2)
     launch("Daily", "--ez adsProbe true", 20); hub("1offline")
