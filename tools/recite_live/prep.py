@@ -22,7 +22,7 @@ for i in ("4",): save("ikh-ok-" + i, np.concatenate([q for v in range(4) for q i
 # المدارسة: آيةٌ من المتعلّم ثمّ يسكت فيقرأ صوتُ القارئ التي بعدها
 for i in ("4", "21"): save("turns-" + i, np.concatenate([q for v in (0, 2) for q in (ikh(f"ID{i}V{v+1}", "T"), gap(16))]), {"turns": True})
 # الفتحُ المتدرّج: قارئٌ من حفظه (النصُّ مخفيّ) أبدل كلمةً ثمّ سكت
-for k in [k for k in ("subst_151", "warsh-subst_128") if k in info]:
+for k in [k for k in ("warsh-subst_128",) if k in info]:
     w = wave.open(f"{out}/{k}.wav"); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768; e = info[k]["marks"][2][3]
     save("coach-" + k, np.concatenate([x[:int((e + 7) * 16000)], gap(32)]), {"eye": "HIDDEN", "rw": info[k]["rw"]})
 json.dump(info, open(f"{out}/info.json", "w"), ensure_ascii=False); print(len(info))
