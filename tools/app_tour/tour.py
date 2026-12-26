@@ -600,7 +600,7 @@ def j_nocfg():
 def j_upd():
     """شارةُ التحديث: الخادمُ أعلن رقماً أعلى. بلا متجرٍ تظهر، ومن ثبّت من Play لا تظهر ما لم يقل Play إنّه متاح."""
     def one(n, inst):
-        adb(f"uninstall {PKG}"); adb(f"install -g {inst} app.apk", 240); launch(wait=22)
+        adb(f"uninstall {PKG}"); info(n, "INSTALL", adb(f"install -t -g {inst} app.apk", 240)[-300:].replace("\n", " ")); launch(wait=22)
         adb(f"shell am force-stop {PKG}")
         now = int(time.time() * 1000)
         put("rafiq_update", f"<int name=\"latest_version_code\" value=\"999\" /><long name=\"checked_at_ms\" value=\"{now}\" />")
