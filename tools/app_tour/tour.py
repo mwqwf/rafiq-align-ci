@@ -579,6 +579,20 @@ def j_a24l():
         launch(extra=f"--es langProbe {lg}", wait=15); c = crash(); rec("a24l:" + lg, dump()); info("a24l:" + lg, "CRASH" if c else "OK", adb("logcat -d -s RafiqLangPack")[-300:].replace("\n", " ") + (adb("logcat -d -b crash")[-900:].replace("\n", " ⏎ ") if c else ""))
 
 
+def j_nocfg():
+    """تهيئةٌ لم تصل عند الإقلاع: هل تعود إعلاناتُ المكافأة بعد عودة الشبكة بلا إغلاق التطبيق؟"""
+    adb(f"shell pm clear {PKG}"); setup(); adb("logcat -c")
+    adb("shell svc wifi disable"); adb("shell svc data disable"); time.sleep(2)
+    launch("Minutes", "--ez adsProbe true", 22)
+    def st(n):
+        r = dump(); rec(n, r); info(n, "ADS", " | ".join(texts(r))[:500] + " ## " + adb("logcat -d -s MushafakAds").replace("\n", " ")[-420:])
+    st("nocfg:1offline"); adb("shell svc wifi enable"); adb("shell svc data enable"); time.sleep(15); st("nocfg:2online")
+    for i in range(2): tapt("أعد المحاولة"); time.sleep(20); st(f"nocfg:3retry{i}")
+    adb("shell input keyevent 3"); time.sleep(3); adb(f"shell monkey -p {PKG} -c android.intent.category.LAUNCHER 1"); time.sleep(25); st("nocfg:4resume")
+    # وأوّلُ فتحٍ سليمُ الشبكة
+    adb(f"shell pm clear {PKG}"); adb("logcat -c"); launch("Minutes", "--ez adsProbe true", 35); st("nocfg:5fresh_online")
+
+
 def prefs():
     o = {}
     for f in adb(f"shell run-as {PKG} ls shared_prefs databases files").split(): 
