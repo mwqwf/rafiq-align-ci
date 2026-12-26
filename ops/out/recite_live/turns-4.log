@@ -1,77 +1,237 @@
 --------- beginning of main
-12-26 04:31:47.179 I/RafiqFrontEnd( 8122): munsitLocal=true
-12-26 04:31:49.065 D/recite  ( 8122): audio inject samples=641024
-12-26 04:31:49.066 D/recite  ( 8122): prior surah=112
-12-26 04:31:49.423 D/recite  ( 8122): locator warmed indexBuildMs=480 heapDeltaKb=44310 from=loaded
-12-26 04:31:50.572 D/recite  ( 8122): engine mode=LOCAL_BY_SETTING after ms=1506
-12-26 04:31:51.540 D/recite  ( 8122): munsit prep ref ms=970 ok=true cached=true
-12-26 04:31:52.271 D/recite  ( 8122): munsit prep engine ms=1701 cached=false opt=loaded threads=2 spin=false
-12-26 04:31:52.564 D/recite  ( 8122): locate local ms=1990 dur=1502 heard=طِيفٌ
-12-26 04:31:52.568 D/recite  ( 8122): locate reject=threshold src=LOCAL took=3
-12-26 04:31:53.004 D/recite  ( 8122): munsit live after ms=3938
-12-26 04:31:54.947 D/recite  ( 8122): wordstates flat=6221 cur=0 PPPP
-12-26 04:31:54.948 D/recite  ( 8122): locked munsit flat=6221 after ms=5882 took=0 segMin=-1
-12-26 04:31:54.948 D/recite  ( 8122): munsit released after lock ms=5882
-12-26 04:31:57.141 D/recite  ( 8122): letters ready=true
-12-26 04:31:57.143 D/recite  ( 8122): phone-witness ready=true ms=8077
-12-26 04:31:57.243 D/recite  ( 8122): pass LOCAL ms=1971 dur=5003 heard=قُلْ هُوَ اللَّهُ أَحْهَدُ
-12-26 04:31:57.360 D/recite  ( 8122): score collapsed=true win=15 cor=6221:0=COR/قل 6221:1=COR/هو 6221:2=COR/الله 6221:3=UNC/احهد
-12-26 04:31:57.361 D/recite  ( 8122): eval cur=6221:0 collapsed=true hyp=قُلْ هُوَ اللَّهُ أَحْهَدُ slots=6220:3/من=UNC← 6220:4/مسد=UNC← 6221:0/قل=COR/قل✓ 6221:1/هو=COR/هو✓ 6221:2/الله=COR/الله✓ 6221:3/احد=UNC 6222:0/الله=UNC
-12-26 04:31:57.361 D/recite  ( 8122): tailComplete flat=6221 marked=[3] trailing=1
-12-26 04:31:57.361 D/recite  ( 8122): advance 6221:0 -> 6221:3 hits=[6221:0=CORRECT/قل, 6221:1=CORRECT/هو, 6221:2=CORRECT/الله]
-12-26 04:31:57.362 D/recite  ( 8122): stop-gate cloud=false noise=false outs=0 refusals={}
-12-26 04:31:57.370 D/recite  ( 8122): wordstates flat=6221 cur=3 CCCU
-12-26 04:31:57.371 D/recite  ( 8122): advance audioMs=5003 flat=6221 word=3 after ms=8305
-12-26 04:32:10.473 D/recite  ( 8122): phone-witness ms=665 light=false clean=null votes=null/null
-12-26 04:32:11.405 D/recite  ( 8122): pass LOCAL ms=1597 dur=3600 heard=تُسْحِفْ
-12-26 04:32:11.406 D/recite  ( 8122): score collapsed=true win=13 cor=6223:3=UNC/تسحف
-12-26 04:32:11.406 D/recite  ( 8122): score collapsed=true win=15 cor=6223:3=UNC/تسحف
-12-26 04:32:11.406 D/recite  ( 8122): rewindTry 6221:0 now=0 ahead=[]
-12-26 04:32:11.406 D/recite  ( 8122): score collapsed=true win=13 cor=6223:3=UNC/تسحف
-12-26 04:32:11.407 D/recite  ( 8122): eval cur=6221:3 collapsed=true hyp=تُسْحِفْ slots=6221:1/هو=UNC← 6221:2/الله=UNC← 6221:3/احد=UNC 6222:0/الله=UNC 6222:1/الصمد=UNC
-12-26 04:32:11.407 D/recite  ( 8122): stray loc=null alts=0 words=1 feed=2 prevFeed=-1 prevNoHits=false
-12-26 04:32:11.407 D/recite  ( 8122): stop-gate cloud=false noise=false outs=0 refusals={}
-12-26 04:32:12.179 D/recite  ( 8122): phone-witness ms=613 light=false clean=true votes=1/1
-12-26 04:32:12.180 D/recite  ( 8122): pass PHONES ms=614 dur=6000 heard=لَمْ يَلِدْ
-12-26 04:32:12.181 D/recite  ( 8122): cloudwords seq=3 لَمْ@21.58-21.74 يَلِدْ@21.90-22.22
-12-26 04:32:12.182 D/recite  ( 8122): score collapsed=true win=13 cor=6223:0=COR/لم 6223:1=COR/يلد
-12-26 04:32:12.182 D/recite  ( 8122): score collapsed=true win=15 cor=6223:0=COR/لم 6223:1=COR/يلد
-12-26 04:32:12.182 D/recite  ( 8122): rewindTry 6221:0 now=2 ahead=[6223:0, 6223:1]
-12-26 04:32:12.182 D/recite  ( 8122): score collapsed=true win=13 cor=6223:0=COR/لم 6223:1=COR/يلد
-12-26 04:32:12.183 D/recite  ( 8122): eval cur=6221:3 collapsed=true hyp=لَمْ يَلِدْ slots=6221:1/هو=UNC← 6221:2/الله=UNC← 6221:3/احد=UNC 6222:0/الله=UNC 6222:1/الصمد=UNC 6223:0/لم=COR/لم✓ 6223:1/يلد=COR/يلد✓ 6223:2/ولم=UNC 6223:3/يولد=UNC
-12-26 04:32:12.183 D/recite  ( 8122): skipGuard a=6221 reason=notWholeAhead cur=6221:3 lastHit=6223
-12-26 04:32:12.183 D/recite  ( 8122): skipGuard a=6222 reason=minHits later=2 cur=6221:3
-12-26 04:32:12.209 D/recite  ( 8122): stop-gate cloud=true noise=false outs=0 refusals={}
-12-26 04:32:12.366 D/recite  ( 8122): letters ms=150 need=false suspect=false words=0 extra=[] added=[] rival=false notes=[]
-12-26 04:32:13.488 D/recite  ( 8122): phone-witness ms=679 light=false clean=true votes=2/2
-12-26 04:32:13.489 D/recite  ( 8122): pass PHONES ms=680 dur=6000 heard=لَمْ يَلِدْ وَلَمْ يُولَدْ
-12-26 04:32:13.490 D/recite  ( 8122): cloudwords seq=4 لَمْ@21.58-21.74 يَلِدْ@21.90-22.26 وَلَمْ@22.34-22.78 يُولَدْ@22.90-23.42
-12-26 04:32:13.490 D/recite  ( 8122): score collapsed=true win=13 cor=6223:0=COR/لم 6223:1=COR/يلد 6223:2=COR/ولم 6223:3=COR/يولد
-12-26 04:32:13.491 D/recite  ( 8122): score collapsed=true win=15 cor=6223:0=COR/لم 6223:1=COR/يلد 6223:2=COR/ولم 6223:3=COR/يولد
-12-26 04:32:13.491 D/recite  ( 8122): rewindTry 6221:0 now=4 ahead=[6223:0, 6223:1, 6223:2, 6223:3]
-12-26 04:32:13.491 D/recite  ( 8122): score collapsed=true win=13 cor=6223:0=COR/لم 6223:1=COR/يلد 6223:2=COR/ولم 6223:3=COR/يولد
-12-26 04:32:13.491 D/recite  ( 8122): eval cur=6221:3 collapsed=true hyp=لَمْ يَلِدْ وَلَمْ يُولَدْ slots=6221:1/هو=UNC← 6221:2/الله=UNC← 6221:3/احد=UNC 6222:0/الله=UNC 6222:1/الصمد=UNC 6223:0/لم=COR/لم✓ 6223:1/يلد=COR/يلد✓ 6223:2/ولم=COR/ولم✓ 6223:3/يولد=COR/يولد✓
-12-26 04:32:13.492 D/recite  ( 8122): skipGuard a=6221 reason=notWholeAhead cur=6221:3 lastHit=6223
-12-26 04:32:13.492 D/recite  ( 8122): skipGuard a=6222 reason=FIRE own=0 later=4 cur=6221:3 hits=[6223:0=CORRECT/لم, 6223:1=CORRECT/يلد, 6223:2=CORRECT/ولم, 6223:3=CORRECT/يولد] heard=لم يلد ولم يولد all=[6223:0=CORRECT/لم, 6223:1=CORRECT/يلد, 6223:2=CORRECT/ولم, 6223:3=CORRECT/يولد] collapsed=true
-12-26 04:32:13.492 D/recite  ( 8122): skipGuard a=6222 noisy=false edge=false pending=-1 echo=false
-12-26 04:32:13.492 D/recite  ( 8122): autoFollow skip a=6222 witness#1 feed=4 hits=4
-12-26 04:32:13.499 D/recite  ( 8122): stop-gate cloud=true noise=false outs=0 refusals={}
-12-26 04:32:13.499 D/recite  ( 8122): events [Skipped(flat=6222)]
-12-26 04:32:13.774 D/recite  ( 8122): letters ms=240 need=false suspect=false words=0 extra=[] added=[] rival=false notes=[]
-12-26 04:32:14.697 D/recite  ( 8122): phone-witness ms=631 light=false clean=true votes=2/2
-12-26 04:32:14.697 D/recite  ( 8122): pass PHONES ms=631 dur=6000 heard=لَمْ يَلِدْ وَلَمْ يُولَدْ
-12-26 04:32:14.698 D/recite  ( 8122): cloudwords seq=5 لَمْ@21.54-21.74 يَلِدْ@21.90-22.22 وَلَمْ@22.38-22.74 يُولَدْ@22.94-23.42
-12-26 04:32:14.698 D/recite  ( 8122): score collapsed=true win=13 cor=6223:2=COR/ولم 6223:3=COR/يولد
-12-26 04:32:14.699 D/recite  ( 8122): score collapsed=true win=15 cor=6223:2=COR/ولم 6223:3=COR/يولد
-12-26 04:32:14.699 D/recite  ( 8122): rewindTry 6221:0 now=2 ahead=[6223:2, 6223:3]
-12-26 04:32:14.699 D/recite  ( 8122): score collapsed=true win=13 cor=6223:2=COR/ولم 6223:3=COR/يولد
-12-26 04:32:14.699 D/recite  ( 8122): eval cur=6221:3 collapsed=true hyp=وَلَمْ يُولَدْ slots=6221:1/هو=UNC← 6221:2/الله=UNC← 6221:3/احد=UNC 6222:0/الله=UNC 6222:1/الصمد=UNC 6223:0/لم=UNC 6223:1/يلد=UNC 6223:2/ولم=COR/ولم✓ 6223:3/يولد=COR/يولد✓
-12-26 04:32:14.699 D/recite  ( 8122): skipGuard a=6221 reason=notWholeAhead cur=6221:3 lastHit=6223
-12-26 04:32:14.699 D/recite  ( 8122): skipGuard a=6222 reason=minHits later=2 cur=6221:3
-12-26 04:32:14.699 D/recite  ( 8122): autoFollow skip a=6222 pool feed=5 hits=4 new=0
-12-26 04:32:14.705 D/recite  ( 8122): stop-gate cloud=true noise=false outs=0 refusals={}
-12-26 04:32:15.280 D/recite  ( 8122): pass PHONES ms=0 dur=6013 heard=لَمْ يَلِدْ وَلَمْ يُولَدْ
-12-26 04:32:15.280 D/recite  ( 8122): cloudwords seq=6 لَمْ@21.54-21.74 يَلِدْ@21.90-22.22 وَلَمْ@22.38-22.74 يُولَدْ@22.94-23.42
-12-26 04:32:46.768 D/recite  ( 8122): review runs=0 words=0
-12-26 04:32:46.768 D/recite  ( 8122): done reason=OK locked=6221 cur=6221 correct=3 missed=0 subst=0 uncertain=1 end=6221:3
-12-26 04:32:46.768 D/recite  ( 8122): funnel day=2026-12-26 start=4 mic_denied=0 first_text=4 locked=4 done_ok=4 done_nothing_heard=0 done_not_located=0 done_nothing_matched=0 redo=0 abandon=0 first_text_med=6003 locked_med=7131 abandon_med=none
+12-26 04:39:15.775 I/RafiqFrontEnd( 4621): munsitLocal=true
+12-26 04:39:19.281 D/recite  ( 4621): audio inject samples=641024
+12-26 04:39:19.284 D/recite  ( 4621): prior surah=1
+12-26 04:39:21.639 D/recite  ( 4621): engine mode=LOCAL_BY_SETTING after ms=2355
+12-26 04:39:29.690 D/recite  ( 4621): locate local ms=8038 dur=2322 heard=قُرِيكُ وَاللَّهُ
+12-26 04:39:29.701 D/recite  ( 4621): locator warmed indexBuildMs=10898 heapDeltaKb=19224 from=built+saved
+12-26 04:39:29.986 D/recite  ( 4621): locate reject=threshold src=LOCAL took=291
+12-26 04:39:31.449 D/recite  ( 4621): munsit prep engine ms=9821 cached=false opt=built threads=2 spin=false
+12-26 04:39:32.002 D/recite  ( 4621): munsit prep ref ms=10374 ok=true cached=false
+12-26 04:39:32.925 D/recite  ( 4621): munsit live after ms=13641
+12-26 04:39:36.327 D/recite  ( 4621): locate local ms=5960 dur=11075 heard=قُلْ هُوَ اللَّهُ أَحْهَدُ
+12-26 04:39:36.542 D/recite  ( 4621): locate reject=fragment src=LOCAL took=213
+12-26 04:39:36.648 D/recite  ( 4621): wordstates flat=6221 cur=0 PPPP
+12-26 04:39:36.649 D/recite  ( 4621): locked munsit flat=6221 after ms=17365 took=0 segMin=-1
+12-26 04:39:36.649 D/recite  ( 4621): munsit released after lock ms=17365
+12-26 04:39:36.659 D/recite  ( 4621): turn waits silent=9000 at=(6221, 0) waiting=false flat=6221 cur=0 PPPP
+12-26 04:39:37.093 D/recite  ( 4621): turn waits silent=10000 at=(6221, 0) waiting=false flat=6221 cur=0 PPPP
+12-26 04:39:41.811 D/recite  ( 4621): letters ready=true
+12-26 04:39:41.813 D/recite  ( 4621): phone-witness ready=true ms=22529
+12-26 04:39:42.191 D/recite  ( 4621): pass LOCAL ms=5094 dur=8153 heard=قُلْ هُوَ اللَّهُ أَحْهَدُ
+12-26 04:39:42.192 D/recite  ( 4621): score collapsed=true win=15 cor=6221:0=COR/قل 6221:1=COR/هو 6221:2=COR/الله 6221:3=UNC/احهد
+12-26 04:39:42.220 D/recite  ( 4621): eval cur=6221:0 collapsed=true hyp=قُلْ هُوَ اللَّهُ أَحْهَدُ slots=6220:3/من=UNC← 6220:4/مسد=UNC← 6221:0/قل=COR/قل✓ 6221:1/هو=COR/هو✓ 6221:2/الله=COR/الله✓ 6221:3/احد=UNC 6222:0/الله=UNC
+12-26 04:39:42.220 D/recite  ( 4621): tailComplete flat=6221 marked=[3] trailing=1
+12-26 04:39:42.220 D/recite  ( 4621): advance 6221:0 -> 6221:3 hits=[6221:0=CORRECT/قل, 6221:1=CORRECT/هو, 6221:2=CORRECT/الله]
+12-26 04:39:42.221 D/recite  ( 4621): stop-gate cloud=false noise=false outs=0 refusals={}
+12-26 04:39:42.236 D/recite  ( 4621): wordstates flat=6221 cur=3 CCCU
+12-26 04:39:42.246 D/recite  ( 4621): advance audioMs=8153 flat=6221 word=3 after ms=22962
+12-26 04:39:47.121 D/recite  ( 4621): phone-witness ms=1500 light=true clean=true votes=2/2
+12-26 04:39:47.121 D/recite  ( 4621): pass PHONES ms=1964 dur=6137 heard=لَمْ يَلِدْ وَلَمْ يُولَدْ
+12-26 04:39:47.122 D/recite  ( 4621): cloudwords seq=2 لَمْ@21.56-21.77 يَلِدْ@21.88-22.24 وَلَمْ@22.37-22.77 يُولَدْ@22.93-23.41
+12-26 04:39:47.123 D/recite  ( 4621): score collapsed=true win=13 cor=6223:0=COR/لم 6223:1=COR/يلد 6223:2=COR/ولم 6223:3=COR/يولد
+12-26 04:39:47.123 D/recite  ( 4621): score collapsed=true win=15 cor=6223:0=COR/لم 6223:1=COR/يلد 6223:2=COR/ولم 6223:3=COR/يولد
+12-26 04:39:47.123 D/recite  ( 4621): rewindTry 6221:0 now=4 ahead=[6223:0, 6223:1, 6223:2, 6223:3]
+12-26 04:39:47.123 D/recite  ( 4621): score collapsed=true win=13 cor=6223:0=COR/لم 6223:1=COR/يلد 6223:2=COR/ولم 6223:3=COR/يولد
+12-26 04:39:47.124 D/recite  ( 4621): eval cur=6221:3 collapsed=true hyp=لَمْ يَلِدْ وَلَمْ يُولَدْ slots=6221:1/هو=UNC← 6221:2/الله=UNC← 6221:3/احد=UNC 6222:0/الله=UNC 6222:1/الصمد=UNC 6223:0/لم=COR/لم✓ 6223:1/يلد=COR/يلد✓ 6223:2/ولم=COR/ولم✓ 6223:3/يولد=COR/يولد✓
+12-26 04:39:47.124 D/recite  ( 4621): skipGuard a=6221 reason=notWholeAhead cur=6221:3 lastHit=6223
+12-26 04:39:47.124 D/recite  ( 4621): skipGuard a=6222 reason=FIRE own=0 later=4 cur=6221:3 hits=[6223:0=CORRECT/لم, 6223:1=CORRECT/يلد, 6223:2=CORRECT/ولم, 6223:3=CORRECT/يولد] heard=لم يلد ولم يولد all=[6223:0=CORRECT/لم, 6223:1=CORRECT/يلد, 6223:2=CORRECT/ولم, 6223:3=CORRECT/يولد] collapsed=true
+12-26 04:39:47.124 D/recite  ( 4621): skipGuard a=6222 noisy=false edge=false pending=-1 echo=false
+12-26 04:39:47.124 D/recite  ( 4621): autoFollow skip a=6222 witness#1 feed=2 hits=4
+12-26 04:39:47.134 D/recite  ( 4621): stop-gate cloud=true noise=false outs=0 refusals={}
+12-26 04:39:47.134 D/recite  ( 4621): events [Skipped(flat=6222)]
+12-26 04:39:47.435 D/recite  ( 4621): turn waits silent=4000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:47.594 D/recite  ( 4621): turn waits silent=4200 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:47.749 D/recite  ( 4621): turn waits silent=4400 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:47.904 D/recite  ( 4621): turn waits silent=4500 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:48.060 D/recite  ( 4621): turn waits silent=4700 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:48.219 D/recite  ( 4621): turn waits silent=4800 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:48.374 D/recite  ( 4621): turn waits silent=5000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:48.531 D/recite  ( 4621): turn waits silent=5100 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:48.684 D/recite  ( 4621): turn waits silent=5300 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:48.949 D/recite  ( 4621): turn waits silent=5500 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:49.103 D/recite  ( 4621): turn waits silent=5700 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:49.257 D/recite  ( 4621): turn waits silent=5900 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:49.423 D/recite  ( 4621): turn waits silent=6000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:49.577 D/recite  ( 4621): turn waits silent=6200 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:49.731 D/recite  ( 4621): turn waits silent=6300 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:49.891 D/recite  ( 4621): turn waits silent=6500 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:50.048 D/recite  ( 4621): turn waits silent=6600 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:50.262 D/recite  ( 4621): turn waits silent=6800 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:50.418 D/recite  ( 4621): turn waits silent=7000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:50.575 D/recite  ( 4621): turn waits silent=7200 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:50.733 D/recite  ( 4621): turn waits silent=7300 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:50.894 D/recite  ( 4621): turn waits silent=7500 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:51.048 D/recite  ( 4621): turn waits silent=7700 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:51.207 D/recite  ( 4621): turn waits silent=7800 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:51.379 D/recite  ( 4621): turn waits silent=8000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:51.535 D/recite  ( 4621): turn waits silent=8100 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:51.693 D/recite  ( 4621): turn waits silent=8300 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:51.849 D/recite  ( 4621): turn waits silent=8400 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:52.008 D/recite  ( 4621): turn waits silent=8600 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:52.162 D/recite  ( 4621): turn waits silent=8800 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:52.317 D/recite  ( 4621): turn waits silent=8900 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:52.473 D/recite  ( 4621): turn waits silent=9100 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:52.634 D/recite  ( 4621): turn waits silent=9200 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:52.799 D/recite  ( 4621): turn waits silent=9400 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:52.953 D/recite  ( 4621): turn waits silent=9600 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:53.110 D/recite  ( 4621): turn waits silent=9700 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:53.264 D/recite  ( 4621): turn waits silent=9900 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:53.421 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:53.581 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:53.735 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:53.889 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:54.042 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:54.197 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:54.352 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:54.506 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:54.660 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:54.815 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:54.970 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:55.124 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:55.279 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:55.433 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:55.590 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:55.752 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:55.906 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:56.063 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:56.216 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:56.370 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:56.524 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:56.678 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:56.833 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:56.987 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:57.141 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:57.297 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:57.454 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:57.609 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:57.763 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:57.917 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:58.070 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:58.224 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:58.380 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:58.534 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:58.688 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:58.842 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:58.997 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:59.156 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:59.311 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:59.466 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:59.619 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:59.773 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:39:59.927 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:00.086 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:00.250 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:00.403 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:00.567 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:00.728 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:00.882 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:01.036 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:01.190 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:01.343 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:01.496 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:01.650 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:01.804 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:01.957 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:02.111 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:02.267 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:02.420 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:02.574 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:02.727 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:02.880 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:03.034 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:03.187 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:03.340 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:03.493 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:03.647 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:03.800 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:03.954 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:04.107 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:04.260 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:04.413 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:04.567 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:04.720 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:04.873 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:05.030 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:05.184 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:05.337 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:05.493 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:05.648 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:05.801 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:05.956 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:06.114 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:06.268 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:06.422 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:06.578 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:06.736 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:06.890 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:07.044 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:07.200 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:07.353 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:07.507 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:07.659 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:07.813 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:07.966 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:08.119 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:08.272 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:08.426 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:08.581 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:08.734 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:08.895 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:09.049 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:09.202 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:09.355 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:09.508 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:09.661 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:09.814 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:09.966 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:10.119 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:10.272 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:10.426 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:10.579 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:10.732 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:10.885 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:11.038 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:11.191 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:11.344 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:11.497 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:11.650 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:11.803 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:11.955 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:12.108 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:12.261 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:12.414 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:12.567 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:12.720 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:12.874 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:13.027 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:13.183 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:13.337 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:13.490 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:13.644 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:13.799 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:13.952 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:14.107 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:14.261 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:14.414 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:14.568 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:14.722 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:14.875 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:15.044 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:15.198 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:15.356 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:15.510 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:15.664 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:15.818 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:15.975 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:16.129 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:16.283 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:16.437 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:16.590 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:16.743 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:16.897 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:17.052 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:17.208 D/recite  ( 4621): turn waits silent=10000 at=(6221, 3) waiting=true flat=6221 cur=3 CCCU
+12-26 04:40:17.562 D/recite  ( 4621): review runs=0 words=0
+12-26 04:40:17.562 D/recite  ( 4621): done reason=OK locked=6221 cur=6221 correct=3 missed=0 subst=0 uncertain=1 end=6221:3
+12-26 04:40:17.563 D/recite  ( 4621): funnel day=2026-12-26 start=1 mic_denied=0 first_text=1 locked=1 done_ok=1 done_nothing_heard=0 done_not_located=0 done_nothing_matched=0 redo=0 abandon=0 first_text_med=10411 locked_med=17361 abandon_med=none
