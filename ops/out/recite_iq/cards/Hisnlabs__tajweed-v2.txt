@@ -1,0 +1,186 @@
+Hisnlabs/tajweed-v2 ['license:apache-2.0'] 2026-11-06 used=189998306
+[('.gitattributes', 1628), ('README.md', 18225), ('assets/banner.png', 1444209), ('assets/daghia-ai-recite.png', 74073), ('assets/daghia.webp', 324670), ('config.json', 793), ('imam.py', 32009), ('inference.py', 3469), ('model.safetensors', 82532292), ('modeling.py', 3674), ('onnx/model-fp32.onnx', 82523204), ('onnx/model-int8.onnx', 23173931), ('warsh.py', 10204)]
+---
+license: apache-2.0
+language:
+- ar
+pipeline_tag: automatic-speech-recognition
+library_name: onnxruntime
+base_model: tarteel-ai/whisper-base-ar-quran
+tags:
+- quran
+- tajweed
+- quranic-recitation
+- pronunciation-assessment
+- mispronunciation-detection
+- arabic
+- audio
+- ctc
+- whisper
+- hafs
+- warsh
+- onnx
+- edge
+datasets:
+- obadx/qdat_bench
+- RetaSy/quranic_audio_dataset
+- tarteel-ai/everyayah
+metrics:
+- per
+model-index:
+- name: HisnLabs Tajweed v2
+  results:
+  - task:
+      type: automatic-speech-recognition
+      name: Quran phonetic transcription (tajweed-aware)
+    dataset:
+      type: obadx/qdat_bench
+      name: QDAT bench (159 learners, Al-Maida 109)
+    metrics:
+    - type: per
+      value: 7.0
+      name: phoneme error rate (%)
+    - type: accuracy
+      value: 95.9
+      name: madd length within ±1 count (%)
+---
+
+<p align="center">
+  <img src="assets/banner.png" alt="HisnLabs Tajweed v2: listens to a Qur'an recitation and gives per-word tajweed remarks, for Hafs and Warsh" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://daghia.com/?q=%D8%B3%D9%88%D8%B1%D8%A9+%D8%A7%D9%84%D9%83%D9%87%D9%81"><img alt="Try it live: AI Recite on daghia.com" src="https://img.shields.io/badge/try%20it%20live-AI%20Recite%20on%20daghia.com-d39c63?style=flat-square"></a>
+  <a href="https://github.com/HisnLabs/tajweed"><img alt="Code on GitHub" src="https://img.shields.io/badge/code-GitHub-96c0c4?style=flat-square&logo=github"></a>
+  <img alt="Licence Apache-2.0" src="https://img.shields.io/badge/licence-Apache--2.0-96c0c4?style=flat-square">
+  <img alt="20.6M parameters" src="https://img.shields.io/badge/parameters-20.6M-96c0c4?style=flat-square">
+  <img alt="ONNX int8, 23 MB" src="https://img.shields.io/badge/ONNX%20int8-23%20MB-96c0c4?style=flat-square">
+  <img alt="Hafs and Warsh" src="https://img.shields.io/badge/riw%C4%81y%C4%81t-Hafs%20%C2%B7%20Warsh-d39c63?style=flat-square">
+</p>
+
+# HisnLabs Tajweed v2
+
+## First in production: Daghia
+
+<p align="center">
+  <a href="https://daghia.com"><img src="assets/daghia.webp" alt="Daghia, the search engine made in the UAE: web search, Ask Dagh_IA, prayer, voice, maps, news, and AI Recite built on this model" width="100%"></a>
+</p>
+
+The first product built on this model is **[Daghia](https://daghia.com)** (<span dir="rtl">محرك البحث</span>), the search
+engine made in the UAE. Daghia is an independent search engine, built as an alternative to the big global ones:
+- web search in Arabic and English, by text, voice or camera;
+- **Ask Dagh_IA**, its AI assistant;
+- Prayer, Voice, Maps, News and Sound;
+- and **AI Recite**: recite a surah from memory and get every word checked, with
+  this model listening for tajweed.
+
+### Try it live
+
+1. Open a surah, for example **[سورة الكهف](https://daghia.com/?q=%D8%B3%D9%88%D8%B1%D8%A9+%D8%A7%D9%84%D9%83%D9%87%D9%81)**.
+2. Click **AI Recite**, choose the verses, hide the text if you want to recite from memory, and start reciting.
+3. When you finish, every word is marked: correct, to review, mistake, forgotten, or corrected by yourself. Tajweed
+   remarks appear next to the word.
+
+<p align="center">
+  <img src="assets/daghia-ai-recite.png" alt="AI Recite on daghia.com after reciting Al-Ikhlas 1–4: 87 %, 13 words correct, 1 to review, 1 mistake, with the word heard shown under each flagged word" width="480">
+  <br><sub>AI Recite after a recitation of Al-Ikhlas 1–4 (French interface). The word that was heard is shown under each flagged word.</sub>
+</p>
+
+## What the model does
+
+**A small model that listens to a Qur'an recitation the way a teacher does.** It writes *how* each word was pronounced:
+- how many counts each madd was held;
+- whether the ghunnah was there, and whether the nūn was hidden (ikhfāʾ), turned to a mīm (iqlāb) or merged (idghām);
+- whether ق ط ب ج د bounced (qalqalah).
+
+The rule engine bundled with it then gives **per-word remarks** in Arabic, English or French, for **Hafs** or **Warsh**:
+
+> <span dir="rtl"><b>أُنزِلَ</b> · إخفاء: أظهرتَ النون، والصواب إخفاؤها مع الغنة</span>
+>
+> *ikhfaʾ: the nun was pronounced clearly; hide it with ghunnah*
+
+It runs on a CPU, in 23 MB, in about 30 ms for a 4-second phrase. No GPU and no cloud service are needed.
+
+> ⚠️ **This model can be wrong.** It is a learning aid for self-study and review. It does **not** replace a qualified
+> teacher (شيخ / مقرئ), and it must not be used to certify a reciter.
+
+## At a glance
+
+| | |
+|---|---|
+| **Task** | Tajweed-aware phonetic transcription of Qur'an recitation, plus per-word tajweed feedback |
+| **Riwāyāt** | Hafs ʿan ʿĀṣim · Warsh ʿan Nāfiʿ (ṭarīq al-Azraq). The riwāya is an **input of the model**, not only of the rules |
+| **Size** | 20.6 M parameters · 23 MB (ONNX int8) · 83 MB (fp32 / safetensors) |
+| **Speed** | 28 ms for 4 s of audio, 74 ms for 10 s (Apple M1 Max, 2 CPU threads, int8) |
+| **Madd** | Natural, muttaṣil, munfaṣil, lāzim, ʿāriḍ, līn, badal: **2 / 4 / 6 counts**, timed against the reciter's own pace |
+| **Quality** | 7.0 % phoneme error rate on QDAT (159 learners, human labels) · madd length within ±1 count 95.9 % of the time |
+| **Feedback languages** | Arabic · English · French |
+| **Base** | Encoder of [tarteel-ai/whisper-base-ar-quran](https://huggingface.co/tarteel-ai/whisper-base-ar-quran), distilled from [obadx/muaalem-model-v3_2](https://huggingface.co/obadx/muaalem-model-v3_2) |
+
+## How it works
+
+```mermaid
+flowchart LR
+    A["Recitation<br/>16 kHz mono"] --> B["Whisper-base encoder<br/>(Quran fine-tune)"]
+    R["Riwāya<br/>Hafs · Warsh"] --> B
+    B --> C["CTC heads<br/>phonemes + 10 sifāt"]
+    C --> D["Heard script<br/>+ time and confidence<br/>per symbol"]
+    T["Correct text<br/>of the āyah"] --> E["imam.py<br/>rule engine"]
+    D --> E
+    E --> F["Per-word remarks<br/>AR · EN · FR"]
+```
+
+1. **The model hears.** The encoder turns the audio into 50 frames per second. A CTC head writes the
+   [Quran phonetic script](https://github.com/obadx/quran-transcript):
+   - each long vowel is written once per count;
+   - ghunnah, ikhfāʾ (`ں`), iqlāb (`۾`) and qalqalah (`ڇ`) have symbols of their own;
+   - every symbol comes with a time and a probability.
+2. **The rule engine compares.** `imam.py` builds what a correct recitation of the same words must sound like, under the
+   chosen riwāya. It aligns the two and names each difference the way a teacher would. Remarks on sounds the model is
+   unsure of are dropped.
+3. **Madd is also measured in time.** The script stops at 4 symbols, so a 6-count madd is timed against the reciter's
+   own natural madd (see *Madd measured in time* below).
+
+The model does not decide *which words* were read. Give it the āyah, or pair it with a speech-to-text model (Daghia uses
+Tarteel's Whisper).
+
+## What it hears
+
+| Area | What is checked |
+|---|---|
+| **Madd** | Natural (2), muttaṣil, munfaṣil, lāzim (6), ʿāriḍ, līn, badal and līn before a hamza (Warsh). Flags a madd that is too short, too long, dropped, or added where there is none. Also flags an *uneven* madd: the same madd must keep the same length throughout |
+| **Nūn and mīm** | Ghunnah held too short · ikhfāʾ read as a clear nūn · missed iqlāb · missed idghām, with or without ghunnah · shadda not pronounced |
+| **Qalqalah** | No bounce on ق ط ب ج د |
+| **Clear mistakes (لحن جلي)** | Another letter, another vowel, a dropped sound, an added sound, a skipped word |
+| **Waqf and ibtidāʾ** | Where the reader stopped and started again. Remarks then follow the pausal form (tanwīn → alif, ة → ه…) |
+| **Warsh** | Badal 2/4/6, munfaṣil and muttaṣil 6, līn before a hamza 4/6, naql, ibdāl. The hamzas Warsh drops are not counted as mistakes |
+| **Sifāt** *(PyTorch weights)* | 10 extra heads: hams/jahr, shidda/rakhāwa, tafkhīm/tarqīq, iṭbāq, ṣafīr, qalqalah, takrīr, tafashshī, istiṭāla, ghunnah |
+
+### Example remarks
+
+A learner reads Al-Baqara 4 and makes two mistakes:
+- the first munfaṣil (بِمَآ) is held 2 counts and the second one 4;
+- the nūn of أُنزِلَ is pronounced clearly instead of hidden.
+
+These are the engine's own outputs:
+
+| Word | العربية | English | Français |
+|---|---|---|---|
+| بِمَآ | <span dir="rtl">المد المنفصل: سوِّ بين المدود (2 / 4)</span> | separated madd (munfasil): keep the same length every time (2 / 4) | madd munfasil : garde la même longueur à chaque fois (2 / 4) |
+| أُنزِلَ | <span dir="rtl">إخفاء: أظهرتَ النون، والصواب إخفاؤها مع الغنة</span> | ikhfaʾ: the nun was pronounced clearly; hide it with ghunnah | ikhfaʾ : le noun a été prononcé clairement ; il faut le cacher avec la ghunna |
+
+Below, a **Warsh** recitation of the same āyah by Ibrahim al-Dosary, a reciter not used in training, with the madd
+counts the engine measured:
+
+```
+heard: وَللَذِۦۦنَيُۥۥمِنُۥۥنَبِمَااااءُںںںزِلَءِلَيكَوَمَااااءُںںںزِلَ…
+         بِمَآ  ok  [separated madd (munfasil): 6]
+         وَمَآ  ok  [separated madd (munfasil): 6]
+وَبِٱلَاخِرَةِ  ok  [madd after a hamza (badal): 4]
+    يُوقِنُونَ  ok  [madd before a stop (ʿarid): 4]
+```
+
+## Quick start
+
+```bash
+pip install 

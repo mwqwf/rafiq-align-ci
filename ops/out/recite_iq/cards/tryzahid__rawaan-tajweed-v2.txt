@@ -1,0 +1,53 @@
+tryzahid/rawaan-tajweed-v2 ['license:apache-2.0'] 2026-12-12 used=23173931
+[('.gitattributes', 1519), ('LICENSE', 11358), ('README.md', 2859), ('onnx/model-int8.onnx', 23173931)]
+---
+license: apache-2.0
+language:
+- ar
+library_name: onnxruntime
+pipeline_tag: automatic-speech-recognition
+base_model: HisnLabs/tajweed-v2
+tags:
+- quran
+- tajweed
+- onnx
+- mirror
+---
+
+# HisnLabs Tajweed v2 (int8 ONNX): mirror
+
+This repo holds an unmodified copy of one file from [HisnLabs/tajweed-v2](https://huggingface.co/HisnLabs/tajweed-v2),
+made by HisnLabs. It is licensed under the Apache License 2.0, and a copy of the licence is in [LICENSE](LICENSE).
+
+|                   |                                                                                                                                           |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| File              | `onnx/model-int8.onnx`                                                                                                                    |
+| Upstream revision | [`b3b0503d32b4d9a8a0447880b4564fd3e9d69c15`](https://huggingface.co/HisnLabs/tajweed-v2/tree/b3b0503d32b4d9a8a0447880b4564fd3e9d69c15) |
+| Size              | 23,173,931 bytes                                                                                                                          |
+| SHA-256           | `79cca1a2fc7ef81e325a3071a5f26cfec69203ef2c63177549065cdc1022c373`                                                                        |
+| Changes           | None. The file is byte-identical to the upstream file.                                                                                    |
+
+## Why this mirror exists
+
+Rawaan is a Quran reading course that runs as a web app. When a learner asks for recitation checking, the app
+downloads this file into the browser. The recitation is then checked on the device, so the audio never leaves it.
+
+The app uses this pinned copy so that it always gets the exact revision that was evaluated. Before using the file, it
+checks the size and SHA-256 listed above.
+
+## Use the original
+
+For anything beyond this one file, go to [HisnLabs/tajweed-v2](https://huggingface.co/HisnLabs/tajweed-v2). That
+includes the model card, the rule engine (`imam.py`), the other exports and any updates. Questions about the model
+belong there too.
+
+> As the upstream card says, this model can be wrong. It is a learning aid for self-study and review. It does not
+> replace a qualified teacher, and it must not be used to certify a reciter.
+
+## Credits
+
+- **Model:** HisnLabs Tajweed v2, by HisnLabs, under Apache-2.0.
+- **What it builds on**, as its card states:
+  - the encoder of [tarteel-ai/whisper-base-ar-quran](https://huggingface.co/tarteel-ai/whisper-base-ar-quran), by
+    Tarteel AI, under Apache-2.0;
+  - distillation from [obadx/muaalem-model-v3_2](https://huggingface.co/obadx/muaalem-model-v3_2), by obadx, under MIT.

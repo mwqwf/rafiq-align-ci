@@ -1,0 +1,39 @@
+# زمنُ تفريغ نافذة المتابعة (6ث) بنموذجَي الهاتف على arm64، بتعليمات هاتفٍ حديث وهاتفٍ قديم. مستودع عام: دقائق مجانية، بلا أسرار ولا نشر.
+name: recite-speed
+on:
+  push:
+    branches: ["claude/recite-judge-bench"]
+    paths: ["ops/recite_speed_request.txt"]
+permissions:
+  contents: write
+jobs:
+  arm:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: claude/recite-judge-bench, fetch-depth: 1, sparse-checkout: "ops/out/recite_judge", sparse-checkout-cone-mode: false }
+      - run: |
+          which ffmpeg || (sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg > /dev/null)
+          git init -q /tmp/w && git -C /tmp/w fetch -q --depth 1 https://github.com/ggml-org/whisper.cpp c4ac0012a8f5a2082dfca6aad4ddfd8b2c02b337 && git -C /tmp/w checkout -q FETCH_HEAD
+          for a in new:armv8.2-a+dotprod+fp16 old:armv8-a; do cmake -S /tmp/w -B /tmp/b-${a%%:*} -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DWHISPER_BUILD_TESTS=OFF -DGGML_NATIVE=OFF -DGGML_CPU_ARM_ARCH=${a#*:} > /dev/null && cmake --build /tmp/b-${a%%:*} -j4 --target whisper-cli > /dev/null; done
+          curl -sSLf --retry 3 -o /tmp/tiny.bin "https://pub-2c2e1dcd92e84a2898820dd38d3e09e6.r2.dev/models/whisper-tiny-ar-quran-v2/ggml-q8_0.bin"
+          curl -sSLf --retry 3 -o /tmp/base.bin "https://github.com/mwqwf/rafiq-align-ci/releases/download/model-whisper-base-ar-quran-q51/ggml-q5_1.bin"
+          n=0; for a in 002255 003018 004012 018010 024035 036012; do curl -sSf --retry 3 -A "Mozilla/5.0 (recite bench)" -o /tmp/a.mp3 https://everyayah.com/data/Husary_64kbps/$a.mp3; for s in 2 9; do ffmpeg -loglevel error -y -ss $s -t 6 -i /tmp/a.mp3 -ac 1 -ar 16000 /tmp/w$n.wav; n=$((n+1)); done; done
+          python3 - <<'P'
+          import subprocess,re,statistics as st,os
+          L=["| المعالج | النموذج | خيوط | سياق | وسيط (م.ث) | p90 | أقصى |","|---|---|--:|--:|--:|--:|--:|"]
+          for b in ("new","old"):
+              for m in ("tiny","base"):
+                  for ac in (0,512):
+                      for t in (1,2,4):
+                          v=[]
+                          for i in range(12):
+                              e=subprocess.run([f"/tmp/b-{b}/bin/whisper-cli","-m",f"/tmp/{m}.bin","-f",f"/tmp/w{i}.wav","-l","ar","-t",str(t),"-bo","1","-bs","1","-nt","-ac",str(ac)],capture_output=True,text=True).stderr
+                              g=lambda k:float((re.search(k+r" time =\s*([\d.]+) ms",e) or [0,0])[1]); v.append(g("total")-g("load"))
+                          v.sort(); L.append(f"| {b} | {m} | {t} | {ac or 1500} | {st.median(v):.0f} | {v[10]:.0f} | {v[-1]:.0f} |"); print(L[-1],flush=True)
+          os.makedirs("ops/out/recite_judge",exist_ok=True); open("ops/out/recite_judge/speed.md","w").write("\n".join(L)+"\n")
+          P
+          git config user.name "recite-judge[bot]"; git config user.email "actions@users.noreply.github.com"
+          git add ops/out/recite_judge/speed.md; git commit -qm "زمن تفريغ نافذة المتابعة على arm64 (${GITHUB_RUN_ID})"
+          for i in 1 2 3 4; do git pull -q --rebase origin claude/recite-judge-bench && git push -q origin HEAD:claude/recite-judge-bench && exit 0; sleep 5; done; exit 1

@@ -1,0 +1,28 @@
+# يجمع أجزاء شوط recite-judge المكتملة دون انتظار المتأخّر. الطلب: ops/recite_partial_request.txt = «رقم-الشوط اسم-الملف».
+name: recite-partial
+on:
+  push:
+    branches: ["claude/recite-judge-bench"]
+    paths: ["ops/recite_partial_request.txt"]
+permissions: { contents: write, actions: read }
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, sparse-checkout: "ops/out/recite_judge\nops/recite_partial_request.txt", sparse-checkout-cone-mode: false }
+      - id: q
+        run: read -r a b < ops/recite_partial_request.txt; [[ "$a" =~ ^[0-9]+$ && "$b" =~ ^[a-z0-9_]+$ ]] && echo "run=$a" >> "$GITHUB_OUTPUT" && echo "name=$b" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with: { pattern: s-*, merge-multiple: true, path: shards, run-id: "${{ steps.q.outputs.run }}", github-token: "${{ github.token }}" }
+      - env: { N: "${{ steps.q.outputs.name }}" }
+        run: |
+          python3 -c "
+          import json,glob,gzip,os
+          r=[x for f in sorted(glob.glob('shards/*.json')) for x in json.load(open(f,encoding='utf-8'))]
+          gzip.open('ops/out/recite_judge/'+os.environ['N']+'.json.gz','wt',encoding='utf-8').write(json.dumps(r,ensure_ascii=False,separators=(',',':')))
+          print(len(r),'مقيس',sum('wins' in x for x in r))"
+          git config user.name "recite-judge[bot]"; git config user.email "actions@users.noreply.github.com"
+          git add ops/out/recite_judge; git commit -qm "نتائج جزئية (${GITHUB_RUN_ID})"
+          for i in 1 2 3 4; do git pull -q --rebase origin claude/recite-judge-bench && git push -q origin HEAD:claude/recite-judge-bench && exit 0; sleep 5; done; exit 1
