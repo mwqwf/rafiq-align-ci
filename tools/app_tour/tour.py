@@ -580,17 +580,21 @@ def j_a24l():
 
 
 def j_nocfg():
-    """تهيئةٌ لم تصل عند الإقلاع: هل تعود إعلاناتُ المكافأة بعد عودة الشبكة بلا إغلاق التطبيق؟"""
+    """تهيئةٌ لم تصل عند الإقلاع: هل تعود الإعلاناتُ بعد عودة الشبكة بلا إغلاق التطبيق؟ عبر 🎁 في «يومي»."""
+    def st(n):
+        r = dump(); rec(n, r); info(n, "ADS", " | ".join(texts(r))[:420] + " ## " + adb("logcat -d -s MushafakAds").replace("\n", " ")[-430:])
+    def hub(n):
+        for _ in range(3):
+            if tapt("rewards_top", res=True): break
+            adb("shell input keyevent 4"); time.sleep(3)
+        time.sleep(4); st(n + ":hub"); tapt("rewards_entry", res=True); time.sleep(16); st(n + ":ads")
     adb(f"shell pm clear {PKG}"); setup(); adb("logcat -c")
     adb("shell svc wifi disable"); adb("shell svc data disable"); time.sleep(2)
-    launch("Minutes", "--ez adsProbe true", 22)
-    def st(n):
-        r = dump(); rec(n, r); info(n, "ADS", " | ".join(texts(r))[:500] + " ## " + adb("logcat -d -s MushafakAds").replace("\n", " ")[-420:])
-    st("nocfg:1offline"); adb("shell svc wifi enable"); adb("shell svc data enable"); time.sleep(15); st("nocfg:2online")
-    for i in range(2): tapt("أعد المحاولة"); time.sleep(20); st(f"nocfg:3retry{i}")
-    adb("shell input keyevent 3"); time.sleep(3); adb(f"shell monkey -p {PKG} -c android.intent.category.LAUNCHER 1"); time.sleep(25); st("nocfg:4resume")
-    # وأوّلُ فتحٍ سليمُ الشبكة
-    adb(f"shell pm clear {PKG}"); adb("logcat -c"); launch("Minutes", "--ez adsProbe true", 35); st("nocfg:5fresh_online")
+    launch("Daily", "--ez adsProbe true", 20); hub("1offline")
+    adb("shell svc wifi enable"); adb("shell svc data enable"); time.sleep(15); st("2online")
+    for i in range(2): tapt("أعد المحاولة"); time.sleep(18); st(f"3retry{i}")
+    adb("shell input keyevent 3"); time.sleep(3); adb(f"shell monkey -p {PKG} -c android.intent.category.LAUNCHER 1"); time.sleep(20); st("4resume")
+    adb("logcat -c"); launch("Daily", "--ez adsProbe true", 20); hub("5restart")
 
 
 def prefs():
