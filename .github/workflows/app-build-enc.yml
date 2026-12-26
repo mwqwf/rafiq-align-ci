@@ -60,6 +60,8 @@ jobs:
           O="$RUNNER_TEMP/out"; mkdir -p "$O"
           read -ra ARGS < <(cat "$GITHUB_WORKSPACE/ops/app_build/tests.txt" 2>/dev/null || echo ":engine:recitation:testDebugUnitTest :app:compileDebugKotlin")
           ./gradlew "${ARGS[@]}" --continue --no-daemon --console=plain > "$O/test.log" 2>&1; T=$?
+          # مخزنُ المكتبات قد يردّ «طلباتٌ كثيرة» لعنوان المشغّل: نتمهّل ثم نعيد
+          for W in 90 240 480; do grep -q "status code 429" "$O/test.log" || break; sleep $W; ./gradlew "${ARGS[@]}" --continue --no-daemon --console=plain > "$O/test.log" 2>&1; T=$?; done
           ./gradlew :app:assembleDebug -Pandroid.injected.build.abi=x86_64 --no-daemon --console=plain > "$O/apk.log" 2>&1; A=$?
           { echo "tests_exit=$T apk_exit=$A"; grep -E "^e: |FAILED|tests completed|BUILD (SUCCESSFUL|FAILED)|What went wrong" "$O/test.log" "$O/apk.log" | head -150
             for f in $(find . -path "*/build/test-results/*" -name "*.xml"); do [ -f "$f" ] && grep -o '<testsuite name="[^"]*" tests="[0-9]*" skipped="[0-9]*" failures="[0-9]*" errors="[0-9]*"' "$f"; done; } > "$O/summary.txt" 2>/dev/null
