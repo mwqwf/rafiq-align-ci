@@ -29,7 +29,8 @@ put("m.onnx", "files/models/munsit-1.0/model.int8.onnx"); put("tokens.txt", "fil
 open(O + "/_env.txt", "w").write(sh("shell", "run-as", P, "ls", "-lR", "files/models") + sh("shell", "pm", "path", P))
 for iid, z in json.load(open(D + "/info.json", encoding="utf-8")).items():
     sh("shell", "am", "force-stop", P); put(f"{D}/{iid}.wav", "files/tasmi_inject.wav"); sh("logcat", "-c")
-    sh("shell", f"""run-as {P} sed -i -e '/recite_eye/d' -e '/recite_take_turns/d' -e 's#</map>#<string name="recite_eye">{z.get('eye', 'VISIBLE')}</string>{'<boolean name="recite_take_turns" value="true"/>' if z.get('turns') else ''}</map>#' shared_prefs/rafiq_prefs.xml""")
+    # ⛔ التطبيقُ قد يقوم وحدَه بعد الإيقاف (‏والدفعُ يطول) فيقرأ التفضيلَ القديم: يُوقف ملاصقاً للكتابة وبعدها
+    sh("shell", f"""am force-stop {P}; run-as {P} sed -i -e '/recite_eye/d' -e '/recite_take_turns/d' -e 's#</map>#<string name="recite_eye">{z.get('eye', 'VISIBLE')}</string>{'<boolean name="recite_take_turns" value="true"/>' if z.get('turns') else ''}</map>#' shared_prefs/rafiq_prefs.xml; am force-stop {P}""")
     sh("shell", "am", "start", "-n", P + "/com.ali.rafiq.MainActivity", "--es", "setRiwaya", z["rw"], "--es", "tasmiCloud", "off", "--ez", "munsitLocal", "true", "--ez", "openReciteWithMe", "true", "--ez", "autoRecite", "true")
     t0 = time.time(); L = lambda: sh("logcat", "-d", "-v", "time", "-s", "recite:D", "RafiqFrontEnd:I", "AndroidRuntime:E")
     while time.time() - t0 < 200 and "audio inject" not in L():

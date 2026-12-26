@@ -20,7 +20,7 @@ for i, t in (("35", "TTTF"),):
     save("ikh-" + i, np.concatenate([q for v in range(4) for q in (ikh(f"ID{i}V{v+1}", t[v]), gap(.6))] + [gap(5), ikh("ID3V4", "T"), gap(3)]), {})
 for i in ("4",): save("ikh-ok-" + i, np.concatenate([q for v in range(4) for q in (ikh(f"ID{i}V{v+1}", "T"), gap(.6))]), {})
 # المدارسة: آيةٌ من المتعلّم ثمّ يسكت فيقرأ صوتُ القارئ التي بعدها
-for i in ("4", "21"): save("turns-" + i, np.concatenate([q for v in (0, 2) for q in (ikh(f"ID{i}V{v+1}", "T"), gap(16))]), {"turns": True})
+for i in ("21", "4", "25"): save("turns-" + i, np.concatenate([q for v in (0, 2) for q in (ikh(f"ID{i}V{v+1}", "T"), gap(16))]), {"turns": True})
 # الفتحُ المتدرّج: قارئٌ من حفظه (النصُّ مخفيّ) أبدل كلمةً ثمّ سكت
 for k in [k for k in ("warsh-subst_128",) if k in info]:
     w = wave.open(f"{out}/{k}.wav"); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768; e = info[k]["marks"][2][3]
