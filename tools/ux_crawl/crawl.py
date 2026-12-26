@@ -26,6 +26,7 @@ FLAGS = []
 ERR_RE = re.compile(r"تعذّ?ر|خطأ|فشل|غير متاح|غير متوفر|حاول(?:ْ)? (?:مرة|لاحق)|لا يوجد اتصال|انتهت المهلة|"
                     r"error|failed|unavailable|try again|something went wrong|not available", re.I)
 LOAD_RE = re.compile(r"جارٍ|جاري|يُحمَّل|يحمل|تحميل|loading|please wait", re.I)
+LOAD_MAX = 45
 DANGER_RE = re.compile(r"اشترك|شراء|ادفع|subscribe|buy|purchase|حذف|امسح|delete|erase|إعادة الضبط|reset|"
                        r"تسجيل الخروج|sign out|مشاركة|share|قيّم|rate|تبرّع|donate|إلغاء الاشتراك", re.I)
 
@@ -93,9 +94,21 @@ def foreground():
 
 
 def has_progress(root):
+    """دوّارةُ تحميلٍ (مربّعةُ الشكل) لا شريطٌ أفقيّ: «السؤال ١ من ٥» و«أتممت ٠ من ٢٣» شريطا تقدّمٍ وصنفُهما ProgressBar أيضاً، فعُدّا تحميلاً عالقاً (2026-12-24)."""
     if root is None:
         return False
-    return any("ProgressBar" in (n.get("class") or "") for n in root.iter("node") if n.get("package") == PKG)
+    for n in root.iter("node"):
+        if n.get("package") == PKG and "ProgressBar" in (n.get("class") or ""):
+            b = [int(x) for x in re.findall(r"\d+", n.get("bounds") or "")]
+            w, h = (b[2] - b[0], b[3] - b[1]) if len(b) == 4 else (1, 1)
+            if w <= 2 * h:
+                return True
+    return False
+
+
+def loading_text(ts):
+    """عبارةُ تحميلٍ قصيرة («جارٍ التحميل…»)؛ والجملةُ الطويلة التي فيها «جارٍ» شرحٌ لا تحميل."""
+    return any(len(x) <= LOAD_MAX and LOAD_RE.search(x) for x in ts)
 
 
 def crash_lines():
@@ -278,7 +291,7 @@ def main():
         record(f"3_{name}_a", f"شاشة {name} بعد 8 ث")
         time.sleep(22)
         _, rec = record(f"3_{name}_b", f"شاشة {name} بعد 30 ث")
-        if "PROGRESS" in rec["flags"] or any(LOAD_RE.search(x) for x in rec["texts"]):
+        if "PROGRESS" in rec["flags"] or loading_text(rec["texts"]):
             rec2 = dict(rec); rec2["flags"] = rec["flags"] + ["STILL_LOADING_30S"]
             FLAGS.append(rec2)
 
