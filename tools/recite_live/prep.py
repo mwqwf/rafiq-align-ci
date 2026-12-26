@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """مقاطعُ الجولة الحيّة: تلاواتٌ حقيقية بخطأ معلوم الموضع، WAV بـ16 ك.هـ."""
 import json, os, sys, wave, numpy as np, bench as B
-out = sys.argv[2]; os.makedirs(out, exist_ok=True); os.makedirs("/tmp/ayat", exist_ok=True); info = {}
+out = sys.argv[2]; os.makedirs(out, exist_ok=True); os.makedirs("/tmp/ayat", exist_ok=True); info = {}; B.SUR.update(json.load(open(os.path.join(B.HERE, "surahs.json"), encoding="utf-8")))
 for it in json.load(open(os.path.join(B.HERE, "items.json"), encoding="utf-8")):
     try: b, why = B.build(it, sys.argv[1], "/tmp/ayat")
     except Exception as e: b, why = None, str(e)[:80]
@@ -16,9 +16,11 @@ def ikh(n, t):
     return x * (0.5 / max(1e-3, np.abs(x).max()))
 def save(k, x, z): w = wave.open(f"{out}/{k}.wav", "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000); w.writeframes((np.clip(x, -1, 1) * 32767).astype("<i2").tobytes()); w.close(); info[k] = {"rw": "hafs", "dur": len(x) / 16000, **z}
 gap = lambda s: np.random.default_rng(1).normal(0, 0.0006, int(s * 16000)).astype(np.float32)
-for i, t in (("35", "TTTF"), ("179", "TTFF"), ("23", "TFFF")):
+for i, t in (("35", "TTTF"),):
     save("ikh-" + i, np.concatenate([q for v in range(4) for q in (ikh(f"ID{i}V{v+1}", t[v]), gap(.6))] + [gap(5), ikh("ID3V4", "T"), gap(3)]), {})
-for i in ("4", "21", "25"): save("ikh-ok-" + i, np.concatenate([q for v in range(4) for q in (ikh(f"ID{i}V{v+1}", "T"), gap(.6))]), {})
+for i in ("4",): save("ikh-ok-" + i, np.concatenate([q for v in range(4) for q in (ikh(f"ID{i}V{v+1}", "T"), gap(.6))]), {})
+# المدارسة: آيةٌ من المتعلّم ثمّ يسكت فيقرأ صوتُ القارئ التي بعدها
+for i in ("4", "21"): save("turns-" + i, np.concatenate([q for v in (0, 2) for q in (ikh(f"ID{i}V{v+1}", "T"), gap(16))]), {"turns": True})
 # الفتحُ المتدرّج: قارئٌ من حفظه (النصُّ مخفيّ) أبدل كلمةً ثمّ سكت
 for k in [k for k in ("subst_151", "warsh-subst_128") if k in info]:
     w = wave.open(f"{out}/{k}.wav"); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768; e = info[k]["marks"][2][3]

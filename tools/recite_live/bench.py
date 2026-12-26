@@ -81,6 +81,56 @@ def rw_load(rw, rec, s, a, cache):
     return np.frombuffer(r.stdout, dtype=np.int16).astype(np.float32) / 32768.0
 
 
+SUR = {}      # {رواية: {سورة: [كلماتُ كلّ آية]}} من الخطّة، لمن لا فهرسَ آياتٍ له
+_SEG = {}
+
+
+def srv_load(it, s, a, cache):
+    """آيةٌ من ملفّ السورة بمحاذاةٍ قسريّةٍ على نصّ السورة كلِّه (‏البسملةُ تُبتلع في أوّل فراغ)."""
+    key = (it["r"], s)
+    if key not in _SEG:
+        p = get(f"{it['url']}{s:03d}.mp3", os.path.join(cache, f"{it['r']}_{s:03d}.mp3"))
+        pcm = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", p, "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"], check=True, capture_output=True).stdout
+        x = np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32768.0; T = SUR[it["rw"]][str(s)]
+        pre = [] if s in (1, 9) else [["بسم", "الله", "الرحمن", "الرحيم"]]; fl = [(k, w) for k, ay in enumerate(pre + T) for w in ay]
+        w = ctc_words(x, [z for _, z in fl]); B = {}
+        for (k, _), z in zip(fl, w):
+            if z: b = B.setdefault(k - len(pre), [z[0], z[1], []]); b[1] = z[1]; b[2].append(z[2])
+        _SEG[key] = (x, B)
+    x, B = _SEG[key]; y = a - 1
+    if y not in B or float(np.median(B[y][2])) < 0.35: return None
+    lo = quiet(x, B[y - 1][1], B[y][0] + 0.05) / SR if y - 1 in B else max(0, B[y][0] - 0.3)
+    hi = quiet(x, B[y][1] - 0.05, B[y + 1][0]) / SR if y + 1 in B else min(len(x) / SR, B[y][1] + 0.4)
+    return x[int(lo * SR):int(hi * SR)]
+
+
+VOICE = {"hi": "rubberband=pitch=1.33", "kid": "rubberband=pitch=1.6:tempo=1.1", "fast": "atempo=1.35", "slow": "atempo=0.8",
+         "phone": "highpass=f=250,lowpass=f=3600,aecho=0.8:0.6:35|60:0.28|0.16,volume=0.12"}   # أصواتٌ وسرعاتٌ ومكبّرٌ بعيد
+
+
+def voiced(x, v):
+    f = VOICE[v]; go = lambda f: subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", f, "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"],
+                                                input=x.astype(np.float32).tobytes(), capture_output=True)
+    p = go(f)
+    if p.returncode and "rubberband" in f:   # بلا مكتبة المطّ: رفعُ الطبقة بإعادة العيّنة ثمّ ردُّ الزمن
+        r = 1.33 if v == "hi" else 1.6; p = go(f"asetrate={int(SR * r)},aresample={SR},atempo={(1 if v == 'hi' else 1.1) / r:.4f}")
+    if p.returncode: raise RuntimeError("voice " + p.stderr.decode("utf8", "ignore")[-60:])
+    return np.frombuffer(p.stdout, dtype=np.float32).copy()
+
+
+def lps(x):
+    """احتمالاتُ الحروف؛ والطويلُ قطعاً متداخلةً (20ث وتداخلُ 2ث) تُلصق من أوساطها."""
+    import torch
+    f = lambda z: torch.log_softmax(_C["m"](_C["p"](z, sampling_rate=SR, return_tensors="pt").input_values).logits, -1)[0]
+    if len(x) <= 40 * SR: return f(x)[None]
+    out, S, V = [], 20 * SR, 2 * SR
+    for p in range(0, len(x), S):
+        a, b = max(0, p - V), min(len(x), p + S + V); y = f(x[a:b]); r = y.shape[0] / (b - a)
+        out.append(y[round((p - a) * r):round((min(len(x), p + S) - a) * r)])
+        if p + S >= len(x): break
+    return torch.cat(out)[None]
+
+
 def ctc_words(x, words):
     """(بدء، نهاية، ثقة) لكلِّ كلمة، بمحاذاةٍ قسريّة."""
     import torch, torchaudio
@@ -96,7 +146,7 @@ def ctc_words(x, words):
             c = next((z for z in al.get(ch, [ch]) if z in v), None)
             if c is not None: tk.append(v[c]); own.append(k)
     with torch.inference_mode():
-        lp = torch.log_softmax(_C["m"](_C["p"](x, sampling_rate=SR, return_tensors="pt").input_values).logits, -1)
+        lp = lps(x)
         path, sc = torchaudio.functional.forced_align(lp, torch.tensor([tk], dtype=torch.int32), blank=blank)
         sp = torchaudio.functional.merge_tokens(path[0], sc[0].exp(), blank=blank)
     h = len(x) / lp.shape[1] / SR; o = [None] * len(words); q = [[] for _ in words]
@@ -127,10 +177,10 @@ def pink(n, rng):
 
 
 def build(it, adir, cache):
-    rw = it.get("rw"); rec = ({2: RW2, 3: RW3}.get(it.get("set"), RW)[rw] if rw else RECITERS)[it["rec"]]; T = None if rw else timings(adir, rec); out, marks, pos = [], [], 0.0
+    rw = it.get("rw"); rec = it["r"] if it.get("set") == 4 else ({2: RW2, 3: RW3}.get(it.get("set"), RW)[rw] if rw else RECITERS)[it["rec"]]; T = None if rw else timings(adir, rec); out, marks, pos = [], [], 0.0
     fade = SR // 100
     for si, ((flat, a, b), (s, y, n, raw)) in enumerate(zip(it["segs"], it["src"])):
-        x = rw_load(rw, rec, s, y, cache) if rw else load(rec, s, y, cache)
+        x = srv_load(it, s, y, cache) if "url" in it else rw_load(rw, rec, s, y, cache) if rw else load(rec, s, y, cache)
         if x is None: return None, "noentry"
         if rw:
             ct = ctc_words(x, it["txt"][si]); sc = [w[2] if w else 0.0 for w in ct]
@@ -153,11 +203,13 @@ def build(it, adir, cache):
                 return None, "edge"
             c = x[i:j].copy(); off = i / SR
             k = min(fade, len(c) // 2); r = np.linspace(0, 1, k, dtype=np.float32); c[:k] *= r; c[-k:] *= r[::-1]
-        if out and a == 0:
-            g = np.zeros(int(0.35 * SR), np.float32); out.append(g); pos += len(g) / SR
+        gp = it.get("gap", {}).get(str(si), 0.35 if out and a == 0 else 0)
+        if gp: g = np.zeros(int(gp * SR), np.float32); out.append(g); pos += len(g) / SR
         marks.append([flat, a, b, round(pos, 3), round(pos + len(c) / SR, 3), round(off, 3)])
         out.append(c); pos += len(c) / SR
     x = np.concatenate(out)
+    if it.get("voice"):
+        y = voiced(x, it["voice"]); r = len(y) / len(x); x = y; marks = [m[:3] + [round(m[3] * r, 3), round(m[4] * r, 3), m[5]] for m in marks]
     if it["noise"]:
         rng = np.random.default_rng(int(it["id"].split("_")[-1])); act = np.sqrt(np.mean(x[np.abs(x) > 0.01] ** 2))
         x = x + pink(len(x), rng) * act * 10 ** (-it["noise"] / 20)
@@ -184,7 +236,7 @@ def main():
     ap.add_argument("--cli-args", default=""); ap.add_argument("--no-cloud", action="store_true"); ap.add_argument("--plan", default=os.path.join(HERE, "plan.json"))
     a = ap.parse_args(); os.makedirs(a.cache, exist_ok=True)
     k, n = map(int, a.shard.split("/"))
-    items = json.load(open(a.plan, encoding="utf-8"))["items"][k::n]
+    P = json.load(open(a.plan, encoding="utf-8")); SUR.update(P.get("surahs", {})); items = P["items"][k::n]
     if a.limit: items = items[:a.limit]
     import soundfile as sf
     if not a.no_cloud: from faster_whisper import WhisperModel
