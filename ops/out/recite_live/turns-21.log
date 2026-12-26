@@ -1,273 +1,244 @@
 --------- beginning of main
-12-26 04:17:51.741 I/RafiqFrontEnd( 9046): munsitLocal=true
-12-26 04:17:53.473 D/recite  ( 9046): audio inject samples=612663
-12-26 04:17:53.473 D/recite  ( 9046): prior surah=112
-12-26 04:17:53.668 D/recite  ( 9046): locator warmed indexBuildMs=406 heapDeltaKb=32968 from=loaded
-12-26 04:17:54.855 D/recite  ( 9046): engine mode=LOCAL_BY_SETTING after ms=1381
-12-26 04:17:55.605 D/recite  ( 9046): munsit prep ref ms=766 ok=true cached=true
-12-26 04:17:55.958 D/recite  ( 9046): munsit prep engine ms=1118 cached=false opt=loaded threads=2 spin=false
-12-26 04:17:56.070 D/recite  ( 9046): munsit live after ms=2596
-12-26 04:17:56.824 D/recite  ( 9046): locate local ms=1966 dur=1363 heard=ق
-12-26 04:17:56.829 D/recite  ( 9046): locate reject=short src=LOCAL took=4
-12-26 04:17:57.545 D/recite  ( 9046): wordstates flat=6221 cur=0 PPPP
-12-26 04:17:57.546 D/recite  ( 9046): locked munsit flat=6221 after ms=4072 took=0 segMin=-1
-12-26 04:17:57.546 D/recite  ( 9046): munsit released after lock ms=4072
-12-26 04:17:59.500 D/recite  ( 9046): letters ready=true
-12-26 04:17:59.500 D/recite  ( 9046): phone-witness ready=true ms=6026
-12-26 04:17:59.771 D/recite  ( 9046): pass LOCAL ms=1901 dur=3793 heard=قُلْ هُوَ اللَّهُ أَحَدٌ
-12-26 04:17:59.923 D/recite  ( 9046): score collapsed=true win=15 cor=6221:0=COR/قل 6221:1=COR/هو 6221:2=COR/الله 6221:3=COR/احد
-12-26 04:17:59.930 D/recite  ( 9046): coverTie 6221 n=4
-12-26 04:17:59.930 D/recite  ( 9046): eval cur=6221:0 collapsed=true hyp=قُلْ هُوَ اللَّهُ أَحَدٌ slots=6220:3/من=UNC← 6220:4/مسد=UNC← 6221:0/قل=COR/قل✓ 6221:1/هو=COR/هو✓ 6221:2/الله=COR/الله✓ 6221:3/احد=COR/احد✓ 6222:0/الله=UNC 6222:1/الصمد=UNC
-12-26 04:17:59.930 D/recite  ( 9046): advance 6221:0 -> 6221:4 hits=[6221:0=CORRECT/قل, 6221:1=CORRECT/هو, 6221:2=CORRECT/الله, 6221:3=CORRECT/احد]
-12-26 04:17:59.931 D/recite  ( 9046): stop-gate cloud=false noise=false outs=0 refusals={}
-12-26 04:17:59.937 D/recite  ( 9046): wordstates flat=6222 cur=0 PP
-12-26 04:17:59.938 D/recite  ( 9046): advance audioMs=3793 flat=6221 word=3 after ms=6464
-12-26 04:18:00.258 D/recite  ( 9046): turn reader=6222 mine=6223 after ms=6784
-12-26 04:18:00.260 D/recite  ( 9046): wordstates flat=6223 cur=0 PPPP
-12-26 04:18:04.613 D/recite  ( 9046): reader region closed toMs=11096 after ms=4354 fromMs=6785 reqMs=6785 played=true playStartMs=7951 playEndMs=10846 untilMs=4311 bySpeech=true
-12-26 04:18:04.715 D/recite  ( 9046): reader mute lifted after ms=4456 untilMs=4311 reqMs=6785 atMs=11240 tight=true
-12-26 04:18:05.436 D/recite  ( 9046): phone-witness ms=718 light=false clean=null votes=null/null
-12-26 04:18:05.440 D/recite  ( 9046): pass LOCAL ms=723 dur=3600 heard=
-12-26 04:18:06.576 D/recite  ( 9046): phone-witness ms=656 light=false clean=null votes=null/null
-12-26 04:18:07.756 D/recite  ( 9046): reader play ended reqMs=6785 rawStartMs=7951 rawEndMs=14282 speechEndMs=10846 speechPosMs=2650
-12-26 04:18:07.778 D/recite  ( 9046): pass LOCAL ms=1858 dur=2652 heard=فِي
-12-26 04:18:07.778 D/recite  ( 9046): gap noted cur=6223:0 from=6223
-12-26 04:18:07.779 D/recite  ( 9046): gap audioMs=3793-8844
-12-26 04:18:07.779 D/recite  ( 9046): score collapsed=true win=19 cor=6225:3=UNC/في
-12-26 04:18:07.779 D/recite  ( 9046): eval cur=6223:0 collapsed=true hyp=فِي slots=6222:0/الله=UNC← 6222:1/الصمد=UNC← 6223:0/لم=UNC 6223:1/يلد=UNC 6223:2/ولم=UNC
-12-26 04:18:07.780 D/recite  ( 9046): stray loc=null alts=0 words=1 feed=2 prevFeed=-1 prevNoHits=false
-12-26 04:18:07.780 D/recite  ( 9046): stop-gate cloud=false noise=false outs=0 refusals={}
-12-26 04:18:07.947 D/recite  ( 9046): turn waits silent=3371 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:08.100 D/recite  ( 9046): turn waits silent=3528 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:08.255 D/recite  ( 9046): turn waits silent=3681 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:08.408 D/recite  ( 9046): turn waits silent=3836 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:08.567 D/recite  ( 9046): turn waits silent=3994 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:08.719 D/recite  ( 9046): turn waits silent=4147 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:08.873 D/recite  ( 9046): turn waits silent=4300 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:09.026 D/recite  ( 9046): turn waits silent=4454 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:09.181 D/recite  ( 9046): turn waits silent=4609 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:09.334 D/recite  ( 9046): turn waits silent=4762 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:09.487 D/recite  ( 9046): turn waits silent=4914 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:09.640 D/recite  ( 9046): turn waits silent=5068 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:09.793 D/recite  ( 9046): turn waits silent=5220 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:09.948 D/recite  ( 9046): turn waits silent=5374 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:10.101 D/recite  ( 9046): turn waits silent=5528 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:10.254 D/recite  ( 9046): turn waits silent=5681 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:10.408 D/recite  ( 9046): turn waits silent=5835 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:10.562 D/recite  ( 9046): turn waits silent=5989 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:10.715 D/recite  ( 9046): turn waits silent=6142 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:10.868 D/recite  ( 9046): turn waits silent=6295 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:11.022 D/recite  ( 9046): turn waits silent=6448 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:11.176 D/recite  ( 9046): turn waits silent=6603 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:11.329 D/recite  ( 9046): turn waits silent=6757 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:11.482 D/recite  ( 9046): turn waits silent=6910 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:11.636 D/recite  ( 9046): turn waits silent=7063 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:11.789 D/recite  ( 9046): turn waits silent=7216 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:11.943 D/recite  ( 9046): turn waits silent=7370 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:12.096 D/recite  ( 9046): turn waits silent=7523 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:12.249 D/recite  ( 9046): turn waits silent=7676 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:12.402 D/recite  ( 9046): turn waits silent=7829 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:12.555 D/recite  ( 9046): turn waits silent=7982 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:12.707 D/recite  ( 9046): turn waits silent=8135 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:12.861 D/recite  ( 9046): turn waits silent=8288 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
-12-26 04:18:13.590 D/recite  ( 9046): phone-witness ms=575 light=false clean=null votes=null/null
-12-26 04:18:14.501 D/recite  ( 9046): pass LOCAL ms=1486 dur=3600 heard=تُسْحِيلُ
-12-26 04:18:14.502 D/recite  ( 9046): score collapsed=true win=19 cor=6225:3=UNC/تسحيل
-12-26 04:18:14.503 D/recite  ( 9046): eval cur=6223:0 collapsed=true hyp=تُسْحِيلُ slots=6222:0/الله=UNC← 6222:1/الصمد=UNC← 6223:0/لم=UNC 6223:1/يلد=UNC 6223:2/ولم=UNC
-12-26 04:18:14.503 D/recite  ( 9046): stray loc=null alts=0 words=1 feed=3 prevFeed=-1 prevNoHits=true
-12-26 04:18:14.503 D/recite  ( 9046): stop-gate cloud=false noise=false outs=0 refusals={}
-12-26 04:18:15.238 D/recite  ( 9046): phone-witness ms=574 light=false clean=true votes=1/1
-12-26 04:18:15.238 D/recite  ( 9046): pass PHONES ms=575 dur=6000 heard=أَحَدٌ لَمْ يَلِدْ
-12-26 04:18:15.239 D/recite  ( 9046): cloudwords seq=5 أَحَدٌ@19.03-19.27 لَمْ@20.19-20.39 يَلِدْ@20.55-20.87
-12-26 04:18:15.239 D/recite  ( 9046): score collapsed=true win=19 cor=6221:3=COR/احد 6223:0=COR/لم 6223:1=COR/يلد
-12-26 04:18:15.240 D/recite  ( 9046): eval cur=6223:0 collapsed=true hyp=أَحَدٌ لَمْ يَلِدْ slots=6222:0/الله=MIS← 6222:1/الصمد=MIS← 6223:0/لم=COR/لم✓ 6223:1/يلد=COR/يلد✓ 6223:2/ولم=UNC 6223:3/يولد=UNC
-12-26 04:18:15.240 D/recite  ( 9046): unheardContext skip 6222:0
-12-26 04:18:15.240 D/recite  ( 9046): unheardContext skip 6222:1
-12-26 04:18:15.240 D/recite  ( 9046): advance 6223:0 -> 6223:2 hits=[6223:0=CORRECT/لم, 6223:1=CORRECT/يلد]
-12-26 04:18:15.246 D/recite  ( 9046): stop-gate cloud=true noise=false outs=0 refusals={}
-12-26 04:18:15.246 D/recite  ( 9046): wordstates flat=6223 cur=2 CCPP
-12-26 04:18:15.246 D/recite  ( 9046): advance audioMs=21186 flat=6223 word=1 after ms=21772
-12-26 04:18:15.462 D/recite  ( 9046): letters ms=213 need=false suspect=true words=0 extra=[] added=[] rival=false notes=[]
-12-26 04:18:16.539 D/recite  ( 9046): phone-witness ms=634 light=false clean=true votes=2/2
-12-26 04:18:16.539 D/recite  ( 9046): pass PHONES ms=636 dur=6000 heard=لَمْ يَلِدْ وَلَمْ يُولَدْ
-12-26 04:18:16.540 D/recite  ( 9046): cloudwords seq=6 لَمْ@20.19-20.39 يَلِدْ@20.55-20.87 وَلَمْ@21.07-21.39 يُولَدْ@21.55-21.99
-12-26 04:18:16.540 D/recite  ( 9046): score collapsed=true win=17 cor=6223:0=COR/لم 6223:1=COR/يلد 6223:2=COR/ولم 6223:3=COR/يولد
-12-26 04:18:16.541 D/recite  ( 9046): score collapsed=true win=19 cor=6223:0=COR/لم 6223:1=COR/يلد 6223:2=COR/ولم 6223:3=COR/يولد
-12-26 04:18:16.541 D/recite  ( 9046): rewindTry 6223:0 now=2 ahead=[6223:0, 6223:1, 6223:2, 6223:3]
-12-26 04:18:16.541 D/recite  ( 9046): score collapsed=true win=17 cor=6223:0=COR/لم 6223:1=COR/يلد 6223:2=COR/ولم 6223:3=COR/يولد
-12-26 04:18:16.542 D/recite  ( 9046): eval cur=6223:2 collapsed=true hyp=لَمْ يَلِدْ وَلَمْ يُولَدْ slots=6223:0/لم=COR/لم✓← 6223:1/يلد=COR/يلد✓← 6223:2/ولم=COR/ولم✓ 6223:3/يولد=COR/يولد✓ 6224:0/ولم=UNC 6224:1/يكن=UNC
-12-26 04:18:16.542 D/recite  ( 9046): advance 6223:2 -> 6223:4 hits=[6223:2=CORRECT/ولم, 6223:3=CORRECT/يولد]
-12-26 04:18:16.548 D/recite  ( 9046): stop-gate cloud=true noise=false outs=0 refusals={}
-12-26 04:18:16.548 D/recite  ( 9046): wordstates flat=6224 cur=0 PPPPP
-12-26 04:18:16.548 D/recite  ( 9046): advance audioMs=22426 flat=6223 word=3 after ms=23074
-12-26 04:18:16.742 D/recite  ( 9046): letters ms=190 need=false suspect=false words=0 extra=[] added=[] rival=false notes=[]
-12-26 04:18:17.134 D/recite  ( 9046): turn reader=6224 mine=6225 after ms=23660
-12-26 04:18:17.135 D/recite  ( 9046): wordstates flat=6225 cur=0 PPPP
-12-26 04:18:22.975 D/recite  ( 9046): reader region closed toMs=29495 after ms=5841 fromMs=23660 reqMs=23660 played=true playStartMs=23923 playEndMs=29245 untilMs=5835 bySpeech=true
-12-26 04:18:23.376 D/recite  ( 9046): reader mute lifted after ms=6242 untilMs=5835 reqMs=23660 atMs=29901 tight=true
-12-26 04:18:24.094 D/recite  ( 9046): phone-witness ms=716 light=false clean=null votes=null/null
-12-26 04:18:25.252 D/recite  ( 9046): pass LOCAL ms=1873 dur=3594 heard=فِي
-12-26 04:18:25.252 D/recite  ( 9046): gap noted cur=6225:0 from=6225
-12-26 04:18:25.252 D/recite  ( 9046): gap audioMs=22426-26301
-12-26 04:18:25.253 D/recite  ( 9046): score collapsed=true win=19 cor=6227:4=UNC/في
-12-26 04:18:25.253 D/recite  ( 9046): eval cur=6225:0 collapsed=true hyp=فِي slots=6224:3/كفوا=UNC← 6224:4/احد=UNC← 6225:0/قل=UNC 6225:1/اعوذ=UNC 6225:2/برب=UNC
-12-26 04:18:25.253 D/recite  ( 9046): stray loc=null alts=0 words=1 feed=6 prevFeed=-1 prevNoHits=false
-12-26 04:18:25.253 D/recite  ( 9046): stop-gate cloud=false noise=false outs=0 refusals={}
-12-26 04:18:26.133 D/recite  ( 9046): phone-witness ms=720 light=false clean=null votes=null/null
-12-26 04:18:26.366 D/recite  ( 9046): reader play ended reqMs=23660 rawStartMs=23923 rawEndMs=32892 speechEndMs=29245 speechPosMs=4840
-12-26 04:18:27.187 D/recite  ( 9046): pass LOCAL ms=1774 dur=1561 heard=رِيعِيعِ
-12-26 04:18:27.188 D/recite  ( 9046): score collapsed=true win=19 cor=6227:4=UNC/ريعيع
-12-26 04:18:27.188 D/recite  ( 9046): eval cur=6225:0 collapsed=true hyp=رِيعِيعِ slots=6224:3/كفوا=UNC← 6224:4/احد=UNC← 6225:0/قل=UNC 6225:1/اعوذ=UNC 6225:2/برب=UNC
-12-26 04:18:27.188 D/recite  ( 9046): stray loc=null alts=0 words=1 feed=7 prevFeed=-1 prevNoHits=true
-12-26 04:18:27.189 D/recite  ( 9046): stop-gate cloud=false noise=false outs=0 refusals={}
-12-26 04:18:27.350 D/recite  ( 9046): turn waits silent=4379 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:27.504 D/recite  ( 9046): turn waits silent=4532 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:27.656 D/recite  ( 9046): turn waits silent=4685 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:27.809 D/recite  ( 9046): turn waits silent=4838 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:27.963 D/recite  ( 9046): turn waits silent=4991 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:28.117 D/recite  ( 9046): turn waits silent=5144 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:28.270 D/recite  ( 9046): turn waits silent=5298 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:28.423 D/recite  ( 9046): turn waits silent=5451 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:28.575 D/recite  ( 9046): turn waits silent=5604 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:28.728 D/recite  ( 9046): turn waits silent=5757 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:28.881 D/recite  ( 9046): turn waits silent=5910 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:29.034 D/recite  ( 9046): turn waits silent=6062 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:29.186 D/recite  ( 9046): turn waits silent=6215 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:29.339 D/recite  ( 9046): turn waits silent=6368 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:29.492 D/recite  ( 9046): turn waits silent=6520 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:29.645 D/recite  ( 9046): turn waits silent=6673 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:29.798 D/recite  ( 9046): turn waits silent=6827 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:29.951 D/recite  ( 9046): turn waits silent=6980 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:30.104 D/recite  ( 9046): turn waits silent=7133 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:30.257 D/recite  ( 9046): turn waits silent=7286 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:30.411 D/recite  ( 9046): turn waits silent=7438 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:30.565 D/recite  ( 9046): turn waits silent=7592 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:30.717 D/recite  ( 9046): turn waits silent=7746 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:30.870 D/recite  ( 9046): turn waits silent=7899 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:31.023 D/recite  ( 9046): turn waits silent=8052 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:31.176 D/recite  ( 9046): turn waits silent=8205 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:31.329 D/recite  ( 9046): turn waits silent=8358 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:31.482 D/recite  ( 9046): turn waits silent=8510 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:31.635 D/recite  ( 9046): turn waits silent=8663 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:31.787 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:31.940 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:32.093 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:32.244 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:32.396 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:32.548 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:32.700 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:32.852 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:33.004 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:33.156 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:33.308 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:33.459 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:33.612 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:33.764 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:33.916 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:34.067 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:34.219 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:34.371 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:34.523 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:34.675 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:34.827 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:34.979 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:35.130 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:35.283 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:35.434 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:35.587 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:35.740 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:35.892 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:36.045 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:36.198 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:36.350 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:36.503 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:36.656 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:36.809 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:36.960 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:37.115 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:37.267 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:37.419 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:37.572 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:37.725 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:37.878 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:38.030 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:38.183 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:38.334 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:38.486 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:38.638 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:38.791 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:38.944 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:39.096 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:39.248 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:39.400 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:39.552 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:39.705 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:39.858 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:40.010 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:40.162 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:40.315 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:40.467 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:40.619 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:40.772 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:40.924 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:41.076 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:41.228 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:41.379 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:41.532 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:41.685 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:41.837 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:41.990 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:42.142 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:42.294 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:42.447 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:42.599 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:42.751 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:42.903 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:43.055 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:43.208 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:43.360 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:43.512 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:43.665 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:43.817 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:43.970 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:44.122 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:44.274 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:44.426 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:44.577 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:44.729 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:44.881 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:45.033 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:45.185 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:45.337 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:45.489 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:45.641 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:45.793 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:45.946 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:46.098 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:46.250 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:46.402 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:46.554 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:46.706 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:46.858 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:47.011 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:47.163 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:47.318 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:47.470 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:47.622 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:47.782 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:47.936 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:48.088 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:48.240 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:48.393 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:48.545 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:48.697 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:48.849 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:49.001 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:49.154 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:49.307 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:49.458 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:49.611 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:49.763 D/recite  ( 9046): turn waits silent=8796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
-12-26 04:18:49.925 D/recite  ( 9046): review runs=0 words=0
-12-26 04:18:49.925 D/recite  ( 9046): done reason=OK locked=6221 cur=6225 correct=8 missed=0 subst=0 uncertain=0 end=6223:3
-12-26 04:18:49.926 D/recite  ( 9046): funnel day=2026-12-26 start=9 mic_denied=0 first_text=9 locked=9 done_ok=9 done_nothing_heard=0 done_not_located=0 done_nothing_matched=0 redo=0 abandon=0 first_text_med=3384 locked_med=5640 abandon_med=none
+12-26 04:30:34.709 I/RafiqFrontEnd( 7734): munsitLocal=true
+12-26 04:30:37.279 D/recite  ( 7734): audio inject samples=612663
+12-26 04:30:37.279 D/recite  ( 7734): prior surah=1
+12-26 04:30:38.497 D/recite  ( 7734): locator warmed indexBuildMs=1857 heapDeltaKb=25724 from=loaded
+12-26 04:30:39.604 D/recite  ( 7734): engine mode=LOCAL_BY_SETTING after ms=2324
+12-26 04:30:41.803 D/recite  ( 7734): munsit prep ref ms=2210 ok=true cached=true
+12-26 04:30:43.375 D/recite  ( 7734): munsit prep engine ms=3782 cached=false opt=loaded threads=2 spin=false
+12-26 04:30:43.773 D/recite  ( 7734): locate local ms=4146 dur=2310 heard=قُلْ هُوَ اللَّهُ أَحْرَ
+12-26 04:30:44.058 D/recite  ( 7734): locate reject=fragment src=LOCAL took=284
+12-26 04:30:44.454 D/recite  ( 7734): munsit live after ms=7174
+12-26 04:30:45.137 D/recite  ( 7734): wordstates flat=6221 cur=0 PPPP
+12-26 04:30:45.137 D/recite  ( 7734): locked munsit flat=6221 after ms=7857 took=0 segMin=-1
+12-26 04:30:45.137 D/recite  ( 7734): munsit released after lock ms=7857
+12-26 04:30:45.139 D/recite  ( 7734): turn waits silent=3700 at=(6221, 0) waiting=false flat=6221 cur=0 PPPP
+12-26 04:30:45.488 D/recite  ( 7734): turn waits silent=4700 at=(6221, 0) waiting=false flat=6221 cur=0 PPPP
+12-26 04:30:47.530 D/recite  ( 7734): pass LOCAL ms=2002 dur=3882 heard=قُلْ هُوَ اللَّهُ أَحَدٌ
+12-26 04:30:47.543 D/recite  ( 7734): score collapsed=true win=15 cor=6221:0=COR/قل 6221:1=COR/هو 6221:2=COR/الله 6221:3=COR/احد
+12-26 04:30:47.585 D/recite  ( 7734): letters ready=true
+12-26 04:30:47.586 D/recite  ( 7734): phone-witness ready=true ms=10306
+12-26 04:30:47.598 D/recite  ( 7734): coverTie 6221 n=4
+12-26 04:30:47.599 D/recite  ( 7734): eval cur=6221:0 collapsed=true hyp=قُلْ هُوَ اللَّهُ أَحَدٌ slots=6220:3/من=UNC← 6220:4/مسد=UNC← 6221:0/قل=COR/قل✓ 6221:1/هو=COR/هو✓ 6221:2/الله=COR/الله✓ 6221:3/احد=COR/احد✓ 6222:0/الله=UNC 6222:1/الصمد=UNC
+12-26 04:30:47.600 D/recite  ( 7734): advance 6221:0 -> 6221:4 hits=[6221:0=CORRECT/قل, 6221:1=CORRECT/هو, 6221:2=CORRECT/الله, 6221:3=CORRECT/احد]
+12-26 04:30:47.600 D/recite  ( 7734): stop-gate cloud=false noise=false outs=0 refusals={}
+12-26 04:30:47.645 D/recite  ( 7734): wordstates flat=6222 cur=0 PP
+12-26 04:30:47.645 D/recite  ( 7734): advance audioMs=3882 flat=6221 word=3 after ms=10365
+12-26 04:30:47.954 D/recite  ( 7734): turn reader=6222 mine=6223 after ms=10674
+12-26 04:30:47.955 D/recite  ( 7734): wordstates flat=6223 cur=0 PPPP
+12-26 04:30:52.113 D/recite  ( 7734): reader region closed toMs=14808 after ms=4159 fromMs=10674 reqMs=10674 played=true playStartMs=11792 playEndMs=14558 untilMs=4134 bySpeech=true
+12-26 04:30:52.143 D/recite  ( 7734): reader mute lifted after ms=4189 untilMs=4134 reqMs=10674 atMs=14861 tight=true
+12-26 04:30:53.083 D/recite  ( 7734): phone-witness ms=781 light=false clean=null votes=null/null
+12-26 04:30:53.087 D/recite  ( 7734): pass LOCAL ms=785 dur=3600 heard=
+12-26 04:30:54.249 D/recite  ( 7734): phone-witness ms=742 light=false clean=null votes=null/null
+12-26 04:30:55.094 D/recite  ( 7734): reader play ended reqMs=10674 rawStartMs=11792 rawEndMs=17814 speechEndMs=14558 speechPosMs=2650
+12-26 04:30:55.550 D/recite  ( 7734): pass LOCAL ms=2043 dur=2585 heard=فِي
+12-26 04:30:55.551 D/recite  ( 7734): gap noted cur=6223:0 from=6223
+12-26 04:30:55.551 D/recite  ( 7734): gap audioMs=3882-12623
+12-26 04:30:55.552 D/recite  ( 7734): score collapsed=true win=19 cor=6225:3=UNC/في
+12-26 04:30:55.552 D/recite  ( 7734): eval cur=6223:0 collapsed=true hyp=فِي slots=6222:0/الله=UNC← 6222:1/الصمد=UNC← 6223:0/لم=UNC 6223:1/يلد=UNC 6223:2/ولم=UNC
+12-26 04:30:55.552 D/recite  ( 7734): stray loc=null alts=0 words=1 feed=2 prevFeed=-1 prevNoHits=false
+12-26 04:30:55.553 D/recite  ( 7734): stop-gate cloud=false noise=false outs=0 refusals={}
+12-26 04:30:55.712 D/recite  ( 7734): turn waits silent=3621 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
+12-26 04:30:55.866 D/recite  ( 7734): turn waits silent=3775 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
+12-26 04:30:56.020 D/recite  ( 7734): turn waits silent=3929 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
+12-26 04:30:56.174 D/recite  ( 7734): turn waits silent=4082 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
+12-26 04:30:56.328 D/recite  ( 7734): turn waits silent=4237 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
+12-26 04:30:56.489 D/recite  ( 7734): turn waits silent=4391 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
+12-26 04:30:56.642 D/recite  ( 7734): turn waits silent=4551 at=(6223, 0) waiting=false flat=6223 cur=0 PPPP
+12-26 04:30:57.440 D/recite  ( 7734): phone-witness ms=643 light=false clean=null votes=null/null
+12-26 04:30:58.575 D/recite  ( 7734): pass LOCAL ms=1779 dur=3600 heard=فَرَى
+12-26 04:30:58.576 D/recite  ( 7734): score collapsed=true win=19 cor=6225:3=UNC/فري
+12-26 04:30:58.576 D/recite  ( 7734): eval cur=6223:0 collapsed=true hyp=فَرَى slots=6222:0/الله=UNC← 6222:1/الصمد=UNC← 6223:0/لم=UNC 6223:1/يلد=UNC 6223:2/ولم=UNC
+12-26 04:30:58.576 D/recite  ( 7734): stray loc=null alts=0 words=1 feed=3 prevFeed=-1 prevNoHits=true
+12-26 04:30:58.576 D/recite  ( 7734): stop-gate cloud=false noise=false outs=0 refusals={}
+12-26 04:30:59.436 D/recite  ( 7734): phone-witness ms=661 light=false clean=true votes=1/1
+12-26 04:30:59.437 D/recite  ( 7734): pass PHONES ms=662 dur=6000 heard=لَمْ يَلِدْ وَلَمْ
+12-26 04:30:59.438 D/recite  ( 7734): cloudwords seq=5 لَمْ@20.17-20.41 يَلِدْ@20.53-20.89 وَلَمْ@21.05-21.37
+12-26 04:30:59.439 D/recite  ( 7734): score collapsed=true win=19 cor=6223:0=COR/لم 6223:1=COR/يلد 6224:0=COR/ولم
+12-26 04:30:59.439 D/recite  ( 7734): tieMove 0->2
+12-26 04:30:59.439 D/recite  ( 7734): eval cur=6223:0 collapsed=true hyp=لَمْ يَلِدْ وَلَمْ slots=6222:0/الله=UNC← 6222:1/الصمد=UNC← 6223:0/لم=COR/لم✓ 6223:1/يلد=COR/يلد✓ 6223:2/ولم=COR/ولم✓ 6223:3/يولد=MIS 6224:0/ولم=MIS
+12-26 04:30:59.439 D/recite  ( 7734): advance 6223:0 -> 6223:3 hits=[6223:0=CORRECT/لم, 6223:1=CORRECT/يلد, 6223:2=CORRECT/ولم]
+12-26 04:30:59.445 D/recite  ( 7734): stop-gate cloud=true noise=false outs=0 refusals={}
+12-26 04:30:59.445 D/recite  ( 7734): wordstates flat=6223 cur=3 CCCP
+12-26 04:30:59.446 D/recite  ( 7734): advance audioMs=21491 flat=6223 word=2 after ms=22166
+12-26 04:30:59.629 D/recite  ( 7734): letters ms=182 need=false suspect=false words=0 extra=[] added=[] rival=false notes=[]
+12-26 04:31:00.699 D/recite  ( 7734): phone-witness ms=709 light=false clean=true votes=2/2
+12-26 04:31:00.700 D/recite  ( 7734): pass PHONES ms=709 dur=6000 heard=لَمْ يَلِدْ وَلَمْ يُولَدْ
+12-26 04:31:00.701 D/recite  ( 7734): cloudwords seq=6 لَمْ@20.19-20.39 يَلِدْ@20.55-20.87 وَلَمْ@21.07-21.39 يُولَدْ@21.55-21.99
+12-26 04:31:00.701 D/recite  ( 7734): score collapsed=true win=16 cor=6223:0=COR/لم 6223:1=COR/يلد 6223:2=COR/ولم 6223:3=COR/يولد
+12-26 04:31:00.701 D/recite  ( 7734): score collapsed=true win=19 cor=6223:0=COR/لم 6223:1=COR/يلد 6223:2=COR/ولم 6223:3=COR/يولد
+12-26 04:31:00.702 D/recite  ( 7734): rewindTry 6223:0 now=1 ahead=[6223:0, 6223:1, 6223:2, 6223:3]
+12-26 04:31:00.702 D/recite  ( 7734): score collapsed=true win=16 cor=6223:0=COR/لم 6223:1=COR/يلد 6223:2=COR/ولم 6223:3=COR/يولد
+12-26 04:31:00.702 D/recite  ( 7734): eval cur=6223:3 collapsed=true hyp=لَمْ يَلِدْ وَلَمْ يُولَدْ slots=6223:1/يلد=COR/يلد✓← 6223:2/ولم=COR/ولم✓← 6223:3/يولد=COR/يولد✓ 6224:0/ولم=UNC 6224:1/يكن=UNC
+12-26 04:31:00.702 D/recite  ( 7734): advance 6223:3 -> 6223:4 hits=[6223:3=CORRECT/يولد]
+12-26 04:31:00.709 D/recite  ( 7734): stop-gate cloud=true noise=false outs=0 refusals={}
+12-26 04:31:00.709 D/recite  ( 7734): wordstates flat=6224 cur=0 PPPPP
+12-26 04:31:00.709 D/recite  ( 7734): advance audioMs=22707 flat=6223 word=3 after ms=23429
+12-26 04:31:00.874 D/recite  ( 7734): letters ms=164 need=false suspect=false words=0 extra=[] added=[] rival=false notes=[]
+12-26 04:31:01.205 D/recite  ( 7734): turn reader=6224 mine=6225 after ms=23925
+12-26 04:31:01.206 D/recite  ( 7734): wordstates flat=6225 cur=0 PPPP
+12-26 04:31:06.713 D/recite  ( 7734): reader region closed toMs=29432 after ms=5507 fromMs=23926 reqMs=23926 played=true playStartMs=24182 playEndMs=29182 untilMs=5506 bySpeech=true
+12-26 04:31:07.185 D/recite  ( 7734): reader mute lifted after ms=5978 untilMs=5506 reqMs=23926 atMs=29902 tight=true
+12-26 04:31:08.002 D/recite  ( 7734): phone-witness ms=814 light=false clean=null votes=null/null
+12-26 04:31:09.300 D/recite  ( 7734): pass LOCAL ms=2111 dur=3530 heard=فِي
+12-26 04:31:09.300 D/recite  ( 7734): gap noted cur=6225:0 from=6225
+12-26 04:31:09.302 D/recite  ( 7734): gap audioMs=22707-26302
+12-26 04:31:09.302 D/recite  ( 7734): score collapsed=true win=19 cor=6227:4=UNC/في
+12-26 04:31:09.303 D/recite  ( 7734): eval cur=6225:0 collapsed=true hyp=فِي slots=6224:3/كفوا=UNC← 6224:4/احد=UNC← 6225:0/قل=UNC 6225:1/اعوذ=UNC 6225:2/برب=UNC
+12-26 04:31:09.303 D/recite  ( 7734): stray loc=null alts=0 words=1 feed=6 prevFeed=-1 prevNoHits=false
+12-26 04:31:09.303 D/recite  ( 7734): stop-gate cloud=false noise=false outs=0 refusals={}
+12-26 04:31:09.467 D/recite  ( 7734): turn waits silent=2750 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:10.136 D/recite  ( 7734): reader play ended reqMs=23926 rawStartMs=24182 rawEndMs=32856 speechEndMs=29182 speechPosMs=4840
+12-26 04:31:10.457 D/recite  ( 7734): phone-witness ms=990 light=true clean=null votes=null/null
+12-26 04:31:11.388 D/recite  ( 7734): pass LOCAL ms=1920 dur=1250 heard=فِي
+12-26 04:31:11.389 D/recite  ( 7734): score collapsed=true win=19 cor=6227:4=UNC/في
+12-26 04:31:11.389 D/recite  ( 7734): eval cur=6225:0 collapsed=true hyp=فِي slots=6224:3/كفوا=UNC← 6224:4/احد=UNC← 6225:0/قل=UNC 6225:1/اعوذ=UNC 6225:2/برب=UNC
+12-26 04:31:11.389 D/recite  ( 7734): stray loc=null alts=0 words=1 feed=7 prevFeed=-1 prevNoHits=true
+12-26 04:31:11.390 D/recite  ( 7734): stop-gate cloud=false noise=false outs=0 refusals={}
+12-26 04:31:11.580 D/recite  ( 7734): turn waits silent=4832 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:11.734 D/recite  ( 7734): turn waits silent=5019 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:11.887 D/recite  ( 7734): turn waits silent=5172 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:12.043 D/recite  ( 7734): turn waits silent=5328 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:12.198 D/recite  ( 7734): turn waits silent=5482 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:12.352 D/recite  ( 7734): turn waits silent=5636 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:12.507 D/recite  ( 7734): turn waits silent=5790 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:12.664 D/recite  ( 7734): turn waits silent=5947 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:12.818 D/recite  ( 7734): turn waits silent=6102 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:12.972 D/recite  ( 7734): turn waits silent=6256 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:13.126 D/recite  ( 7734): turn waits silent=6411 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:13.280 D/recite  ( 7734): turn waits silent=6565 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:13.434 D/recite  ( 7734): turn waits silent=6718 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:13.587 D/recite  ( 7734): turn waits silent=6872 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:13.741 D/recite  ( 7734): turn waits silent=7026 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:13.895 D/recite  ( 7734): turn waits silent=7180 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:14.049 D/recite  ( 7734): turn waits silent=7334 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:14.203 D/recite  ( 7734): turn waits silent=7488 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:14.356 D/recite  ( 7734): turn waits silent=7642 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:14.510 D/recite  ( 7734): turn waits silent=7796 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:14.663 D/recite  ( 7734): turn waits silent=7949 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:14.818 D/recite  ( 7734): turn waits silent=8102 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:14.974 D/recite  ( 7734): turn waits silent=8257 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:15.131 D/recite  ( 7734): turn waits silent=8413 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:15.290 D/recite  ( 7734): turn waits silent=8575 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:15.443 D/recite  ( 7734): turn waits silent=8728 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:15.597 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:15.751 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:15.903 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:16.056 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:16.210 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:16.363 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:16.516 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:16.669 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:16.821 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:16.974 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:17.127 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:17.280 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:17.432 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:17.585 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:17.738 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:17.891 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:18.044 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:18.196 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:18.349 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:18.502 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:18.655 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:18.808 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:18.960 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:19.113 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:19.265 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:19.418 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:19.571 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:19.723 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:19.876 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:20.029 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:20.182 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:20.335 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:20.488 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:20.641 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:20.794 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:20.948 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:21.101 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:21.254 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:21.408 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:21.561 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:21.715 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:21.867 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:22.022 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:22.176 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:22.329 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:22.482 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:22.635 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:22.788 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:22.940 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:23.093 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:23.247 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:23.399 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:23.553 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:23.706 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:23.859 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:24.012 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:24.165 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:24.317 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:24.470 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:24.623 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:24.776 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:24.928 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:25.081 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:25.235 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:25.388 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:25.541 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:25.694 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:25.846 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:25.999 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:26.152 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:26.305 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:26.458 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:26.611 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:26.763 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:26.916 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:27.069 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:27.222 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:27.375 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:27.528 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:27.681 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:27.833 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:27.986 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:28.139 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:28.291 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:28.444 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:28.596 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:28.749 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:28.901 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:29.054 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:29.207 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:29.359 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:29.512 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:29.665 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:29.818 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:29.970 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:30.123 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:30.276 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:30.428 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:30.581 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:30.734 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:30.888 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:31.044 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:31.196 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:31.360 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:31.515 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:31.668 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:31.821 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:31.974 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:32.127 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:32.281 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:32.434 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:32.587 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:32.741 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:32.895 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:33.047 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:33.205 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:33.358 D/recite  ( 7734): turn waits silent=8859 at=(6225, 0) waiting=false flat=6225 cur=0 PPPP
+12-26 04:31:33.517 D/recite  ( 7734): review runs=0 words=0
+12-26 04:31:33.518 D/recite  ( 7734): done reason=OK locked=6221 cur=6225 correct=8 missed=0 subst=0 uncertain=0 end=6223:3
+12-26 04:31:33.518 D/recite  ( 7734): funnel day=2026-12-26 start=3 mic_denied=0 first_text=3 locked=3 done_ok=3 done_nothing_heard=0 done_not_located=0 done_nothing_matched=0 redo=0 abandon=0 first_text_med=6494 locked_med=7813 abandon_med=none
