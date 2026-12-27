@@ -567,20 +567,9 @@ def j_adlib():
         shot("drawer_no_" + str(len(label))); rec("drawer", dump()); back(); return False
     launch(extra="--ez adsProbe true", wait=16); nav(3); time.sleep(3)
     drawer("الإعدادات"); shot("settings"); step("settings_back", back, "APP")
-    nav(3); time.sleep(2); drawer("المكتبة"); shot("library"); time.sleep(10); rec("library", dump())
-    for k in range(12):
-        if "أبلغ عن الإعلان" in " ".join(texts(dump())): break
-        swipe(); time.sleep(1)
-    time.sleep(3); shot("library_end"); rec("library_end", dump())
-    for _ in range(10): swipe(False)
-    def sec():
-        for _ in range(8):
-            for w in ("التفسير", "التجويد", "أحكام التجويد", "غريب القرآن"):
-                if tapt(w): return
-            swipe(); time.sleep(1)
-        shot("no_section")
+    nav(3); time.sleep(2); drawer("التجويد والقراءات"); shot("shelf"); sec = lambda: tapt("التجويد", True)
     step("section_open", sec, "APP"); step("section_back", back, "AD")
-    step("library_list_back", back, "APP")
+    step("shelf_back", back, "APP")
 
 
 JOBS = {k[2:]: v for k, v in list(globals().items()) if k.startswith("j_")}
