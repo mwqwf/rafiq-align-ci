@@ -1,0 +1,104 @@
+datasets/omar-abu-hfs-siraj/tasmee3-muaalem-findings [] 2026-09-10 used=16929
+[('.gitattributes', 2504), ('BIDAYA.md', 73243), ('FIHRIS_HALA.md', 7950), ('README.md', 6877), ('adaa.py', 11303), ('export_muaalem_outputs.py', 3083), ('fahs_isqat.py', 4047), ('fahs_muaalem_api.py', 293), ('fahs_phonetizer.py', 893), ('hafiz_phonemes.py', 4352), ('muwateen_isqat.py', 2841), ('muwateen_isqat_v2.py', 3945), ('natai_muwateen_2026-08-10.txt', 7957), ('natai_phonemes_hafiz.json', 20451), ('qawaid_manhajiyya.md', 98476), ('resolver.py', 2346), ('wajiha.html', 7591), ('wajiha.py', 4043)]
+{"dataset":"omar-abu-hfs-siraj/tasmee3-muaalem-findings","config":"default","split":"train","features":[{"feature_idx":0,"name":"meta","type":{"date":{"dtype":"timestamp[s]","_type":"Value"},"model":{"dtype":"string","_type":"Value"}}},{"feature_idx":1,"name":"references","type":{"108_3":{"ar_words":{"feature":{"dtype":"string","_type":"Value"},"_type":"List"},"phonemes_per_word":{"feature":{"dtype":"string","_type":"Value"},"_type":"List"}},"103_2":{"ar_words":{"feature":{"dtype":"string","_type":"Value"},"_type":"List"},"phonemes_per_word":{"feature":{"dtype":"string","_type":"Value"},"_type":"List"}},"1_1":{"ar_words":{"feature":{"dtype":"string","_type":"Value"},"_type":"List"},"phonemes_per_word":{"feature":{"dtype":"string","_type":"Value"},"_type":"List"}}}},{"feature_idx":2,"name":"recordings","type":{"feature":{"id":{"dtype":"string","_type":"Value"},"surah":{"dtype":"int64","_type":"Value"},"ayah":{"dtype":"int64","_type":"Value"},"file":{"dtype":"string","_type":"Value"},"phonemes_text":{"dtype":"string","_type":"Value"},"phonemes_probs":{"feature":{"dtype":"float64","_type":"Value"},"_type":"List"},"phonemes_ids":{"feature":{"dtype":"int64","_type":"Value"},"_type":"List"},"sifat":{"feature":{"phonemes_group":{"dtype":"string","_type":"Value"}},"_type":"List"}},"_type":"List"}}],"rows":[{"row_idx":0,"row":{"meta":{"date":"2026-08-15T14:57:00","model":"obadx/muaalem-model-v3_2"},"references":{"108_3":{"ar_words":["إِنَّ","شَانِئَكَ","هُوَ","ٱلْأَبْتَرُ"],"phonemes_per_word":["ءِننننَ","شَاانِءَكَ","هُوَ","لءَبڇتَر"]},"103_2":{"ar_words":["إِنَّ","ٱلْإِنسَـٰنَ","لَفِى","خُسْرٍ"],"phonemes_per_word":["ءِننننَ","لءِںںںسَاانَ","لَفِۦۦ","خُسر"]},"1_1":{"ar_words":["بِسْمِ","ٱللَّهِ","ٱلرَّحْمَـٰنِ","ٱلرَّحِيمِ"],"phonemes_per_word":["بِسمِ","للَااهِ","ررَحمَاانِ","ررَحِۦۦۦۦم"]}},"recordings":[{"id":"KTR3_KAMIL","surah":108,"ayah":3,"file":"taswit_kharji/ISQAT_KTR3_KAMIL.m4a","phonemes_text":"ءِننننَشَاانِءَكَهُوَلءَبڇتَر","phonemes_probs":[0.9758973121643066,0.9985131621360779,0.9899853467941284,0.9870955944061279,0.9915603399276733,0.9997856020927429,0.9997290968894958,0.9550482630729675,0.9833016991615295,0.9554446935653687,0.9999752044677734,0.9996814727783203,0.9995777606964111,0.9998291730880737,0.8456834554672241,0.9999939203262329,0.9999839067459106,0.9999608993530273,0.9999955892562866,0.999991774559021,0.9920124411582947,0.9998281598091125,0.8930104970932007,0.9962196946144104,0.9847583770751953,0.9997325539588928,0.9973130822181702,0.9035916328430176,0.9916042685508728],"phonemes_ids":[1,34,25,25,25,25,32,13,32,29,29,25,34,1,32,22,32,26,33,27,32,23,1,32,2,38,3,32,10],"sifat":[{"phonemes_group":"ءِ"},{"phonemes_group":"ننننَ"},{"phonemes_group":"شَ"},{"phonemes_group":"اا"},{"phonemes_group":"نِ"},{"phonemes_group":"ءَ"},{"phonemes_group":"كَ"},{"phonemes_group":"هُ"},{"phonemes_group":"وَ"},{"phonemes_group":"ل"},{"phonemes_group":"ءَ"},{"phonemes_group":"بڇ"},{"phonemes_group":"تَ"},{"phonemes_group":"ر"}]},{"id":"KTR3_HADHF","surah":108,"ayah":3,"file":"taswit_kharji/ISQAT_KTR3_HADHF_HUW.m4a","phonemes_text":"ءِننننَشَاانِءَكَلءَبڇتَره","phonemes_probs":[0.9581713080406189,0.9986432790756226,0.9597871899604797,0.952019453048706,0.947712242603302,0.999796450138092,0.7962556481361389,0.9898009896278381,0.8527331948280334,0.9746548533439636,0.9633634090423584,0.9974070191383362,0.969504177570343,0.9991158843040466,0.906245231628418,0.9984477758407593,0.9966603517532349,0.9994174242019653,0.9999415874481201,0.9958326816558
+# Detecting Recitation Errors with Muaalem — Research Findings
+
+**Status: research findings and proof-of-concept — not a finished tool.**
+
+This repository documents experiments built **on top of** [`obadx/muaalem-model-v3_2`](https://huggingface.co/obadx/muaalem-model-v3_2). All credit for the model belongs to its authors; this work only explores what it can and cannot do for detecting errors in Quran memorization review (*tasmee'*).
+
+## What was established
+
+**1. Vowel-substitution errors are detected and localized.** 11/11 attribute levels agreed. Verified with paired recordings differing in one vowel only.
+
+**2. Omitted words disappear from `phonemes.text`.** When a word is not recited, its phonemes are absent from the output — the character count drops by exactly the word's phoneme length. Verified on two independent examples (3-phoneme word: 29→26; 12-phoneme word: 29→17).
+
+**Governing principle: what is not uttered is not emitted.**
+
+**3. Which word was omitted can be located from text alone — no timestamps needed.** A best-drop LCS comparison against the reference nominates the omitted word. 7/7 on seven recordings (correct recitations, single omission, double omission, repetition) with **no false alarms**.
+
+**4. Speed.** Running in `float32` instead of the default `bfloat16` gave ~4.5× speedup on a 2011 CPU with full accuracy preserved (102.7s → 22.9s for a 4-word verse). ONNX export succeeded and gave ~13× total, at the cost of significant added complexity.
+
+## What was NOT established — please read
+
+- All tests used **a proficient reciter and a child, deliberate clean errors, verses of four to twenty words**. Not tested: beginners, hesitation, breath sounds, errors at verse boundaries, long verses.
+- **No cutoff threshold was derived.** Two examples are not enough. The tool nominates and shows raw numbers; a human teacher decides.
+- **Character substitution** detection is unreliable for phonetically close pairs (3/7 overall). The tool distinguishes *confident* detections from *suspected* ones (see below).
+
+## Design constraints
+
+- **Fully local.** Student audio never leaves the device.
+- **The machine nominates; the teacher decides.** A breath sound appeared in one output and was confirmed by ear as a real, harmless sound — proof that raw model output needs a human filter.
+- **Built for the weakest device**, not ours.
+
+## Contents
+
+- `muwateen_isqat_v2.py` — omission locator (best-drop LCS, no threshold)
+- `muwateen_isqat.py` — first attempt (documented failure, kept for the lesson)
+- `hafiz_phonemes.py` — runs the model once and saves all outputs
+- `natai_phonemes_hafiz.json` — saved raw outputs (no audio)
+- `natai_muwateen_2026-08-10.txt` — raw scoring tables
+- `fahs_*.py` — exploratory probes
+- `qawaid_manhajiyya.md` — full methodology log, 18 chapters (Arabic). Every result carries its measured numbers and its stated limits.
+
+**Audio recordings are not included** — they are reciters' voices.
+
+## License / intent
+
+This is *sadaqah jariyah* — free, non-commercial, given for the sake of Allah. Use it, build on it, no permission needed. We ask only for du'a.
+
+---
+
+# كشفُ أخطاء التلاوة بنموذج المُعلِّم — نتائجُ بحث
+
+**الحال: نتائجُ بحثٍ وإثباتُ جدوى — ليست أداةً جاهزة.**
+
+بناءٌ **على** نموذج `obadx/muaalem-model-v3_2`، والفضلُ فيه لأصحابه. وهذا العملُ استكشافٌ لما يقدر عليه وما لا يقدر، في خدمة تسميع الحفظ.
+
+## ما ثبت
+
+**١ — خطأُ الحركة يُكشَف ويُوطَّن.** ١١/١١ من مستويات الصفات، بتسجيلين متطابقين إلّا في حركةٍ واحدة.
+
+**٢ — الكلمةُ المحذوفة تختفي من مخرَج الفونيمات** بعدد فونيماتها بالضبط. مُثبَتٌ بمثالين مستقلَّين. **الأصلُ الجامع: ما لم يُنطَق لا يُخرَج.**
+
+**٣ — موضعُ الكلمة المسقَطة يُعرَف من النصّ وحده** بلا توقيتاتٍ صوتيّة. ٧/٧ على سبعة تسجيلات، **بلا إنذارٍ كاذب**.
+
+**٤ — الزمن:** `float32` بدل `bfloat16` أعطى ~٤.٥× على معالجٍ من ٢٠١١ بدقّةٍ تامّة.
+
+## ما استُجدّ (حتى ١ أيلول ٢٠٢٦)
+
+أداةٌ عاملة (`adaa.py`) — تأخذ ملفًّا وسورةً وآية، وتكشف اللحن الجليّ وحده: إسقاطٌ، زيادةٌ، حركةٌ، تغييرُ حرف. تُرشِّح، ويُقرّ الشيخُ، وتُسجَّل النتيجة.
+
+وواجهةٌ محلّيّة (`wajiha.py` + `wajiha.html`) — سحبٌ وإفلاتٌ في المتصفّح، على 127.0.0.1 بلا موردٍ خارجيّ.
+
+و`resolver.py` — يحوّل موضعَ الحرف إلى كلمةٍ ونوعِ موضع.
+
+### حدودٌ مقيسة — تُقرَأ قبل البناء
+
+| الصنف | الحال |
+|---|---|
+| الحركات | مُثبَت |
+| الشدّة (حرفٌ لا حركة) | مُثبَتة |
+| الإسقاط | يعمل |
+| الزيادة | تتأثّر بضجيج التسجيل |
+| تغييرُ الحرف | ٣ من ٧ — العلّةُ مجهولة |
+| تغييرُ الكلمة | يُكشَف ويُوطَّن |
+
+وقرارٌ حاكم: أحكامُ التجويد خارج نطاق الأداة — اجتهاديّةٌ تختلف بها المؤسّسات.
+
+والتفصيلُ كلُّه في `BIDAYA.md` و`qawaid_manhajiyya.md` (تسعةَ عشرَ بابًا).
+
+## ما لم يثبت — يُقرَأ قبل البناء عليه
+
+- كلُّ الاختبارات: **قارئٌ متقنٌ وطفل، أخطاءٌ نظيفةٌ متعمَّدة، آياتٌ من أربعٍ إلى عشرين كلمة.** لم يُختبَر: مبتدئ، تلعثم، أطرافُ الآيات، آياتٌ طويلة.
+- **لا عتبةَ قاطعة** — مثالان لا يكفيان. الأداةُ تُرشِّح وتعرض الأرقامَ الخام، والحكمُ للمعلّم.
+
+## قيودٌ حاكمة
+
+- **محلّيٌّ بالكامل** — صوتُ الطالب لا يغادر جهازه.
+- **الآلةُ تُرشِّح والمدرّسُ يُقرّ.** ظهرت في أحد المخرَجات هاءُ نَفَسٍ، فتبيّن بالسماع أنّها صوتٌ حقيقيٌّ لا خطأ — شاهدٌ على أنّ مخرَج الآلة يحتاج أذنَ عالِم.
+- **الأداةُ للأضعف** — تُبنى لأضعف جهازٍ يملكه المعلّم.
+
+## القصد
+
+صدقةٌ جارية — مجّانًا، لا ربحَ فيه ولا اشتراك. من أراد أن يبنيَ عليه فلا يستأذن. ونسأل الله الإخلاصَ والقبول، ونطلب الدعاء.

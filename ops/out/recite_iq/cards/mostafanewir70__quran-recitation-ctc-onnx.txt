@@ -1,0 +1,21 @@
+mostafanewir70/quran-recitation-ctc-onnx ['license:apache-2.0'] 2026-10-05 used=241230289
+[('.gitattributes', 1519), ('README.md', 910), ('config.json', 2244), ('onnx/model_q4.onnx', 241230289), ('preprocessor_config.json', 213), ('special_tokens_map.json', 95), ('tokenizer.json', 2105), ('tokenizer_config.json', 1400), ('vocab.json', 672)]
+---
+license: apache-2.0
+language: [ar]
+library_name: transformers.js
+pipeline_tag: automatic-speech-recognition
+base_model: rabah2026/wav2vec2-large-xlsr-53-arabic-quran-v_final
+tags: [quran, arabic, wav2vec2, ctc, onnx]
+---
+
+# Quran recitation recognition (ONNX, int8) for Transformers.js
+
+An ONNX export (4-bit weight quantisation, MatMulNBits, ~240 MB) of
+[rabah2026/wav2vec2-large-xlsr-53-arabic-quran-v_final](https://huggingface.co/rabah2026/wav2vec2-large-xlsr-53-arabic-quran-v_final)
+(Apache-2.0) for use in the browser and on phones with Transformers.js / ONNX Runtime.
+
+It is a CTC (frame-synchronous) model: it outputs Arabic text **with harakat** and can be run on the audio heard so
+far every few hundred milliseconds, which allows live, word-by-word checking of a recitation against the known ayah.
+
+No weights were changed; only the format. All credit for training goes to the original author.

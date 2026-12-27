@@ -1,0 +1,34 @@
+datasets/tarteel-ai/tlog ['license:cc-by-4.0', 'size_categories:100K<n<1M'] 2026-09-17 used=1224343805062
+[('.gitattributes', 2265), ('README.md', 1311), ('data/clean-00000-of-00411.parquet', 158824889), ('data/clean-00001-of-00411.parquet', 181325969), ('data/clean-00002-of-00411.parquet', 144513058), ('data/clean-00003-of-00411.parquet', 198807643), ('data/clean-00004-of-00411.parquet', 193719722), ('data/clean-00005-of-00411.parquet', 175586835), ('data/clean-00006-of-00411.parquet', 178305237), ('data/clean-00007-of-00411.parquet', 155869241), ('data/clean-00008-of-00411.parquet', 170825414), ('data/clean-00009-of-00411.parquet', 185071223), ('data/clean-00010-of-00411.parquet', 234295703), ('data/clean-00011-of-00411.parquet', 370994472), ('data/clean-00012-of-00411.parquet', 330462841), ('data/clean-00013-of-00411.parquet', 301065811), ('data/clean-00014-of-00411.parquet', 256712471), ('data/clean-00015-of-00411.parquet', 191175892), ('data/clean-00016-of-00411.parquet', 155991087), ('data/clean-00017-of-00411.parquet', 163691119), ('data/clean-00018-of-00411.parquet', 159687502), ('data/clean-00019-of-00411.parquet', 176067220), ('data/clean-00020-of-00411.parquet', 182264500), ('data/clean-00021-of-00411.parquet', 144048502), ('data/clean-00022-of-00411.parquet', 150039365), ('data/clean-00023-of-00411.parquet', 153867432), ('data/clean-00024-of-00411.parquet', 161628605), ('data/clean-00025-of-00411.parquet', 162971129), ('data/clean-00026-of-00411.parquet', 157518001), ('data/clean-00027-of-00411.parquet', 146661624)]
+ERR HTTP Error 401: Unauthorized
+---
+language:
+- ar
+size_categories:
+- 100K<n<1M
+license: cc-by-4.0
+---
+
+TLOG is a dataset consisting of audio recitations of Quranic Ayahs and their corresponding Quranic texts.
+
+### Features
+Each data point of this dataset consists of the following features:
+- `audio`: audio recitation of a specific Ayah in the Quran
+  - for a clean data point:
+    - `array`: the audio signal in array form
+    - `sample_rate`: the sample rate of the audio signal
+    - `path`: the file name, which, for a clean data point, should correspond to the verse that’s being recited:
+      - The format is: `surahNum_ayahNum_id.wav`
+      - For example, `2_1_2321423.wav` corresponds to the text in Surah 2, Verse 1.
+  - for an unclean data point:
+    - `bytes`: the raw audio bytes, un-decoded, as it could be corrupt
+    - `path`: the file name
+- `label`: Arabic text of the Ayah recited, in Uthmani script with Tashkeel. If data point is unclean, label is 0.
+- `is_clean`: indicates whether the specific data point is clean or unclean.
+
+### Splits
+- `clean`: audio files that follow a valid filename format and is not corrupt
+- `unclean`: audio files that do not follow a valid filename format and/or is corrupt
+
+### Note
+The labels were inferred from the Surah/Ayah number of the audio filename and are not validated further.

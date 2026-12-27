@@ -1,0 +1,122 @@
+uabbas79/quran-phoneme-w2v-bert ['license:mit'] 2026-12-23 used=12142951243
+[('.gitattributes', 1519), ('README.md', 35252), ('add_h1c/config.json', 1911), ('add_h1c/model.safetensors', 2422995060), ('add_h1c/vocab.json', 618), ('add_h2p/config.json', 1911), ('add_h2p/model.safetensors', 2422995060), ('add_h2p/vocab.json', 618), ('config.json', 1911), ('inference.py', 52490), ('mid_head/config.json', 429), ('mid_head/model.safetensors', 25358952), ('model.safetensors', 2422995060), ('qalqala_head.json', 130880), ('quran_lattice.json.gz', 2616991), ('vocab.json', 618)]
+---
+license: mit
+language:
+- ar
+library_name: transformers
+pipeline_tag: automatic-speech-recognition
+base_model: facebook/w2v-bert-2.0
+datasets:
+- obadx/muaalem-annotated-v3
+- tarteel-ai/tlog
+- fawazahmed0/quran-audio
+tags:
+- quran
+- tajweed
+- phoneme-recognition
+- ctc
+- wav2vec2-bert
+---
+
+# Quran recitation phoneme model (w2v-BERT 2.0, CTC) — v4.4
+
+Listens to Quran recitation (Hafs 'an 'Asim) and writes down the sounds that were recited, including short vowels,
+vowel length and sukun, without being told the ayah. It points to words that were recited differently from every legal
+reading: with the ayah given, or (since v4.3.2) after finding the ayah from the recitation itself.
+
+- **Architecture:** `Wav2Vec2BertForCTC` (606M parameters), fine-tuned from
+  [facebook/w2v-bert-2.0](https://huggingface.co/facebook/w2v-bert-2.0). Input: 16 kHz mono audio. One output frame
+  every 40 ms.
+- **Output units:** the 43 phoneme symbols of [obadx/muaalem-model-v3_2](https://huggingface.co/obadx/muaalem-model-v3_2)
+  (`vocab.json`, blank = `[PAD]` = 0). A long vowel appears as a repeated madd letter (e.g. `َاا`).
+- **Add-on models (v4.3):** `add_h1c/` and `add_h2p/`, two fine-tunes of this model with the same architecture, used
+  only for the added vowel/length flags on the benchmark path (`--manifest`). Plain transcription loads one model.
+- **Mid-layer head (v4.4):** `mid_head/` (6.3M parameters), a small CTC head on this model's middle layers. It only
+  confirms a vowel or vowel-length flag on a recitation where no other check flags a word (see below).
+
+## Versions
+
+| Version | What changed | Test PER | Recitations wrongly flagged (thr 0.3) |
+|---|---|---|---|
+| **v4.4** (current) | Mid-layer head fallback (new folder `mid_head/`; model and add-on weights unchanged): on a recitation where v4.3.2 flags no word, a word that this model or an add-on decodes with a vowel or length difference is flagged when a small head on the model's middle layers confirms that difference. Transcripts unchanged. `--no_mid` gives v4.3.2 | **0.54 %** | **1.24 %** |
+| v4.3.2 | `inference.py` only, same weights as v4.3.1: audio files are checked against the ayah the script finds from the recording (all 6,236 ayat, new file `quran_lattice.json.gz`); `tj3` is the legal reading of every word except the flagged one, or the plain transcript when the match is not certain. `--free` gives the plain transcript (the default up to v4.3.1); `--manifest` runs as in v4.3.1 | **0.54 %** | **1.24 %** |
+| v4.3.1 | Added flags only: add-on thresholds 0.03 / 0.04 (were 0.05 / 0.06) and a recording gate (at most 5 `add_h1c` candidate words; best vowel/length word not outscored by another word). `--v43` gives v4.3, `--no_add` v4.2.2 | **0.54 %** | **1.24 %** |
+| v4.3 | Two add-on models (`add_h1c/`, `add_h2p/`) can add one vowel or vowel-length flag on a recitation where v4.2.2 flags no word; weights, transcripts and every other verdict as v4.2.2. `--no_add` gives v4.2.2 | **0.54 %** | **1.24 %** |
+| v4.2.2 | Qalqala check retrained to be steadier on real recordings (silence or noise before/after the recitation); weights, `inference.py`, transcripts and word verdicts as v4.2.1 | **0.54 %** | **1.24 %** |
+| v4.2.1 | Optional qalqala check on dal (`--qalqala`, file `qalqala_head.json`); weights, transcripts and word verdicts as v4.2 | **0.54 %** | **1.24 %** |
+| v4.2 | `inference.py` only, same weights as v4: when the ayah is given (`--manifest`), restart removal keeps a repeat that is part of the ayah's text (e.g. 24:40) | **0.54 %** | **1.24 %** |
+| v4.1 | `inference.py` only, same weights as v4: on the benchmark, at most one word per recitation is flagged, the one with the highest score (`--all_words` restores v4). Threshold 0.078 | **0.61 %** | **1.57 %** |
+| v4 | Stage 3: more reciters ([fawazahmed0/quran-audio](https://huggingface.co/datasets/fawazahmed0/quran-audio)), training for band-limited audio, new feature normalisation. `inference.py`: reciter restarts removed. Word-verdict threshold for the checker score: 0.078 | **0.61 %** | **1.57 %** |
+| v3 | Word-verdict fix in `inference.py`: the iqlab / ikhfa meem (`۾`) counts as `م`. Same weights as v2 | 1.22 % | 2.25 % |
+| v2 | Stage 2: continued training on app recordings ([tarteel-ai/tlog](https://huggingface.co/datasets/tarteel-ai/tlog)) | 1.22 % | 2.19 % |
+| v1 | Stage 1: studio recitation only | 1.44 % | 2.58 % |
+
+Each version is a tag of this repository: `python inference.py --revision v3 recitation.wav` loads an older one.
+**v4 needs its own `inference.py`** (the feature normalisation changed); older versions need theirs.
+
+## Use
+
+```bash
+pip install torch torchaudio "transformers>=4.46" soundfile numpy huggingface_hub
+python inference.py recitation.wav           # checked against the ayah found from the audio (v4.3.2, see below)
+# {"audio": "recitation.wav", "id": "recitation.wav", "tj3": "...", "ayah_id": {"accept": true, "ayah": "53:54", ...}}
+python inference.py --free recitation.wav    # plain transcript (the default up to v4.3.1)
+# {"audio": "recitation.wav", "phonemes": "...", "tj3": "..."}
+```
+
+`inference.py` reads the audio, resamples it to 16 kHz if needed and decodes greedily. `phonemes` is the model's
+own symbol string; `tj3` is the same in the
+[Quran Tajweed Benchmark](https://huggingface.co/datasets/Quran-Lab/quran-tajweed-benchmark)'s phoneme tokens.
+
+**Reciter restarts.** Reciters often go back and re-read part of an ayah. `tj3` keeps the passage once: when a
+passage of at least 6 phonemes is immediately read again (the first attempt may stop early), the first attempt is
+dropped. Repeats that belong to the ayah's text continue differently and are kept. With `--manifest` (the ayah is
+known), a first attempt is dropped only if that does not move the transcript farther from the closest legal reading, so
+a repeat that the ayah itself contains (24:40 reads "mawjun min fawqihi" twice) is kept (v4.2). Without the ayah, no
+text is used.
+
+### Qalqala on dal (since v4.2.1, optional; head v4.2.2)
+
+```bash
+python inference.py --manifest MANIFEST.jsonl.gz --scorer BENCH_REPO/scorer/score_v4_bench.py --out hyps.jsonl --qalqala
+# each line gains "qalqala": [{"i": word index, "score": P(missing or weak), "flag": true|false}, ...]
+```
+
+The model writes down qalqala almost every time a dal needs it, whether or not the reciter did it, so its transcript
+cannot show a missing qalqala. A small separate classifier (logistic regression on the model's layer-20 states over
+the word and the dal's release) gives each dal qalqala site a probability that qalqala was missing or weak. A site is
+a word whose legal reading has a dal with no vowel after it. Nothing else in the output changes.
+
+Trained on learner recordings of Surat al-Ikhlas (our own data; 192 speakers), tested on 96 other speakers. Since
+v4.2.2 the training copies also include each recording with 0.2-0.5 s of silence or faint noise before and after,
+and with that padding trimmed again, so the check depends less on how tightly a recording is cut:
+
+| Speaker-held-out learners, Surat al-Ikhlas | Model transcript (v4.2) | Qalqala check v4.2.1 | Qalqala check v4.2.2 |
+|---|---|---|---|
+| Separation of missing/weak vs correct qalqala (AUC) | 0.72 | 0.868 | **0.886** |
+| Same, recordings with silence/noise added before and after, then trimmed (mean of 3 setups) | — | 0.869 | **0.886** |
+| Flags that change when silence/noise is added (mean of 6 setups) | — | 16.3 % | **13.4 %** |
+| Missing/weak qalqala found, default threshold (`fa5`) | — | 47 % at 8.2 % false alarms | **51 %** at 7.7 % false alarms |
+| Same, `--qalqala_threshold fa10` | — | 61 % at 14 % false alarms | 73 % at 17 % false alarms |
+
+Thresholds were set on development speakers only (v4.2.2: on trimmed recordings). For best results cut leading and
+trailing silence before scoring. Only dal is covered (not ق ط ب ج), and only one surah was seen in
+training, so treat a flag as a hint to listen again.
+
+### Word verdicts on the Quran Tajweed Benchmark
+
+```bash
+python inference.py --manifest BENCH/manifests/<tier>.jsonl.gz \
+    --scorer BENCH_REPO/scorer/score_v4_bench.py --out hyps.jsonl
+python BENCH_REPO/scorer/score_v4_bench.py --bench BENCH --hyp hyps.jsonl --word-source words --threshold 0.078
+```
+
+`BENCH` is a benchmark config written out with the benchmark's `scorer/parquet_to_bench.py`. A word is a candidate
+when the greedy decode of that word matches none of its legal readings. Each candidate is re-scored on the audio:
+the log-likelihood of what was decoded minus that of the best legal reading, per frame, with the neighbouring words
+held fixed. The word is flagged when the score is at least the threshold.
+
+**One flag per recitation (v4.1).** Each of the benchmark's mistake recitations holds one mistake, and it counts as
+pointed to only when that word and no other is flagged. A mistake often also lowers a neighbouring word's score, so
+`inference.py` keeps only the highest-scoring word of each recitation and gives ever

@@ -1,0 +1,244 @@
+datasets/Elbakrin/quran-recitation-contributions ['license:other', 'size_categories:n<1K'] 2026-12-24 used=527637300
+[('.gitattributes', 2504), ('LICENSE.md', 9330), ('README.md', 28815), ('data/2026/12/20-000.parquet', 19504488), ('data/2026/12/21-000.parquet', 37438278), ('data/2026/12/22-000.parquet', 241238458), ('data/2026/12/23-000.parquet', 140500376), ('data/2026/12/24-000.parquet', 88492193), ('data/2026/12/24-001.parquet', 463507), ('schema_version.txt', 2)]
+ERR HTTP Error 401: Unauthorized
+---
+license: other
+license_name: quran-recitation-open-model-1.0
+license_link: LICENSE.md
+language:
+- ar
+task_categories:
+- automatic-speech-recognition
+tags:
+- quran
+- recitation
+- tajweed
+- arabic
+- audio
+- speech
+- crowdsourced
+pretty_name: Quran recitation contributions (v1, raw audio)
+configs:
+- config_name: default
+  data_files: data/**/*.parquet
+extra_gated_heading: Non-commercial use and the contributors' privacy · الاستخدام غير التجاري وخصوصية المساهمين
+extra_gated_prompt: >-
+  These are real people reciting the Quran, contributed with their consent so
+  free, non-commercial recitation models can be built. By requesting access you
+  agree to: (1) use the data only for non-commercial purposes, under
+  this dataset's licence (LICENSE.md); (2) publish every model built with it
+  openly, with its full weights, before it reaches anyone (no closed models,
+  free or paid); (3) never redistribute the audio; (4) never try to identify a speaker; (5) if a recording is
+  removed from this dataset, delete it from every copy you downloaded within
+  30 days, and do not use it in any new training after that (watch its history
+  or re-download each release); (6) treat the recitations with the
+  respect due to the Quran; (7) once approved, your project (its name, link,
+  description and icon from this form) may be listed on bakrin.com among the
+  projects that use this dataset.
+  —
+  هذه أصوات أناس حقيقيين يتلون القرآن، ساهموا بها بموافقتهم لبناء مودلات تسميع
+  مجانية غير تجارية. بطلبك الوصول توافق على: (1) الاستخدام غير التجاري فقط وفق
+  ترخيص المجموعة (LICENSE.md)؛ (2) نشر كل مودل يُبنى بها مفتوحًا بأوزانه
+  كاملة قبل أن يصل إلى أحد (لا مودلات مغلقة، مجانية أو مدفوعة)؛ (3) عدم إعادة
+  نشر الصوت؛ (4) عدم محاولة التعرف على أي قارئ؛ (5) إذا أُزيل تسجيل من
+  هذه المجموعة، فاحذفه من كل نسخة نزّلتها خلال 30 يومًا، ولا تستعمله في أي
+  تدريب جديد بعد ذلك؛ (6) معاملة التلاوات بما يليق بكتاب الله؛ (7) إذا قُبل
+  طلبك، فقد يُذكر مشروعك (اسمه ورابطه ووصفه وأيقونته من هذا النموذج) في موقع bakrin.com
+  ضمن المشاريع التي تستعمل هذه المجموعة.
+extra_gated_description: >-
+  Include a link that shows your project exists and is being worked on: its
+  page, official website, app store listing, code repository or any other
+  source. Requests without one are not approved.
+  —
+  أرفق رابطًا يبيّن أن مشروعك موجود ويُعمل عليه: صفحته التعريفية، أو موقعه
+  الرسمي، أو صفحته في المتجر، أو مستودع كوده، أو أي مصدر آخر. ولا يُقبل طلب بلا رابط.
+extra_gated_fields:
+  Name: text
+  Affiliation: text
+  Project name · اسم المشروع: text
+  Project link, required (page, official website, store listing or code) · رابط المشروع، إلزامي (صفحته أو موقعه الرسمي أو المتجر أو الكود): text
+  Project description · وصف المشروع: text
+  Project icon link, a square image (write none if there is none) · رابط أيقونة المشروع، صورة مربعة (اكتب none إن لم توجد): text
+  Intended use: text
+  I agree to use this data only for non-commercial purposes: checkbox
+  I will publish every model built with this data openly with its full weights: checkbox
+  I will not redistribute the audio: checkbox
+  I will not try to identify any speaker: checkbox
+  I will delete removed recordings from my copies within 30 days and not use them in new training: checkbox
+  I agree that my project (name, link, description and icon) is listed on the BAKRIN website · أوافق على ذكر مشروعي (اسمه ورابطه ووصفه وأيقونته) في موقع BAKRIN: checkbox
+---
+
+# Quran Recitation Contributions (v1) · تسجيلات تسميع القرآن المساهَم بها
+
+**[English](#english) · [العربية](#arabic)**
+
+| | |
+|---|---|
+| Recordings · التسجيلات | Real learners reciting from memory · متعلمون يسمّعون حفظهم |
+| Audio · الصوت | FLAC, 16 kHz, mono, 16-bit |
+| Language · اللغة | Quranic Arabic · العربية (القرآن الكريم) |
+| Licence · الترخيص | [Open-Model Data Licence 1.0](LICENSE.md): non-commercial, every model open with its weights · غير تجاري، وكل مودل مفتوح بأوزانه |
+| Access · الوصول | Gated, manual approval; a link to your project is required · بطلب وموافقة يدوية، ورابط المشروع شرط |
+| Updated · التحديث | Daily · يوميًا |
+| App · التطبيق | [Google Play](https://play.google.com/store/apps/details?id=com.bakrin.recite_the_holy_quran) · [bakrin.com/quran](https://www.bakrin.com/quran) |
+
+<!-- stats -->
+## Numbers · الأرقام
+
+_Updated with every daily run, last on 2026-12-24 (UTC) · تُحدَّث مع كل نشر يومي، آخرها 2026-12-24_
+
+### Published · المنشور
+
+| | |
+|---|---:|
+| Recordings · التسجيلات | 320 |
+| Contributors · المساهمون | 150 |
+| Hours · الساعات | 8.8 |
+| Minutes · الدقائق | 530 |
+| Surahs · السور | 64 / 114 |
+
+**By surah · حسب السورة**
+
+| # | surah · السورة | minutes · دقائق |
+|---:|---|---:|
+| 1 | الفاتحة | 41 |
+| 2 | البقرة | 113 |
+| 3 | آل عمران | 119 |
+| 4 | النساء | 5 |
+| 6 | الأنعام | 2 |
+| 7 | الأعراف | 4 |
+| 8 | الأنفال | 1 |
+| 12 | يوسف | 1 |
+| 17 | الإسراء | 2 |
+| 18 | الكهف | 1 |
+| 21 | الأنبياء | 1 |
+| 25 | الفرقان | 0 |
+| 26 | الشعراء | 2 |
+| 29 | العنكبوت | 4 |
+| 30 | الروم | 0 |
+| 31 | لقمان | 0 |
+| 36 | يس | 7 |
+| 37 | الصافات | 0 |
+| 39 | الزمر | 1 |
+| 41 | فصلت | 8 |
+| 46 | الأحقاف | 1 |
+| 50 | ق | 6 |
+| 52 | الطور | 0 |
+| 53 | النجم | 11 |
+| 54 | القمر | 26 |
+| 55 | الرحمن | 24 |
+| 56 | الواقعة | 9 |
+| 59 | الحشر | 0 |
+| 65 | الطلاق | 6 |
+| 66 | التحريم | 2 |
+| 67 | الملك | 4 |
+| 70 | المعارج | 0 |
+| 71 | نوح | 0 |
+| 72 | الجن | 0 |
+| 74 | المدثر | 6 |
+| 75 | القيامة | 2 |
+| 78 | النبأ | 8 |
+| 80 | عبس | 4 |
+| 81 | التكوير | 6 |
+| 82 | الانفطار | 1 |
+| 83 | المطففين | 6 |
+| 84 | الانشقاق | 5 |
+| 85 | البروج | 5 |
+| 86 | الطارق | 18 |
+| 87 | الأعلى | 0 |
+| 89 | الفجر | 11 |
+| 90 | البلد | 5 |
+| 91 | الشمس | 4 |
+| 92 | الليل | 7 |
+| 93 | الضحى | 2 |
+| 95 | التين | 1 |
+| 97 | القدر | 1 |
+| 98 | البينة | 17 |
+| 99 | الزلزلة | 1 |
+| 100 | العاديات | 2 |
+| 101 | القارعة | 0 |
+| 103 | العصر | 4 |
+| 104 | الهمزة | 4 |
+| 105 | الفيل | 2 |
+| 108 | الكوثر | 0 |
+| 109 | الكافرون | 1 |
+| 112 | الإخلاص | 1 |
+| 113 | الفلق | 0 |
+| 114 | الناس | 1 |
+
+**By gender · حسب الجنس**
+
+| | minutes · دقائق |
+|---|---:|
+| Not given · لم يُذكر | 531 |
+
+**By age · حسب العمر**
+
+| | minutes · دقائق |
+|---|---:|
+| Not given · لم يُذكر | 531 |
+
+**By dialect · حسب اللهجة**
+
+| | minutes · دقائق |
+|---|---:|
+| Not given · لم يُذكر | 531 |
+
+A group with fewer than three contributors is counted under *Other*. · المجموعة التي فيها أقل من ثلاثة مساهمين تُعدّ في «أخرى».
+
+### Under review · تحت المراجعة
+
+1,671 recordings (3,131 minutes) from 498 contributors are waiting to be listened to before publication; they are not in the dataset yet. · 1,671 تسجيلًا (3,131 دقيقة) من 498 مساهمًا تنتظر الاستماع إليها قبل النشر، وليست في المجموعة بعد.
+<!-- /stats -->
+| Maintainer · المسؤول | [@elBakrin](https://x.com/elBakrin) on X (Twitter) · على إكس (تويتر) |
+
+---
+
+<a id="english"></a>
+
+## English
+
+### What is this?
+
+Recitation recordings contributed by users of the free app
+**"Holy Quran: Memorize & Recite"** (القرآن الكريم - حفظ وتسميع), each with
+explicit, revocable consent given by an adult (18+): the speaker, or the
+father of a speaker under 18. A reader opens a surah, recites from memory, and
+then chooses whether to share that recording.
+
+### Goals
+
+- **Free recitation models.** Help build open, free models that listen to a
+  learner reciting the Quran and follow along word by word, so anyone can
+  practise memorisation without a paid service.
+- **Real learners, real conditions.** Most Quran audio online is professional
+  reciters in studios. Learners recite on phones, at home, with pauses,
+  restarts and mistakes. Models need to hear that to help them.
+- **Never commercial.** The data may only be used for non-commercial work, and
+  the speakers' privacy comes first.
+
+### v1: audio only
+
+This initial release has **only the audio** and simple metadata. It contains
+no transcription, no word timings, no error marks and no output of any AI
+model. Contributors agreed that
+their recordings may be published and made available to develop recitation
+models, so the app owner may later segment, transcribe, time and annotate
+published recordings and update them here.
+
+### Two stages: raw now, sorted later
+
+Every row has a `stage`. Today all of them are `raw`:
+
+| `stage` | what it is |
+|---|---|
+| `raw` | The whole session as recorded, published after the app owner listened to it and accepted it. **Not filtered:** not segmented, not transcribed, and not checked by reviewers. It may hold pauses, restarts, mistakes and some speech that is not recitation |
+
+Raw recordings are published first so they are available sooner. A project whose
+access was approved may segment, transcribe and filter them for its own work
+under the licence: what it derives is still Data, and the audio may not be
+redistributed. Later, the app owner may sort the published recordings (split
+them into segments, with their text, word timings and mistakes, checked by our
+reviewers) and add them here as a second stage. Sorting does not use the
+output of listening models whose rights forbid it. They keep the same
+`recording_id`, so they can b
