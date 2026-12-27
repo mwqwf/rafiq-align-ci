@@ -30,10 +30,10 @@ open(O + "/_env.txt", "w").write(sh("shell", "run-as", P, "ls", "-lR", "files/mo
 for iid, z in json.load(open(D + "/info.json", encoding="utf-8")).items():
     sh("shell", "am", "force-stop", P); put(f"{D}/{iid}.wav", "files/tasmi_inject.wav"); sh("logcat", "-c")
     sh("shell", f"""run-as {P} sed -i -e '/recite_eye/d' -e 's#</map>#<string name="recite_eye">{z.get('eye', 'VISIBLE')}</string></map>#' shared_prefs/rafiq_prefs.xml""")
-    sh("shell", "am", "start", "-n", P + "/com.ali.rafiq.MainActivity", "--es", "setRiwaya", z["rw"], "--es", "tasmiCloud", "off", "--ez", "munsitLocal", "true", "--ez", "openReciteWithMe", "true", "--ez", "adsProbe", "true", "--ez", "autoRecite", "true")
+    sh("shell", "am", "start", "-n", P + "/com.ali.rafiq.MainActivity", "--es", "setRiwaya", z["rw"], "--es", "tasmiCloud", "off", "--ez", "munsitLocal", "true", "--ez", "openTasmi", "true", "--ez", "adsProbe", "true", "--ez", "autoRecite", "true")
     t0 = time.time(); L = lambda: sh("logcat", "-d", "-v", "time", "-s", "recite:D", "RafiqFrontEnd:I", "AndroidRuntime:E")
     while time.time() - t0 < 200 and "audio inject" not in L():
-        time.sleep(4); x = ui(); tap(x, "تخطَّ", "Skip", "Wait")
+        time.sleep(4); x = ui(); tap(x, "Start reciting", "ابدأ التلاوة", "Recite with me", "سمّع معي", "تخطَّ", "Skip", "Wait"); open(f"{O}/{iid}.start.txt","w").write(" | ".join(re.findall(r'(?:text|content-desc)="([^"]+)"', x)))
     ok = "audio inject" in L(); n = 0; end = time.time() + z["dur"] + 12
     while ok and time.time() < end:   # لقطةٌ لأوّل بطاقتين، ولكلّ درجةٍ من الفتح
         time.sleep(2); l = L(); g = l.count("coach step=") + l.count("notes=[Note") + l.count("Stop(")
@@ -41,6 +41,6 @@ for iid, z in json.load(open(D + "/info.json", encoding="utf-8")).items():
     png = subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout
     open(f"{O}/{iid}.png", "wb").write(png); tap(ui(), "أنهِ الجلسة", "End session"); time.sleep(12)
     A = lambda n: open(f"{O}/{iid}.{n}.png", "wb").write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout)
-    A("done"); sh("shell", "input", "keyevent", "4"); time.sleep(5); A("exit5"); time.sleep(5); A("exit10")
+    A("done"); sh("shell", "input", "keyevent", "4"); time.sleep(4); A("back1"); sh("shell", "input", "keyevent", "4"); time.sleep(2); A("back2"); time.sleep(5); A("exit5"); time.sleep(5); A("exit10")
     open(f"{O}/{iid}.ads.txt", "w").write(sh("logcat", "-d", "-s", "MushafakAds:*") + sh("shell", "dumpsys", "activity", "activities")[:3000])
     open(f"{O}/{iid}.log", "w").write(L()); print(iid, "بدأ" if ok else "لم يبدأ", flush=True)
