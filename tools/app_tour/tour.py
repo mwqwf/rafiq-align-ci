@@ -503,6 +503,53 @@ def j_perfab():
     for t in res: info(t, "MEDIAN", str([sorted(c)[len(c) // 2] for c in zip(*res[t])]))
 
 
+def j_adends():
+    """🏁 الإعلان الكبير عند نهاية شيءٍ وحدها: لا تبويبَ ولا فتحَ ولا إعدادات، ونعم بعد قراءةٍ ورجوع."""
+    setup(); launch(wait=12)
+    def step(name, act, want, wait=6):
+        adb("logcat -c"); act(); st = []
+        for _ in range(int(wait)): time.sleep(1); st.append(adstate())
+        s = "AD" if "AD" in st else "PROMO" if "PROMO" in st else "NOTICE" if "NOTICE" in st else "APP"
+        if s in ("AD", "NOTICE"): time.sleep(5); shot(f"{name}_{s}"); adb("shell input keyevent 4"); time.sleep(3)
+        if adstate() == "AD": time.sleep(20); adb("shell input keyevent 4"); time.sleep(3)
+        shot(f"{name}_after")
+        info(name, "OK" if s == want else "MISMATCH", f"got={s} want={want} " + adb("logcat -d -s MushafakAds:*")[-600:].replace("\n", " ⏎ "))
+    back = lambda: adb("shell input keyevent 4")
+    # (أ) بالمنفذ (بلا إحماءٍ ولا فاصل): التبويبات كلُّها بلا إعلان
+    launch(extra="--ez adsProbe true", wait=16)
+    for t in (1, 2, 3, 2, 1, 0): step(f"tab{t}", lambda t=t: nav(t), "APP", 4)
+    launch("Settings", "--ez adsProbe true", 16); step("settings_back", back, "APP")
+    launch("Qibla", "--ez adsProbe true", 16); step("qibla_back", back, "APP")
+    nav(3); time.sleep(3); launch("Ulum", "--ez adsProbe true", 16); rec("library_home", dump())
+    for k in range(10):
+        swipe(); time.sleep(1)
+        if "أبلغ عن الإعلان" in " ".join(texts(dump())): break
+    time.sleep(3); rec("library_home_end", dump()); shot("library_home_end")
+    launch("Ulum", "--ez adsProbe true", 16); tapt("الحديث", True); time.sleep(4); rec("library_shelf", dump())
+    launch("Tafsir", "--ez adsProbe true", 16); shot("tafsir"); step("tafsir_back_to_mushaf", back, "APP")
+    # بابٌ داخل المكتبة: فتحٌ ثم رجوعٌ إلى القائمة
+    launch("Ulum", "--ez adsProbe true", 16)
+    if not (tapt("التجويد") or tapt("المتون") or tapt("التفسير")): shot("section_not_found")
+    time.sleep(5); shot("library_section"); step("library_section_back", back, "AD")
+    # (ب) بلا منفذ: الأوقاتُ الحقيقية
+    adb(f"shell am force-stop {PKG}"); cached_play(); adb(f"shell run-as {PKG} rm -f shared_prefs/ads_interstitial.xml")
+    launch(wait=14); nav(3); t0 = time.time()
+    while time.time() - t0 < 185: time.sleep(10); adb("shell input swipe 360 900 360 800 200")
+    step("real_tab", lambda: nav(2), "APP", 4); step("real_tab2", lambda: nav(3), "APP", 4)
+    def adhkar():
+        for _ in range(8):
+            if tapt("الأذكار") or tapt("أذكار"): time.sleep(4); return
+            swipe(); time.sleep(1)
+        shot("adhkar_not_found")
+    adhkar(); shot("adhkar"); step("real_quick_back", back, "APP")
+    adhkar(); t0 = time.time()
+    while time.time() - t0 < 66: time.sleep(8); adb("shell input swipe 360 900 360 860 200")
+    step("real_read_back", back, "AD", 7)
+    adhkar(); t0 = time.time()
+    while time.time() - t0 < 66: time.sleep(8); adb("shell input swipe 360 900 360 860 200")
+    step("real_second_within5min", back, "APP", 7)
+
+
 JOBS = {k[2:]: v for k, v in list(globals().items()) if k.startswith("j_")}
 try: JOBS[JOB]()
 except Exception as e:
