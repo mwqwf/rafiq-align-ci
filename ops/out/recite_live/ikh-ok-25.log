@@ -1,221 +1,246 @@
 --------- beginning of main
-12-27 08:01:51.925 I/RafiqFrontEnd(10895): munsitLocal=true
-12-27 08:01:54.372 D/recite  (10895): audio inject samples=323806
-12-27 08:01:54.372 D/recite  (10895): prior surah=112
-12-27 08:01:55.128 D/recite  (10895): locator warmed indexBuildMs=1238 heapDeltaKb=15520 from=loaded
-12-27 08:01:56.386 D/recite  (10895): engine mode=LOCAL_BY_SETTING after ms=2014
-12-27 08:01:57.554 D/recite  (10895): munsit prep ref ms=1180 ok=true cached=true
-12-27 08:01:58.357 D/recite  (10895): munsit prep engine ms=1983 cached=false opt=loaded threads=2 spin=false
-12-27 08:01:58.862 D/recite  (10895): munsit live after ms=4490
-12-27 08:01:59.566 D/recite  (10895): locate local ms=3176 dur=1999 heard=قُلْ هُوَ
-12-27 08:01:59.812 D/recite  (10895): locate reject=threshold src=LOCAL took=245
-12-27 08:01:59.824 D/recite  (10895): wordstates flat=6221 cur=0 PPPP
-12-27 08:01:59.824 D/recite  (10895): locked munsit flat=6221 after ms=5452 took=0 segMin=-1
-12-27 08:01:59.825 D/recite  (10895): munsit released after lock ms=5453
-12-27 08:02:02.559 D/recite  (10895): letters ready=true
-12-27 08:02:02.560 D/recite  (10895): phone-witness ready=true ms=8188
-12-27 08:02:03.110 D/recite  (10895): pass LOCAL ms=2955 dur=5775 heard=قُلْ هُوَ اللَّهُ أَحَدٌ
-12-27 08:02:03.113 D/recite  (10895): score collapsed=true win=15 cor=6221:0=COR/قل 6221:1=COR/هو 6221:2=COR/الله 6221:3=COR/احد
-12-27 08:02:03.114 D/recite  (10895): coverTie 6221 n=4
-12-27 08:02:03.115 D/recite  (10895): eval cur=6221:0 collapsed=true hyp=قُلْ هُوَ اللَّهُ أَحَدٌ slots=6220:3/من=UNC← 6220:4/مسد=UNC← 6221:0/قل=COR/قل✓ 6221:1/هو=COR/هو✓ 6221:2/الله=COR/الله✓ 6221:3/احد=COR/احد✓ 6222:0/الله=UNC 6222:1/الصمد=UNC
-12-27 08:02:03.115 D/recite  (10895): advance 6221:0 -> 6221:4 hits=[6221:0=CORRECT/قل, 6221:1=CORRECT/هو, 6221:2=CORRECT/الله, 6221:3=CORRECT/احد]
-12-27 08:02:03.116 D/recite  (10895): stop-gate cloud=false noise=false outs=0 refusals={}
-12-27 08:02:03.223 D/recite  (10895): wordstates flat=6222 cur=0 PP
-12-27 08:02:03.224 D/recite  (10895): advance audioMs=5775 flat=6221 word=3 after ms=8852
-12-27 08:02:04.413 D/recite  (10895): phone-witness ms=843 light=false clean=true votes=0/0
-12-27 08:02:04.413 D/recite  (10895): pass PHONES ms=843 dur=6000 heard=ٱللَّهُ ٱلصَّمَدُ
-12-27 08:02:04.414 D/recite  (10895): cloudwords seq=2 ٱللَّهُ@4.59-5.67 ٱلصَّمَدُ@5.99-6.79
-12-27 08:02:04.415 D/recite  (10895): score collapsed=true win=17 cor=6222:0=COR/الله 6222:1=COR/الصمد
-12-27 08:02:04.416 D/recite  (10895): coverTie 6222 n=2
-12-27 08:02:04.416 D/recite  (10895): score collapsed=true win=15 cor=6222:0=COR/الله 6222:1=COR/الصمد
-12-27 08:02:04.416 D/recite  (10895): coverTie 6222 n=2
-12-27 08:02:04.416 D/recite  (10895): tieMove 0->2
-12-27 08:02:04.416 D/recite  (10895): rewindTry 6221:0 now=2 ahead=[6221:2, 6222:1]
-12-27 08:02:04.417 D/recite  (10895): score collapsed=true win=17 cor=6222:0=COR/الله 6222:1=COR/الصمد
-12-27 08:02:04.417 D/recite  (10895): coverTie 6222 n=2
-12-27 08:02:04.417 D/recite  (10895): eval cur=6222:0 collapsed=true hyp=ٱللَّهُ ٱلصَّمَدُ slots=6221:2/الله=UNC← 6221:3/احد=UNC← 6222:0/الله=COR/الله✓ 6222:1/الصمد=COR/الصمد✓ 6223:0/لم=UNC 6223:1/يلد=UNC
-12-27 08:02:04.418 D/recite  (10895): advance 6222:0 -> 6222:2 hits=[6222:0=CORRECT/الله, 6222:1=CORRECT/الصمد]
-12-27 08:02:04.424 D/recite  (10895): stop-gate cloud=true noise=false outs=0 refusals={}
-12-27 08:02:04.424 D/recite  (10895): wordstates flat=6223 cur=0 PPPP
-12-27 08:02:04.425 D/recite  (10895): advance audioMs=9194 flat=6222 word=1 after ms=10053
-12-27 08:02:05.626 D/recite  (10895): phone-witness ms=839 light=false clean=true votes=2/2
-12-27 08:02:05.626 D/recite  (10895): pass PHONES ms=839 dur=6000 heard=ٱللَّهُ ٱلصَّمَدُ لَمْ يَلِدْ
-12-27 08:02:05.627 D/recite  (10895): cloudwords seq=3 ٱللَّهُ@4.57-5.69 ٱلصَّمَدُ@6.01-6.77 لَمْ@9.33-9.69 يَلِدْ@9.89-10.41
-12-27 08:02:05.628 D/recite  (10895): score collapsed=true win=19 cor=6222:0=COR/الله 6222:1=COR/الصمد 6223:0=COR/لم 6223:1=COR/يلد
-12-27 08:02:05.628 D/recite  (10895): tieMove 0->2
-12-27 08:02:05.628 D/recite  (10895): score collapsed=true win=17 cor=6222:0=COR/الله 6222:1=COR/الصمد 6223:0=COR/لم 6223:1=COR/يلد
-12-27 08:02:05.629 D/recite  (10895): tieMove 0->2
-12-27 08:02:05.629 D/recite  (10895): rewindTry 6222:0 now=2 ahead=[6222:1, 6223:0, 6223:1]
-12-27 08:02:05.629 D/recite  (10895): score collapsed=true win=15 cor=6222:0=COR/الله 6222:1=COR/الصمد 6223:0=COR/لم 6223:1=COR/يلد
-12-27 08:02:05.629 D/recite  (10895): tieMove 0->2
-12-27 08:02:05.629 D/recite  (10895): rewindTry 6221:0 now=2 ahead=[6221:2, 6222:1, 6223:0, 6223:1]
-12-27 08:02:05.630 D/recite  (10895): score collapsed=true win=19 cor=6222:0=COR/الله 6222:1=COR/الصمد 6223:0=COR/لم 6223:1=COR/يلد
-12-27 08:02:05.630 D/recite  (10895): tieMove 0->2
-12-27 08:02:05.630 D/recite  (10895): eval cur=6223:0 collapsed=true hyp=ٱللَّهُ ٱلصَّمَدُ لَمْ يَلِدْ slots=6222:0/الله=MIS← 6222:1/الصمد=COR/الصمد✓← 6223:0/لم=COR/لم✓ 6223:1/يلد=COR/يلد✓ 6223:2/ولم=UNC 6223:3/يولد=UNC
-12-27 08:02:05.630 D/recite  (10895): witness flat=6222 word=0 v=MISSED good=1 bad=0 len=4 gap=2 ps=1 ns=1 pb=1 ce=1
-12-27 08:02:05.631 D/recite  (10895): advance 6223:0 -> 6223:2 hits=[6223:0=CORRECT/لم, 6223:1=CORRECT/يلد]
-12-27 08:02:05.639 D/recite  (10895): stop-gate cloud=true noise=false outs=0 refusals={}
-12-27 08:02:05.639 D/recite  (10895): wordstates flat=6223 cur=2 CCPP
-12-27 08:02:05.640 D/recite  (10895): advance audioMs=10412 flat=6223 word=1 after ms=11268
-12-27 08:02:05.947 D/recite  (10895): letters ms=305 need=false suspect=false words=0 extra=[] added=[] rival=false notes=[]
-12-27 08:02:06.805 D/recite  (10895): phone-witness ms=786 light=true clean=true votes=2/2
-12-27 08:02:06.810 D/recite  (10895): pass PHONES ms=786 dur=6000 heard=ٱلصَّمَدُ لَمْ يَلِدْ وَلَمْ
-12-27 08:02:06.811 D/recite  (10895): cloudwords seq=4 ٱلصَّمَدُ@6.04-6.80 لَمْ@9.36-9.68 يَلِدْ@9.92-10.44 وَلَمْ@10.76-11.32
-12-27 08:02:06.812 D/recite  (10895): score collapsed=true win=17 cor=6223:0=COR/لم 6223:1=COR/يلد 6224:0=COR/ولم
-12-27 08:02:06.812 D/recite  (10895): tieMove 0->2
-12-27 08:02:06.812 D/recite  (10895): score collapsed=true win=19 cor=6223:0=COR/لم 6223:1=COR/يلد 6224:0=COR/ولم
-12-27 08:02:06.813 D/recite  (10895): tieMove 0->2
-12-27 08:02:06.813 D/recite  (10895): rewindTry 6223:0 now=1 ahead=[6223:0, 6223:1, 6223:2]
-12-27 08:02:06.813 D/recite  (10895): score collapsed=true win=17 cor=6223:0=COR/لم 6223:1=COR/يلد 6224:0=COR/ولم
-12-27 08:02:06.813 D/recite  (10895): tieMove 0->2
-12-27 08:02:06.813 D/recite  (10895): rewindTry 6222:0 now=1 ahead=[6223:0, 6223:1, 6223:2]
-12-27 08:02:06.814 D/recite  (10895): score collapsed=true win=15 cor=6223:0=COR/لم 6223:1=COR/يلد 6223:2=COR/ولم
-12-27 08:02:06.814 D/recite  (10895): rewindTry 6221:0 now=1 ahead=[6223:0, 6223:1, 6223:2]
-12-27 08:02:06.814 D/recite  (10895): rewindSkip far=6 (re-hear of accepted tail)
-12-27 08:02:06.814 D/recite  (10895): score collapsed=true win=17 cor=6223:0=COR/لم 6223:1=COR/يلد 6224:0=COR/ولم
-12-27 08:02:06.814 D/recite  (10895): tieMove 0->2
-12-27 08:02:06.815 D/recite  (10895): eval cur=6223:2 collapsed=true hyp=لَمْ يَلِدْ وَلَمْ slots=6223:0/لم=COR/لم✓← 6223:1/يلد=COR/يلد✓← 6223:2/ولم=COR/ولم✓ 6223:3/يولد=MIS 6224:0/ولم=MIS
-12-27 08:02:06.815 D/recite  (10895): advance 6223:2 -> 6223:3 hits=[6223:2=CORRECT/ولم]
-12-27 08:02:06.824 D/recite  (10895): stop-gate cloud=true noise=false outs=0 refusals={}
-12-27 08:02:06.824 D/recite  (10895): wordstates flat=6223 cur=3 CCCP
-12-27 08:02:06.825 D/recite  (10895): advance audioMs=11643 flat=6223 word=2 after ms=12453
-12-27 08:02:08.004 D/recite  (10895): phone-witness ms=718 light=true clean=true votes=2/2
-12-27 08:02:08.004 D/recite  (10895): pass PHONES ms=718 dur=6000 heard=لَمْ يَلِدْ وَلَمْ يُولَدْ
-12-27 08:02:08.005 D/recite  (10895): cloudwords seq=5 لَمْ@9.35-9.67 يَلِدْ@9.91-10.43 وَلَمْ@10.75-11.31 يُولَدْ@11.51-12.35
-12-27 08:02:08.006 D/recite  (10895): score collapsed=true win=16 cor=6223:2=COR/ولم 6223:3=COR/يولد
-12-27 08:02:08.006 D/recite  (10895): score collapsed=true win=17 cor=6223:2=COR/ولم 6223:3=COR/يولد
-12-27 08:02:08.007 D/recite  (10895): rewindTry 6223:2 now=1 ahead=[6223:2, 6223:3]
-12-27 08:02:08.007 D/recite  (10895): score collapsed=true win=19 cor=6223:2=COR/ولم 6223:3=COR/يولد
-12-27 08:02:08.007 D/recite  (10895): rewindTry 6223:0 now=1 ahead=[6223:2, 6223:3]
-12-27 08:02:08.008 D/recite  (10895): score collapsed=true win=17 cor=6223:2=COR/ولم 6223:3=COR/يولد
-12-27 08:02:08.008 D/recite  (10895): rewindTry 6222:0 now=1 ahead=[6223:2, 6223:3]
-12-27 08:02:08.008 D/recite  (10895): score collapsed=true win=16 cor=6223:2=COR/ولم 6223:3=COR/يولد
-12-27 08:02:08.009 D/recite  (10895): eval cur=6223:3 collapsed=true hyp=وَلَمْ يُولَدْ slots=6223:1/يلد=UNC← 6223:2/ولم=COR/ولم✓← 6223:3/يولد=COR/يولد✓ 6224:0/ولم=UNC 6224:1/يكن=UNC
-12-27 08:02:08.009 D/recite  (10895): advance 6223:3 -> 6223:4 hits=[6223:3=CORRECT/يولد]
-12-27 08:02:08.019 D/recite  (10895): stop-gate cloud=true noise=false outs=0 refusals={}
-12-27 08:02:08.019 D/recite  (10895): wordstates flat=6224 cur=0 PPPPP
-12-27 08:02:08.020 D/recite  (10895): advance audioMs=12911 flat=6223 word=3 after ms=13648
-12-27 08:02:08.708 D/recite  (10895): phone-witness ms=200 light=true clean=true votes=2/2
-12-27 08:02:08.708 D/recite  (10895): pass PHONES ms=200 dur=6000 heard=لَمْ يَلِدْ وَلَمْ يُولَدْ
-12-27 08:02:08.709 D/recite  (10895): cloudwords seq=6 لَمْ@9.37-9.69 يَلِدْ@9.93-10.45 وَلَمْ@10.77-11.33 يُولَدْ@11.53-12.37
-12-27 08:02:08.709 D/recite  (10895): score collapsed=true win=19 cor=6223:3=COR/يولد
-12-27 08:02:08.710 D/recite  (10895): score collapsed=true win=16 cor=6223:3=COR/يولد
-12-27 08:02:08.710 D/recite  (10895): rewindTry 6223:3 now=0 ahead=[6223:3]
-12-27 08:02:08.710 D/recite  (10895): score collapsed=true win=17 cor=6223:3=COR/يولد
-12-27 08:02:08.710 D/recite  (10895): rewindTry 6223:2 now=0 ahead=[6223:3]
-12-27 08:02:08.710 D/recite  (10895): score collapsed=true win=19 cor=6223:3=COR/يولد
-12-27 08:02:08.711 D/recite  (10895): rewindTry 6223:0 now=0 ahead=[]
-12-27 08:02:08.711 D/recite  (10895): score collapsed=true win=19 cor=6223:3=COR/يولد
-12-27 08:02:08.711 D/recite  (10895): eval cur=6224:0 collapsed=true hyp=يُولَدْ slots=6223:2/ولم=UNC← 6223:3/يولد=COR/يولد✓← 6224:0/ولم=UNC 6224:1/يكن=UNC 6224:2/له=UNC
-12-27 08:02:08.711 D/recite  (10895): stray loc=null alts=0 words=1 feed=6 prevFeed=-1 prevNoHits=false
-12-27 08:02:08.719 D/recite  (10895): stop-gate cloud=true noise=false outs=0 refusals={}
-12-27 08:02:09.873 D/recite  (10895): phone-witness ms=147 light=true clean=true votes=2/2
-12-27 08:02:09.873 D/recite  (10895): pass PHONES ms=147 dur=6000 heard=لَمْ يَلِدْ وَلَمْ يُولَدْ
-12-27 08:02:09.874 D/recite  (10895): cloudwords seq=7 لَمْ@9.39-9.71 يَلِدْ@9.95-10.47 وَلَمْ@10.79-11.35 يُولَدْ@11.55-12.39
-12-27 08:02:11.125 D/recite  (10895): phone-witness ms=189 light=true clean=true votes=0/0
-12-27 08:02:11.126 D/recite  (10895): pass PHONES ms=189 dur=6000 heard=وَلَمْ يُولَدْ
-12-27 08:02:11.127 D/recite  (10895): cloudwords seq=8 وَلَمْ@10.76-11.32 يُولَدْ@11.52-12.36
-12-27 08:02:12.278 D/recite  (10895): phone-witness ms=132 light=true clean=null votes=null/null
-12-27 08:02:13.822 D/recite  (10895): pass LOCAL ms=1676 dur=3600 heard=وَلَمْ يَكُنْ لَهُ كُفُوًا
-12-27 08:02:13.823 D/recite  (10895): score collapsed=true win=19 cor=6224:0=COR/ولم 6224:1=COR/يكن 6224:2=COR/له 6224:3=COR/كفوا
-12-27 08:02:13.824 D/recite  (10895): tieMove 0->2
-12-27 08:02:13.824 D/recite  (10895): score collapsed=true win=16 cor=6224:0=COR/ولم 6224:1=COR/يكن 6224:2=COR/له 6224:3=COR/كفوا
-12-27 08:02:13.825 D/recite  (10895): tieMove 0->2
-12-27 08:02:13.825 D/recite  (10895): rewindTry 6223:3 now=3 ahead=[6224:1, 6224:2, 6224:3]
-12-27 08:02:13.825 D/recite  (10895): score collapsed=true win=17 cor=6224:0=COR/ولم 6224:1=COR/يكن 6224:2=COR/له 6224:3=COR/كفوا
-12-27 08:02:13.826 D/recite  (10895): tieMove 0->2
-12-27 08:02:13.826 D/recite  (10895): rewindTry 6223:2 now=3 ahead=[6223:2, 6224:1, 6224:2, 6224:3]
-12-27 08:02:13.826 D/recite  (10895): score collapsed=true win=19 cor=6224:0=COR/ولم 6224:1=COR/يكن 6224:2=COR/له 6224:3=COR/كفوا
-12-27 08:02:13.826 D/recite  (10895): tieMove 0->2
-12-27 08:02:13.827 D/recite  (10895): rewindTry 6223:0 now=3 ahead=[6223:2, 6224:1, 6224:2, 6224:3]
-12-27 08:02:13.829 D/recite  (10895): score collapsed=true win=19 cor=6224:0=COR/ولم 6224:1=COR/يكن 6224:2=COR/له 6224:3=COR/كفوا
-12-27 08:02:13.829 D/recite  (10895): tieMove 0->2
-12-27 08:02:13.829 D/recite  (10895): eval cur=6224:0 collapsed=true hyp=وَلَمْ يَكُنْ لَهُ كُفُوًا slots=6223:2/ولم=COR/ولم✓← 6223:3/يولد=UNC← 6224:0/ولم=MIS 6224:1/يكن=COR/يكن✓ 6224:2/له=COR/له✓ 6224:3/كفوا=COR/كفوا✓ 6224:4/احد=UNC 6225:0/قل=UNC
-12-27 08:02:13.830 D/recite  (10895): witness flat=6224 word=0 v=MISSED good=0 bad=0 len=3 gap=2 ps=1 ns=1 pb=1 ce=0
-12-27 08:02:13.830 D/recite  (10895): advance 6224:0 -> 6224:4 hits=[6224:1=CORRECT/يكن, 6224:2=CORRECT/له, 6224:3=CORRECT/كفوا]
-12-27 08:02:13.830 D/recite  (10895): stop-gate cloud=false noise=false outs=0 refusals={}
-12-27 08:02:13.837 D/recite  (10895): wordstates flat=6224 cur=4 UCCCP
-12-27 08:02:13.837 D/recite  (10895): advance audioMs=17771 flat=6224 word=3 after ms=19465
-12-27 08:02:14.891 D/recite  (10895): phone-witness ms=898 light=false clean=true votes=3/3
-12-27 08:02:14.892 D/recite  (10895): pass PHONES ms=898 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
-12-27 08:02:14.893 D/recite  (10895): cloudwords seq=10 وَلَمْ@14.52-15.12 يَكُن@15.28-15.60 لَّهُۥ@15.88-16.44 كُفُوًا@16.96-17.96 أَحَدٌۢ@18.12-18.76
-12-27 08:02:14.893 D/recite  (10895): score collapsed=true win=15 cor=6224:0=COR/ولم 6224:1=COR/يكن 6224:2=COR/له 6224:3=COR/كفوا 6224:4=COR/احد
-12-27 08:02:14.893 D/recite  (10895): tieMove 0->2
-12-27 08:02:14.894 D/recite  (10895): score collapsed=true win=19 cor=6224:0=COR/ولم 6224:1=COR/يكن 6224:2=COR/له 6224:3=COR/كفوا 6224:4=COR/احد
-12-27 08:02:14.894 D/recite  (10895): tieMove 0->2
-12-27 08:02:14.894 D/recite  (10895): rewindTry 6224:0 now=1 ahead=[6224:1, 6224:2, 6224:3, 6224:4]
-12-27 08:02:14.895 D/recite  (10895): score collapsed=true win=16 cor=6224:0=COR/ولم 6224:1=COR/يكن 6224:2=COR/له 6224:3=COR/كفوا 6224:4=COR/احد
-12-27 08:02:14.895 D/recite  (10895): tieMove 0->2
-12-27 08:02:14.895 D/recite  (10895): rewindTry 6223:3 now=1 ahead=[6224:1, 6224:2, 6224:3, 6224:4]
-12-27 08:02:14.895 D/recite  (10895): score collapsed=true win=17 cor=6224:0=COR/ولم 6224:1=COR/يكن 6224:2=COR/له 6224:3=COR/كفوا 6224:4=COR/احد
-12-27 08:02:14.896 D/recite  (10895): tieMove 0->2
-12-27 08:02:14.896 D/recite  (10895): rewindTry 6223:2 now=1 ahead=[6223:2, 6224:1, 6224:2, 6224:3, 6224:4]
-12-27 08:02:14.896 D/recite  (10895): score collapsed=true win=15 cor=6224:0=COR/ولم 6224:1=COR/يكن 6224:2=COR/له 6224:3=COR/كفوا 6224:4=COR/احد
-12-27 08:02:14.896 D/recite  (10895): tieMove 0->2
-12-27 08:02:14.896 D/recite  (10895): eval cur=6224:4 collapsed=true hyp=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ slots=6224:2/له=COR/له✓← 6224:3/كفوا=COR/كفوا✓← 6224:4/احد=COR/احد✓ 6225:0/قل=UNC 6225:1/اعوذ=UNC
-12-27 08:02:14.897 D/recite  (10895): witness flat=6224 word=0 v=MISSED good=0 bad=1 len=3 gap=2 ps=1 ns=1 pb=1 ce=0
-12-27 08:02:14.897 D/recite  (10895): wordError flat=6224 word=0 state=ERROR_MISSED cloudBad=1 cur=6224:4 acc=5 first=6223:2 last=6224:4 prevHit=6223:2 nextHit=6224:1
-12-27 08:02:14.897 D/recite  (10895): advance 6224:4 -> 6224:5 hits=[6224:4=CORRECT/احد]
-12-27 08:02:14.902 D/recite  (10895): stop-gate cloud=true noise=false outs=0 refusals={}
-12-27 08:02:14.903 D/recite  (10895): wordstates flat=6225 cur=0 PPPP
-12-27 08:02:14.903 D/recite  (10895): advance audioMs=19117 flat=6224 word=4 after ms=20531
-12-27 08:02:14.903 D/recite  (10895): events [WordError(flat=6224, word=0, state=ERROR_MISSED, heard=null)]
-12-27 08:02:14.907 D/recite  (10895): hearMistake flat=6224 word=0 clip=[15.77,19.12]s heardAt=none win=[15.77,19.12]s inBuf=true
-12-27 08:02:15.596 D/recite  (10895): letters ms=688 need=false suspect=false words=0 extra=[] added=[] rival=false notes=[]
-12-27 08:02:16.108 D/recite  (10895): phone-witness ms=886 light=false clean=true votes=3/3
-12-27 08:02:16.109 D/recite  (10895): pass PHONES ms=888 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
-12-27 08:02:16.110 D/recite  (10895): cloudwords seq=11 وَلَمْ@14.48-15.08 يَكُن@15.28-15.60 لَّهُۥ@15.92-16.48 كُفُوًا@16.92-17.96 أَحَدٌۢ@18.12-18.76
-12-27 08:02:16.110 D/recite  (10895): score collapsed=true win=19 cor=6224:0=COR/ولم 6224:1=COR/يكن 6224:2=COR/له 6224:3=COR/كفوا 6224:4=COR/احد
-12-27 08:02:16.111 D/recite  (10895): score collapsed=true win=15 cor=6224:0=COR/ولم 6224:1=COR/يكن 6224:2=COR/له 6224:3=COR/كفوا 6224:4=COR/احد
-12-27 08:02:16.111 D/recite  (10895): tieMove 0->2
-12-27 08:02:16.111 D/recite  (10895): rewindTry 6224:4 now=0 ahead=[6224:4]
-12-27 08:02:16.112 D/recite  (10895): score collapsed=true win=19 cor=6224:0=COR/ولم 6224:1=COR/يكن 6224:2=COR/له 6224:3=COR/كفوا 6224:4=COR/احد
-12-27 08:02:16.112 D/recite  (10895): tieMove 0->2
-12-27 08:02:16.112 D/recite  (10895): rewindTry 6224:0 now=0 ahead=[6224:1, 6224:2, 6224:3, 6224:4]
-12-27 08:02:16.112 D/recite  (10895): rewind 6224:0 kept=[]
-12-27 08:02:16.113 D/recite  (10895): score collapsed=true win=19 cor=6224:0=COR/ولم 6224:1=COR/يكن 6224:2=COR/له 6224:3=COR/كفوا 6224:4=COR/احد
-12-27 08:02:16.113 D/recite  (10895): coverTie 6224 n=5
-12-27 08:02:16.114 D/recite  (10895): eval cur=6224:0 collapsed=true hyp=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ slots=6223:2/ولم=UNC← 6223:3/يولد=UNC← 6224:0/ولم=COR/ولم✓ 6224:1/يكن=COR/يكن✓ 6224:2/له=COR/له✓ 6224:3/كفوا=COR/كفوا✓ 6224:4/احد=COR/احد✓ 6225:0/قل=UNC 6225:1/اعوذ=UNC
-12-27 08:02:16.114 D/recite  (10895): advance 6224:0 -> 6224:5 hits=[6224:0=CORRECT/ولم, 6224:1=CORRECT/يكن, 6224:2=CORRECT/له, 6224:3=CORRECT/كفوا, 6224:4=CORRECT/احد]
-12-27 08:02:16.118 D/recite  (10895): stop-gate cloud=true noise=false outs=0 refusals={}
-12-27 08:02:16.119 D/recite  (10895): events [Resumed]
-12-27 08:02:16.437 D/recite  (10895): pass PHONES ms=0 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
-12-27 08:02:16.439 D/recite  (10895): cloudwords seq=12 وَلَمْ@14.48-15.08 يَكُن@15.28-15.60 لَّهُۥ@15.92-16.48 كُفُوًا@16.92-17.96 أَحَدٌۢ@18.12-18.76
-12-27 08:02:17.646 D/recite  (10895): pass PHONES ms=0 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
-12-27 08:02:17.648 D/recite  (10895): cloudwords seq=13 وَلَمْ@14.48-15.08 يَكُن@15.28-15.60 لَّهُۥ@15.92-16.48 كُفُوًا@16.92-17.96 أَحَدٌۢ@18.12-18.76
-12-27 08:02:18.856 D/recite  (10895): pass PHONES ms=0 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
-12-27 08:02:18.857 D/recite  (10895): cloudwords seq=14 وَلَمْ@14.48-15.08 يَكُن@15.28-15.60 لَّهُۥ@15.92-16.48 كُفُوًا@16.92-17.96 أَحَدٌۢ@18.12-18.76
-12-27 08:02:20.064 D/recite  (10895): pass PHONES ms=0 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
-12-27 08:02:20.064 D/recite  (10895): cloudwords seq=15 وَلَمْ@14.48-15.08 يَكُن@15.28-15.60 لَّهُۥ@15.92-16.48 كُفُوًا@16.92-17.96 أَحَدٌۢ@18.12-18.76
-12-27 08:02:21.272 D/recite  (10895): pass PHONES ms=0 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
-12-27 08:02:21.273 D/recite  (10895): cloudwords seq=16 وَلَمْ@14.48-15.08 يَكُن@15.28-15.60 لَّهُۥ@15.92-16.48 كُفُوًا@16.92-17.96 أَحَدٌۢ@18.12-18.76
-12-27 08:02:22.480 D/recite  (10895): pass PHONES ms=0 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
-12-27 08:02:22.481 D/recite  (10895): cloudwords seq=17 وَلَمْ@14.48-15.08 يَكُن@15.28-15.60 لَّهُۥ@15.92-16.48 كُفُوًا@16.92-17.96 أَحَدٌۢ@18.12-18.76
-12-27 08:02:23.688 D/recite  (10895): pass PHONES ms=0 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
-12-27 08:02:23.689 D/recite  (10895): cloudwords seq=18 وَلَمْ@14.48-15.08 يَكُن@15.28-15.60 لَّهُۥ@15.92-16.48 كُفُوًا@16.92-17.96 أَحَدٌۢ@18.12-18.76
-12-27 08:02:24.897 D/recite  (10895): pass PHONES ms=0 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
-12-27 08:02:24.898 D/recite  (10895): cloudwords seq=19 وَلَمْ@14.48-15.08 يَكُن@15.28-15.60 لَّهُۥ@15.92-16.48 كُفُوًا@16.92-17.96 أَحَدٌۢ@18.12-18.76
-12-27 08:02:26.106 D/recite  (10895): pass PHONES ms=0 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
-12-27 08:02:26.107 D/recite  (10895): cloudwords seq=20 وَلَمْ@14.48-15.08 يَكُن@15.28-15.60 لَّهُۥ@15.92-16.48 كُفُوًا@16.92-17.96 أَحَدٌۢ@18.12-18.76
-12-27 08:02:27.314 D/recite  (10895): pass PHONES ms=0 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
-12-27 08:02:27.315 D/recite  (10895): cloudwords seq=21 وَلَمْ@14.48-15.08 يَكُن@15.28-15.60 لَّهُۥ@15.92-16.48 كُفُوًا@16.92-17.96 أَحَدٌۢ@18.12-18.76
-12-27 08:02:28.524 D/recite  (10895): pass PHONES ms=0 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
-12-27 08:02:28.524 D/recite  (10895): cloudwords seq=22 وَلَمْ@14.48-15.08 يَكُن@15.28-15.60 لَّهُۥ@15.92-16.48 كُفُوًا@16.92-17.96 أَحَدٌۢ@18.12-18.76
-12-27 08:02:29.735 D/recite  (10895): pass PHONES ms=0 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
-12-27 08:02:29.761 D/recite  (10895): cloudwords seq=23 وَلَمْ@14.48-15.08 يَكُن@15.28-15.60 لَّهُۥ@15.92-16.48 كُفُوًا@16.92-17.96 أَحَدٌۢ@18.12-18.76
-12-27 08:02:30.970 D/recite  (10895): stall shown reason=NO_PROGRESS after ms=36598
-12-27 08:02:30.971 D/recite  (10895): pass PHONES ms=0 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
-12-27 08:02:30.972 D/recite  (10895): cloudwords seq=24 وَلَمْ@14.48-15.08 يَكُن@15.28-15.60 لَّهُۥ@15.92-16.48 كُفُوًا@16.92-17.96 أَحَدٌۢ@18.12-18.76
-12-27 08:02:33.320 D/recite  (10895): final LOCAL dur=3400 heard=كُفُوَ الْأَحَدُ
-12-27 08:02:33.321 D/recite  (10895): score collapsed=true win=19 cor=6224:3=UNC/كفو 6227:4=UNC/الاحد
-12-27 08:02:33.322 D/recite  (10895): score collapsed=true win=19 cor=6224:3=UNC/كفو 6226:3=UNC/الاحد
-12-27 08:02:33.322 D/recite  (10895): rewindTry 6224:0 now=0 ahead=[]
-12-27 08:02:33.322 D/recite  (10895): score collapsed=true win=16 cor=6224:3=UNC/كفو 6225:3=UNC/الاحد
-12-27 08:02:33.322 D/recite  (10895): rewindTry 6223:3 now=0 ahead=[]
-12-27 08:02:33.323 D/recite  (10895): score collapsed=true win=19 cor=6224:3=UNC/كفو 6227:4=UNC/الاحد
-12-27 08:02:33.323 D/recite  (10895): eval cur=6225:0 collapsed=true hyp=كُفُوَ الْأَحَدُ slots=6224:3/كفوا=UNC← 6224:4/احد=UNC← 6225:0/قل=UNC 6225:1/اعوذ=UNC 6225:2/برب=UNC
-12-27 08:02:33.323 D/recite  (10895): stray loc=null alts=0 words=2 feed=10 prevFeed=-1 prevNoHits=false
-12-27 08:02:33.324 D/recite  (10895): stop-gate cloud=false noise=false outs=0 refusals={}
-12-27 08:02:33.356 D/recite  (10895): review runs=0 words=0
-12-27 08:02:33.356 D/recite  (10895): done reason=OK locked=6221 cur=6225 correct=15 missed=0 subst=0 uncertain=0 end=6224:4
-12-27 08:02:33.357 D/recite  (10895): funnel day=2026-12-27 start=8 mic_denied=0 first_text=6 locked=8 done_ok=8 done_nothing_heard=0 done_not_located=0 done_nothing_matched=0 redo=0 abandon=0 first_text_med=5352 locked_med=5997 abandon_med=none
+12-27 08:27:45.792 I/RafiqFrontEnd(11294): munsitLocal=true
+12-27 08:27:51.359 D/recite  (11294): audio inject samples=323806
+12-27 08:27:51.359 D/recite  (11294): prior surah=112
+12-27 08:27:51.683 D/recite  (11294): locator warmed indexBuildMs=673 heapDeltaKb=3877 from=loaded
+12-27 08:27:52.739 D/recite  (11294): engine mode=LOCAL_BY_SETTING after ms=1379
+12-27 08:27:53.752 D/recite  (11294): munsit prep ref ms=1018 ok=true cached=true
+12-27 08:27:54.214 D/recite  (11294): munsit prep engine ms=1480 cached=false opt=loaded threads=2 spin=false
+12-27 08:27:55.047 D/recite  (11294): locate local ms=2298 dur=1371 heard=قُلْ هُوَ
+12-27 08:27:55.246 D/recite  (11294): munsit live after ms=3886
+12-27 08:27:55.287 D/recite  (11294): locate reject=threshold src=LOCAL took=239
+12-27 08:27:55.768 D/recite  (11294): wordstates flat=6221 cur=0 PPPP
+12-27 08:27:55.768 D/recite  (11294): locked munsit flat=6221 after ms=4408 took=0 segMin=-1
+12-27 08:27:55.768 D/recite  (11294): munsit released after lock ms=4408
+12-27 08:27:58.520 D/recite  (11294): pass LOCAL ms=2425 dur=4733 heard=قُلْ هُوَ اللَّهُ أَحَدٌ
+12-27 08:27:58.524 D/recite  (11294): score collapsed=true win=15 cor=6221:0=COR/قل 6221:1=COR/هو 6221:2=COR/الله 6221:3=COR/احد
+12-27 08:27:58.524 D/recite  (11294): coverTie 6221 n=4
+12-27 08:27:58.524 D/recite  (11294): eval cur=6221:0 collapsed=true hyp=قُلْ هُوَ اللَّهُ أَحَدٌ slots=6220:3/من=UNC← 6220:4/مسد=UNC← 6221:0/قل=COR/قل✓ 6221:1/هو=COR/هو✓ 6221:2/الله=COR/الله✓ 6221:3/احد=COR/احد✓ 6222:0/الله=UNC 6222:1/الصمد=UNC
+12-27 08:27:58.524 D/recite  (11294): advance 6221:0 -> 6221:4 hits=[6221:0=CORRECT/قل, 6221:1=CORRECT/هو, 6221:2=CORRECT/الله, 6221:3=CORRECT/احد]
+12-27 08:27:58.525 D/recite  (11294): stop-gate cloud=false noise=false outs=0 refusals={}
+12-27 08:27:58.531 D/recite  (11294): wordstates flat=6222 cur=0 PP
+12-27 08:27:58.532 D/recite  (11294): advance audioMs=4733 flat=6221 word=3 after ms=7172
+12-27 08:27:58.654 D/recite  (11294): letters ready=true
+12-27 08:27:58.654 D/recite  (11294): phone-witness ready=true ms=7294
+12-27 08:27:59.838 D/recite  (11294): phone-witness ms=920 light=false clean=true votes=2/2
+12-27 08:27:59.838 D/recite  (11294): pass PHONES ms=921 dur=6000 heard=ٱللَّهُ أَحَدٌ ٱللَّهُ ٱلصَّمَدُ
+12-27 08:27:59.839 D/recite  (11294): cloudwords seq=2 ٱللَّهُ@2.07-2.75 أَحَدٌ@2.99-3.63 ٱللَّهُ@4.55-5.71 ٱلصَّمَدُ@6.03-6.75
+12-27 08:27:59.840 D/recite  (11294): score collapsed=true win=17 cor=6221:2=COR/الله 6221:3=COR/احد 6222:0=COR/الله 6222:1=COR/الصمد
+12-27 08:27:59.840 D/recite  (11294): coverTie 6222 n=2
+12-27 08:27:59.840 D/recite  (11294): score collapsed=true win=15 cor=6221:2=COR/الله 6221:3=COR/احد 6222:0=COR/الله 6222:1=COR/الصمد
+12-27 08:27:59.840 D/recite  (11294): coverTie 6222 n=2
+12-27 08:27:59.840 D/recite  (11294): rewindTry 6221:0 now=2 ahead=[6221:2, 6221:3, 6222:0, 6222:1]
+12-27 08:27:59.841 D/recite  (11294): score collapsed=true win=17 cor=6221:2=COR/الله 6221:3=COR/احد 6222:0=COR/الله 6222:1=COR/الصمد
+12-27 08:27:59.841 D/recite  (11294): coverTie 6222 n=2
+12-27 08:27:59.841 D/recite  (11294): eval cur=6222:0 collapsed=true hyp=ٱللَّهُ أَحَدٌ ٱللَّهُ ٱلصَّمَدُ slots=6221:2/الله=COR/الله✓← 6221:3/احد=COR/احد✓← 6222:0/الله=COR/الله✓ 6222:1/الصمد=COR/الصمد✓ 6223:0/لم=UNC 6223:1/يلد=UNC
+12-27 08:27:59.841 D/recite  (11294): advance 6222:0 -> 6222:2 hits=[6222:0=CORRECT/الله, 6222:1=CORRECT/الصمد]
+12-27 08:27:59.847 D/recite  (11294): stop-gate cloud=true noise=false outs=0 refusals={}
+12-27 08:27:59.847 D/recite  (11294): wordstates flat=6223 cur=0 PPPP
+12-27 08:27:59.848 D/recite  (11294): advance audioMs=7552 flat=6222 word=1 after ms=8488
+12-27 08:28:00.092 D/recite  (11294): letters ms=243 need=false suspect=false words=0 extra=[] added=[] rival=false notes=[]
+12-27 08:28:00.832 D/recite  (11294): phone-witness ms=699 light=false clean=true votes=1/1
+12-27 08:28:00.833 D/recite  (11294): pass PHONES ms=700 dur=6000 heard=أَحَدٌ ٱللَّهُ ٱلصَّمَدُ
+12-27 08:28:00.834 D/recite  (11294): cloudwords seq=3 أَحَدٌ@2.99-3.71 ٱللَّهُ@4.59-5.67 ٱلصَّمَدُ@5.99-6.79
+12-27 08:28:00.834 D/recite  (11294): score collapsed=true win=19 cor=6221:3=COR/احد 6222:0=COR/الله 6222:1=COR/الصمد
+12-27 08:28:00.834 D/recite  (11294): score collapsed=true win=17 cor=6221:3=COR/احد 6222:0=COR/الله 6222:1=COR/الصمد
+12-27 08:28:00.835 D/recite  (11294): rewindTry 6222:0 now=0 ahead=[6222:0, 6222:1]
+12-27 08:28:00.835 D/recite  (11294): score collapsed=true win=15 cor=6221:3=COR/احد 6222:0=COR/الله 6222:1=COR/الصمد
+12-27 08:28:00.835 D/recite  (11294): rewindTry 6221:0 now=0 ahead=[6221:3, 6222:0, 6222:1]
+12-27 08:28:00.835 D/recite  (11294): rewindSkip far=3 (re-hear of accepted tail)
+12-27 08:28:00.835 D/recite  (11294): score collapsed=true win=19 cor=6221:3=COR/احد 6222:0=COR/الله 6222:1=COR/الصمد
+12-27 08:28:00.835 D/recite  (11294): eval cur=6223:0 collapsed=true hyp=أَحَدٌ ٱللَّهُ ٱلصَّمَدُ slots=6222:0/الله=COR/الله✓← 6222:1/الصمد=COR/الصمد✓← 6223:0/لم=UNC 6223:1/يلد=UNC 6223:2/ولم=UNC
+12-27 08:28:00.836 D/recite  (11294): stray loc=null alts=0 words=3 feed=3 prevFeed=-1 prevNoHits=false
+12-27 08:28:00.842 D/recite  (11294): stop-gate cloud=true noise=false outs=0 refusals={}
+12-27 08:28:02.091 D/recite  (11294): phone-witness ms=743 light=false clean=true votes=2/2
+12-27 08:28:02.092 D/recite  (11294): pass PHONES ms=743 dur=6000 heard=ٱللَّهُ ٱلصَّمَدُ لَمْ
+12-27 08:28:02.092 D/recite  (11294): cloudwords seq=4 ٱللَّهُ@4.62-5.70 ٱلصَّمَدُ@5.98-6.78 لَمْ@9.34-9.66
+12-27 08:28:02.093 D/recite  (11294): score collapsed=true win=19 cor=6223:0=COR/لم
+12-27 08:28:02.093 D/recite  (11294): score collapsed=true win=17 cor=6223:0=COR/لم
+12-27 08:28:02.093 D/recite  (11294): rewindTry 6222:0 now=1 ahead=[6223:0]
+12-27 08:28:02.093 D/recite  (11294): score collapsed=true win=15 cor=6223:0=COR/لم
+12-27 08:28:02.093 D/recite  (11294): rewindTry 6221:0 now=1 ahead=[]
+12-27 08:28:02.093 D/recite  (11294): score collapsed=true win=19 cor=6223:0=COR/لم
+12-27 08:28:02.093 D/recite  (11294): eval cur=6223:0 collapsed=true hyp=لَمْ slots=6222:0/الله=UNC← 6222:1/الصمد=UNC← 6223:0/لم=COR/لم✓ 6223:1/يلد=UNC 6223:2/ولم=UNC
+12-27 08:28:02.094 D/recite  (11294): advance 6223:0 -> 6223:1 hits=[6223:0=CORRECT/لم]
+12-27 08:28:02.100 D/recite  (11294): stop-gate cloud=true noise=false outs=0 refusals={}
+12-27 08:28:02.100 D/recite  (11294): wordstates flat=6223 cur=1 CPPP
+12-27 08:28:02.100 D/recite  (11294): advance audioMs=9984 flat=6223 word=0 after ms=10740
+12-27 08:28:03.227 D/recite  (11294): phone-witness ms=664 light=false clean=true votes=2/2
+12-27 08:28:03.227 D/recite  (11294): pass PHONES ms=664 dur=6000 heard=ٱلصَّمَدُ لَمْ يَلِدْ وَلَمْ
+12-27 08:28:03.228 D/recite  (11294): cloudwords seq=5 ٱلصَّمَدُ@5.96-6.80 لَمْ@9.36-9.68 يَلِدْ@9.92-10.44 وَلَمْ@10.72-11.36
+12-27 08:28:03.229 D/recite  (11294): score collapsed=true win=18 cor=6223:0=COR/لم 6223:1=COR/يلد 6224:0=COR/ولم
+12-27 08:28:03.229 D/recite  (11294): tieMove 0->2
+12-27 08:28:03.229 D/recite  (11294): score collapsed=true win=19 cor=6223:0=COR/لم 6223:1=COR/يلد 6224:0=COR/ولم
+12-27 08:28:03.229 D/recite  (11294): tieMove 0->2
+12-27 08:28:03.229 D/recite  (11294): rewindTry 6223:0 now=2 ahead=[6223:0, 6223:1, 6223:2]
+12-27 08:28:03.230 D/recite  (11294): score collapsed=true win=17 cor=6223:0=COR/لم 6223:1=COR/يلد 6224:0=COR/ولم
+12-27 08:28:03.230 D/recite  (11294): tieMove 0->2
+12-27 08:28:03.230 D/recite  (11294): rewindTry 6222:0 now=2 ahead=[6223:0, 6223:1, 6223:2]
+12-27 08:28:03.230 D/recite  (11294): score collapsed=true win=15 cor=6223:0=COR/لم 6223:1=COR/يلد 6223:2=COR/ولم
+12-27 08:28:03.230 D/recite  (11294): rewindTry 6221:0 now=2 ahead=[6223:0, 6223:1, 6223:2]
+12-27 08:28:03.230 D/recite  (11294): score collapsed=true win=18 cor=6223:0=COR/لم 6223:1=COR/يلد 6224:0=COR/ولم
+12-27 08:28:03.231 D/recite  (11294): tieMove 0->2
+12-27 08:28:03.231 D/recite  (11294): eval cur=6223:1 collapsed=true hyp=لَمْ يَلِدْ وَلَمْ slots=6222:1/الصمد=UNC← 6223:0/لم=COR/لم✓← 6223:1/يلد=COR/يلد✓ 6223:2/ولم=COR/ولم✓ 6223:3/يولد=MIS 6224:0/ولم=MIS
+12-27 08:28:03.231 D/recite  (11294): advance 6223:1 -> 6223:3 hits=[6223:1=CORRECT/يلد, 6223:2=CORRECT/ولم]
+12-27 08:28:03.238 D/recite  (11294): stop-gate cloud=true noise=false outs=0 refusals={}
+12-27 08:28:03.238 D/recite  (11294): wordstates flat=6223 cur=3 CCCP
+12-27 08:28:03.239 D/recite  (11294): advance audioMs=11199 flat=6223 word=2 after ms=11878
+12-27 08:28:03.487 D/recite  (11294): letters ms=247 need=false suspect=false words=0 extra=[] added=[] rival=false notes=[]
+12-27 08:28:04.487 D/recite  (11294): phone-witness ms=697 light=false clean=true votes=2/2
+12-27 08:28:04.487 D/recite  (11294): pass PHONES ms=697 dur=6000 heard=لَمْ يَلِدْ وَلَمْ يُولَدْ
+12-27 08:28:04.488 D/recite  (11294): cloudwords seq=6 لَمْ@9.35-9.71 يَلِدْ@9.95-10.43 وَلَمْ@10.71-11.35 يُولَدْ@11.55-12.31
+12-27 08:28:04.488 D/recite  (11294): score collapsed=true win=16 cor=6223:1=COR/يلد 6223:2=COR/ولم 6223:3=COR/يولد
+12-27 08:28:04.489 D/recite  (11294): score collapsed=true win=18 cor=6223:1=COR/يلد 6223:2=COR/ولم 6223:3=COR/يولد
+12-27 08:28:04.489 D/recite  (11294): rewindTry 6223:1 now=1 ahead=[6223:1, 6223:2, 6223:3]
+12-27 08:28:04.489 D/recite  (11294): score collapsed=true win=19 cor=6223:1=COR/يلد 6223:2=COR/ولم 6223:3=COR/يولد
+12-27 08:28:04.489 D/recite  (11294): rewindTry 6223:0 now=1 ahead=[6223:1, 6223:2, 6223:3]
+12-27 08:28:04.490 D/recite  (11294): score collapsed=true win=17 cor=6223:1=COR/يلد 6223:2=COR/ولم 6223:3=COR/يولد
+12-27 08:28:04.490 D/recite  (11294): rewindTry 6222:0 now=1 ahead=[6223:1, 6223:2, 6223:3]
+12-27 08:28:04.490 D/recite  (11294): rewindSkip far=3 (re-hear of accepted tail)
+12-27 08:28:04.490 D/recite  (11294): score collapsed=true win=16 cor=6223:1=COR/يلد 6223:2=COR/ولم 6223:3=COR/يولد
+12-27 08:28:04.490 D/recite  (11294): eval cur=6223:3 collapsed=true hyp=يَلِدْ وَلَمْ يُولَدْ slots=6223:1/يلد=COR/يلد✓← 6223:2/ولم=COR/ولم✓← 6223:3/يولد=COR/يولد✓ 6224:0/ولم=UNC 6224:1/يكن=UNC
+12-27 08:28:04.490 D/recite  (11294): advance 6223:3 -> 6223:4 hits=[6223:3=CORRECT/يولد]
+12-27 08:28:04.496 D/recite  (11294): stop-gate cloud=true noise=false outs=0 refusals={}
+12-27 08:28:04.496 D/recite  (11294): wordstates flat=6224 cur=0 PPPPP
+12-27 08:28:04.497 D/recite  (11294): advance audioMs=12427 flat=6223 word=3 after ms=13137
+12-27 08:28:04.705 D/recite  (11294): letters ms=207 need=false suspect=false words=0 extra=[] added=[] rival=false notes=[]
+12-27 08:28:05.736 D/recite  (11294): phone-witness ms=729 light=false clean=true votes=2/2
+12-27 08:28:05.736 D/recite  (11294): pass PHONES ms=730 dur=6000 heard=لَمْ يَلِدْ وَلَمْ يُولَدْ
+12-27 08:28:05.737 D/recite  (11294): cloudwords seq=7 لَمْ@9.34-9.66 يَلِدْ@9.90-10.42 وَلَمْ@10.74-11.34 يُولَدْ@11.54-12.34
+12-27 08:28:05.738 D/recite  (11294): score collapsed=true win=19 cor=6223:3=COR/يولد
+12-27 08:28:05.738 D/recite  (11294): score collapsed=true win=16 cor=6223:3=COR/يولد
+12-27 08:28:05.738 D/recite  (11294): rewindTry 6223:3 now=0 ahead=[6223:3]
+12-27 08:28:05.738 D/recite  (11294): score collapsed=true win=18 cor=6223:3=COR/يولد
+12-27 08:28:05.738 D/recite  (11294): rewindTry 6223:1 now=0 ahead=[6223:3]
+12-27 08:28:05.738 D/recite  (11294): score collapsed=true win=19 cor=6223:3=COR/يولد
+12-27 08:28:05.738 D/recite  (11294): rewindTry 6223:0 now=0 ahead=[]
+12-27 08:28:05.739 D/recite  (11294): score collapsed=true win=19 cor=6223:3=COR/يولد
+12-27 08:28:05.739 D/recite  (11294): eval cur=6224:0 collapsed=true hyp=يُولَدْ slots=6223:2/ولم=UNC← 6223:3/يولد=COR/يولد✓← 6224:0/ولم=UNC 6224:1/يكن=UNC 6224:2/له=UNC
+12-27 08:28:05.739 D/recite  (11294): stray loc=null alts=0 words=1 feed=7 prevFeed=-1 prevNoHits=false
+12-27 08:28:05.745 D/recite  (11294): stop-gate cloud=true noise=false outs=0 refusals={}
+12-27 08:28:06.934 D/recite  (11294): phone-witness ms=713 light=false clean=true votes=2/2
+12-27 08:28:06.934 D/recite  (11294): pass PHONES ms=713 dur=6000 heard=لَمْ يَلِدْ وَلَمْ يُولَدْ
+12-27 08:28:06.935 D/recite  (11294): cloudwords seq=8 لَمْ@9.34-9.66 يَلِدْ@9.90-10.46 وَلَمْ@10.74-11.34 يُولَدْ@11.54-12.34
+12-27 08:28:08.091 D/recite  (11294): phone-witness ms=663 light=false clean=true votes=3/3
+12-27 08:28:08.091 D/recite  (11294): pass PHONES ms=664 dur=6000 heard=وَلَمْ يُولَدْ وَلَمْ يَكُن
+12-27 08:28:08.091 D/recite  (11294): cloudwords seq=9 وَلَمْ@10.06-11.34 يُولَدْ@11.50-12.34 وَلَمْ@14.50-15.10 يَكُن@15.26-15.62
+12-27 08:28:08.092 D/recite  (11294): score collapsed=true win=19 cor=6224:0=COR/ولم 6224:1=COR/يكن
+12-27 08:28:08.092 D/recite  (11294): tieMove 0->2
+12-27 08:28:08.092 D/recite  (11294): score collapsed=true win=16 cor=6224:0=COR/ولم 6224:1=COR/يكن
+12-27 08:28:08.092 D/recite  (11294): tieMove 0->2
+12-27 08:28:08.092 D/recite  (11294): rewindTry 6223:3 now=1 ahead=[6224:1]
+12-27 08:28:08.093 D/recite  (11294): score collapsed=true win=18 cor=6224:0=COR/ولم 6224:1=COR/يكن
+12-27 08:28:08.093 D/recite  (11294): tieMove 0->2
+12-27 08:28:08.093 D/recite  (11294): rewindTry 6223:1 now=1 ahead=[6223:2, 6224:1]
+12-27 08:28:08.093 D/recite  (11294): score collapsed=true win=19 cor=6224:0=COR/ولم 6224:1=COR/يكن
+12-27 08:28:08.093 D/recite  (11294): tieMove 0->2
+12-27 08:28:08.093 D/recite  (11294): rewindTry 6223:0 now=1 ahead=[6223:2, 6224:1]
+12-27 08:28:08.093 D/recite  (11294): score collapsed=true win=19 cor=6224:0=COR/ولم 6224:1=COR/يكن
+12-27 08:28:08.093 D/recite  (11294): tieMove 0->2
+12-27 08:28:08.094 D/recite  (11294): eval cur=6224:0 collapsed=true hyp=وَلَمْ يَكُن slots=6223:2/ولم=COR/ولم✓← 6223:3/يولد=UNC← 6224:0/ولم=MIS 6224:1/يكن=COR/يكن✓ 6224:2/له=UNC 6224:3/كفوا=UNC
+12-27 08:28:08.094 D/recite  (11294): weakTail anchor=6223 drop=[6224:1=CORRECT/يكن]
+12-27 08:28:08.094 D/recite  (11294): stray loc=null alts=0 words=2 feed=8 prevFeed=-1 prevNoHits=true
+12-27 08:28:08.097 D/recite  (11294): stop-gate cloud=true noise=false outs=0 refusals={}
+12-27 08:28:09.295 D/recite  (11294): phone-witness ms=655 light=false clean=true votes=3/3
+12-27 08:28:09.295 D/recite  (11294): pass PHONES ms=656 dur=6000 heard=يُولَدْ وَلَمْ يَكُن لَّهُۥ
+12-27 08:28:09.296 D/recite  (11294): cloudwords seq=10 يُولَدْ@11.60-12.32 وَلَمْ@14.52-15.12 يَكُن@15.28-15.60 لَّهُۥ@15.92-16.48
+12-27 08:28:09.297 D/recite  (11294): score collapsed=true win=19 cor=6224:0=COR/ولم 6224:1=COR/يكن 6224:2=COR/له
+12-27 08:28:09.297 D/recite  (11294): tieMove 0->2
+12-27 08:28:09.297 D/recite  (11294): score collapsed=true win=16 cor=6224:0=COR/ولم 6224:1=COR/يكن 6224:2=COR/له
+12-27 08:28:09.297 D/recite  (11294): tieMove 0->2
+12-27 08:28:09.297 D/recite  (11294): rewindTry 6223:3 now=2 ahead=[6224:1, 6224:2]
+12-27 08:28:09.297 D/recite  (11294): score collapsed=true win=18 cor=6224:0=COR/ولم 6224:1=COR/يكن 6224:2=COR/له
+12-27 08:28:09.298 D/recite  (11294): tieMove 0->2
+12-27 08:28:09.298 D/recite  (11294): rewindTry 6223:1 now=2 ahead=[6223:2, 6224:1, 6224:2]
+12-27 08:28:09.298 D/recite  (11294): score collapsed=true win=19 cor=6224:0=COR/ولم 6224:1=COR/يكن 6224:2=COR/له
+12-27 08:28:09.298 D/recite  (11294): tieMove 0->2
+12-27 08:28:09.298 D/recite  (11294): rewindTry 6223:0 now=2 ahead=[6223:2, 6224:1, 6224:2]
+12-27 08:28:09.298 D/recite  (11294): score collapsed=true win=19 cor=6224:0=COR/ولم 6224:1=COR/يكن 6224:2=COR/له
+12-27 08:28:09.298 D/recite  (11294): tieMove 0->2
+12-27 08:28:09.298 D/recite  (11294): eval cur=6224:0 collapsed=true hyp=وَلَمْ يَكُن لَّهُۥ slots=6223:2/ولم=COR/ولم✓← 6223:3/يولد=UNC← 6224:0/ولم=MIS 6224:1/يكن=COR/يكن✓ 6224:2/له=COR/له✓ 6224:3/كفوا=UNC 6224:4/احد=UNC
+12-27 08:28:09.299 D/recite  (11294): witness flat=6224 word=0 v=MISSED good=0 bad=0 len=3 gap=2 ps=1 ns=1 pb=1 ce=0
+12-27 08:28:09.299 D/recite  (11294): advance 6224:0 -> 6224:3 hits=[6224:1=CORRECT/يكن, 6224:2=CORRECT/له]
+12-27 08:28:09.319 D/recite  (11294): stop-gate cloud=true noise=false outs=0 refusals={}
+12-27 08:28:09.319 D/recite  (11294): wordstates flat=6224 cur=3 UCCPP
+12-27 08:28:09.322 D/recite  (11294): advance audioMs=17276 flat=6224 word=2 after ms=17962
+12-27 08:28:10.557 D/recite  (11294): phone-witness ms=685 light=false clean=true votes=3/3
+12-27 08:28:10.557 D/recite  (11294): pass PHONES ms=685 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
+12-27 08:28:10.558 D/recite  (11294): cloudwords seq=11 وَلَمْ@14.51-15.11 يَكُن@15.27-15.59 لَّهُۥ@15.91-16.47 كُفُوًا@16.95-17.95 أَحَدٌۢ@18.11-18.79
+12-27 08:28:10.558 D/recite  (11294): score collapsed=true win=16 cor=6224:2=COR/له 6224:3=COR/كفوا 6224:4=COR/احد
+12-27 08:28:10.559 D/recite  (11294): score collapsed=true win=19 cor=6224:2=COR/له 6224:3=COR/كفوا 6224:4=COR/احد
+12-27 08:28:10.559 D/recite  (11294): rewindTry 6224:0 now=2 ahead=[6224:2, 6224:3, 6224:4]
+12-27 08:28:10.559 D/recite  (11294): score collapsed=true win=16 cor=6224:2=COR/له 6224:3=COR/كفوا 6224:4=COR/احد
+12-27 08:28:10.559 D/recite  (11294): rewindTry 6223:3 now=2 ahead=[6224:2, 6224:3, 6224:4]
+12-27 08:28:10.560 D/recite  (11294): score collapsed=true win=18 cor=6224:2=COR/له 6224:3=COR/كفوا 6224:4=COR/احد
+12-27 08:28:10.560 D/recite  (11294): rewindTry 6223:1 now=2 ahead=[6224:2, 6224:3, 6224:4]
+12-27 08:28:10.560 D/recite  (11294): score collapsed=true win=16 cor=6224:2=COR/له 6224:3=COR/كفوا 6224:4=COR/احد
+12-27 08:28:10.560 D/recite  (11294): eval cur=6224:3 collapsed=true hyp=لَّهُۥ كُفُوًا أَحَدٌۢ slots=6224:1/يكن=UNC← 6224:2/له=COR/له✓← 6224:3/كفوا=COR/كفوا✓ 6224:4/احد=COR/احد✓ 6225:0/قل=UNC 6225:1/اعوذ=UNC
+12-27 08:28:10.560 D/recite  (11294): advance 6224:3 -> 6224:5 hits=[6224:3=CORRECT/كفوا, 6224:4=CORRECT/احد]
+12-27 08:28:10.564 D/recite  (11294): stop-gate cloud=true noise=false outs=0 refusals={}
+12-27 08:28:10.564 D/recite  (11294): wordstates flat=6225 cur=0 PPPP
+12-27 08:28:10.564 D/recite  (11294): advance audioMs=18509 flat=6224 word=4 after ms=19204
+12-27 08:28:10.823 D/recite  (11294): letters ms=258 need=false suspect=false words=0 extra=[] added=[] rival=false notes=[]
+12-27 08:28:11.805 D/recite  (11294): phone-witness ms=719 light=false clean=true votes=3/3
+12-27 08:28:11.805 D/recite  (11294): pass PHONES ms=719 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
+12-27 08:28:11.806 D/recite  (11294): cloudwords seq=12 وَلَمْ@14.48-15.12 يَكُن@15.28-15.60 لَّهُۥ@15.88-16.44 كُفُوًا@16.96-17.96 أَحَدٌۢ@18.12-18.76
+12-27 08:28:11.807 D/recite  (11294): score collapsed=true win=19 cor=6224:3=COR/كفوا 6224:4=COR/احد
+12-27 08:28:11.807 D/recite  (11294): score collapsed=true win=16 cor=6224:3=COR/كفوا 6224:4=COR/احد
+12-27 08:28:11.807 D/recite  (11294): rewindTry 6224:3 now=0 ahead=[6224:3, 6224:4]
+12-27 08:28:11.807 D/recite  (11294): score collapsed=true win=19 cor=6224:3=COR/كفوا 6224:4=COR/احد
+12-27 08:28:11.807 D/recite  (11294): rewindTry 6224:0 now=0 ahead=[6224:3, 6224:4]
+12-27 08:28:11.807 D/recite  (11294): score collapsed=true win=16 cor=6224:3=COR/كفوا 6224:4=COR/احد
+12-27 08:28:11.807 D/recite  (11294): rewindTry 6223:3 now=0 ahead=[6224:3, 6224:4]
+12-27 08:28:11.808 D/recite  (11294): score collapsed=true win=19 cor=6224:3=COR/كفوا 6224:4=COR/احد
+12-27 08:28:11.808 D/recite  (11294): eval cur=6225:0 collapsed=true hyp=كُفُوًا أَحَدٌۢ slots=6224:3/كفوا=COR/كفوا✓← 6224:4/احد=COR/احد✓← 6225:0/قل=UNC 6225:1/اعوذ=UNC 6225:2/برب=UNC
+12-27 08:28:11.808 D/recite  (11294): stray loc=null alts=0 words=2 feed=11 prevFeed=-1 prevNoHits=false
+12-27 08:28:11.811 D/recite  (11294): stop-gate cloud=true noise=false outs=0 refusals={}
+12-27 08:28:12.004 D/recite  (11294): letters ms=192 need=false suspect=false words=0 extra=[] added=[] rival=false notes=[]
+12-27 08:28:12.966 D/recite  (11294): phone-witness ms=668 light=false clean=true votes=3/3
+12-27 08:28:12.966 D/recite  (11294): pass PHONES ms=668 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
+12-27 08:28:12.967 D/recite  (11294): cloudwords seq=13 وَلَمْ@14.48-15.08 يَكُن@15.28-15.60 لَّهُۥ@15.92-16.48 كُفُوًا@16.92-17.96 أَحَدٌۢ@18.12-18.76
+12-27 08:28:13.505 D/recite  (11294): pass PHONES ms=0 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
+12-27 08:28:13.505 D/recite  (11294): cloudwords seq=14 وَلَمْ@14.48-15.08 يَكُن@15.28-15.60 لَّهُۥ@15.92-16.48 كُفُوًا@16.92-17.96 أَحَدٌۢ@18.12-18.76
+12-27 08:28:14.713 D/recite  (11294): pass PHONES ms=0 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
+12-27 08:28:14.714 D/recite  (11294): cloudwords seq=15 وَلَمْ@14.48-15.08 يَكُن@15.28-15.60 لَّهُۥ@15.92-16.48 كُفُوًا@16.92-17.96 أَحَدٌۢ@18.12-18.76
+12-27 08:28:15.922 D/recite  (11294): pass PHONES ms=0 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
+12-27 08:28:15.923 D/recite  (11294): cloudwords seq=16 وَلَمْ@14.48-15.08 يَكُن@15.28-15.60 لَّهُۥ@15.92-16.48 كُفُوًا@16.92-17.96 أَحَدٌۢ@18.12-18.76
+12-27 08:28:17.131 D/recite  (11294): pass PHONES ms=1 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
+12-27 08:28:17.132 D/recite  (11294): cloudwords seq=17 وَلَمْ@14.48-15.08 يَكُن@15.28-15.60 لَّهُۥ@15.92-16.48 كُفُوًا@16.92-17.96 أَحَدٌۢ@18.12-18.76
+12-27 08:28:18.338 D/recite  (11294): pass PHONES ms=0 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
+12-27 08:28:18.339 D/recite  (11294): cloudwords seq=18 وَلَمْ@14.48-15.08 يَكُن@15.28-15.60 لَّهُۥ@15.92-16.48 كُفُوًا@16.92-17.96 أَحَدٌۢ@18.12-18.76
+12-27 08:28:19.548 D/recite  (11294): pass PHONES ms=0 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
+12-27 08:28:19.548 D/recite  (11294): cloudwords seq=19 وَلَمْ@14.48-15.08 يَكُن@15.28-15.60 لَّهُۥ@15.92-16.48 كُفُوًا@16.92-17.96 أَحَدٌۢ@18.12-18.76
+12-27 08:28:20.761 D/recite  (11294): pass PHONES ms=0 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
+12-27 08:28:20.762 D/recite  (11294): cloudwords seq=20 وَلَمْ@14.48-15.08 يَكُن@15.28-15.60 لَّهُۥ@15.92-16.48 كُفُوًا@16.92-17.96 أَحَدٌۢ@18.12-18.76
+12-27 08:28:21.969 D/recite  (11294): pass PHONES ms=0 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
+12-27 08:28:21.970 D/recite  (11294): cloudwords seq=21 وَلَمْ@14.48-15.08 يَكُن@15.28-15.60 لَّهُۥ@15.92-16.48 كُفُوًا@16.92-17.96 أَحَدٌۢ@18.12-18.76
+12-27 08:28:23.177 D/recite  (11294): pass PHONES ms=0 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
+12-27 08:28:23.179 D/recite  (11294): cloudwords seq=22 وَلَمْ@14.48-15.08 يَكُن@15.28-15.60 لَّهُۥ@15.92-16.48 كُفُوًا@16.92-17.96 أَحَدٌۢ@18.12-18.76
+12-27 08:28:24.387 D/recite  (11294): pass PHONES ms=0 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
+12-27 08:28:24.387 D/recite  (11294): cloudwords seq=23 وَلَمْ@14.48-15.08 يَكُن@15.28-15.60 لَّهُۥ@15.92-16.48 كُفُوًا@16.92-17.96 أَحَدٌۢ@18.12-18.76
+12-27 08:28:25.595 D/recite  (11294): pass PHONES ms=0 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
+12-27 08:28:25.595 D/recite  (11294): cloudwords seq=24 وَلَمْ@14.48-15.08 يَكُن@15.28-15.60 لَّهُۥ@15.92-16.48 كُفُوًا@16.92-17.96 أَحَدٌۢ@18.12-18.76
+12-27 08:28:26.803 D/recite  (11294): stall shown reason=NO_PROGRESS after ms=35443
+12-27 08:28:26.804 D/recite  (11294): pass PHONES ms=0 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
+12-27 08:28:26.804 D/recite  (11294): cloudwords seq=25 وَلَمْ@14.48-15.08 يَكُن@15.28-15.60 لَّهُۥ@15.92-16.48 كُفُوًا@16.92-17.96 أَحَدٌۢ@18.12-18.76
+12-27 08:28:28.012 D/recite  (11294): pass PHONES ms=0 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
+12-27 08:28:28.013 D/recite  (11294): cloudwords seq=26 وَلَمْ@14.48-15.08 يَكُن@15.28-15.60 لَّهُۥ@15.92-16.48 كُفُوًا@16.92-17.96 أَحَدٌۢ@18.12-18.76
+12-27 08:28:29.229 D/recite  (11294): pass PHONES ms=0 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
+12-27 08:28:29.230 D/recite  (11294): cloudwords seq=27 وَلَمْ@14.48-15.08 يَكُن@15.28-15.60 لَّهُۥ@15.92-16.48 كُفُوًا@16.92-17.96 أَحَدٌۢ@18.12-18.76
+12-27 08:28:30.439 D/recite  (11294): pass PHONES ms=0 dur=6000 heard=وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
+12-27 08:28:30.440 D/recite  (11294): cloudwords seq=28 وَلَمْ@14.48-15.08 يَكُن@15.28-15.60 لَّهُۥ@15.92-16.48 كُفُوًا@16.92-17.96 أَحَدٌۢ@18.12-18.76
+12-27 08:28:32.844 D/recite  (11294): final LOCAL dur=3400 heard=كُفُوَ الْأَحَدُ
+12-27 08:28:32.844 D/recite  (11294): score collapsed=true win=19 cor=6224:3=UNC/كفو 6227:4=UNC/الاحد
+12-27 08:28:32.845 D/recite  (11294): score collapsed=true win=16 cor=6224:3=UNC/كفو 6226:3=UNC/الاحد
+12-27 08:28:32.845 D/recite  (11294): rewindTry 6224:3 now=0 ahead=[]
+12-27 08:28:32.845 D/recite  (11294): score collapsed=true win=19 cor=6224:3=UNC/كفو 6226:3=UNC/الاحد
+12-27 08:28:32.845 D/recite  (11294): rewindTry 6224:0 now=0 ahead=[]
+12-27 08:28:32.845 D/recite  (11294): score collapsed=true win=16 cor=6224:3=UNC/كفو 6225:3=UNC/الاحد
+12-27 08:28:32.845 D/recite  (11294): rewindTry 6223:3 now=0 ahead=[]
+12-27 08:28:32.846 D/recite  (11294): score collapsed=true win=19 cor=6224:3=UNC/كفو 6227:4=UNC/الاحد
+12-27 08:28:32.846 D/recite  (11294): eval cur=6225:0 collapsed=true hyp=كُفُوَ الْأَحَدُ slots=6224:3/كفوا=UNC← 6224:4/احد=UNC← 6225:0/قل=UNC 6225:1/اعوذ=UNC 6225:2/برب=UNC
+12-27 08:28:32.846 D/recite  (11294): stray loc=null alts=0 words=2 feed=12 prevFeed=-1 prevNoHits=true
+12-27 08:28:32.846 D/recite  (11294): stop-gate cloud=false noise=false outs=0 refusals={}
+12-27 08:28:32.876 D/recite  (11294): review runs=0 words=0
+12-27 08:28:32.877 D/recite  (11294): done reason=OK locked=6221 cur=6225 correct=14 missed=0 subst=0 uncertain=1 end=6224:4
+12-27 08:28:32.877 D/recite  (11294): funnel day=2026-12-27 start=8 mic_denied=0 first_text=8 locked=8 done_ok=8 done_nothing_heard=0 done_not_located=0 done_nothing_matched=0 redo=0 abandon=0 first_text_med=3694 locked_med=5700 abandon_med=none
